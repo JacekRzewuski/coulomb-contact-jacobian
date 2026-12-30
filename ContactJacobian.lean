@@ -2,3 +2,4 @@ import ContactJacobian.JacobianExamples
 import ContactJacobian.SwitchWitness
 import ContactJacobian.CoupledSwitch
 import ContactJacobian.CoupledFamily
+import ContactJacobian.CriterionExamples

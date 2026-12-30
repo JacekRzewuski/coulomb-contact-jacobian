@@ -2,7 +2,7 @@
 
 [Po polsku](audit-pl.md) / [Paper](../paper/contact-jacobian.pdf) / [Lean transcript](../verification/audit.txt) / [Prior art](../paper/prior-art.md)
 
-**30 December 2026.** The proof builds without `sorryAx`. It identifies the derivative of a real, unweighted contact residual with respect to the raw impulse. The [algebraic Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) asks about polynomial inverses. This work makes no claim about that problem.
+**Version 0.3.0, 30 December 2026.** The proof builds without `sorryAx`. It identifies the derivative of a real, unweighted contact residual with respect to the raw impulse. The [algebraic Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) asks about polynomial inverses. This work makes no claim about that problem.
 
 ## 1. Does HasFDerivAt prove existence and the formula?
 
@@ -16,22 +16,25 @@ $S$ acts blockwise by `selectedD`. The [local proof](../ContactJacobian/DiskDeri
 
 ## 2. Are there holes, including indirect uses of sorryAx?
 
-**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints the axioms of 145 public theorems and separately traverses all 485 safe declarations of the ten imported project modules, including private helpers. No `sorryAx` appeared. The checked sources compile without a replacement axiom.
+**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints the axioms of 180 public theorems and separately traverses all 549 safe declarations of the thirteen imported project modules, including private helpers. No `sorryAx` appeared. The checked sources compile without a replacement axiom.
 
-To check the three principal statements in a file after `lake build`, use
+To check six statements in a file after `lake build`, use
 
 ```lean
 import ContactJacobian
 #print axioms Photon.Contact.Impulse.disk_differentiable_iff
 #print axioms Photon.Contact.Frozen.residual_hasFDerivAt
 #print axioms Photon.Contact.Frozen.selectedJacobian_scale
+#print axioms Photon.Contact.Frozen.residual_differentiable_iff
+#print axioms Photon.Contact.Frozen.residual_fderiv
+#print axioms Photon.Contact.Frozen.residual_smooth_neighborhood
 ```
 
 Run `lake env lean Audit.lean` for the full check. The [Lean manual](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) explains the significance of `sorryAx`. The [verification record](../verification/README.md) states the trust assumptions.
 
 ## 3. Was the conclusion assumed as an axiom?
 
-**No.** Each of the three results above reports only `propext`, `Classical.choice` and `Quot.sound`. These are propositional extensionality, classical choice and soundness of quotient identification. The audit rejects any other axiom. The hypotheses are visible in the theorem types and in [`Frozen`](../ContactJacobian/Equation.lean#L19-L27). There are 1 to 64 sites, a shared nonnegative friction coefficient and three positive diagonal entries per self-block. These bound the model and make the step denominators positive. The derivative, matrix invertibility, symmetry and convergence are never supplied as hypotheses.
+**No.** Each of the six results above reports only `propext`, `Classical.choice` and `Quot.sound`. These are propositional extensionality, classical choice and soundness of quotient identification. The audit rejects any other axiom. The hypotheses are visible in the theorem types and in [`Frozen`](../ContactJacobian/Equation.lean#L19-L27). There are 1 to 64 sites, a shared nonnegative friction coefficient and three positive diagonal entries per self-block. These bound the model and make the step denominators positive. The equivalence assumes no differentiability, root, invertibility or symmetry. The derivative identification and neighborhood theorems each take differentiability as a hypothesis. The equivalence supplies it exactly when the rows pass. The [general affine theorem](../ContactJacobian/ResidualCriterion.lean#L17-L67) drops the size bound and prescribed steps and permits a separate fixed nonnegative friction coefficient at each site.
 
 ## 4. Is regular too restrictive?
 
@@ -41,7 +44,13 @@ $$
 n<0 \quad\text{or}\quad (n>0 \text{ and } (\mu=0 \text{ or } \|t\|_2\ne\mu n)).
 $$
 
-This includes zero tangent inside a positive disk and the frictionless case at positive pressure. For the **composite residual** it is sufficient and can be stronger than necessary. [`derivative_at_local_switch`](../ContactJacobian/SwitchWitness.lean#L21-L44) checks both cases with one site, $R=D=I$, $\mu=1$, $g=(-3,-4,-n)$ and $n=0$ or $5$. The shift is constant at $(3,4,n)$, so $F_g$ subtracts a constant and its derivative is $I$ everywhere. A complete criterion for the composite at arbitrary switches remains open here.
+This includes zero tangent inside a positive disk and the frictionless case at positive pressure. For the **composite residual** it is sufficient and can be stronger than necessary. [`derivative_at_local_switch`](../ContactJacobian/SwitchWitness.lean#L21-L44) checks both cases with one site, $R=D=I$, $\mu=1$, $g=(-3,-4,-n)$ and $n=0$ or $5$. The shift is constant at $(3,4,n)$, so $F_g$ subtracts a constant and its derivative is $I$ everywhere.
+
+For the [complete affine test](../ContactJacobian/ResidualCriterion.lean#L98-L124), write $(v_i,w_i)=((I-DR)h)_i$ for every raw impulse increment $h$. At $n_i=0$ require $w_i=0$. At a positive rim with $\mu>0$ require $t_i^\top v_i=\mu^2 n_i w_i$. All regular sites pass automatically. Recovering each projection from $x-F_g(x)$ rules out cancellation between output sites.
+
+At zero normal the output clamp touches two lower bounds, zero and the shifted normal. At a positive rim the squared output radius touches two upper bounds, the squared input radius and the squared capacity. [Equality of their derivatives](../ContactJacobian/AffineDisk.lean#L34-L119) gives necessity. In the converse direction the affine input either keeps the normal at zero or stays in the supporting plane of the rim. In the latter case the [radial formula](../ContactJacobian/AffineDisk.lean#L120-L203) agrees locally with the disk and differentiates to the selected map on allowed increments. Analyticity gives one open neighborhood of smoothness. The argument uses the exact affine identity and does not address nonlinear shifts with the same first derivative.
+
+**Version 0.3.0.** At the all-rim solution the [entire derivative equals the response](../ContactJacobian/CriterionExamples.lean#L91-L104). Multiplying the unit correction by a common scalar preserves the solution for every real factor and [preserves differentiability exactly at one](../ContactJacobian/CriterionExamples.lean#L106-L149). This holds the load and response fixed. The [article](../paper/contact-jacobian.md#8-moving-pressure-and-a-change-of-step) also checks a two-dimensional affine image with varying normal pressure.
 
 **Version 0.2.0.** The [two-contact example](../ContactJacobian/CoupledSwitch.lean#L155-L167) establishes a derivative at a solution with both local disks on their positive rims. The [general theorem](../ContactJacobian/CoupledFamily.lean#L196-L218) and [cases for 1, 2, 3, 4 and 5 sites](../ContactJacobian/CoupledFamily.lean#L221-L241) keep the same construction for all supported counts. Each shifted argument stays on a line where the projection agrees with a differentiable radial formula.
 
@@ -49,7 +58,7 @@ This includes zero tangent inside a positive disk and the frictionless case at p
 
 **Yes.** [`velocity`](../ContactJacobian/Equation.lean#L41-L45) sums every block in each response row. The [block-column theorem](../ContactJacobian/Jacobian.lean#L81-L91) allows $i\ne j$. In the [two-site calculation](../ContactJacobian/JacobianExamples.lean#L43-L72), changing the first tangent of site 1 by a unit increment produces $(3/25,4/25,1/5)$ at site 0. The reciprocal normal perturbation gives $(1,0,0)$ at site 1. These exact nonzero columns rule out an explanation by independent local derivatives alone. A diagonal response is also allowed.
 
-In the new family at positive rims, each ordered pair of distinct contacts gives a [cross column](../ContactJacobian/CoupledFamily.lean#L183-L192) $(0,1/2,0)$ of the **actual derivative**. Thus 2, 3, 4 and 5 contacts give 2, 6, 12 and 20 such columns respectively. One contact has no off-site column and gives the identity derivative. In the [mixed example](../ContactJacobian/CoupledSwitch.lean#L171-L190) only the site on the positive rim receives a nonzero contribution. The symmetric positive definite response does not imply a symmetric derivative in the mixed case.
+In the v0.2.0 family at positive rims, each ordered pair of distinct contacts gives a [cross column](../ContactJacobian/CoupledFamily.lean#L183-L192) $(0,1/2,0)$ of the **actual derivative**. Thus 2, 3, 4 and 5 contacts give 2, 6, 12 and 20 such columns respectively. One contact has no off-site column and gives the identity derivative. In the [mixed example](../ContactJacobian/CoupledSwitch.lean#L171-L190) only the site on the positive rim receives a nonzero contribution. The symmetric positive definite response does not imply a symmetric derivative in the mixed case.
 
 ## 6. What is exact about Coulomb friction?
 

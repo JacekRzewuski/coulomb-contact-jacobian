@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.3.0 · Exact differentiability criterion
+
+- [One affine site](ContactJacobian/AffineDisk.lean) gives necessary and sufficient switch tests, including zero normal, zero friction, the apex and moving pressure at a positive rim.
+- [Mixed finite systems](ContactJacobian/ResidualCriterion.lean) admit an exact criterion for the unweighted residual. Every classical derivative agrees with the existing selection, and differentiability implies smoothness on an open neighborhood for fixed affine inputs.
+- [Applications](ContactJacobian/CriterionExamples.lean) recover the earlier examples, identify the full all-rim derivative with the response and show how changing the step preserves the root while destroying differentiability.
+- The [verification record](verification/README.md) retains all 145 earlier public theorem reports and adds 35. The audit checks 549 safe declarations across 13 modules. The nine earlier library files and dependency pins are unchanged. The [local Debian build](verification/README.md#linux-comparison) reproduced the Windows audit. The same generated Mathlib helper differences occur in both versions.
+- The [article](paper/contact-jacobian.md), [editable equations](paper/contact-jacobian.docx) and [PDF](paper/contact-jacobian.pdf) present the proof, moving-pressure example, step counterexample and limits of the model. The [prior-art review](paper/prior-art.md) compares the directional formula at equality with the affine test. The Lake, citation and Zenodo files identify the same software version.
+
 ## 0.2.0 · 30 December 2026
 
 ### What the mathematics adds

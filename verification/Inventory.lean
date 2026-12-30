@@ -26,7 +26,31 @@ run_cmd do
     ``Photon.Contact.Frozen.CoupledFamily.two_contacts,
     ``Photon.Contact.Frozen.CoupledFamily.three_contacts,
     ``Photon.Contact.Frozen.CoupledFamily.four_contacts,
-    ``Photon.Contact.Frozen.CoupledFamily.five_contacts]
+    ``Photon.Contact.Frozen.CoupledFamily.five_contacts,
+    ``Photon.Contact.Impulse.affineDisk_zero_iff,
+    ``Photon.Contact.Impulse.affineDisk_rim_iff,
+    ``Photon.Contact.Impulse.SwitchCondition.derivative_and_smooth,
+    ``Photon.Contact.Impulse.affineDisk_differentiable_iff,
+    ``Photon.Contact.Impulse.AffineExamples.apex,
+    ``Photon.Contact.Impulse.AffineExamples.transverse_apex,
+    ``Photon.Contact.Impulse.AffineExamples.frictionless_axis,
+    ``Photon.Contact.Impulse.AffineExamples.moving_pressure,
+    ``Photon.Contact.Impulse.AffineExamples.transverse_rim,
+    ``Photon.Contact.AffineResidual.derivative_and_smooth,
+    ``Photon.Contact.AffineResidual.differentiable_iff,
+    ``Photon.Contact.AffineResidual.smooth_neighborhood,
+    ``Photon.Contact.Frozen.residual_differentiable_iff,
+    ``Photon.Contact.Frozen.residual_hasFDerivAt_of_switchCondition,
+    ``Photon.Contact.Frozen.residual_fderiv,
+    ``Photon.Contact.Frozen.residual_contDiffAt,
+    ``Photon.Contact.Frozen.residual_smooth_neighborhood,
+    ``Photon.Contact.Frozen.regular_via_criterion,
+    ``Photon.Contact.Frozen.SwitchWitness.identity_via_criterion,
+    ``Photon.Contact.Frozen.CoupledSwitch.derivative_via_criterion,
+    ``Photon.Contact.Frozen.CoupledFamily.derivative_via_criterion,
+    ``Photon.Contact.Frozen.CoupledFamily.all_rims_fderiv_eq_response,
+    ``Photon.Contact.Frozen.CoupledFamily.step_input,
+    ``Photon.Contact.Frozen.CoupledFamily.step_control]
   let (_, deps) := ((claims.forM CollectAxioms.collect).run env).run {}
   let mut lines := #[]
   for name in deps.visited do

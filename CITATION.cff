@@ -13,9 +13,9 @@
       "name": "GPT-Astra 6.3"
     }
   ],
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
-  "abstract": "This Lean 4 library proves the Fréchet derivative of an unweighted coupled Coulomb contact residual at regular shifted inputs and characterizes exactly where the local friction disk map is differentiable. Positive joint scaling preserves the selected linear map, including at the switches. Version 0.2.0 constructs an exact solution for every contact count from 1 to 64 at which every local disk map is nondifferentiable but the full residual has a Fréchet derivative. For two or more contacts a symmetric positive definite response couples every pair. A unit second-tangent perturbation contributes one half in the same coordinate at every other site. The library includes explicit examples for 1, 2, 3, 4 and 5 contacts and a separate mixed-switch example.\n\nJacek Rzewuski used GPT-Astra 6.3 as an AI assistant to write and check the Lean proofs, review earlier work and prepare the accompanying article.",
+  "abstract": "This Lean 4 library characterizes Fréchet differentiability of the unweighted Coulomb contact residual with respect to the raw impulses at fixed data. For arbitrary finite affine shifts and fixed nonnegative friction coefficients, a zero shifted normal requires a vanishing normal row. At a positive friction rim every accessible increment must lie in the tangent plane. These conditions are necessary and sufficient. Whenever the derivative exists it equals the selected linear map and the residual is smooth on an open neighborhood. Version 0.3.0 specializes the criterion to the frozen model with 1 to 64 contacts, identifies the entire derivative in the coupled all-rim family and shows how changing the common step can preserve a root while destroying differentiability.\n\nJacek Rzewuski used GPT-Astra 6.3 as an AI assistant to write and check the Lean proofs, review earlier work and prepare the accompanying article.",
   "keywords": [
     "Lean 4",
     "Formal Verification",

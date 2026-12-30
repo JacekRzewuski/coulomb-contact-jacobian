@@ -1,6 +1,6 @@
 # Comparison with earlier work
 
-Review date: 30 December 2026. The original comparison concerns the first three theorems in the [article](contact-jacobian.pdf). The discussion of Theorem 4 below explains the scope of the new examples. The local map has a variable radius determined by the **shifted** normal. The residual differentiates through all contact blocks. The scaling result concerns the selected map at strict inequalities and at equality.
+**Review of 30 December 2026.** The [article](contact-jacobian.md) considers two questions separately. Can every local disk be at a switch while the coupled residual has a classical derivative at a solution? Which fixed affine images permit a derivative at any base point? Sections 6–7 of the article give the earlier construction. Sections 1 and 4 state and prove the general criterion. The table below distinguishes antecedents from what the repository verifies.
 
 ## Contact formulations and derivatives
 
@@ -29,7 +29,32 @@ The [one-contact example](../ContactJacobian/SwitchWitness.lean#L21-L44) in vers
 
 [Theorem 4 in version 0.2.0](contact-jacobian.md#6-a-differentiable-residual-at-coupled-switches) constructs a solution with a symmetric positive definite response. Every shifted argument is on a positive friction rim, so no local disk has a Fréchet derivative on its ambient space there. For two or more sites the shifts vary with remote impulses. Their images lie on lines tangent to the rims, on which a smooth formula agrees with the projection. The derivative of the full residual has nonzero cross-contact columns for every ordered pair.
 
-The [five named witnesses](contact-jacobian.md#five-explicit-cases) specialize a single theorem for 1–64 contacts. One contact gives the identity derivative. In the [mixed case](../ContactJacobian/CoupledSwitch.lean#L171-L190), the zero-pressure receiver has a constant projected output along its line. This distinction concerns which perturbations the affine shift permits. The result is compatible with the failure of differentiability for unrestricted local perturbations. It does not characterize arbitrary crossings or establish historical priority. The search described below was conducted for the original comparison.
+The [five named witnesses](contact-jacobian.md#five-explicit-cases) specialize a single theorem for 1–64 contacts. One contact gives the identity derivative. In the [mixed case](../ContactJacobian/CoupledSwitch.lean#L171-L190), the zero-pressure receiver has a constant projected output along its line. This distinction concerns which perturbations the affine shift permits. The result is compatible with the failure of differentiability for unrestricted local perturbations. It does not characterize arbitrary crossings or establish historical priority. The response and the designated solution are algebraic data. No mass matrix or contact geometry is supplied.
+
+## The closest directional calculation
+
+In [Christensen et al., pp. 156–157, eqs. 20–21](https://www.fema.se/PAPERS/P3.pdf#page=12), the unknowns include displacement and contact force. The directional derivative at a positive rim contains a minimum. To compare the scalar factor, let $q$ denote the unit shifted tangent, $v$ its underlying tangent argument increment before normalization and $w$ the increment of the normal quantity used to set the radius. Up to the positive radius factor, the term in their equality case is
+
+$$
+\min\{\mu w-q^\top v,0\}.
+$$
+
+Here is our deduction from that formula. For a linear form $l$ on a subspace, $\min(l(h),0)+\min(l(-h),0)=-\lvert l(h)\rvert$. A linear map would give zero for that sum. Thus the kink disappears precisely when the form vanishes on the subspace. This explains the scalar mechanism in the rim test. Their radius uses the normal reaction. In our model $w$ comes from the shifted normal, and $v,w$ must come from the same raw increment through the full row of $I-DR$. The positive-rim argument assumes a nonzero radius. It cannot be divided through at the apex.
+
+[Acary, Brémond and Huber, section 5.2](https://tripop.inrialpes.fr/people/acary/publications/Acary_Bremond_Huber.pdf#page=29) discuss a path through smooth inputs to compute a limiting matrix for nonsmooth Newton methods. In a coupled system the limiting input sequence has to work for every block. A branch convention alone gives no such sequence. See also [Lee, Park and Aiken, 2023, p. 1](https://proceedings.mlr.press/v202/lee23p/lee23p.pdf#page=1) for a positive-part example and [Bolte et al., 2021, p. 2](https://arxiv.org/pdf/2106.04350#page=2) for the risks of formal implicit differentiation. Those examples concern differentiation algorithms. They do not establish a generalized-Jacobian counterexample for this contact model.
+
+## What the formal results add to the comparison
+
+| Question | Earlier mathematics and methods | What Lean verifies here | Limits of the comparison |
+|---|---|---|---|
+| Can all local inputs be irregular at a differentiable coupled root? | The regular blocks, directional cases and boundary choices above explain individual contacts. | [The v0.2.0 family](../ContactJacobian/CoupledFamily.lean#L196-L218) uses unit friction, unit steps and a symmetric coercive response, with every site on a rim. Every ordered pair of distinct sites has a nonzero second-tangent column. | No off-site pair exists at one site. We did not find this complete specification in the passages examined. |
+| When does a derivative exist? | The minimum in the directional formula already displays the rim mismatch. The scalar normal clamp supplies the second obstruction. | [The affine criterion](../ContactJacobian/ResidualCriterion.lean#L35-L67) is an equivalence for arbitrary finite products with fixed nonnegative per-site friction. The [site proof](../ContactJacobian/AffineDisk.lean#L34-L203) uses touching bounds, includes the apex and proves agreement of the two linear maps on the rim image. | The row equalities are closely related to known calculus. The sources checked do not settle priority for their joint use with this shifted residual. |
+| What follows from differentiability? | A directional derivative or choice of a Newton matrix alone supplies no common neighborhood of smoothness. | The [frozen specialization](../ContactJacobian/ResidualCriterion.lean#L98-L124) identifies the whole derivative, gives analyticity at the point and proves smoothness on one open set containing it. | Exact affinity keeps the image on the supporting plane. The proof gives no analogous smoothness guarantee for nonlinear shifts. |
+| Can the step be changed at the same solution? | Joint positive scaling of load and impulse leaves the selected matrix unchanged. | The [common step experiment](../ContactJacobian/CriterionExamples.lean#L106-L149) fixes the response and load. The same root works for every real factor and admits a derivative exactly at one. | This says nothing about independent diagonal steps or a response perturbation. |
+
+**Different unknowns and conclusions.** [Hild and Renard (2005), theorem 1](https://www.math.univ-toulouse.fr/~phild/Publications/Q_Appl_Math1.pdf#page=14) study a finite-dimensional elastostatic system. Under their hypotheses (8), (9), (10), (13) and (23), at a solution they exclude the reciprocal friction coefficient from an eigenproblem for every specified selection. This suffices for locally unique Lipschitz continuation in the friction coefficient. Our derivative is with respect to the raw impulses at fixed friction and adjusted free velocity. It requires neither a solution nor an eigenvalue test. Existence, uniqueness and sensitivity of solutions require separate arguments.
+
+**Scope of the renewed search.** On 30 December 2026 we searched for Alart–Curnier residuals with directional or classical derivatives, coupled contact at stick–slip transitions, simultaneous boundary contacts, variable-radius ball projection, affine restrictions, generalized Jacobians, and Lean formalizations of Coulomb contact. We compared the variables, radius, perturbation space and equality cases in the papers linked above. We revisited the directional equality formula as well as the earlier regular-block comparison. The proof-assistant survey below is the earlier revision-specific search. We did not rerun its repository-wide scans. Neither search establishes historical priority.
 
 ## Proof-assistant sources
 
@@ -43,7 +68,7 @@ The review began with the locked Mathlib source. The [calculus declarations](cre
 | Isabelle/HOL, [`9dd34575`](https://github.com/isabelle-prover/mirror-isabelle/blob/9dd345750c0f63d0c65c65fcb124d56b0b636df8/src/HOL/Analysis/Convex_Euclidean_Space.thy#L1142-L1165), 25 Dec 2026. [Feier Lyu, AFP entry](https://isa-afp.org/entries/Projected_Gradient_Descent.html), 2 July 2026 | `closest_point_le` and [`projection_variational_inequality`](https://isa-afp.org/browser_info/current/AFP/Projected_Gradient_Descent/Projection_Geometry.html) | The latter bounds the projection error against feasible directions of a closed convex set in a real inner-product space with the Heine–Borel property. The set is fixed in the inequality. |
 | HOL Light, [`c5a0d88b`](https://github.com/jrh13/hol-light/blob/c5a0d88b2d138039a37a7656c879bacaaab98c5c/Multivariate/convex.ml#L6645-L6749), 26 Dec 2026 | `CLOSEST_POINT_UNIQUE`, `CLOSEST_POINT_DOT`, `CLOSEST_POINT_LIPSCHITZ` | Closest-point geometry and continuity for convex sets. A Lipschitz bound alone does not determine a derivative at a switch. |
 
-## Search scope and method
+## Earlier search scope and method
 
 Public web queries combined Alart–Curnier, frictional contact, Coulomb friction, disk projection, metric projection, ball derivative, normal map, semismooth Newton, generalized Jacobian and positive homogeneity with Lean, Isabelle/HOL, HOL Light, Coq and Rocq. The search included papers, author manuscripts, indexed theses, software documentation, GitHub, arXiv, the Archive of Formal Proofs and indexed Zenodo records. Candidate formulas were compared by their pressure argument, coordinate order, coupling, derivative notion and equality cases.
 

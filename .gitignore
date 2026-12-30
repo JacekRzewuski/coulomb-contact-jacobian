@@ -15,16 +15,22 @@ AGENTS.md
 AGENTS.override.md
 /SESSION_HANDOFF.md
 /.docs/RESEARCH_PLAN.md
+/.docs/reviewer-concerns.md
 
 # AgentMap runtime, maps, generated indexes and installer backups
 .agentmap/
 .agentmap.json
 .agentmap-write-*.tmp
 AGENTMAP.md
-AGENTMAP.index.md
-AGENTMAP.members.md
+agentmap-lean.json
+AGENTMAP.*.md.bak-*
 AGENTMAP.md.bak-*
 AGENTS.md.bak-*
+
+# agentmap:begin
+/AGENTMAP.index.md
+/AGENTMAP.members.md
+# agentmap:end
 
 # Local Python and editor state
 __pycache__/

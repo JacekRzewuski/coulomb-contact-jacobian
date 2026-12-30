@@ -212,6 +212,71 @@ import Lean.Util.CollectAxioms
 #print axioms Photon.Contact.Frozen.CoupledFamily.four_contacts
 #print axioms Photon.Contact.Frozen.CoupledFamily.five_contacts
 
+-- AffineDisk
+#check Photon.Contact.Impulse.affineDisk_zero_iff
+#check Photon.Contact.Impulse.affineDisk_rim_iff
+#check Photon.Contact.Impulse.SwitchCondition.derivative_and_smooth
+#check Photon.Contact.Impulse.affineDisk_differentiable_iff
+#check Photon.Contact.Impulse.AffineExamples.apex
+#check Photon.Contact.Impulse.AffineExamples.transverse_apex
+#check Photon.Contact.Impulse.AffineExamples.frictionless_axis
+#check Photon.Contact.Impulse.AffineExamples.moving_pressure
+#check Photon.Contact.Impulse.AffineExamples.transverse_rim
+#print axioms Photon.Contact.Impulse.affineInput_self
+#print axioms Photon.Contact.Impulse.affineInput_hasFDerivAt
+#print axioms Photon.Contact.Impulse.affineDisk_zero_iff
+#print axioms Photon.Contact.Impulse.rimTangent_of_differentiableAt
+#print axioms Photon.Contact.Impulse.RimTangent.support
+#print axioms Photon.Contact.Impulse.RimTangent.same_on_image
+#print axioms Photon.Contact.Impulse.RimTangent.hasFDerivAt
+#print axioms Photon.Contact.Impulse.affineDisk_rim_iff
+#print axioms Photon.Contact.Impulse.disk_contDiffAt
+#print axioms Photon.Contact.Impulse.regular.switchCondition
+#print axioms Photon.Contact.Impulse.SwitchCondition.derivative_and_smooth
+#print axioms Photon.Contact.Impulse.affineDisk_differentiable_iff
+#print axioms Photon.Contact.Impulse.AffineExamples.apex
+#print axioms Photon.Contact.Impulse.AffineExamples.transverse_apex
+#print axioms Photon.Contact.Impulse.AffineExamples.frictionless_axis
+#print axioms Photon.Contact.Impulse.AffineExamples.moving_pressure
+#print axioms Photon.Contact.Impulse.AffineExamples.transverse_rim
+
+-- ResidualCriterion
+#check Photon.Contact.AffineResidual.derivative_and_smooth
+#check Photon.Contact.AffineResidual.differentiable_iff
+#check Photon.Contact.AffineResidual.smooth_neighborhood
+#check Photon.Contact.Frozen.residual_differentiable_iff
+#check Photon.Contact.Frozen.residual_hasFDerivAt_of_switchCondition
+#check Photon.Contact.Frozen.residual_fderiv
+#check Photon.Contact.Frozen.residual_contDiffAt
+#check Photon.Contact.Frozen.residual_smooth_neighborhood
+#print axioms Photon.Contact.AffineResidual.derivative_and_smooth
+#print axioms Photon.Contact.AffineResidual.differentiable_iff
+#print axioms Photon.Contact.AffineResidual.smooth_neighborhood
+#print axioms Photon.Contact.Frozen.argument_eq_affineInput
+#print axioms Photon.Contact.Frozen.residualMap_eq_affine
+#print axioms Photon.Contact.Frozen.residual_differentiable_iff
+#print axioms Photon.Contact.Frozen.residual_hasFDerivAt_of_switchCondition
+#print axioms Photon.Contact.Frozen.residual_fderiv
+#print axioms Photon.Contact.Frozen.residual_contDiffAt
+#print axioms Photon.Contact.Frozen.residual_smooth_neighborhood
+#print axioms Photon.Contact.Frozen.switchCondition_of_regular
+
+-- CriterionExamples
+#check Photon.Contact.Frozen.regular_via_criterion
+#check Photon.Contact.Frozen.SwitchWitness.identity_via_criterion
+#check Photon.Contact.Frozen.CoupledSwitch.derivative_via_criterion
+#check Photon.Contact.Frozen.CoupledFamily.derivative_via_criterion
+#check Photon.Contact.Frozen.CoupledFamily.all_rims_fderiv_eq_response
+#check Photon.Contact.Frozen.CoupledFamily.step_input
+#check Photon.Contact.Frozen.CoupledFamily.step_control
+#print axioms Photon.Contact.Frozen.regular_via_criterion
+#print axioms Photon.Contact.Frozen.SwitchWitness.identity_via_criterion
+#print axioms Photon.Contact.Frozen.CoupledSwitch.derivative_via_criterion
+#print axioms Photon.Contact.Frozen.CoupledFamily.derivative_via_criterion
+#print axioms Photon.Contact.Frozen.CoupledFamily.all_rims_fderiv_eq_response
+#print axioms Photon.Contact.Frozen.CoupledFamily.step_input
+#print axioms Photon.Contact.Frozen.CoupledFamily.step_control
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -226,8 +291,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 10 do
-    throwError m!"Expected the library root and nine source modules, found {modules}"
+  unless modules == 13 do
+    throwError m!"Expected the library root and twelve source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

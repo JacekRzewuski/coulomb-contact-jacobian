@@ -2,7 +2,7 @@
 
 [English](audit-en.md) / [Artykuł](../paper/contact-jacobian.pdf) / [Wynik audytu Lean](../verification/audit.txt) / [Wcześniejsze prace](../paper/prior-art.md)
 
-**30 grudnia 2026 r.** Dowód kompiluje się bez `sorryAx`. Wyznacza pochodną nieważonej funkcji resztowej względem wektora impulsów przed rzutowaniem. [Hipoteza jakobianowa w geometrii algebraicznej](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) dotyczy istnienia odwrotności wielomianowych. Pozostaje poza zakresem tej pracy.
+**Wersja 0.3.0, 30 grudnia 2026 r.** Dowód kompiluje się bez `sorryAx`. Wyznacza pochodną nieważonej funkcji resztowej względem wektora impulsów przed rzutowaniem. [Hipoteza jakobianowa w geometrii algebraicznej](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) dotyczy istnienia odwrotności wielomianowych. Pozostaje poza zakresem tej pracy.
 
 ## 1. Czy HasFDerivAt dowodzi istnienia i postaci pochodnej Frécheta?
 
@@ -16,22 +16,25 @@ Blokami $S$ są odwzorowania `selectedD`. [Dowód lokalny](../ContactJacobian/Di
 
 ## 2. Czy w dowodzie występują sorry lub sorryAx?
 
-**Nie wykryto luk.** [`Audit.lean`](../Audit.lean) wypisuje aksjomaty dla 145 publicznych twierdzeń. Osobno sprawdza zależności wszystkich 485 bezpiecznych deklaracji w dziesięciu modułach projektu, w tym prywatnych lematów. W żadnym z tych sprawdzeń nie pojawia się `sorryAx`. Kod źródłowy w repozytorium kompiluje się bez tego aksjomatu.
+**Nie wykryto luk.** [`Audit.lean`](../Audit.lean) wypisuje aksjomaty dla 180 publicznych twierdzeń. Osobno sprawdza zależności wszystkich 549 bezpiecznych deklaracji w trzynastu modułach projektu, w tym prywatnych lematów. W żadnym z tych sprawdzeń nie pojawia się `sorryAx`. Kod źródłowy w repozytorium kompiluje się bez tego aksjomatu.
 
-Po wykonaniu `lake build` poniższe polecenia w pliku Lean pozwalają sprawdzić trzy główne twierdzenia.
+Po wykonaniu `lake build` poniższe polecenia w pliku Lean pozwalają sprawdzić sześć twierdzeń.
 
 ```lean
 import ContactJacobian
 #print axioms Photon.Contact.Impulse.disk_differentiable_iff
 #print axioms Photon.Contact.Frozen.residual_hasFDerivAt
 #print axioms Photon.Contact.Frozen.selectedJacobian_scale
+#print axioms Photon.Contact.Frozen.residual_differentiable_iff
+#print axioms Photon.Contact.Frozen.residual_fderiv
+#print axioms Photon.Contact.Frozen.residual_smooth_neighborhood
 ```
 
 Pełny audyt uruchamia polecenie `lake env lean Audit.lean`. [Dokumentacja Lean](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) wyjaśnia znaczenie `sorryAx`. [Opis weryfikacji](../verification/README.md) podaje zakres kontroli i jej ograniczenia.
 
 ## 3. Czy kluczowy wynik przyjęto jako aksjomat?
 
-**Nie.** Dla każdego z trzech powyższych twierdzeń Lean podaje wyłącznie `propext`, `Classical.choice` i `Quot.sound`. Są to odpowiednio ekstensjonalność zdań, aksjomat wyboru i zasada utożsamiania elementów równoważnych w typie ilorazowym. Audyt odrzuca każdy inny aksjomat. Jawne założenia wynikają z treści twierdzeń i definicji [`Frozen`](../ContactJacobian/Equation.lean#L19-L27). Model obejmuje od 1 do 64 kontaktów, wspólny nieujemny współczynnik tarcia i trzy dodatnie elementy przekątnej każdego bloku własnego. Zapewnia to dodatniość mianowników we wzorach na kroki. Nie zakłada się istnienia pochodnej, odwracalności macierzy, symetrii ani zbieżności.
+**Nie.** Dla każdego z sześciu powyższych twierdzeń Lean podaje wyłącznie `propext`, `Classical.choice` i `Quot.sound`. Są to odpowiednio ekstensjonalność zdań, aksjomat wyboru i zasada utożsamiania elementów równoważnych w typie ilorazowym. Audyt odrzuca każdy inny aksjomat. Jawne założenia wynikają z treści twierdzeń i definicji [`Frozen`](../ContactJacobian/Equation.lean#L19-L27). Model obejmuje od 1 do 64 kontaktów, wspólny nieujemny współczynnik tarcia i trzy dodatnie elementy przekątnej każdego bloku własnego. Zapewnia to dodatniość mianowników we wzorach na kroki. Równoważność nie wymaga różniczkowalności, zerowania się funkcji resztowej, odwracalności ani symetrii. Twierdzenia o postaci pochodnej i o gładkości w otoczeniu zakładają różniczkowalność. Równoważność pozwala ją wywnioskować z warunków na wiersze. [Ogólne twierdzenie afiniczne](../ContactJacobian/ResidualCriterion.lean#L17-L67) obejmuje dowolny skończony zbiór kontaktów bez narzuconych kroków. Każdy kontakt może mieć własny ustalony nieujemny współczynnik tarcia.
 
 ## 4. Czy definicja regular jest zbyt restrykcyjna?
 
@@ -41,7 +44,13 @@ $$
 n<0 \quad\text{lub}\quad (n>0 \text{ i } (\mu=0 \text{ lub } \|t\|_2\ne\mu n)).
 $$
 
-Obejmuje on zerowy wektor styczny wewnątrz dysku o dodatnim promieniu oraz przypadek bez tarcia przy dodatniej składowej normalnej. Dla **złożonej funkcji resztowej** regularność wszystkich argumentów wystarcza, ale nie zawsze jest konieczna. [`derivative_at_local_switch`](../ContactJacobian/SwitchWitness.lean#L21-L44) sprawdza jeden kontakt przy $R=D=I$, $\mu=1$, $g=(-3,-4,-n)$ oraz $n=0$ lub $5$. Argument ma stałą wartość $(3,4,n)$. Funkcja $F_g$ odejmuje więc od $x$ stały wektor i wszędzie ma pochodną $I$. Ogólne kryterium różniczkowalności złożenia na granicach pozostaje do ustalenia.
+Obejmuje on zerowy wektor styczny wewnątrz dysku o dodatnim promieniu oraz przypadek bez tarcia przy dodatniej składowej normalnej. Dla **złożonej funkcji resztowej** regularność wszystkich argumentów wystarcza, ale nie zawsze jest konieczna. [`derivative_at_local_switch`](../ContactJacobian/SwitchWitness.lean#L21-L44) sprawdza jeden kontakt przy $R=D=I$, $\mu=1$, $g=(-3,-4,-n)$ oraz $n=0$ lub $5$. Argument ma stałą wartość $(3,4,n)$. Funkcja $F_g$ odejmuje więc od $x$ stały wektor i wszędzie ma pochodną $I$.
+
+[Pełne kryterium dla przesunięcia afinicznego](../ContactJacobian/ResidualCriterion.lean#L98-L124) stosujemy do każdego przyrostu impulsów $h$. Niech $(v_i,w_i)=((I-DR)h)_i$. Przy $n_i=0$ wymagamy $w_i=0$. Na brzegu dysku przy $n_i>0$ i $\mu>0$ wymagamy $t_i^\top v_i=\mu^2 n_i w_i$. W punktach regularnych nie ma dodatkowego warunku. Z wyrażenia $x-F_g(x)$ odzyskujemy wynik rzutowania dla każdego kontaktu, więc załamania w różnych kontaktach nie mogą się wzajemnie znosić.
+
+Przy zerowej składowej normalnej jej wartość po rzutowaniu styka się z obiema granicami dolnymi, zerem i przesuniętą składową normalną. Na brzegu dysku kwadrat długości wektora stycznego po rzutowaniu osiąga jednocześnie dwie granice górne, kwadrat długości wejściowej i kwadrat promienia dysku. [Równość pochodnych](../ContactJacobian/AffineDisk.lean#L34-L119) daje konieczność warunków. W przeciwnym kierunku afiniczność zapewnia, że składowa normalna pozostaje zerowa albo obraz leży w płaszczyźnie podpierającej. W tym drugim przypadku [wzór radialny](../ContactJacobian/AffineDisk.lean#L120-L203) lokalnie opisuje rzutowanie i na dopuszczalnych przyrostach daje wybraną pochodną. Analityczność zapewnia gładkość w jednym otwartym otoczeniu. Dowód wymaga dokładnej tożsamości afinicznej.
+
+**Wersja 0.3.0.** W rozwiązaniu, w którym wszystkie argumenty leżą na brzegach dysków o dodatnim promieniu, [cała pochodna jest równa operatorowi odpowiedzi](../ContactJacobian/CriterionExamples.lean#L91-L104). Przy ustalonych obciążeniu i odpowiedzi pomnożenie kroku jednostkowego przez wspólny współczynnik rzeczywisty zachowuje rozwiązanie. [Różniczkowalność zachodzi dokładnie dla współczynnika równego jeden](../ContactJacobian/CriterionExamples.lean#L106-L149). [Artykuł](../paper/contact-jacobian.md#8-moving-pressure-and-a-change-of-step) zawiera też przykład dwuwymiarowego obrazu afinicznego ze zmienną składową normalną.
 
 **Wersja 0.2.0.** [Przykład dwóch kontaktów](../ContactJacobian/CoupledSwitch.lean#L155-L167) daje pochodną w rozwiązaniu, w którym oba argumenty leżą na brzegach dysków o dodatnim promieniu. [Twierdzenie ogólne](../ContactJacobian/CoupledFamily.lean#L196-L218) obejmuje od 1 do 64 kontaktów, w tym [osobne przypadki dla 1, 2, 3, 4 i 5](../ContactJacobian/CoupledFamily.lean#L221-L241). Argument każdego dysku pozostaje na prostej, na której rzutowanie można opisać jednym gładkim wzorem.
 

@@ -337,4 +337,162 @@ Photon.Contact.Frozen.CoupledFamily.five_contacts : Photon.Contact.Frozen.Couple
 'Photon.Contact.Frozen.CoupledFamily.three_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Photon.Contact.Frozen.CoupledFamily.four_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Photon.Contact.Frozen.CoupledFamily.five_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 485 safe declarations in 10 ContactJacobian modules. Axioms [propext, Quot.sound, Classical.choice]
+Photon.Contact.Impulse.affineDisk_zero_iff.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {z : Photon.Contact.Impulse} (μ : ℝ) (hn : z.normal = 0) (A : E →L[ℝ] Photon.Contact.Impulse.Coordinates) (x : E) :
+  DifferentiableAt ℝ (Photon.Contact.Impulse.diskMap μ ∘ z.affineInput A x) x ↔ ∀ (h : E), (A h).2.2 = 0
+Photon.Contact.Impulse.affineDisk_rim_iff.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {z : Photon.Contact.Impulse} {μ : ℝ} (hμ : 0 < μ) (hn : 0 < z.normal) (eq : z.radius = μ * z.normal)
+  (A : E →L[ℝ] Photon.Contact.Impulse.Coordinates) (x : E) :
+  DifferentiableAt ℝ (Photon.Contact.Impulse.diskMap μ ∘ z.affineInput A x) x ↔ Photon.Contact.Impulse.RimTangent μ z A
+Photon.Contact.Impulse.SwitchCondition.derivative_and_smooth.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {z : Photon.Contact.Impulse} {A : E →L[ℝ] Photon.Contact.Impulse.Coordinates} {μ : ℝ}
+  (h : Photon.Contact.Impulse.SwitchCondition μ z A) (hμ : 0 ≤ μ) (x : E) :
+  HasFDerivAt (Photon.Contact.Impulse.diskMap μ ∘ z.affineInput A x) ((Photon.Contact.Impulse.selectedD μ z).comp A) x ∧
+    ContDiffAt ℝ ⊤ (Photon.Contact.Impulse.diskMap μ ∘ z.affineInput A x) x
+Photon.Contact.Impulse.affineDisk_differentiable_iff.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {μ : ℝ} (hμ : 0 ≤ μ) (z : Photon.Contact.Impulse) (A : E →L[ℝ] Photon.Contact.Impulse.Coordinates) (x : E) :
+  DifferentiableAt ℝ (Photon.Contact.Impulse.diskMap μ ∘ z.affineInput A x) x ↔
+    Photon.Contact.Impulse.SwitchCondition μ z A
+Photon.Contact.Impulse.AffineExamples.apex (μ : ℝ) :
+  DifferentiableAt ℝ
+    (Photon.Contact.Impulse.diskMap μ ∘
+      (Photon.Contact.Impulse.axis 0).affineInput (Photon.Contact.Impulse.dx.prod (Photon.Contact.Impulse.dy.prod 0)) 0)
+    0
+Photon.Contact.Impulse.AffineExamples.transverse_apex :
+  ¬DifferentiableAt ℝ
+      (Photon.Contact.Impulse.diskMap 0 ∘
+        (Photon.Contact.Impulse.axis 0).affineInput
+          (Photon.Contact.Impulse.dx.prod (Photon.Contact.Impulse.dy.prod Photon.Contact.Impulse.dn)) 0)
+      0
+Photon.Contact.Impulse.AffineExamples.frictionless_axis.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  (A : E →L[ℝ] Photon.Contact.Impulse.Coordinates) (x : E) :
+  DifferentiableAt ℝ (Photon.Contact.Impulse.diskMap 0 ∘ (Photon.Contact.Impulse.axis 1).affineInput A x) x
+Photon.Contact.Impulse.AffineExamples.moving_pressure :
+  let A :=
+    (Photon.Contact.Impulse.row 2 (-4) 0).prod ((Photon.Contact.Impulse.row 1 3 0).prod Photon.Contact.Impulse.dx);
+  let z := { x := 3, y := 4, normal := 5 / 2 };
+  A (1, 0, 0) = (2, 1, 1) ∧ HasFDerivAt (Photon.Contact.Impulse.diskMap 2 ∘ z.affineInput A 0) A 0
+Photon.Contact.Impulse.AffineExamples.transverse_rim :
+  let A := ContinuousLinearMap.prod 0 (ContinuousLinearMap.prod 0 Photon.Contact.Impulse.dn);
+  ¬DifferentiableAt ℝ (Photon.Contact.Impulse.diskMap 2 ∘ { x := 3, y := 4, normal := 5 / 2 }.affineInput A 0) 0
+'Photon.Contact.Impulse.affineInput_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.affineInput_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.affineDisk_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.rimTangent_of_differentiableAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.RimTangent.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.RimTangent.same_on_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.RimTangent.hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.affineDisk_rim_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.regular.switchCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.SwitchCondition.derivative_and_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Photon.Contact.Impulse.affineDisk_differentiable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.AffineExamples.apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.AffineExamples.transverse_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.AffineExamples.frictionless_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.AffineExamples.moving_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.AffineExamples.transverse_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.AffineResidual.derivative_and_smooth.{u_1} {ι : Type u_1} [Fintype ι] {μ : ι → ℝ}
+  {z : ι → Photon.Contact.Impulse}
+  {A : ι → (ι → Photon.Contact.Impulse.Coordinates) →L[ℝ] Photon.Contact.Impulse.Coordinates} (hμ : ∀ (i : ι), 0 ≤ μ i)
+  (h : ∀ (i : ι), Photon.Contact.Impulse.SwitchCondition (μ i) (z i) (A i))
+  (x : ι → Photon.Contact.Impulse.Coordinates) :
+  HasFDerivAt (Photon.Contact.AffineResidual.residual μ z A x) (Photon.Contact.AffineResidual.selection μ z A) x ∧
+    ContDiffAt ℝ ⊤ (Photon.Contact.AffineResidual.residual μ z A x) x
+Photon.Contact.AffineResidual.differentiable_iff.{u_1} {ι : Type u_1} [Fintype ι] {μ : ι → ℝ} (hμ : ∀ (i : ι), 0 ≤ μ i)
+  (z : ι → Photon.Contact.Impulse)
+  (A : ι → (ι → Photon.Contact.Impulse.Coordinates) →L[ℝ] Photon.Contact.Impulse.Coordinates)
+  (x : ι → Photon.Contact.Impulse.Coordinates) :
+  DifferentiableAt ℝ (Photon.Contact.AffineResidual.residual μ z A x) x ↔
+    ∀ (i : ι), Photon.Contact.Impulse.SwitchCondition (μ i) (z i) (A i)
+Photon.Contact.AffineResidual.smooth_neighborhood.{u_1} {ι : Type u_1} [Fintype ι] {μ : ι → ℝ}
+  {z : ι → Photon.Contact.Impulse}
+  {A : ι → (ι → Photon.Contact.Impulse.Coordinates) →L[ℝ] Photon.Contact.Impulse.Coordinates}
+  {x : ι → Photon.Contact.Impulse.Coordinates} (hμ : ∀ (i : ι), 0 ≤ μ i)
+  (hd : DifferentiableAt ℝ (Photon.Contact.AffineResidual.residual μ z A x) x) :
+  ∃ s, IsOpen s ∧ x ∈ s ∧ ContDiffOn ℝ (↑⊤) (Photon.Contact.AffineResidual.residual μ z A x) s
+Photon.Contact.Frozen.residual_differentiable_iff {N : ℕ} (a : Photon.Contact.Frozen N)
+  (g x : Fin N → Photon.Contact.Impulse) :
+  (DifferentiableAt ℝ (a.residualMap g) fun j => (x j).pack) ↔ a.switchCondition g x
+Photon.Contact.Frozen.residual_hasFDerivAt_of_switchCondition {N : ℕ} (a : Photon.Contact.Frozen N)
+  (g x : Fin N → Photon.Contact.Impulse) (h : a.switchCondition g x) :
+  HasFDerivAt (a.residualMap g) (a.selectedJacobian g x) fun j => (x j).pack
+Photon.Contact.Frozen.residual_fderiv {N : ℕ} (a : Photon.Contact.Frozen N) (g x : Fin N → Photon.Contact.Impulse)
+  (hd : DifferentiableAt ℝ (a.residualMap g) fun j => (x j).pack) :
+  (fderiv ℝ (a.residualMap g) fun j => (x j).pack) = a.selectedJacobian g x
+Photon.Contact.Frozen.residual_contDiffAt {N : ℕ} (a : Photon.Contact.Frozen N) (g x : Fin N → Photon.Contact.Impulse)
+  (hd : DifferentiableAt ℝ (a.residualMap g) fun j => (x j).pack) : ContDiffAt ℝ ⊤ (a.residualMap g) fun j => (x j).pack
+Photon.Contact.Frozen.residual_smooth_neighborhood {N : ℕ} (a : Photon.Contact.Frozen N)
+  (g x : Fin N → Photon.Contact.Impulse) (hd : DifferentiableAt ℝ (a.residualMap g) fun j => (x j).pack) :
+  ∃ s, IsOpen s ∧ (fun j => (x j).pack) ∈ s ∧ ContDiffOn ℝ (↑⊤) (a.residualMap g) s
+'Photon.Contact.AffineResidual.derivative_and_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.AffineResidual.differentiable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.AffineResidual.smooth_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.argument_eq_affineInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.residualMap_eq_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.residual_differentiable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.residual_hasFDerivAt_of_switchCondition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Photon.Contact.Frozen.residual_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.residual_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.residual_smooth_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.switchCondition_of_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.Frozen.regular_via_criterion {N : ℕ} (a : Photon.Contact.Frozen N) (g x : Fin N → Photon.Contact.Impulse)
+  (h : ∀ (i : Fin N), Photon.Contact.Impulse.regular a.friction (a.argument g x i)) :
+  HasFDerivAt (a.residualMap g) (a.selectedJacobian g x) fun j => (x j).pack
+Photon.Contact.Frozen.SwitchWitness.identity_via_criterion (n : ℝ) (u : Photon.Contact.Frozen.Sites 1) :
+  HasFDerivAt (Photon.Contact.Frozen.SwitchWitness.unitSystem.residualMap (Photon.Contact.Frozen.SwitchWitness.drive n))
+    (ContinuousLinearMap.id ℝ (Photon.Contact.Frozen.Sites 1)) u
+Photon.Contact.Frozen.CoupledSwitch.derivative_via_criterion (n : Fin 2 → ℝ) :
+  HasFDerivAt (Photon.Contact.Frozen.CoupledSwitch.system.residualMap (Photon.Contact.Frozen.CoupledSwitch.drive n))
+    (Photon.Contact.Frozen.CoupledSwitch.system.selectedJacobian (Photon.Contact.Frozen.CoupledSwitch.drive n)
+      (Photon.Contact.Frozen.CoupledSwitch.base n))
+    fun j => (Photon.Contact.Frozen.CoupledSwitch.base n j).pack
+Photon.Contact.Frozen.CoupledFamily.derivative_via_criterion {N : ℕ} (size : 0 < N ∧ N ≤ 64) (n : Fin N → ℝ) :
+  HasFDerivAt
+    ((Photon.Contact.Frozen.CoupledFamily.system size).residualMap (Photon.Contact.Frozen.CoupledFamily.drive n))
+    ((Photon.Contact.Frozen.CoupledFamily.system size).selectedJacobian (Photon.Contact.Frozen.CoupledFamily.drive n)
+      (Photon.Contact.Frozen.CoupledFamily.base n))
+    fun j => (Photon.Contact.Frozen.CoupledFamily.base n j).pack
+Photon.Contact.Frozen.CoupledFamily.all_rims_fderiv_eq_response {N : ℕ} (size : 0 < N ∧ N ≤ 64) :
+  let p := fun x => 1;
+  ⇑(fderiv ℝ
+        ((Photon.Contact.Frozen.CoupledFamily.system size).residualMap (Photon.Contact.Frozen.CoupledFamily.drive p))
+        fun j => (Photon.Contact.Frozen.CoupledFamily.base p j).pack) =
+    fun h i =>
+    ((Photon.Contact.Frozen.CoupledFamily.system size).velocity (fun x => Photon.Contact.Impulse.axis 0)
+        (fun j => Photon.Contact.Impulse.unpack (h j)) i).pack
+Photon.Contact.Frozen.CoupledFamily.step_input {N : ℕ} (size : 0 < N ∧ N ≤ 64) (c : ℝ) (i : Fin N)
+  (y : Photon.Contact.Frozen.Sites N) :
+  let p := fun x => 1;
+  let u := fun j => (Photon.Contact.Frozen.CoupledFamily.base p j).pack;
+  { x := 1, y := 0, normal := 1 }.affineInput (Photon.Contact.Frozen.CoupledFamily.stepRow size c i) u y =
+    y i -
+      c •
+        (y i -
+          ((Photon.Contact.Frozen.CoupledFamily.system size).argument (Photon.Contact.Frozen.CoupledFamily.drive p)
+              (fun j => Photon.Contact.Impulse.unpack (y j)) i).pack)
+Photon.Contact.Frozen.CoupledFamily.step_control {N : ℕ} (size : 0 < N ∧ N ≤ 64) (c : ℝ) :
+  let p := fun x => 1;
+  let u := fun j => (Photon.Contact.Frozen.CoupledFamily.base p j).pack;
+  let F :=
+    Photon.Contact.AffineResidual.residual (fun x => 1) (fun x => { x := 1, y := 0, normal := 1 })
+      (Photon.Contact.Frozen.CoupledFamily.stepRow size c) u;
+  F u = 0 ∧ (DifferentiableAt ℝ F u ↔ c = 1)
+'Photon.Contact.Frozen.regular_via_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.SwitchWitness.identity_via_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledSwitch.derivative_via_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.derivative_via_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.all_rims_fderiv_eq_response' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.step_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.step_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 549 safe declarations in 13 ContactJacobian modules. Axioms [propext, Quot.sound, Classical.choice]
