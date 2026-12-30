@@ -1,4 +1,49 @@
-/.lake/
+# Lake builds, downloaded dependencies and generated Lean artifacts
+.lake/
 *.olean
+*.olean.private
+*.olean.server
 *.ilean
+*.olean.hash
+*.ilean.hash
+*.lean.trace
+
+# Local Codex instructions, skills and session state
+.codex/
+.agents/
+AGENTS.md
+AGENTS.override.md
+/SESSION_HANDOFF.md
+/.docs/RESEARCH_PLAN.md
+
+# AgentMap runtime, maps, generated indexes and installer backups
+.agentmap/
+.agentmap.json
+.agentmap-write-*.tmp
+AGENTMAP.md
+AGENTMAP.index.md
+AGENTMAP.members.md
+AGENTMAP.md.bak-*
+AGENTS.md.bak-*
+
+# Local Python and editor state
 __pycache__/
+*.pyc
+*.pyo
+/.venv/
+/.idea/
+/.vscode/
+/.vs/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+~$*.docx
+.~lock.*#
+
+# Private local settings
+.env
+.env.*
+!.env.example
+!.env.sample
