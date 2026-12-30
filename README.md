@@ -1,8 +1,10 @@
-# A complete differentiability criterion for coupled Coulomb contact residuals in Lean 4
+# Differentiability and sharp rank bounds for coupled Coulomb contact residuals in Lean 4
 
 **Jacek Rzewuski and GPT-Astra 6.3 (AI assistant)**
 
 [Read the article](paper/contact-jacobian.md) / [Article in PDF](paper/contact-jacobian.pdf) / [Editable article](paper/contact-jacobian.docx) / [English audit](.docs/audit-en.md) / [Audyt po polsku](.docs/audit-pl.md)
+
+**[Version 0.4.0](CHANGELOG.md).** For $N$ contacts and $k$ irregular sites, differentiability forces [the rank of the shift](ContactJacobian/SwitchRank.lean#L87-L103) to be at most $3N-k$. The [all-rim construction](ContactJacobian/ResponsePerturbation.lean#L155-L175) attains $2N$ for every $N\ge2$ with a symmetric positive definite response. For $2\le N\le64$ and $0<\lambda<1$, [`system_full_rank`](ContactJacobian/ResponsePerturbation.lean#L177-L200) proves the root, the derivative and both ranks for the prescribed steps. At 64 contacts the shift has rank 128 and the residual Jacobian has full rank 192.
 
 [Version 0.3.0](CHANGELOG.md) gives a necessary and sufficient test for the Fréchet derivative of the unweighted Coulomb contact residual. A local friction disk can have a corner while the full residual is smooth. The decisive question is which changes in the shifted input the raw impulses can produce.
 
@@ -44,9 +46,15 @@ Here $S$ uses local derivatives on regular branches, zero at a zero shifted norm
 | The zero-pressure switch can occur alongside a positive rim with a nonzero cross-contact derivative in one direction. | [`mixed`](ContactJacobian/CoupledSwitch.lean#L171-L190) |
 | Every supported count admits a solution at which all local disks are nondifferentiable and the full residual has a Fréchet derivative. | [`AllRims` and `all_rims`](ContactJacobian/CoupledFamily.lean#L196-L218) |
 
+## Pressure coupling and changes of data
+
+With unit friction and unit steps, set every self-block to the identity. For distinct sites let the response block send $(u,v,w)$ to $\lambda(m,v,m)$, where $m=(u+w)/2$ and $0<\lambda<1$. Set every $x_i^*=(1,0,1)$ and $g=-Rx^*$. A unit normal at one site contributes [$(\lambda/2,0,\lambda/2)$ to the derivative at every other site](ContactJacobian/PressureFamily.lean#L96-L116). The [bounded model](ContactJacobian/PressureFamily.lean#L181-L202) gives exactly the same residual for 1–64 sites.
+
+A [symmetric normal perturbation](ContactJacobian/ResponsePerturbation.lean#L138-L152) of magnitude strictly between zero and $1-\lambda$ preserves positive definiteness and the same root after resetting the load, yet destroys differentiability. For the earlier family below, [changing only diagonal steps](ContactJacobian/CouplingRank.lean#L71-L112) preserves differentiability at the all-rim solution exactly when the first tangent and normal steps are one at every site.
+
 ## What changes as contacts are added?
 
-For friction one, use identity self-blocks and couple every pair of second tangents by $1/2$. The response is [symmetric and positive definite](ContactJacobian/CoupledFamily.lean#L56-L85). At the solution every shifted argument is $(1,0,1)$, on the friction rim. The other impulses can change its second tangent while keeping its first tangent and normal fixed. On that line the projection equals a smooth radial formula. This gives a derivative in the full impulse space despite the local corners.
+In the earlier v0.2.0 family the shift has [rank zero at one site and rank $N$ at two or more sites](ContactJacobian/CouplingRank.lean#L38-L69). For friction one, use identity self-blocks and couple every pair of second tangents by $1/2$. The response is [symmetric and positive definite](ContactJacobian/CoupledFamily.lean#L56-L85). At the solution every shifted argument is $(1,0,1)$, on the friction rim. The other impulses can change its second tangent while keeping its first tangent and normal fixed. On that line the projection equals a smooth radial formula. This gives a derivative in the full impulse space despite the local corners.
 
 | Contacts | Dimension | Directed pairs with a nonzero cross column | Checked example |
 |---:|---:|---:|---|
@@ -73,7 +81,9 @@ lake env lean verification/Inventory.lean
 
 The [toolchain](lean-toolchain) selects Lean 4.19.0. The first build requires network access for missing dependencies. Keep [lake-manifest.json](lake-manifest.json) unchanged. It locks Mathlib and eight supporting packages. The project requires no Photon checkout. The root module is `ContactJacobian` and declaration names retain `Photon.Contact`.
 
-Two fresh Windows builds and a separate local Linux build matched on 180 public theorem reports and 549 safe declarations across thirteen modules. The [Linux comparison](verification/README.md#linux-comparison) records a difference in generated Mathlib helper rows that also occurs in v0.2.0. The v0.2.0 baseline has 145 reports and 485 safe declarations. The [verification record](verification/README.md) includes the build, axiom report, theorem inventory and input hashes. See [source attribution](paper/credits.md), the [comparison with earlier work](paper/prior-art.md), [citation metadata](CITATION.cff) and the [MIT license](LICENSE).
+Two clean Windows builds and an offline Debian build verified 215 public theorem reports and 653 safe declarations across 17 modules. All 246 project inventory rows agreed. The [cross-platform comparison](verification/README.md#linux-comparison) traced 18 differing generated Mathlib rows to the compiled dependencies. Using a common dependency cache reproduced all 20,908 inventory rows and the audit byte for byte.
+
+The [verification record](verification/README.md) includes the build, axiom report, theorem inventory and input hashes. See [source attribution](paper/credits.md), the [comparison with earlier work](paper/prior-art.md), [citation metadata](CITATION.cff) and the [MIT license](LICENSE).
 
 ## Opis i instrukcja
 
@@ -82,5 +92,7 @@ Biblioteka formalizuje pochodną Frécheta funkcji resztowej dla sprzężonych k
 W wersji 0.2.0 dla każdej liczby kontaktów od 1 do 64 skonstruowano dokładne rozwiązanie, w którym żadne lokalne odwzorowanie dysku nie jest różniczkowalne, a cała funkcja resztowa ma pochodną Frécheta. Przy co najmniej dwóch kontaktach każda para oddziałuje w obu kierunkach. [Przykłady dla 1, 2, 3, 4 i 5 kontaktów](ContactJacobian/CoupledFamily.lean#L237-L241) są szczególnymi przypadkami jednego twierdzenia.
 
 W wersji 0.3.0 [pełne kryterium](ContactJacobian/ResidualCriterion.lean#L98-L124) rozstrzyga różniczkowalność także przy dowolnej kombinacji granic przełączania. Jeśli pochodna istnieje, jest równa wybranemu jakobianowi, a funkcja resztowa jest gładka w otwartym otoczeniu badanego punktu. [Przykład zmiany kroku](ContactJacobian/CriterionExamples.lean#L106-L149) pokazuje, że zachowanie tego samego rozwiązania nie gwarantuje zachowania różniczkowalności.
+
+W wersji 0.4.0 [oszacowanie rzędu](ContactJacobian/SwitchRank.lean#L87-L103) dotyczy przesunięcia $A=I-DR$. Przy $k$ nieregularnych kontaktach jego rząd nie przekracza $3N-k$. Dla każdego $N\ge2$ [nowa rodzina](ContactJacobian/ResponsePerturbation.lean#L155-L175) osiąga $2N$ przy wszystkich argumentach na brzegach dysków. Jednostkowy przyrost normalny w jednym kontakcie zmienia składową styczną i normalną w każdym innym. Dla $2\le N\le64$ i $0<\lambda<1$ [jakobian funkcji resztowej ma pełny rząd](ContactJacobian/ResponsePerturbation.lean#L177-L200) $3N$. Przy 64 kontaktach rząd przesunięcia wynosi 128, a rząd jakobianu 192.
 
 Po instalacji Lean przez Elan oraz programu Git należy uruchomić powyższe polecenia w katalogu repozytorium. [Polski audyt](.docs/audit-pl.md) omawia osiem pytań, w tym zupełność dowodu, założenia, obie granice oraz dodatnie skalowanie. [Artykuł angielski](paper/contact-jacobian.md) zawiera wyprowadzenie wzorów i odnośniki do kodu Lean.

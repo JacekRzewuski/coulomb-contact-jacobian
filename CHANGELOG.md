@@ -1,5 +1,14 @@
 # Release notes
 
+## 0.4.0 · Sharp rank bounds and pressure-dependent coupling
+
+- [Independent switch constraints](ContactJacobian/SwitchRank.lean#L46-L118) imply $\mathrm{rank}(I-DR)+k\le3N$ at a differentiable residual with $k$ irregular sites. A surjective shift precludes hidden switches. The bound requires no root assumption.
+- [The coupled pressure family](ContactJacobian/PressureFamily.lean#L62-L145) attains shift rank $2N$ for every $N\ge2$ with all sites on positive rims. A unit normal at one contact changes the shifted pressure and first tangent at every other contact. Both example families have shift rank zero at one site.
+- For the prescribed-step system with $2\le N\le64$ and $0<\lambda<1$, [`system_full_rank`](ContactJacobian/ResponsePerturbation.lean#L177-L200) proves that the same root has shift rank $2N$ and residual Jacobian rank $3N$. At 64 contacts the ranks are 128 and 192.
+- [Changing two normal entries](ContactJacobian/ResponsePerturbation.lean#L120-L152) can preserve positive definiteness and the root after resetting the load while destroying differentiability. [Independent diagonal steps](ContactJacobian/CouplingRank.lean#L70-L112) give a separate test at fixed response and load.
+- The [verification record](verification/README.md) retains all 180 previous public reports and adds 35. The audit checks 653 safe declarations across 17 modules. The twelve earlier library sources and all nine dependency pins are unchanged. With a common dependency cache, native Windows and Linux builds matched on the entire audit and all 20,908 theorem rows. The [comparison](verification/README.md#linux-comparison) documents the 18 generated helper differences seen with separate caches.
+- The [article](paper/contact-jacobian.md), [editable Word edition](paper/contact-jacobian.docx), [PDF](paper/contact-jacobian.pdf), [English guide](.docs/audit-en.md) and [Polish guide](.docs/audit-pl.md) cover the full-rank corollary and the limits of the model. The [literature comparison](paper/prior-art.md) distinguishes earlier directional and pressure formulas from the simultaneous rank construction.
+
 ## 0.3.0 · Exact differentiability criterion
 
 - [One affine site](ContactJacobian/AffineDisk.lean) gives necessary and sufficient switch tests, including zero normal, zero friction, the apex and moving pressure at a positive rim.

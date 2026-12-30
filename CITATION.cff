@@ -13,9 +13,9 @@
       "name": "GPT-Astra 6.3"
     }
   ],
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "MIT",
-  "abstract": "This Lean 4 library characterizes Fréchet differentiability of the unweighted Coulomb contact residual with respect to the raw impulses at fixed data. For arbitrary finite affine shifts and fixed nonnegative friction coefficients, a zero shifted normal requires a vanishing normal row. At a positive friction rim every accessible increment must lie in the tangent plane. These conditions are necessary and sufficient. Whenever the derivative exists it equals the selected linear map and the residual is smooth on an open neighborhood. Version 0.3.0 specializes the criterion to the frozen model with 1 to 64 contacts, identifies the entire derivative in the coupled all-rim family and shows how changing the common step can preserve a root while destroying differentiability.\n\nJacek Rzewuski used GPT-Astra 6.3 as an AI assistant to write and check the Lean proofs, review earlier work and prepare the accompanying article.",
+  "abstract": "This Lean 4 library characterizes classical differentiability of the unweighted Coulomb contact residual with respect to the raw impulses at fixed data. For N contacts and k irregular shifted sites, the linear part of the affine shift has rank at most 3N − k whenever the residual is differentiable. A symmetric positive definite pressure-coupled family attains 2N when all sites lie on friction rims and N ≥ 2. For the prescribed-step system with 2 ≤ N ≤ 64 and coupling strictly between zero and one, the same root has shift rank 2N and residual Jacobian rank 3N. A transverse perturbation can preserve positive definiteness and the root after a load adjustment while destroying differentiability. The library also characterizes diagonal step changes in the earlier family.\n\nJacek Rzewuski used GPT-Astra 6.3 as an AI assistant to write and check the Lean proofs, review earlier work and prepare the accompanying article.",
   "keywords": [
     "Lean 4",
     "Formal Verification",

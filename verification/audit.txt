@@ -495,4 +495,184 @@ Photon.Contact.Frozen.CoupledFamily.step_control {N : ℕ} (size : 0 < N ∧ N �
  Quot.sound]
 'Photon.Contact.Frozen.CoupledFamily.step_input' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Photon.Contact.Frozen.CoupledFamily.step_control' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 549 safe declarations in 13 ContactJacobian modules. Axioms [propext, Quot.sound, Classical.choice]
+Photon.Contact.AffineResidual.switchRows_independent.{u_1} {ι : Type u_1} {μ : ι → ℝ} [Fintype ι]
+  (hμ : ∀ (i : ι), 0 ≤ μ i) (z : ι → Photon.Contact.Impulse) :
+  LinearIndependent ℝ (Photon.Contact.AffineResidual.switchRow μ z)
+Photon.Contact.AffineResidual.switchRow_annihilates.{u_1} {ι : Type u_1} {μ : ι → ℝ} {z : ι → Photon.Contact.Impulse}
+  [Fintype ι] {A : ι → (ι → Photon.Contact.Impulse.Coordinates) →L[ℝ] Photon.Contact.Impulse.Coordinates}
+  {x : ι → Photon.Contact.Impulse.Coordinates} (hμ : ∀ (i : ι), 0 ≤ μ i)
+  (hd : DifferentiableAt ℝ (Photon.Contact.AffineResidual.residual μ z A x) x)
+  (i : Photon.Contact.AffineResidual.Irregular μ z) (h : ι → Photon.Contact.Impulse.Coordinates) :
+  (Photon.Contact.AffineResidual.switchRow μ z i) ((Photon.Contact.AffineResidual.shiftLinear A) h) = 0
+Photon.Contact.AffineResidual.rank_add_irregular_le.{u_1} {ι : Type u_1} {μ : ι → ℝ} {z : ι → Photon.Contact.Impulse}
+  [Fintype ι] {A : ι → (ι → Photon.Contact.Impulse.Coordinates) →L[ℝ] Photon.Contact.Impulse.Coordinates}
+  {x : ι → Photon.Contact.Impulse.Coordinates} (hμ : ∀ (i : ι), 0 ≤ μ i)
+  (hd : DifferentiableAt ℝ (Photon.Contact.AffineResidual.residual μ z A x) x) :
+  Module.finrank ℝ ↥(LinearMap.range (Photon.Contact.AffineResidual.shiftLinear A)) +
+      Fintype.card (Photon.Contact.AffineResidual.Irregular μ z) ≤
+    3 * Fintype.card ι
+Photon.Contact.AffineResidual.differentiable_iff_regular_of_surjective.{u_1} {ι : Type u_1} {μ : ι → ℝ} [Fintype ι]
+  {A : ι → (ι → Photon.Contact.Impulse.Coordinates) →L[ℝ] Photon.Contact.Impulse.Coordinates} (hμ : ∀ (i : ι), 0 ≤ μ i)
+  (hs : Function.Surjective ⇑(Photon.Contact.AffineResidual.shiftLinear A)) (z : ι → Photon.Contact.Impulse)
+  (x : ι → Photon.Contact.Impulse.Coordinates) :
+  DifferentiableAt ℝ (Photon.Contact.AffineResidual.residual μ z A x) x ↔
+    ∀ (i : ι), Photon.Contact.Impulse.regular (μ i) (z i)
+Photon.Contact.Frozen.argument_rank_bound {N : ℕ} (a : Photon.Contact.Frozen N) (g x : Fin N → Photon.Contact.Impulse)
+  (hd : DifferentiableAt ℝ (a.residualMap g) fun j => (x j).pack) :
+  Module.finrank ℝ ↥(LinearMap.range (Photon.Contact.AffineResidual.shiftLinear a.argumentD)) ≤
+    3 * N - Fintype.card (Photon.Contact.AffineResidual.Irregular (fun x => a.friction) (a.argument g x))
+'Photon.Contact.AffineResidual.switchRows_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.AffineResidual.switchRows_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.AffineResidual.switchRow_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.AffineResidual.rank_add_irregular_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.AffineResidual.differentiable_iff_regular_of_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Photon.Contact.Frozen.argument_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.Frozen.CoupledFamily.argument_rank {N : ℕ} (size : 0 < N ∧ N ≤ 64) (hN : 2 ≤ N) :
+  Module.finrank ℝ
+      ↥(LinearMap.range
+          (Photon.Contact.AffineResidual.shiftLinear (Photon.Contact.Frozen.CoupledFamily.system size).argumentD)) =
+    N
+Photon.Contact.Frozen.CoupledFamily.one_argument_rank :
+  Module.finrank ℝ
+      ↥(LinearMap.range
+          (Photon.Contact.AffineResidual.shiftLinear (Photon.Contact.Frozen.CoupledFamily.system ⋯).argumentD)) =
+    0
+Photon.Contact.Frozen.CoupledFamily.diagonal_input {N : ℕ} (size : 0 < N ∧ N ≤ 64) (a b c : Fin N → ℝ) (i : Fin N)
+  (y : Photon.Contact.Frozen.Sites N) :
+  let p := fun x => 1;
+  let u := fun j => (Photon.Contact.Frozen.CoupledFamily.base p j).pack;
+  let v :=
+    (Photon.Contact.Frozen.CoupledFamily.system size).velocity (Photon.Contact.Frozen.CoupledFamily.drive p)
+      (fun j => Photon.Contact.Impulse.unpack (y j)) i;
+  { x := 1, y := 0, normal := 1 }.affineInput (Photon.Contact.Frozen.CoupledFamily.diagonalRow size a b c i) u y =
+    y i - (a i * v.x, b i * v.y, c i * v.normal)
+Photon.Contact.Frozen.CoupledFamily.diagonal_control {N : ℕ} (size : 0 < N ∧ N ≤ 64) (a b c : Fin N → ℝ) :
+  let u := fun x => (1, 0, 1);
+  let F :=
+    Photon.Contact.AffineResidual.residual (fun x => 1) (fun x => { x := 1, y := 0, normal := 1 })
+      (Photon.Contact.Frozen.CoupledFamily.diagonalRow size a b c) u;
+  F u = 0 ∧ (DifferentiableAt ℝ F u ↔ ∀ (i : Fin N), a i = 1 ∧ c i = 1)
+Photon.Contact.AffineResidual.rank_alone_insufficient :
+  let A := fun i =>
+    (ContinuousLinearMap.prod 0 (ContinuousLinearMap.prod 0 Photon.Contact.Impulse.dn)).comp
+      (ContinuousLinearMap.proj i);
+  Module.finrank ℝ ↥(LinearMap.range (Photon.Contact.AffineResidual.shiftLinear A)) = 1 ∧
+    ¬DifferentiableAt ℝ
+        (Photon.Contact.AffineResidual.residual (fun x => 0) (fun x => Photon.Contact.Impulse.axis 0) A 0) 0
+'Photon.Contact.remote_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.argument_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.one_argument_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.diagonal_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.diagonal_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.AffineResidual.rank_alone_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.PressureFamily.problem_eq {N : ℕ} (A : Photon.Contact.PressureFamily.Rows N)
+  (y : Photon.Contact.Frozen.Sites N) (i : Fin N) :
+  Photon.Contact.PressureFamily.problem A y i =
+    y i -
+      Photon.Contact.Impulse.diskMap 1
+        (y i - (Photon.Contact.PressureFamily.load A i + (Photon.Contact.PressureFamily.response A) y i))
+Photon.Contact.PressureFamily.solution {N : ℕ} (A : Photon.Contact.PressureFamily.Rows N) :
+  Photon.Contact.PressureFamily.problem A Photon.Contact.PressureFamily.root = 0
+Photon.Contact.PressureFamily.local_failure {N : ℕ} (A : Photon.Contact.PressureFamily.Rows N) (i : Fin N) :
+  ¬DifferentiableAt ℝ (Photon.Contact.Impulse.diskMap 1)
+      (Photon.Contact.PressureFamily.root i -
+        (Photon.Contact.PressureFamily.load A i +
+          (Photon.Contact.PressureFamily.response A) Photon.Contact.PressureFamily.root i))
+Photon.Contact.PressureFamily.problem_iff {N : ℕ} (A : Photon.Contact.PressureFamily.Rows N) :
+  DifferentiableAt ℝ (Photon.Contact.PressureFamily.problem A) Photon.Contact.PressureFamily.root ↔
+    ∀ (i : Fin N) (h : Photon.Contact.Frozen.Sites N), ((A i) h).1 = ((A i) h).2.2
+Photon.Contact.PressureFamily.released_rows {N : ℕ} (size : 0 < N ∧ N ≤ 64) :
+  Photon.Contact.PressureFamily.rows 0 (1 / 2) = (Photon.Contact.Frozen.CoupledFamily.system size).argumentD
+Photon.Contact.PressureFamily.derivative {N : ℕ} (a b : ℝ) :
+  HasFDerivAt (Photon.Contact.PressureFamily.problem (Photon.Contact.PressureFamily.rows a b))
+    (Photon.Contact.PressureFamily.response (Photon.Contact.PressureFamily.rows a b)) Photon.Contact.PressureFamily.root
+Photon.Contact.PressureFamily.normal_column {N : ℕ} (a b : ℝ) (i j : Fin N) (ne : i ≠ j) :
+  let e := Pi.single j (0, 0, 1);
+  (Photon.Contact.PressureFamily.rows a b i) e = (-(a / 2), 0, -(a / 2)) ∧
+    (fderiv ℝ (Photon.Contact.PressureFamily.problem (Photon.Contact.PressureFamily.rows a b))
+          Photon.Contact.PressureFamily.root)
+        e i =
+      (a / 2, 0, a / 2)
+Photon.Contact.PressureFamily.argument_rank {N : ℕ} (hN : 2 ≤ N) {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) :
+  Module.finrank ℝ
+      ↥(LinearMap.range (Photon.Contact.AffineResidual.shiftLinear (Photon.Contact.PressureFamily.rows a b))) =
+    2 * N
+Photon.Contact.PressureFamily.system_rows {N : ℕ} (size : 0 < N ∧ N ≤ 64) (a b : ℝ) :
+  (Photon.Contact.PressureFamily.system size a b).argumentD = Photon.Contact.PressureFamily.rows a b
+Photon.Contact.PressureFamily.system_problem {N : ℕ} (size : 0 < N ∧ N ≤ 64) (a b : ℝ) :
+  ((Photon.Contact.PressureFamily.system size a b).residualMap fun i =>
+      Photon.Contact.Impulse.unpack (Photon.Contact.PressureFamily.load (Photon.Contact.PressureFamily.rows a b) i)) =
+    Photon.Contact.PressureFamily.problem (Photon.Contact.PressureFamily.rows a b)
+Photon.Contact.PressureFamily.one_argument_rank (a b : ℝ) :
+  Module.finrank ℝ
+      ↥(LinearMap.range (Photon.Contact.AffineResidual.shiftLinear (Photon.Contact.PressureFamily.rows a b))) =
+    0
+'Photon.Contact.PressureFamily.problem_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.local_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.problem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.rows_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.released_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.normal_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.argument_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.system_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.system_problem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.one_argument_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.PressureFamily.coercive {N : ℕ} {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
+  (x : Photon.Contact.Frozen.Sites N) :
+  (1 - b) * Photon.Contact.PressureFamily.innerSum x x ≤
+    Photon.Contact.PressureFamily.form (Photon.Contact.PressureFamily.rows a b) x x
+Photon.Contact.PressureFamily.positive {N : ℕ} {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b < 1)
+  {x : Photon.Contact.Frozen.Sites N} (hx : x ≠ 0) :
+  0 < Photon.Contact.PressureFamily.form (Photon.Contact.PressureFamily.rows a b) x x
+Photon.Contact.PressureFamily.robustness {N : ℕ} {a b ε : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (small : |ε| < 1 - b)
+  (he : ε ≠ 0) (s t : Fin N) (ne : s ≠ t) :
+  let A := Photon.Contact.PressureFamily.perturb (Photon.Contact.PressureFamily.rows a b) s t ε;
+  (∀ (x y : Photon.Contact.Frozen.Sites N),
+      Photon.Contact.PressureFamily.form A x y = Photon.Contact.PressureFamily.form A y x) ∧
+    (∀ (x : Photon.Contact.Frozen.Sites N), x ≠ 0 → 0 < Photon.Contact.PressureFamily.form A x x) ∧
+      Photon.Contact.PressureFamily.problem A Photon.Contact.PressureFamily.root = 0 ∧
+        ¬DifferentiableAt ℝ (Photon.Contact.PressureFamily.problem A) Photon.Contact.PressureFamily.root
+Photon.Contact.PressureFamily.sharp_pressure {N : ℕ} (hN : 2 ≤ N) {c : ℝ} (hc : 0 < c) (h1 : c < 1) :
+  let A := Photon.Contact.PressureFamily.rows c c;
+  let k := Fintype.card (Photon.Contact.AffineResidual.Irregular (fun x => 1) fun x => { x := 1, y := 0, normal := 1 });
+  let r := Module.finrank ℝ ↥(LinearMap.range (Photon.Contact.AffineResidual.shiftLinear A));
+  (∀ (x y : Photon.Contact.Frozen.Sites N),
+      Photon.Contact.PressureFamily.form A x y = Photon.Contact.PressureFamily.form A y x) ∧
+    (∀ (x : Photon.Contact.Frozen.Sites N), x ≠ 0 → 0 < Photon.Contact.PressureFamily.form A x x) ∧
+      Photon.Contact.PressureFamily.problem A Photon.Contact.PressureFamily.root = 0 ∧
+        HasFDerivAt (Photon.Contact.PressureFamily.problem A) (Photon.Contact.PressureFamily.response A)
+            Photon.Contact.PressureFamily.root ∧
+          k = N ∧
+            r = 2 * N ∧
+              r + k = 3 * N ∧
+                ∀ (i j : Fin N),
+                  i ≠ j →
+                    (A i) (Pi.single j (0, 0, 1)) = (-(c / 2), 0, -(c / 2)) ∧
+                      (fderiv ℝ (Photon.Contact.PressureFamily.problem A) Photon.Contact.PressureFamily.root)
+                          (Pi.single j (0, 0, 1)) i =
+                        (c / 2, 0, c / 2)
+Photon.Contact.PressureFamily.system_full_rank {N : ℕ} (size : 0 < N ∧ N ≤ 64) (hN : 2 ≤ N) {c : ℝ} (hc : 0 < c)
+  (h1 : c < 1) :
+  let a := Photon.Contact.PressureFamily.system size c c;
+  let A := Photon.Contact.PressureFamily.rows c c;
+  let F := a.residualMap fun i => Photon.Contact.Impulse.unpack (Photon.Contact.PressureFamily.load A i);
+  F Photon.Contact.PressureFamily.root = 0 ∧
+    HasFDerivAt F (Photon.Contact.PressureFamily.response A) Photon.Contact.PressureFamily.root ∧
+      Module.finrank ℝ ↥(LinearMap.range (Photon.Contact.AffineResidual.shiftLinear a.argumentD)) = 2 * N ∧
+        Module.finrank ℝ ↥(LinearMap.range ↑(fderiv ℝ F Photon.Contact.PressureFamily.root)) = 3 * N
+'Photon.Contact.PressureFamily.form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.perturb_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.perturb_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.perturb_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.perturb_nondifferentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.robustness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.sharp_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.system_full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 653 safe declarations in 17 ContactJacobian modules. Axioms [propext, Quot.sound, Classical.choice]

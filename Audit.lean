@@ -277,6 +277,75 @@ import Lean.Util.CollectAxioms
 #print axioms Photon.Contact.Frozen.CoupledFamily.step_input
 #print axioms Photon.Contact.Frozen.CoupledFamily.step_control
 
+-- SwitchRank
+#check Photon.Contact.AffineResidual.switchRows_independent
+#check Photon.Contact.AffineResidual.switchRow_annihilates
+#check Photon.Contact.AffineResidual.rank_add_irregular_le
+#check Photon.Contact.AffineResidual.differentiable_iff_regular_of_surjective
+#check Photon.Contact.Frozen.argument_rank_bound
+#print axioms Photon.Contact.AffineResidual.switchRows_surjective
+#print axioms Photon.Contact.AffineResidual.switchRows_independent
+#print axioms Photon.Contact.AffineResidual.switchRow_annihilates
+#print axioms Photon.Contact.AffineResidual.rank_add_irregular_le
+#print axioms Photon.Contact.AffineResidual.differentiable_iff_regular_of_surjective
+#print axioms Photon.Contact.Frozen.argument_rank_bound
+
+-- CouplingRank
+#check Photon.Contact.Frozen.CoupledFamily.argument_rank
+#check Photon.Contact.Frozen.CoupledFamily.one_argument_rank
+#check Photon.Contact.Frozen.CoupledFamily.diagonal_input
+#check Photon.Contact.Frozen.CoupledFamily.diagonal_control
+#check Photon.Contact.AffineResidual.rank_alone_insufficient
+#print axioms Photon.Contact.remote_surjective
+#print axioms Photon.Contact.Frozen.CoupledFamily.argument_rank
+#print axioms Photon.Contact.Frozen.CoupledFamily.one_argument_rank
+#print axioms Photon.Contact.Frozen.CoupledFamily.diagonal_input
+#print axioms Photon.Contact.Frozen.CoupledFamily.diagonal_control
+#print axioms Photon.Contact.AffineResidual.rank_alone_insufficient
+
+-- PressureFamily
+#check Photon.Contact.PressureFamily.problem_eq
+#check Photon.Contact.PressureFamily.solution
+#check Photon.Contact.PressureFamily.local_failure
+#check Photon.Contact.PressureFamily.problem_iff
+#check Photon.Contact.PressureFamily.released_rows
+#check Photon.Contact.PressureFamily.derivative
+#check Photon.Contact.PressureFamily.normal_column
+#check Photon.Contact.PressureFamily.argument_rank
+#check Photon.Contact.PressureFamily.system_rows
+#check Photon.Contact.PressureFamily.system_problem
+#check Photon.Contact.PressureFamily.one_argument_rank
+#print axioms Photon.Contact.PressureFamily.problem_eq
+#print axioms Photon.Contact.PressureFamily.solution
+#print axioms Photon.Contact.PressureFamily.local_failure
+#print axioms Photon.Contact.PressureFamily.problem_iff
+#print axioms Photon.Contact.PressureFamily.rows_apply
+#print axioms Photon.Contact.PressureFamily.released_rows
+#print axioms Photon.Contact.PressureFamily.derivative
+#print axioms Photon.Contact.PressureFamily.normal_column
+#print axioms Photon.Contact.PressureFamily.argument_rank
+#print axioms Photon.Contact.PressureFamily.system_rows
+#print axioms Photon.Contact.PressureFamily.system_problem
+#print axioms Photon.Contact.PressureFamily.one_argument_rank
+
+-- ResponsePerturbation
+#check Photon.Contact.PressureFamily.coercive
+#check Photon.Contact.PressureFamily.positive
+#check Photon.Contact.PressureFamily.robustness
+#check Photon.Contact.PressureFamily.sharp_pressure
+#check Photon.Contact.PressureFamily.system_full_rank
+#print axioms Photon.Contact.PressureFamily.form_eq
+#print axioms Photon.Contact.PressureFamily.symmetric
+#print axioms Photon.Contact.PressureFamily.coercive
+#print axioms Photon.Contact.PressureFamily.positive
+#print axioms Photon.Contact.PressureFamily.perturb_apply
+#print axioms Photon.Contact.PressureFamily.perturb_form
+#print axioms Photon.Contact.PressureFamily.perturb_positive
+#print axioms Photon.Contact.PressureFamily.perturb_nondifferentiable
+#print axioms Photon.Contact.PressureFamily.robustness
+#print axioms Photon.Contact.PressureFamily.sharp_pressure
+#print axioms Photon.Contact.PressureFamily.system_full_rank
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -291,8 +360,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 13 do
-    throwError m!"Expected the library root and twelve source modules, found {modules}"
+  unless modules == 17 do
+    throwError m!"Expected the library root and sixteen source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

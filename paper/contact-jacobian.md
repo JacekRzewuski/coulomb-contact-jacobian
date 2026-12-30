@@ -1,10 +1,10 @@
-# A complete differentiability criterion for coupled Coulomb contact residuals in Lean 4
+# Differentiability and sharp rank bounds for coupled Coulomb contact residuals in Lean 4
 
 **Jacek Rzewuski and GPT-Astra 6.3 (AI assistant)**
 
-*30 December 2026. Lean 4 formalization, version 0.3.0.*
+*31 December 2026. Lean 4 formalization, version 0.4.0.*
 
-**Abstract.** When can a coupled contact residual have a classical derivative even though every local friction map has a corner? For any finite family of fixed affine shifts we give a necessary and sufficient test on their linear parts. At zero shifted normal the normal row must vanish. At a positive friction rim every accessible increment must be tangent to the rim. Whenever these conditions hold, the selected matrix is the Fréchet derivative and the residual is smooth on an open neighborhood. We prove both directions in Lean 4 and exhibit a family in which changing one step factor preserves the solution but destroys differentiability.
+**Abstract.** How many independent changes can reach local friction disks at their switching boundaries while the coupled residual stays differentiable? For a fixed affine shift of $N$ contact impulses, we give an exact test. At a zero shifted normal, its variation must vanish. At a positive friction rim, all accessible increments must be tangent. The $k$ irregular sites impose $k$ independent constraints, so the shift has rank at most $3N-k$. We attain $2N$ when all sites are on rims and $N\ge2$, with a positive definite response and shifted pressure that varies with remote impulses. For prescribed steps and $2\le N\le64$, the residual Jacobian has full rank $3N$ at that root. A symmetric perturbation can preserve the root after a load adjustment while destroying differentiability. We prove these results in Lean 4.
 
 ## Contents
 
@@ -19,11 +19,14 @@
 | [7. From one contact to sixty-four](#7-from-one-contact-to-sixty-four) | [8](contact-jacobian.pdf#page=8) |
 | [8. Moving pressure and a change of step](#8-moving-pressure-and-a-change-of-step) | [9](contact-jacobian.pdf#page=9) |
 | [9. The pressure contribution in a two-contact system](#9-the-pressure-contribution-in-a-two-contact-system) | [10](contact-jacobian.pdf#page=10) |
-| [10. Comparison with earlier work](#10-comparison-with-earlier-work) | [11](contact-jacobian.pdf#page=11) |
-| [11. What the derivative describes](#11-what-the-derivative-describes) | [12](contact-jacobian.pdf#page=12) |
-| [12. Correspondence with the Lean formalization](#12-correspondence-with-the-lean-formalization) | [13](contact-jacobian.pdf#page=13) |
+| [10. How many directions can reach a switch?](#10-how-many-directions-can-reach-a-switch) | [11](contact-jacobian.pdf#page=11) |
+| [11. Attaining the bound with moving pressure](#11-attaining-the-bound-with-moving-pressure) | [12](contact-jacobian.pdf#page=12) |
+| [12. Which changes preserve differentiability?](#12-which-changes-preserve-differentiability) | [13](contact-jacobian.pdf#page=13) |
+| [13. Comparison with earlier work](#13-comparison-with-earlier-work) | [14](contact-jacobian.pdf#page=14) |
+| [14. What the derivative describes](#14-what-the-derivative-describes) | [15](contact-jacobian.pdf#page=15) |
+| [15. Correspondence with the Lean formalization](#15-correspondence-with-the-lean-formalization) | [16](contact-jacobian.pdf#page=16) |
 
-**Reading guide.** Section 1 states the test. Sections 2 to 5 prove it and derive the block formula. Sections 6 to 9 give examples and counterexamples. Sections 10 to 12 compare earlier work, delimit the model and identify the Lean proofs.
+**Reading guide.** Sections 1–5 give the criterion and its proof. Sections 6–9 work through examples. Sections 10–12 prove the rank bound, attain it and test perturbations. Sections 13–15 compare earlier work and identify the Lean results.
 
 ## 1. The exact test for an affine residual
 
@@ -293,7 +296,7 @@ $$
 (1-c)h_{i,1}=(1-c)h_{i,3}.
 $$
 
-There is at least one site. Choosing its first tangent independently of its normal forces $c=1$, which also suffices. Thus even among positive steps only the original step works. This variation of the affine correction differs from jointly scaling $g$ and $x$ in Theorem 3.
+There is at least one site. Choosing its first tangent independently of its normal forces $c=1$, which also suffices. Thus the only admissible common factor is one. Section 12 allows three separate steps per site. This variation of the affine correction differs from jointly scaling $g$ and $x$ in Theorem 3.
 
 **Lean reference.** [`AffineDisk.lean`](../ContactJacobian/AffineDisk.lean#L291-L342), `moving_pressure` and `transverse_rim`. [`CriterionExamples.lean`](../ContactJacobian/CriterionExamples.lean#L106-L149), `stepRow`, `step_input` and `step_control`.
 
@@ -329,13 +332,111 @@ Now keep the same response and change only $n$. At $n=0$ the selected off-site c
 
 **Lean reference.** [`JacobianExamples.lean`](../ContactJacobian/JacobianExamples.lean), lines [12–84](../ContactJacobian/JacobianExamples.lean#L12-L84), `blocks`, `shifted`, `coupled_derivative`, `coupled_pressure`, `coupled_tangent` and `coupled_switches`. [`DiskDerivative.lean`](../ContactJacobian/DiskDerivative.lean), lines [288–295](../ContactJacobian/DiskDerivative.lean#L288-L295), `sliding_columns`.
 
-## 10. Comparison with earlier work
+## 10. How many directions can reach a switch?
+
+The linear part $A$ of the shift and the residual derivative $J$ act on the same $3N$ coordinates. Their ranks answer different questions. The rank of $A$ counts the independent changes of shifted input that raw impulses can produce. The rank of $J$ counts independent first-order changes of residual.
+
+**Theorem 5.** Under the hypotheses of Theorem 1 let $k$ count the sites where the local disk is irregular. If the residual is differentiable at the base impulse, then
+
+$$
+\mathrm{rank}(A)+k\le 3N.
+$$
+
+No solution hypothesis is needed. In particular, if $A$ is onto, differentiability is equivalent to regularity at every site.
+
+### One independent constraint per irregular site
+
+For a trial change of shifted input $y_i=(v_i,w_i)$, define a scalar functional supported on site $i$. At zero shifted normal take $L_i(y)=w_i$. At a positive friction rim take
+
+$$
+L_i(y)=t_i^\top v_i-\mu_i^2 n_i w_i.
+$$
+
+The normal coefficient is either $1$ or $-\mu_i^2 n_i$, hence nonzero. Any prescribed list of $k$ scalar values can be realized by changing only the corresponding normal coordinates of $y$. Thus the map $L$ with these rows is onto and its rows are independent. Theorem 1 gives $L A=0$. Rank–nullity now bounds the image of $A$ by the dimension of the kernel of $L$, namely $3N-k$.
+
+### Why orientation matters
+
+At a single frictionless apex let the shift keep only the normal increment. Its rank is one, below the bound of two. Yet the projected normal is the positive part of that increment, so the residual has no derivative there. The image must satisfy the actual row equality.
+
+At the solution in Section 6 every site is irregular. The bound is $2N$, but only second tangents can move. Section 11 shows that this earlier family has rank exactly $N$ for $N\ge2$ and explains how to reach the bound.
+
+**Lean reference.** [`SwitchRank.lean`](../ContactJacobian/SwitchRank.lean#L46-L133), `switchRows_independent`, `switchRow_annihilates`, `rank_add_irregular_le` and `argument_rank_bound`. [`CouplingRank.lean`](../ContactJacobian/CouplingRank.lean#L118-L143), `rank_alone_insufficient`.
+
+## 11. Attaining the bound with moving pressure
+
+**Theorem 6.** For every finite count $N\ge2$ and $0<\lambda<1$ there is a symmetric positive definite response with all sites on positive rims at a solution. The shift has rank $2N$ and the residual derivative equals the response.
+
+Take unit steps, unit friction and $x_i^*=(1,0,1)$ at each site. Let $H$ project orthogonally onto the plane where the first tangent equals the normal. Set
+
+$$
+H(u,v,w)=(m,v,m),\qquad m=(u+w)/2.
+$$
+
+$$
+R_{ii}=I,\qquad R_{ij}=\lambda H\ (i\ne j),\qquad g=-Rx^*.
+$$
+
+The shift fixes $x^*$, and the disk fixes each triple. Every shift increment lies in the required plane. Thus Theorem 1 applies and the rim selection gives $J=I-A=R$. A unit normal at one site changes every other shifted triple by $(-\lambda/2,0,-\lambda/2)$. The corresponding residual column is $(\lambda/2,0,\lambda/2)$. Pressure and the first tangent vary together.
+
+### Positive definiteness and exact rank
+
+Write $p_i=Hh_i$ and $r_i=h_i-p_i$. Symmetry follows from the blocks. Orthogonality gives the Euclidean quadratic form
+
+$$
+h^\top R h=\sum_i\lVert r_i\rVert^2+(1-\lambda)\sum_i\lVert p_i\rVert^2+\lambda\left\lVert\sum_i p_i\right\rVert^2.
+$$
+
+It is positive for nonzero $h$. Each plane coordinate of $Ah$ has the form $d_i=\lambda(y_i-\sum_j y_j)$. Given arbitrary $d_i$, choose
+
+$$
+s=\frac{\sum_j d_j}{1-N},\qquad y_i=\frac{d_i+s}{\lambda}.
+$$
+
+Then $\sum_j y_j=s/\lambda$. Both coordinates can be prescribed independently, giving rank $2N$. The same inversion for just the second tangent at weight $1/2$ gives rank $N$ in Section 6. At one site both shifts have rank zero.
+
+**Full-rank corollary.** For the prescribed-step system with $2\le N\le64$ and $0<\lambda<1$, the shift has rank $2N$ and the residual Jacobian has rank $3N$. Indeed, $DF_g(x^*)=R$. A nonzero $h$ in the kernel of $R$ would give $h^\top R h=0$, contradicting positive definiteness. At 64 contacts the shift rank increases from 64 in Section 6 to 128 here. The residual Jacobian has rank 192.
+
+**Lean reference.** [`PressureFamily.lean`](../ContactJacobian/PressureFamily.lean#L65-L213), `normal_column`, `argument_rank` and `system_problem`. [`ResponsePerturbation.lean`](../ContactJacobian/ResponsePerturbation.lean#L155-L175), `sharp_pressure` and [`system_full_rank`](../ContactJacobian/ResponsePerturbation.lean#L177-L200).
+
+## 12. Which changes preserve differentiability?
+
+A root can persist while the affine image moves across a switch. Two experiments separate changes of the response from changes of the steps.
+
+### Varying the response and resetting the load
+
+Keep the self-blocks equal to the identity. For every distinct pair use the block sending $(u,v,w)$ to $(a m,b v,a m)$ with $m=(u+w)/2$ and $0\le a\le b<1$. This includes Section 6 at $(a,b)=(0,1/2)$ and Section 11 at $a=b=\lambda$. Reset $g=-Rx^*$ after every change. The image stays in the rim planes. The derivative still exists and follows the changed response, $J=R$. Applying Section 11 to the two orthogonal plane directions gives the lower bound $(1-b)\lVert h\rVert^2$ for the quadratic form.
+
+**Theorem 7.** Choose distinct sites $s,t$ and add $\varepsilon$ to the normal-to-normal entry in both blocks $R_{st}$ and $R_{ts}$. Reset the load again using the new response. If $0<|\varepsilon|<1-b$, the response remains symmetric positive definite and the same impulse remains a root, but the residual loses differentiability there.
+
+Indeed, the absolute change of the quadratic form satisfies
+
+$$
+|2\varepsilon h_{s,3}h_{t,3}|\le|\varepsilon|(h_{s,3}^2+h_{t,3}^2)\le|\varepsilon|\lVert h\rVert^2.
+$$
+
+For a unit normal increment at $t$, the first tangent change at $s$ is $-a/2$ and the normal change is $-a/2-\varepsilon$. The mismatch violates Theorem 1. This argument changes both response and load. It gives no conclusion for a fixed load.
+
+**Two contacts.** Set $a=b=1/3$ and $\varepsilon=1/4$. The shifted first tangent changes by $-1/6$ and the shifted normal by $-5/12$. The response still has a positive lower bound of $5/12$ times the squared Euclidean norm.
+
+### Varying only the steps
+
+For Section 6 keep $R$, $g$ and $x^*$ fixed. Allow independent diagonal steps $(\alpha_i,\beta_i,\gamma_i)$ in the affine model. Velocity still vanishes at the root. Tangency now requires
+
+$$
+(1-\alpha_i)h_{i,1}=(1-\gamma_i)h_{i,3}
+$$
+
+for every increment. Hence $\alpha_i=\gamma_i=1$ at every site, and that suffices. The second tangent step is free. Requiring equal tangent steps forces all three to be one.
+
+**Lean reference.** [`ResponsePerturbation.lean`](../ContactJacobian/ResponsePerturbation.lean#L54-L152), `coercive` and `robustness`. [`CouplingRank.lean`](../ContactJacobian/CouplingRank.lean#L71-L112), `diagonal_input` and `diagonal_control`.
+
+## 13. Comparison with earlier work
 
 ### The pressure argument
 
 Christensen and coauthors use the positive part of the unshifted normal reaction for the radius. At unit friction a reaction of 1 and a normal correction of $1/2$ give radii 1 and $1/2$ in the unshifted and shifted formulations. A tangent of length $3/4$ falls inside one disk and outside the other.[^3]
 
-Their equation 20 already contains the essential scalar comparison at a positive rim. In our notation, for tangent increment $v$ and increment $w$ of the normal used for the radius, the correction involves $\min(\mu w-q^\top v,0)$. Evaluating opposite directions shows why linearity on a subspace forces this mismatch to vanish. Here both increments come from the same affine row of the shifted argument.
+Their equation 20 and the coefficient defined just below it already give the scalar comparison at a positive rim. In our notation, for tangent increment $v$ and increment $w$ of the normal used for the radius, the correction involves $\min(\mu w-q^\top v,0)$. Evaluating opposite directions shows why linearity on a subspace forces this mismatch to vanish. Here both increments come from the same affine row of the shifted argument.
 
 Bertails-Descoubes and coauthors also distinguish the pressure choices and discuss the branch used at equality.[^4]
 
@@ -349,9 +450,9 @@ $$
 
 Siconos also separates zero radius from the positive-radius equality branch.[^6]
 
-Theorem 4 specifies a positive definite response, an exact root and every off-site second-tangent column. Theorem 1 characterizes all fixed affine images, including mixtures of both switches, and yields smoothness on a common neighborhood. The comparisons above establish precedents for the formulas. They leave historical priority for these precise statements open.
+The rank bound in Theorem 5 follows by applying rank–nullity to the independent switch equations. The substantive question is whether a symmetric positive definite response can attain it while the pressure varies. Theorem 6 constructs such a response for every $N\ge2$. Theorem 7 separates preservation of positive definiteness from preservation of tangency. We found no statement combining these hypotheses and conclusions in the passages examined. Historical priority remains open.
 
-## 11. What the derivative describes
+## 14. What the derivative describes
 
 ### One linear approximation for all directions
 
@@ -375,25 +476,25 @@ Differentiating a solution as a load or friction varies is a different question.
 
 The neighborhood conclusion uses exact affinity. As a calculus illustration, a nonlinear normal input $s^3$ has zero derivative at the origin, yet $\max(0,s^3)$ lacks a third derivative there. This illustration is separate from the formal results.
 
-## 12. Correspondence with the Lean formalization
+## 15. Correspondence with the Lean formalization
 
-The files below are in [`ContactJacobian/`](../ContactJacobian/). Declarations retain the `Photon.Contact` namespace. The standalone library requires no external application checkout.
+The library uses the `Photon.Contact` namespace. The source files are in [`ContactJacobian/`](../ContactJacobian/). No external application checkout is required.
 
 ### Main declarations and hypotheses
 
-**Theorem 1.** [`Impulse.affineDisk_differentiable_iff`](../ContactJacobian/AffineDisk.lean#L285-L289) treats a continuous linear perturbation on any real normed space. [`AffineResidual.differentiable_iff`](../ContactJacobian/ResidualCriterion.lean#L51-L58) assembles the sites with separate nonnegative coefficients. There is no prescribed step or response in this statement.
+**Theorem 1.** [`Impulse.affineDisk_differentiable_iff`](../ContactJacobian/AffineDisk.lean#L285-L289) treats a continuous linear perturbation on any real normed space. [`AffineResidual.differentiable_iff`](../ContactJacobian/ResidualCriterion.lean#L49-L58) assembles finite products with fixed sitewise friction. [`Frozen.residual_differentiable_iff`](../ContactJacobian/ResidualCriterion.lean#L97-L101) specializes the test to prescribed steps. [`residual_fderiv` through `residual_smooth_neighborhood`](../ContactJacobian/ResidualCriterion.lean#L108-L124) identify the derivative and local regularity.
 
-**Frozen specialization.** [`Frozen.residual_differentiable_iff`](../ContactJacobian/ResidualCriterion.lean#L97-L101) transfers the equivalence to the original residual. Given differentiability, [`residual_fderiv`](../ContactJacobian/ResidualCriterion.lean#L108-L112) identifies the entire map, [`residual_contDiffAt`](../ContactJacobian/ResidualCriterion.lean#L113-L117) gives analyticity at the point and [`residual_smooth_neighborhood`](../ContactJacobian/ResidualCriterion.lean#L119-L124) gives a common open set for every order.
+**Theorems 2–4.** [`disk_differentiable_iff`](../ContactJacobian/DiskDerivative.lean#L261-L273) tests unrestricted local inputs. [`selectedJacobian_scale`](../ContactJacobian/Jacobian.lean#L107-L110) preserves the selection under positive joint scaling. [`all_rims`](../ContactJacobian/CoupledFamily.lean#L196-L218) supplies the earlier solutions and [`all_rims_fderiv_eq_response`](../ContactJacobian/CriterionExamples.lean#L91-L104) identifies their derivative.
 
-**Theorems 2 and 3.** [`Impulse.disk_differentiable_iff`](../ContactJacobian/DiskDerivative.lean#L261-L273) tests unrestricted local inputs. [`Frozen.selectedJacobian_scale`](../ContactJacobian/Jacobian.lean#L107-L110) preserves the selection for strictly positive joint scaling. [`Frozen.residual_scale`](../ContactJacobian/Equation.lean#L140) gives the corresponding degree-one law for residual values.
+**Theorem 5.** [`rank_add_irregular_le`](../ContactJacobian/SwitchRank.lean#L87-L103) counts all irregular sites without assuming a root. [`argument_rank`](../ContactJacobian/CouplingRank.lean#L38-L59) computes the earlier family’s rank for at least two contacts.
 
-**Theorem 4.** [`CoupledFamily.all_rims`](../ContactJacobian/CoupledFamily.lean#L196-L218) supplies the solutions. [`all_rims_fderiv_eq_response`](../ContactJacobian/CriterionExamples.lean#L91-L104) identifies the full derivative there. [`step_control`](../ContactJacobian/CriterionExamples.lean#L125-L149) varies the common correction factor while keeping the response and load fixed.
+**Theorems 6 and 7.** [`sharp_pressure`](../ContactJacobian/ResponsePerturbation.lean#L155-L175) attains the bound. [`system_problem`](../ContactJacobian/PressureFamily.lean#L181-L202) identifies the prescribed-step residual for 1–64 sites. [`system_full_rank`](../ContactJacobian/ResponsePerturbation.lean#L177-L200) proves the root, derivative and both ranks for 2–64 sites. [`robustness`](../ContactJacobian/ResponsePerturbation.lean#L138-L152) covers both families with the load reset. [`diagonal_control`](../ContactJacobian/CouplingRank.lean#L90-L112) keeps the earlier response and load fixed.
 
 ### Evidence and limits
 
-Two fresh Windows project builds with Lean 4.19.0 and Mathlib revision c44e0c8e reused compiled dependencies. The [audit](../verification/README.md) reports 180 public theorems and checks the dependencies of 549 safe declarations across 13 modules, including private helpers. It found only propositional extensionality, classical choice and quotient soundness.[^9]
+Lean 4.19.0 with Mathlib revision c44e0c8e checked 215 public theorem reports and the dependencies of 653 safe declarations in 17 modules, including private helpers. Only propositional extensionality, classical choice and quotient soundness were used.[^9]
 
-A separate local Debian build reproduced the full Windows audit byte for byte. The dependency inventories differed only in generated Mathlib helpers. The same differences occurred with the v0.2.0 sources. Independent reproduction and human review of the specification remain open. The proof makes no general claim of invertibility, Newton convergence or floating-point accuracy.
+Windows and Debian builds agreed on all 246 project rows. With different dependency caches, 18 generated Mathlib rows differed. Using the same compiled dependencies on both platforms gave byte-identical audits and complete inventories of 20,908 rows. These checks ran on one host. Independent reproduction and human review remain open.
 
 *See [`paper/credits.md`](credits.md) for attribution and [`paper/prior-art.md`](prior-art.md) for the comparison and its limits.*
 

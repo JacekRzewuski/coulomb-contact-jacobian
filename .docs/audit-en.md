@@ -1,8 +1,8 @@
 # Audit of the Coulomb contact Jacobian
 
-[Po polsku](audit-pl.md) / [Paper](../paper/contact-jacobian.pdf) / [Lean transcript](../verification/audit.txt) / [Prior art](../paper/prior-art.md)
+[Po polsku](audit-pl.md) / [Paper](../paper/contact-jacobian.pdf) / [v0.4.0 transcript](../verification/audit.txt) / [Prior art](../paper/prior-art.md)
 
-**Version 0.3.0, 30 December 2026.** The proof builds without `sorryAx`. It identifies the derivative of a real, unweighted contact residual with respect to the raw impulse. The [algebraic Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) asks about polynomial inverses. This work makes no claim about that problem.
+**Version 0.4.0, 31 December 2026.** The proof builds without `sorryAx`. It identifies the derivative of a real, unweighted contact residual with respect to the raw impulse. The [algebraic Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) asks about polynomial inverses. This work makes no claim about that problem.
 
 ## 1. Does HasFDerivAt prove existence and the formula?
 
@@ -16,9 +16,9 @@ $S$ acts blockwise by `selectedD`. The [local proof](../ContactJacobian/DiskDeri
 
 ## 2. Are there holes, including indirect uses of sorryAx?
 
-**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints the axioms of 180 public theorems and separately traverses all 549 safe declarations of the thirteen imported project modules, including private helpers. No `sorryAx` appeared. The checked sources compile without a replacement axiom.
+**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints the axioms of 215 public theorems and separately traverses all 653 safe declarations of the seventeen imported project modules, including private helpers. No `sorryAx` appeared. The checked sources compile without a replacement axiom.
 
-To check six statements in a file after `lake build`, use
+To check ten statements in a file after `lake build`, use
 
 ```lean
 import ContactJacobian
@@ -28,13 +28,17 @@ import ContactJacobian
 #print axioms Photon.Contact.Frozen.residual_differentiable_iff
 #print axioms Photon.Contact.Frozen.residual_fderiv
 #print axioms Photon.Contact.Frozen.residual_smooth_neighborhood
+#print axioms Photon.Contact.AffineResidual.rank_add_irregular_le
+#print axioms Photon.Contact.PressureFamily.sharp_pressure
+#print axioms Photon.Contact.PressureFamily.system_full_rank
+#print axioms Photon.Contact.PressureFamily.robustness
 ```
 
-Run `lake env lean Audit.lean` for the full check. The [Lean manual](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) explains the significance of `sorryAx`. The [verification record](../verification/README.md) states the trust assumptions.
+Run `lake env lean Audit.lean` for the full check. The [Lean manual](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) explains the significance of `sorryAx`. The v0.4.0 [verification record](../verification/README.md) states the trust assumptions. With the same compiled dependency set, the Windows and Linux audits and all 20,908 inventory rows matched byte for byte. The [comparison](../verification/README.md#linux-comparison) also records the 18 generated Mathlib differences seen with separate caches.
 
 ## 3. Was the conclusion assumed as an axiom?
 
-**No.** Each of the six results above reports only `propext`, `Classical.choice` and `Quot.sound`. These are propositional extensionality, classical choice and soundness of quotient identification. The audit rejects any other axiom. The hypotheses are visible in the theorem types and in [`Frozen`](../ContactJacobian/Equation.lean#L19-L27). There are 1 to 64 sites, a shared nonnegative friction coefficient and three positive diagonal entries per self-block. These bound the model and make the step denominators positive. The equivalence assumes no differentiability, root, invertibility or symmetry. The derivative identification and neighborhood theorems each take differentiability as a hypothesis. The equivalence supplies it exactly when the rows pass. The [general affine theorem](../ContactJacobian/ResidualCriterion.lean#L17-L67) drops the size bound and prescribed steps and permits a separate fixed nonnegative friction coefficient at each site.
+**No.** Each of the ten results above reports only `propext`, `Classical.choice` and `Quot.sound`. These are propositional extensionality, classical choice and soundness of quotient identification. The audit rejects any other axiom. The hypotheses are visible in the theorem types and in [`Frozen`](../ContactJacobian/Equation.lean#L19-L27). There are 1 to 64 sites, a shared nonnegative friction coefficient and three positive diagonal entries per self-block. These bound the model and make the step denominators positive. The equivalence assumes no differentiability, root, invertibility or symmetry. The derivative identification and neighborhood theorems each take differentiability as a hypothesis. The equivalence supplies it exactly when the rows pass. The [general affine theorem](../ContactJacobian/ResidualCriterion.lean#L17-L67) drops the size bound and prescribed steps and permits a separate fixed nonnegative friction coefficient at each site.
 
 ## 4. Is regular too restrictive?
 
@@ -49,6 +53,10 @@ This includes zero tangent inside a positive disk and the frictionless case at p
 For the [complete affine test](../ContactJacobian/ResidualCriterion.lean#L98-L124), write $(v_i,w_i)=((I-DR)h)_i$ for every raw impulse increment $h$. At $n_i=0$ require $w_i=0$. At a positive rim with $\mu>0$ require $t_i^\top v_i=\mu^2 n_i w_i$. All regular sites pass automatically. Recovering each projection from $x-F_g(x)$ rules out cancellation between output sites.
 
 At zero normal the output clamp touches two lower bounds, zero and the shifted normal. At a positive rim the squared output radius touches two upper bounds, the squared input radius and the squared capacity. [Equality of their derivatives](../ContactJacobian/AffineDisk.lean#L34-L119) gives necessity. In the converse direction the affine input either keeps the normal at zero or stays in the supporting plane of the rim. In the latter case the [radial formula](../ContactJacobian/AffineDisk.lean#L120-L203) agrees locally with the disk and differentiates to the selected map on allowed increments. Analyticity gives one open neighborhood of smoothness. The argument uses the exact affine identity and does not address nonlinear shifts with the same first derivative.
+
+**Rank and pressure in v0.4.0.** For $k$ irregular sites the [rank bound](../ContactJacobian/SwitchRank.lean#L87-L103) limits $A=I-DR$ to $3N-k$ dimensions. A low rank alone [does not suffice](../ContactJacobian/CouplingRank.lean#L118-L143). At all positive rims [the pressure family](../ContactJacobian/ResponsePerturbation.lean#L155-L175) attains $2N$ for $N\ge2$ while $J=R$ is positive definite. The general construction has no 64-site cap. [Equality with the prescribed-step residual](../ContactJacobian/PressureFamily.lean#L181-L202) uses the original size range. For $2\le N\le64$ and $0<\lambda<1$, [`system_full_rank`](../ContactJacobian/ResponsePerturbation.lean#L177-L200) proves that the shift has rank $2N$ and the classical residual Jacobian has rank $3N$ at the same root. At 64 sites the ranks are 128 and 192.
+
+A [normal coupling perturbation](../ContactJacobian/ResponsePerturbation.lean#L138-L152) can keep the response positive definite and the same impulse a solution while destroying differentiability. Here the load is reset. In the [diagonal-step test](../ContactJacobian/CouplingRank.lean#L71-L112) the response and load are fixed. The first tangent and normal steps must be one, and the second tangent step is free.
 
 **Version 0.3.0.** At the all-rim solution the [entire derivative equals the response](../ContactJacobian/CriterionExamples.lean#L91-L104). Multiplying the unit correction by a common scalar preserves the solution for every real factor and [preserves differentiability exactly at one](../ContactJacobian/CriterionExamples.lean#L106-L149). This holds the load and response fixed. The [article](../paper/contact-jacobian.md#8-moving-pressure-and-a-change-of-step) also checks a two-dimensional affine image with varying normal pressure.
 

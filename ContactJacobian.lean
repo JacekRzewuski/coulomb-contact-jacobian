@@ -3,3 +3,4 @@ import ContactJacobian.SwitchWitness
 import ContactJacobian.CoupledSwitch
 import ContactJacobian.CoupledFamily
 import ContactJacobian.CriterionExamples
+import ContactJacobian.ResponsePerturbation
