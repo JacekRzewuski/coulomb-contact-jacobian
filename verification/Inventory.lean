@@ -17,7 +17,16 @@ run_cmd do
     ``Photon.Contact.Frozen.selectedJacobian_scale,
     ``Photon.Contact.Frozen.coupled_pressure,
     ``Photon.Contact.Frozen.coupled_switches,
-    ``Photon.Contact.Frozen.SwitchWitness.derivative_at_local_switch]
+    ``Photon.Contact.Frozen.SwitchWitness.derivative_at_local_switch,
+    ``Photon.Contact.Frozen.CoupledSwitch.both_rims,
+    ``Photon.Contact.Frozen.CoupledSwitch.mixed,
+    ``Photon.Contact.Frozen.CoupledFamily.all_rims,
+    ``Photon.Contact.Frozen.CoupledFamily.one_identity,
+    ``Photon.Contact.Frozen.CoupledFamily.one_contact,
+    ``Photon.Contact.Frozen.CoupledFamily.two_contacts,
+    ``Photon.Contact.Frozen.CoupledFamily.three_contacts,
+    ``Photon.Contact.Frozen.CoupledFamily.four_contacts,
+    ``Photon.Contact.Frozen.CoupledFamily.five_contacts]
   let (_, deps) := ((claims.forM CollectAxioms.collect).run env).run {}
   let mut lines := #[]
   for name in deps.visited do

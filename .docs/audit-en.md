@@ -16,7 +16,7 @@ $S$ acts blockwise by `selectedD`. The [local proof](../ContactJacobian/DiskDeri
 
 ## 2. Are there holes, including indirect uses of sorryAx?
 
-**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints the axioms of 111 public theorems and separately traverses all 415 safe declarations of the eight imported project modules, including private helpers. No `sorryAx` appeared. The checked sources compile without a replacement axiom.
+**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints the axioms of 145 public theorems and separately traverses all 485 safe declarations of the ten imported project modules, including private helpers. No `sorryAx` appeared. The checked sources compile without a replacement axiom.
 
 To check the three principal statements in a file after `lake build`, use
 
@@ -43,9 +43,13 @@ $$
 
 This includes zero tangent inside a positive disk and the frictionless case at positive pressure. For the **composite residual** it is sufficient and can be stronger than necessary. [`derivative_at_local_switch`](../ContactJacobian/SwitchWitness.lean#L21-L44) checks both cases with one site, $R=D=I$, $\mu=1$, $g=(-3,-4,-n)$ and $n=0$ or $5$. The shift is constant at $(3,4,n)$, so $F_g$ subtracts a constant and its derivative is $I$ everywhere. A complete criterion for the composite at arbitrary switches remains open here.
 
+**Version 0.2.0.** The [two-contact example](../ContactJacobian/CoupledSwitch.lean#L155-L167) establishes a derivative at a solution with both local disks on their positive rims. The [general theorem](../ContactJacobian/CoupledFamily.lean#L196-L218) and [cases for 1, 2, 3, 4 and 5 sites](../ContactJacobian/CoupledFamily.lean#L221-L241) keep the same construction for all supported counts. Each shifted argument stays on a line where the projection agrees with a differentiable radial formula.
+
 ## 5. Are the contacts genuinely coupled?
 
 **Yes.** [`velocity`](../ContactJacobian/Equation.lean#L41-L45) sums every block in each response row. The [block-column theorem](../ContactJacobian/Jacobian.lean#L81-L91) allows $i\ne j$. In the [two-site calculation](../ContactJacobian/JacobianExamples.lean#L43-L72), changing the first tangent of site 1 by a unit increment produces $(3/25,4/25,1/5)$ at site 0. The reciprocal normal perturbation gives $(1,0,0)$ at site 1. These exact nonzero columns rule out an explanation by independent local derivatives alone. A diagonal response is also allowed.
+
+In the new family at positive rims, each ordered pair of distinct contacts gives a [cross column](../ContactJacobian/CoupledFamily.lean#L183-L192) $(0,1/2,0)$ of the **actual derivative**. Thus 2, 3, 4 and 5 contacts give 2, 6, 12 and 20 such columns respectively. One contact has no off-site column and gives the identity derivative. In the [mixed example](../ContactJacobian/CoupledSwitch.lean#L171-L190) only the site on the positive rim receives a nonzero contribution. The symmetric positive definite response does not imply a symmetric derivative in the mixed case.
 
 ## 6. What is exact about Coulomb friction?
 

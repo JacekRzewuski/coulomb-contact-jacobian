@@ -13,9 +13,9 @@
       "name": "GPT-Astra 6.3"
     }
   ],
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
-  "abstract": "This Lean 4 formalization identifies the Fréchet derivative of the unweighted residual for coupled contacts with exact Coulomb friction when every shifted contact is regular. It characterizes exactly where the local friction disk map is differentiable. A one-contact example shows that the full residual can remain differentiable at either local switching boundary. Scaling the raw impulses and adjusted free velocities by the same positive factor preserves the selected linear map, including the choices at zero shifted normal pressure and on the rim of a positive-radius friction disk.\n\nJacek Rzewuski used GPT-Astra 6.3 as an AI assistant to write and check the Lean proofs, review earlier work and prepare the accompanying article.",
+  "abstract": "This Lean 4 library proves the Fréchet derivative of an unweighted coupled Coulomb contact residual at regular shifted inputs and characterizes exactly where the local friction disk map is differentiable. Positive joint scaling preserves the selected linear map, including at the switches. Version 0.2.0 constructs an exact solution for every contact count from 1 to 64 at which every local disk map is nondifferentiable but the full residual has a Fréchet derivative. For two or more contacts a symmetric positive definite response couples every pair. A unit second-tangent perturbation contributes one half in the same coordinate at every other site. The library includes explicit examples for 1, 2, 3, 4 and 5 contacts and a separate mixed-switch example.\n\nJacek Rzewuski used GPT-Astra 6.3 as an AI assistant to write and check the Lean proofs, review earlier work and prepare the accompanying article.",
   "keywords": [
     "Lean 4",
     "Formal Verification",

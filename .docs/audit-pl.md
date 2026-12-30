@@ -16,7 +16,7 @@ Blokami $S$ są odwzorowania `selectedD`. [Dowód lokalny](../ContactJacobian/Di
 
 ## 2. Czy w dowodzie występują sorry lub sorryAx?
 
-**Nie wykryto luk.** [`Audit.lean`](../Audit.lean) wypisuje aksjomaty dla 111 publicznych twierdzeń. Osobno sprawdza zależności wszystkich 415 bezpiecznych deklaracji w ośmiu modułach projektu, w tym prywatnych lematów. W żadnym z tych sprawdzeń nie pojawia się `sorryAx`. Kod źródłowy w repozytorium kompiluje się bez tego aksjomatu.
+**Nie wykryto luk.** [`Audit.lean`](../Audit.lean) wypisuje aksjomaty dla 145 publicznych twierdzeń. Osobno sprawdza zależności wszystkich 485 bezpiecznych deklaracji w dziesięciu modułach projektu, w tym prywatnych lematów. W żadnym z tych sprawdzeń nie pojawia się `sorryAx`. Kod źródłowy w repozytorium kompiluje się bez tego aksjomatu.
 
 Po wykonaniu `lake build` poniższe polecenia w pliku Lean pozwalają sprawdzić trzy główne twierdzenia.
 
@@ -43,9 +43,13 @@ $$
 
 Obejmuje on zerowy wektor styczny wewnątrz dysku o dodatnim promieniu oraz przypadek bez tarcia przy dodatniej składowej normalnej. Dla **złożonej funkcji resztowej** regularność wszystkich argumentów wystarcza, ale nie zawsze jest konieczna. [`derivative_at_local_switch`](../ContactJacobian/SwitchWitness.lean#L21-L44) sprawdza jeden kontakt przy $R=D=I$, $\mu=1$, $g=(-3,-4,-n)$ oraz $n=0$ lub $5$. Argument ma stałą wartość $(3,4,n)$. Funkcja $F_g$ odejmuje więc od $x$ stały wektor i wszędzie ma pochodną $I$. Ogólne kryterium różniczkowalności złożenia na granicach pozostaje do ustalenia.
 
+**Wersja 0.2.0.** [Przykład dwóch kontaktów](../ContactJacobian/CoupledSwitch.lean#L155-L167) daje pochodną w rozwiązaniu, w którym oba argumenty leżą na brzegach dysków o dodatnim promieniu. [Twierdzenie ogólne](../ContactJacobian/CoupledFamily.lean#L196-L218) obejmuje od 1 do 64 kontaktów, w tym [osobne przypadki dla 1, 2, 3, 4 i 5](../ContactJacobian/CoupledFamily.lean#L221-L241). Argument każdego dysku pozostaje na prostej, na której rzutowanie można opisać jednym gładkim wzorem.
+
 ## 5. Czy kontakty są rzeczywiście sprzężone?
 
 **Tak.** [`velocity`](../ContactJacobian/Equation.lean#L41-L45) sumuje wkłady wszystkich kontaktów. [Wzór na kolumnę blokową](../ContactJacobian/Jacobian.lean#L81-L91) obejmuje $i\ne j$. W [przykładzie dwóch kontaktów](../ContactJacobian/JacobianExamples.lean#L43-L72) jednostkowe zaburzenie pierwszej składowej stycznej w kontakcie 1 daje w kontakcie 0 kolumnę $(3/25,4/25,1/5)$. W przeciwnym kierunku jednostkowe zaburzenie normalne w kontakcie 0 daje $(1,0,0)$ w kontakcie 1. To konkretne niezerowe oddziaływania między kontaktami. Model dopuszcza też układ bez sprzężeń.
+
+Gdy wszystkie argumenty leżą na brzegach dysków o dodatnim promieniu, każda uporządkowana para różnych kontaktów daje [kolumnę](../ContactJacobian/CoupledFamily.lean#L183-L192) $(0,1/2,0)$ rzeczywistej pochodnej. Dla 2, 3, 4 i 5 kontaktów daje to odpowiednio 2, 6, 12 i 20 takich kolumn. Przy jednym kontakcie pochodna jest identycznością. W [przypadku mieszanym](../ContactJacobian/CoupledSwitch.lean#L171-L190) tylko kontakt na brzegu dysku o dodatnim promieniu otrzymuje niezerowy wkład. Macierz odpowiedzi pozostaje symetryczna i dodatnio określona, natomiast pochodna nie jest symetryczna.
 
 ## 6. Na czym polega dokładność modelu Coulomba?
 

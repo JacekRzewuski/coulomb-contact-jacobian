@@ -140,6 +140,78 @@ import Lean.Util.CollectAxioms
 #print axioms Photon.Contact.Frozen.SwitchWitness.constant_argument
 #print axioms Photon.Contact.Frozen.SwitchWitness.derivative_at_local_switch
 
+-- CoupledSwitch
+#check Photon.Contact.Frozen.CoupledSwitch.symmetric
+#check Photon.Contact.Frozen.CoupledSwitch.coercive
+#check Photon.Contact.Frozen.CoupledSwitch.shifted
+#check Photon.Contact.Frozen.CoupledSwitch.argument_change
+#check Photon.Contact.Frozen.CoupledSwitch.beyond_rim
+#check Photon.Contact.Frozen.CoupledSwitch.restricted_disk
+#check Photon.Contact.Frozen.CoupledSwitch.solution
+#check Photon.Contact.Frozen.CoupledSwitch.local_failure
+#check Photon.Contact.Frozen.CoupledSwitch.same_on_image
+#check Photon.Contact.Frozen.CoupledSwitch.coupled_derivative
+#check Photon.Contact.Frozen.CoupledSwitch.cross_column
+#check Photon.Contact.Frozen.CoupledSwitch.both_rims
+#check Photon.Contact.Frozen.CoupledSwitch.mixed
+#print axioms Photon.Contact.Frozen.CoupledSwitch.symmetric
+#print axioms Photon.Contact.Frozen.CoupledSwitch.coercive
+#print axioms Photon.Contact.Frozen.CoupledSwitch.shifted
+#print axioms Photon.Contact.Frozen.CoupledSwitch.argument_change
+#print axioms Photon.Contact.Frozen.CoupledSwitch.beyond_rim
+#print axioms Photon.Contact.Frozen.CoupledSwitch.restricted_disk
+#print axioms Photon.Contact.Frozen.CoupledSwitch.solution
+#print axioms Photon.Contact.Frozen.CoupledSwitch.local_failure
+#print axioms Photon.Contact.Frozen.CoupledSwitch.same_on_image
+#print axioms Photon.Contact.Frozen.CoupledSwitch.coupled_derivative
+#print axioms Photon.Contact.Frozen.CoupledSwitch.cross_column
+#print axioms Photon.Contact.Frozen.CoupledSwitch.both_rims
+#print axioms Photon.Contact.Frozen.CoupledSwitch.mixed
+
+-- CoupledFamily
+#check Photon.Contact.Frozen.CoupledFamily.velocity_eval
+#check Photon.Contact.Frozen.CoupledFamily.form_eq
+#check Photon.Contact.Frozen.CoupledFamily.symmetric
+#check Photon.Contact.Frozen.CoupledFamily.coercive
+#check Photon.Contact.Frozen.CoupledFamily.shifted
+#check Photon.Contact.Frozen.CoupledFamily.argument_change
+#check Photon.Contact.Frozen.CoupledFamily.remote_single
+#check Photon.Contact.Frozen.CoupledFamily.argument_cross
+#check Photon.Contact.Frozen.CoupledFamily.at_base
+#check Photon.Contact.Frozen.CoupledFamily.solution
+#check Photon.Contact.Frozen.CoupledFamily.local_failure
+#check Photon.Contact.Frozen.CoupledFamily.same_on_image
+#check Photon.Contact.Frozen.CoupledFamily.coupled_derivative
+#check Photon.Contact.Frozen.CoupledFamily.cross_column
+#check Photon.Contact.Frozen.CoupledFamily.all_rims
+#check Photon.Contact.Frozen.CoupledFamily.one_identity
+#check Photon.Contact.Frozen.CoupledFamily.one_contact
+#check Photon.Contact.Frozen.CoupledFamily.two_contacts
+#check Photon.Contact.Frozen.CoupledFamily.three_contacts
+#check Photon.Contact.Frozen.CoupledFamily.four_contacts
+#check Photon.Contact.Frozen.CoupledFamily.five_contacts
+#print axioms Photon.Contact.Frozen.CoupledFamily.velocity_eval
+#print axioms Photon.Contact.Frozen.CoupledFamily.form_eq
+#print axioms Photon.Contact.Frozen.CoupledFamily.symmetric
+#print axioms Photon.Contact.Frozen.CoupledFamily.coercive
+#print axioms Photon.Contact.Frozen.CoupledFamily.shifted
+#print axioms Photon.Contact.Frozen.CoupledFamily.argument_change
+#print axioms Photon.Contact.Frozen.CoupledFamily.remote_single
+#print axioms Photon.Contact.Frozen.CoupledFamily.argument_cross
+#print axioms Photon.Contact.Frozen.CoupledFamily.at_base
+#print axioms Photon.Contact.Frozen.CoupledFamily.solution
+#print axioms Photon.Contact.Frozen.CoupledFamily.local_failure
+#print axioms Photon.Contact.Frozen.CoupledFamily.same_on_image
+#print axioms Photon.Contact.Frozen.CoupledFamily.coupled_derivative
+#print axioms Photon.Contact.Frozen.CoupledFamily.cross_column
+#print axioms Photon.Contact.Frozen.CoupledFamily.all_rims
+#print axioms Photon.Contact.Frozen.CoupledFamily.one_identity
+#print axioms Photon.Contact.Frozen.CoupledFamily.one_contact
+#print axioms Photon.Contact.Frozen.CoupledFamily.two_contacts
+#print axioms Photon.Contact.Frozen.CoupledFamily.three_contacts
+#print axioms Photon.Contact.Frozen.CoupledFamily.four_contacts
+#print axioms Photon.Contact.Frozen.CoupledFamily.five_contacts
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -154,8 +226,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 8 do
-    throwError m!"Expected the library root and seven source modules, found {modules}"
+  unless modules == 10 do
+    throwError m!"Expected the library root and nine source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

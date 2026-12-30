@@ -160,4 +160,181 @@ Photon.Contact.Frozen.SwitchWitness.derivative_at_local_switch (n : ℝ) (hn : n
 'Photon.Contact.Frozen.SwitchWitness.derivative_at_local_switch' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-Checked 415 safe declarations in 8 ContactJacobian modules. Axioms [propext, Quot.sound, Classical.choice]
+Photon.Contact.Frozen.CoupledSwitch.symmetric (x y : Fin 2 → Photon.Contact.Impulse) :
+  Photon.Contact.Frozen.CoupledSwitch.form x y = Photon.Contact.Frozen.CoupledSwitch.form y x
+Photon.Contact.Frozen.CoupledSwitch.coercive (x : Fin 2 → Photon.Contact.Impulse) :
+  1 / 2 * ∑ i, Photon.Contact.Frozen.dot (x i) (x i) ≤ Photon.Contact.Frozen.CoupledSwitch.form x x
+Photon.Contact.Frozen.CoupledSwitch.shifted (n : Fin 2 → ℝ) (x : Fin 2 → Photon.Contact.Impulse) (i : Fin 2) :
+  Photon.Contact.Frozen.CoupledSwitch.system.argument (Photon.Contact.Frozen.CoupledSwitch.drive n) x i =
+    { x := 1, y := -(x (Photon.Contact.Frozen.CoupledSwitch.other i)).y / 2, normal := n i }
+Photon.Contact.Frozen.CoupledSwitch.argument_change (i : Fin 2) (h : Photon.Contact.Frozen.Sites 2) :
+  (Photon.Contact.Frozen.CoupledSwitch.system.argumentD i) h =
+    (0, -(h (Photon.Contact.Frozen.CoupledSwitch.other i)).2.1 / 2, 0)
+Photon.Contact.Frozen.CoupledSwitch.beyond_rim {y : ℝ} (hy : y ≠ 0) : 1 < { x := 1, y := y, normal := 1 }.radius
+Photon.Contact.Frozen.CoupledSwitch.restricted_disk (y n : ℝ) (hn : n = 0 ∨ n = 1) :
+  Photon.Contact.Impulse.disk 1 { x := 1, y := y, normal := n } =
+    Photon.Contact.Impulse.rim 1 n { x := 1, y := y, normal := n }
+Photon.Contact.Frozen.CoupledSwitch.solution (n : Fin 2 → ℝ) (hn : ∀ (i : Fin 2), n i = 0 ∨ n i = 1) :
+  (Photon.Contact.Frozen.CoupledSwitch.system.residualMap (Photon.Contact.Frozen.CoupledSwitch.drive n) fun j =>
+      (Photon.Contact.Frozen.CoupledSwitch.base n j).pack) =
+    0
+Photon.Contact.Frozen.CoupledSwitch.local_failure (n : Fin 2 → ℝ) (hn : ∀ (i : Fin 2), n i = 0 ∨ n i = 1) (i : Fin 2) :
+  ¬DifferentiableAt ℝ (Photon.Contact.Impulse.diskMap Photon.Contact.Frozen.CoupledSwitch.system.friction)
+      (Photon.Contact.Frozen.CoupledSwitch.system.argument (Photon.Contact.Frozen.CoupledSwitch.drive n)
+          (Photon.Contact.Frozen.CoupledSwitch.base n) i).pack
+Photon.Contact.Frozen.CoupledSwitch.same_on_image (n : Fin 2 → ℝ) (hn : ∀ (i : Fin 2), n i = 0 ∨ n i = 1) (i : Fin 2) :
+  (Photon.Contact.Impulse.slideD Photon.Contact.Frozen.CoupledSwitch.system.friction
+          (Photon.Contact.Frozen.CoupledSwitch.system.argument (Photon.Contact.Frozen.CoupledSwitch.drive n)
+            (Photon.Contact.Frozen.CoupledSwitch.base n) i)).comp
+      (Photon.Contact.Frozen.CoupledSwitch.system.argumentD i) =
+    (Photon.Contact.Impulse.selectedD Photon.Contact.Frozen.CoupledSwitch.system.friction
+          (Photon.Contact.Frozen.CoupledSwitch.system.argument (Photon.Contact.Frozen.CoupledSwitch.drive n)
+            (Photon.Contact.Frozen.CoupledSwitch.base n) i)).comp
+      (Photon.Contact.Frozen.CoupledSwitch.system.argumentD i)
+Photon.Contact.Frozen.CoupledSwitch.coupled_derivative (n : Fin 2 → ℝ) (hn : ∀ (i : Fin 2), n i = 0 ∨ n i = 1) :
+  HasFDerivAt (Photon.Contact.Frozen.CoupledSwitch.system.residualMap (Photon.Contact.Frozen.CoupledSwitch.drive n))
+    (Photon.Contact.Frozen.CoupledSwitch.system.selectedJacobian (Photon.Contact.Frozen.CoupledSwitch.drive n)
+      (Photon.Contact.Frozen.CoupledSwitch.base n))
+    fun j => (Photon.Contact.Frozen.CoupledSwitch.base n j).pack
+Photon.Contact.Frozen.CoupledSwitch.cross_column (n : Fin 2 → ℝ) (hn : ∀ (i : Fin 2), n i = 0 ∨ n i = 1) (i : Fin 2) :
+  (Photon.Contact.Frozen.CoupledSwitch.system.selectedJacobian (Photon.Contact.Frozen.CoupledSwitch.drive n)
+        (Photon.Contact.Frozen.CoupledSwitch.base n))
+      (Pi.single (Photon.Contact.Frozen.CoupledSwitch.other i) (0, 1, 0)) i =
+    (0, n i / 2, 0)
+Photon.Contact.Frozen.CoupledSwitch.both_rims :
+  let n := fun x => 1;
+  let x := Photon.Contact.Frozen.CoupledSwitch.base n;
+  let u := fun i => (x i).pack;
+  let J := Photon.Contact.Frozen.CoupledSwitch.system.selectedJacobian (Photon.Contact.Frozen.CoupledSwitch.drive n) x;
+  Photon.Contact.Frozen.CoupledSwitch.system.residualMap (Photon.Contact.Frozen.CoupledSwitch.drive n) u = 0 ∧
+    (∀ (i : Fin 2),
+        ¬DifferentiableAt ℝ (Photon.Contact.Impulse.diskMap Photon.Contact.Frozen.CoupledSwitch.system.friction)
+            (Photon.Contact.Frozen.CoupledSwitch.system.argument (Photon.Contact.Frozen.CoupledSwitch.drive n) x
+                i).pack) ∧
+      HasFDerivAt (Photon.Contact.Frozen.CoupledSwitch.system.residualMap (Photon.Contact.Frozen.CoupledSwitch.drive n))
+          J u ∧
+        ∀ (i : Fin 2), J (Pi.single (Photon.Contact.Frozen.CoupledSwitch.other i) (0, 1, 0)) i = (0, 1 / 2, 0)
+Photon.Contact.Frozen.CoupledSwitch.mixed :
+  let n := fun i => if i = 0 then 0 else 1;
+  let x := Photon.Contact.Frozen.CoupledSwitch.base n;
+  let u := fun i => (x i).pack;
+  let J := Photon.Contact.Frozen.CoupledSwitch.system.selectedJacobian (Photon.Contact.Frozen.CoupledSwitch.drive n) x;
+  Photon.Contact.Frozen.CoupledSwitch.system.residualMap (Photon.Contact.Frozen.CoupledSwitch.drive n) u = 0 ∧
+    (∀ (i : Fin 2),
+        ¬DifferentiableAt ℝ (Photon.Contact.Impulse.diskMap Photon.Contact.Frozen.CoupledSwitch.system.friction)
+            (Photon.Contact.Frozen.CoupledSwitch.system.argument (Photon.Contact.Frozen.CoupledSwitch.drive n) x
+                i).pack) ∧
+      HasFDerivAt (Photon.Contact.Frozen.CoupledSwitch.system.residualMap (Photon.Contact.Frozen.CoupledSwitch.drive n))
+          J u ∧
+        J (Pi.single 1 (0, 1, 0)) 0 = 0 ∧ J (Pi.single 0 (0, 1, 0)) 1 = (0, 1 / 2, 0)
+'Photon.Contact.Frozen.CoupledSwitch.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledSwitch.coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledSwitch.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledSwitch.argument_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledSwitch.beyond_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledSwitch.restricted_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledSwitch.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledSwitch.local_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledSwitch.same_on_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledSwitch.coupled_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledSwitch.cross_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledSwitch.both_rims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledSwitch.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.Frozen.CoupledFamily.velocity_eval {N : ℕ} (size : 0 < N ∧ N ≤ 64) (g x : Fin N → Photon.Contact.Impulse)
+  (i : Fin N) :
+  (Photon.Contact.Frozen.CoupledFamily.system size).velocity g x i =
+    { x := (g i).x + (x i).x, y := (g i).y + ((x i).y + ∑ j, (x j).y) / 2, normal := (g i).normal + (x i).normal }
+Photon.Contact.Frozen.CoupledFamily.form_eq {N : ℕ} (size : 0 < N ∧ N ≤ 64) (x y : Fin N → Photon.Contact.Impulse) :
+  Photon.Contact.Frozen.CoupledFamily.form (Photon.Contact.Frozen.CoupledFamily.system size) x y =
+    ∑ i, ((x i).x * (y i).x + (x i).y * (y i).y / 2 + (x i).normal * (y i).normal) + ((∑ i, (x i).y) * ∑ j, (y j).y) / 2
+Photon.Contact.Frozen.CoupledFamily.symmetric {N : ℕ} (size : 0 < N ∧ N ≤ 64) (x y : Fin N → Photon.Contact.Impulse) :
+  Photon.Contact.Frozen.CoupledFamily.form (Photon.Contact.Frozen.CoupledFamily.system size) x y =
+    Photon.Contact.Frozen.CoupledFamily.form (Photon.Contact.Frozen.CoupledFamily.system size) y x
+Photon.Contact.Frozen.CoupledFamily.coercive {N : ℕ} (size : 0 < N ∧ N ≤ 64) (x : Fin N → Photon.Contact.Impulse) :
+  1 / 2 * ∑ i, Photon.Contact.Frozen.dot (x i) (x i) ≤
+    Photon.Contact.Frozen.CoupledFamily.form (Photon.Contact.Frozen.CoupledFamily.system size) x x
+Photon.Contact.Frozen.CoupledFamily.shifted {N : ℕ} (size : 0 < N ∧ N ≤ 64) (n : Fin N → ℝ)
+  (x : Fin N → Photon.Contact.Impulse) (i : Fin N) :
+  (Photon.Contact.Frozen.CoupledFamily.system size).argument (Photon.Contact.Frozen.CoupledFamily.drive n) x i =
+    { x := 1, y := Photon.Contact.Frozen.CoupledFamily.remote x i, normal := n i }
+Photon.Contact.Frozen.CoupledFamily.argument_change {N : ℕ} (size : 0 < N ∧ N ≤ 64) (i : Fin N)
+  (h : Photon.Contact.Frozen.Sites N) :
+  ((Photon.Contact.Frozen.CoupledFamily.system size).argumentD i) h =
+    (0, Photon.Contact.Frozen.CoupledFamily.remote (fun j => Photon.Contact.Impulse.unpack (h j)) i, 0)
+Photon.Contact.Frozen.CoupledFamily.remote_single {N : ℕ} (i j : Fin N) (ne : i ≠ j) :
+  Photon.Contact.Frozen.CoupledFamily.remote (fun k => Photon.Contact.Impulse.unpack (Pi.single j (0, 1, 0) k)) i =
+    -(1 / 2)
+Photon.Contact.Frozen.CoupledFamily.argument_cross {N : ℕ} (size : 0 < N ∧ N ≤ 64) (i j : Fin N) (ne : i ≠ j) :
+  ((Photon.Contact.Frozen.CoupledFamily.system size).argumentD i) (Pi.single j (0, 1, 0)) = (0, -(1 / 2), 0)
+Photon.Contact.Frozen.CoupledFamily.at_base {N : ℕ} (size : 0 < N ∧ N ≤ 64) (n : Fin N → ℝ) (i : Fin N) :
+  (Photon.Contact.Frozen.CoupledFamily.system size).argument (Photon.Contact.Frozen.CoupledFamily.drive n)
+      (Photon.Contact.Frozen.CoupledFamily.base n) i =
+    { x := 1, y := 0, normal := n i }
+Photon.Contact.Frozen.CoupledFamily.solution {N : ℕ} (size : 0 < N ∧ N ≤ 64) (n : Fin N → ℝ)
+  (hn : ∀ (i : Fin N), n i = 0 ∨ n i = 1) :
+  ((Photon.Contact.Frozen.CoupledFamily.system size).residualMap (Photon.Contact.Frozen.CoupledFamily.drive n) fun j =>
+      (Photon.Contact.Frozen.CoupledFamily.base n j).pack) =
+    0
+Photon.Contact.Frozen.CoupledFamily.local_failure {N : ℕ} (size : 0 < N ∧ N ≤ 64) (n : Fin N → ℝ)
+  (hn : ∀ (i : Fin N), n i = 0 ∨ n i = 1) (i : Fin N) :
+  ¬DifferentiableAt ℝ (Photon.Contact.Impulse.diskMap (Photon.Contact.Frozen.CoupledFamily.system size).friction)
+      ((Photon.Contact.Frozen.CoupledFamily.system size).argument (Photon.Contact.Frozen.CoupledFamily.drive n)
+          (Photon.Contact.Frozen.CoupledFamily.base n) i).pack
+Photon.Contact.Frozen.CoupledFamily.same_on_image {N : ℕ} (size : 0 < N ∧ N ≤ 64) (n : Fin N → ℝ)
+  (hn : ∀ (i : Fin N), n i = 0 ∨ n i = 1) (i : Fin N) :
+  (Photon.Contact.Impulse.slideD 1
+          ((Photon.Contact.Frozen.CoupledFamily.system size).argument (Photon.Contact.Frozen.CoupledFamily.drive n)
+            (Photon.Contact.Frozen.CoupledFamily.base n) i)).comp
+      ((Photon.Contact.Frozen.CoupledFamily.system size).argumentD i) =
+    (Photon.Contact.Impulse.selectedD 1
+          ((Photon.Contact.Frozen.CoupledFamily.system size).argument (Photon.Contact.Frozen.CoupledFamily.drive n)
+            (Photon.Contact.Frozen.CoupledFamily.base n) i)).comp
+      ((Photon.Contact.Frozen.CoupledFamily.system size).argumentD i)
+Photon.Contact.Frozen.CoupledFamily.coupled_derivative {N : ℕ} (size : 0 < N ∧ N ≤ 64) (n : Fin N → ℝ)
+  (hn : ∀ (i : Fin N), n i = 0 ∨ n i = 1) :
+  HasFDerivAt
+    ((Photon.Contact.Frozen.CoupledFamily.system size).residualMap (Photon.Contact.Frozen.CoupledFamily.drive n))
+    ((Photon.Contact.Frozen.CoupledFamily.system size).selectedJacobian (Photon.Contact.Frozen.CoupledFamily.drive n)
+      (Photon.Contact.Frozen.CoupledFamily.base n))
+    fun j => (Photon.Contact.Frozen.CoupledFamily.base n j).pack
+Photon.Contact.Frozen.CoupledFamily.cross_column {N : ℕ} (size : 0 < N ∧ N ≤ 64) (n : Fin N → ℝ)
+  (hn : ∀ (i : Fin N), n i = 0 ∨ n i = 1) (i j : Fin N) (ne : i ≠ j) :
+  ((Photon.Contact.Frozen.CoupledFamily.system size).selectedJacobian (Photon.Contact.Frozen.CoupledFamily.drive n)
+        (Photon.Contact.Frozen.CoupledFamily.base n))
+      (Pi.single j (0, 1, 0)) i =
+    (0, n i / 2, 0)
+Photon.Contact.Frozen.CoupledFamily.all_rims (k : ℕ) (sz : 0 < k ∧ k ≤ 64) :
+  Photon.Contact.Frozen.CoupledFamily.AllRims k
+Photon.Contact.Frozen.CoupledFamily.one_identity :
+  let a := Photon.Contact.Frozen.CoupledFamily.system ⋯;
+  let p := fun x => 1;
+  HasFDerivAt (a.residualMap (Photon.Contact.Frozen.CoupledFamily.drive p))
+    (ContinuousLinearMap.id ℝ (Photon.Contact.Frozen.Sites 1)) fun j =>
+    (Photon.Contact.Frozen.CoupledFamily.base p j).pack
+Photon.Contact.Frozen.CoupledFamily.one_contact : Photon.Contact.Frozen.CoupledFamily.AllRims 1
+Photon.Contact.Frozen.CoupledFamily.two_contacts : Photon.Contact.Frozen.CoupledFamily.AllRims 2
+Photon.Contact.Frozen.CoupledFamily.three_contacts : Photon.Contact.Frozen.CoupledFamily.AllRims 3
+Photon.Contact.Frozen.CoupledFamily.four_contacts : Photon.Contact.Frozen.CoupledFamily.AllRims 4
+Photon.Contact.Frozen.CoupledFamily.five_contacts : Photon.Contact.Frozen.CoupledFamily.AllRims 5
+'Photon.Contact.Frozen.CoupledFamily.velocity_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.coercive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.argument_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.remote_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.argument_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.at_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.local_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.same_on_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.coupled_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.cross_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.all_rims' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.one_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.one_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.two_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.three_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.four_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.five_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 485 safe declarations in 10 ContactJacobian modules. Axioms [propext, Quot.sound, Classical.choice]

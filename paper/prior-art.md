@@ -1,6 +1,6 @@
 # Comparison with earlier work
 
-Review date: 30 December 2026. The comparison concerns the precise hypotheses and conclusions of three results in the [article](contact-jacobian.pdf). The local map has a variable radius determined by the **shifted** normal. The residual differentiates through all contact blocks. The scaling result concerns the selected map at strict inequalities and at equality.
+Review date: 30 December 2026. The original comparison concerns the first three theorems in the [article](contact-jacobian.pdf). The discussion of Theorem 4 below explains the scope of the new examples. The local map has a variable radius determined by the **shifted** normal. The residual differentiates through all contact blocks. The scaling result concerns the selected map at strict inequalities and at equality.
 
 ## Contact formulations and derivatives
 
@@ -22,6 +22,14 @@ For a sliding tangent with unit direction $q$ and normal step $d_n$, the tangent
 | J. Li, [arXiv:2312.14362v2](https://arxiv.org/abs/2312.14362v2), 1 May 2024, theorem 3.3 and corollary 3.4 | Strict Fréchet derivatives of projection onto a fixed positive-radius Hilbert ball inside and outside, with failure of Fréchet differentiability at the sphere. | Explains the fixed-radius tangential calculation. Varying pressure adds the radius derivative and a second switch. The separate [withdrawn record](https://arxiv.org/abs/2311.16310) is excluded as evidence. |
 
 The branch selection and the derivative must be compared separately. In particular, scaling a differentiable homogeneous residual does not determine the matrix at a corner. Here the equality choices follow directly from the branch guards, which are preserved by multiplication by the same positive factor.
+
+## Local failure and a differentiable composite
+
+The [one-contact example](../ContactJacobian/SwitchWitness.lean#L21-L44) in version 0.1.0 uses a constant shifted argument. Its separate [two-contact switch calculation](../ContactJacobian/JacobianExamples.lean#L73-L84) evaluates the selected matrix at equality. That calculation alone establishes no derivative at the switch.
+
+[Theorem 4 in version 0.2.0](contact-jacobian.md#6-a-differentiable-residual-at-coupled-switches) constructs a solution with a symmetric positive definite response. Every shifted argument is on a positive friction rim, so no local disk has a Fréchet derivative on its ambient space there. For two or more sites the shifts vary with remote impulses. Their images lie on lines tangent to the rims, on which a smooth formula agrees with the projection. The derivative of the full residual has nonzero cross-contact columns for every ordered pair.
+
+The [five named witnesses](contact-jacobian.md#five-explicit-cases) specialize a single theorem for 1–64 contacts. One contact gives the identity derivative. In the [mixed case](../ContactJacobian/CoupledSwitch.lean#L171-L190), the zero-pressure receiver has a constant projected output along its line. This distinction concerns which perturbations the affine shift permits. The result is compatible with the failure of differentiability for unrestricted local perturbations. It does not characterize arbitrary crossings or establish historical priority. The search described below was conducted for the original comparison.
 
 ## Proof-assistant sources
 

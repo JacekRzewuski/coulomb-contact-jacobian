@@ -1,6 +1,6 @@
 # Formalization and source attribution
 
-The citation for this distribution is **Jacek Rzewuski and GPT-Astra 6.3 (AI assistant), Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4, version 0.1.0**. Jacek Rzewuski is the project author. The AI credit identifies assistance with the formalization, verification and exposition. The [MIT license](../LICENSE) covers the project material. Third-party sources retain their respective notices and licenses.
+The citation for this distribution is **Jacek Rzewuski and GPT-Astra 6.3 (AI assistant), Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4, version 0.2.0**. Jacek Rzewuski is the project author. The AI credit identifies assistance with the formalization, verification and exposition. The [MIT license](../LICENSE) covers the project material. Third-party sources retain their respective notices and licenses.
 
 ## Project sources
 
@@ -15,8 +15,12 @@ Six modules come from the Photon Lean library at snapshot `03c887f3e890376c7abd4
 | [Jacobian](../ContactJacobian/Jacobian.lean) (8) | `689361e0ef51fcb3a398101d0d55635f3e149aab` | Affine derivative, finite product assembly, block columns and invariance. |
 | [JacobianExamples](../ContactJacobian/JacobianExamples.lean) (4) | `689361e0ef51fcb3a398101d0d55635f3e149aab` | Synthetic exact columns and switch examples. |
 | [SwitchWitness](../ContactJacobian/SwitchWitness.lean) (2) | This distribution | A one-site specialization in which the shift is constant. Verifies that local regularity is not necessary for differentiability of the composite. |
+| [CoupledSwitch](../ContactJacobian/CoupledSwitch.lean) (13) | This distribution, v0.2.0 | Two contacts at an exact solution. Checks two positive rims, mixed switches, the restricted radial formula and cross columns of the derivative. |
+| [CoupledFamily](../ContactJacobian/CoupledFamily.lean) (21) | This distribution, v0.2.0 | Extends the construction to 1–64 sites, proves symmetry and a uniform lower bound on the response, and includes separate results for 1, 2, 3, 4 and 5 contacts. |
 
-[Audit.lean](../Audit.lean) adapts the Photon audit to this set of modules. [Inventory.lean](../verification/Inventory.lean) records which theorem declarations Lean reaches from ten named results. See the [full inventory](../verification/theorems.tsv) and [verification procedure](../verification/README.md). Local formal proofs and examples are attributed here separately from the contact formulations and derivative formulas in the [literature](prior-art.md).
+[Audit.lean](../Audit.lean) adapts the Photon audit to this set of modules. [Inventory.lean](../verification/Inventory.lean) records which theorem declarations Lean reaches from nineteen named results. See the [full inventory](../verification/theorems.tsv) and [verification procedure](../verification/README.md). Local formal proofs and examples are attributed here separately from the contact formulations and derivative formulas in the [literature](prior-art.md).
+
+The two additions reuse the existing disk classification, the radial derivative and the derivative of the affine argument. [Sections 6 and 7](contact-jacobian.md#6-a-differentiable-residual-at-coupled-switches) explain the construction and its limits. The earlier uniform-scaling and regular-branch theorems retain their original hypotheses. The [release notes](../CHANGELOG.md) distinguish the new witnesses from the original one-contact example.
 
 ## Imported mathematical proofs
 

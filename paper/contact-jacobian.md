@@ -2,9 +2,9 @@
 
 **Jacek Rzewuski and GPT-Astra 6.3 (AI assistant)**
 
-*30 December 2026. Lean 4 formalization, version 0.1.0.*
+*30 December 2026. Lean 4 formalization, version 0.2.0.*
 
-**Abstract.** An impulse at one contact can change the pressure at another and thereby change its friction radius. At regular shifted inputs we derive the Fréchet derivative of the unweighted residual, including this cross-contact term. We prove exactly where the local disk map is differentiable and show why the composite residual can be differentiable even at a local switch. A common positive rescaling of the adjusted free velocity and raw impulse preserves the selected linear map at every input.
+**Abstract.** When every shifted contact is regular, the Jacobian of the unweighted Coulomb residual follows from the chain rule. We characterize local differentiability exactly and show why the converse fails for the full system. For every count from 1 to 64 we construct a solution at which every local map is nondifferentiable and the full residual is differentiable. At two or more contacts every pair interacts. We also prove positive scaling invariance of the selected matrix.
 
 **Numerical implication.** The distinction between a derivative and a matrix chosen at a corner matters in Newton methods. In the example developed below, a unit perturbation at the second contact contributes 3/25 and 4/25 to the first contact’s tangent coordinates. A calculation that freezes its friction radius loses both terms.
 
@@ -17,10 +17,12 @@
 | [3. The two switching boundaries](#3-the-two-switching-boundaries) | [4](contact-jacobian.pdf#page=4) |
 | [4. Coupling and positive scaling](#4-coupling-and-positive-scaling) | [5](contact-jacobian.pdf#page=5) |
 | [5. The pressure contribution in a two-contact system](#5-the-pressure-contribution-in-a-two-contact-system) | [6](contact-jacobian.pdf#page=6) |
-| [6. Significance and earlier work](#6-significance-and-earlier-work) | [7](contact-jacobian.pdf#page=7) |
-| [7. Correspondence with the Lean formalization](#7-correspondence-with-the-lean-formalization) | [8](contact-jacobian.pdf#page=8) |
+| [6. A differentiable residual at coupled switches](#6-a-differentiable-residual-at-coupled-switches) | [7](contact-jacobian.pdf#page=7) |
+| [7. From one contact to sixty-four](#7-from-one-contact-to-sixty-four) | [8](contact-jacobian.pdf#page=8) |
+| [8. Significance and earlier work](#8-significance-and-earlier-work) | [9](contact-jacobian.pdf#page=9) |
+| [9. Correspondence with the Lean formalization](#9-correspondence-with-the-lean-formalization) | [10](contact-jacobian.pdf#page=10) |
 
-**Reading guide.** Sections 1 to 5 give the mathematical argument. Section 6 compares it with earlier mathematical and computational work. Section 7 explains how to check the formal statements and their assumptions. The mathematical argument is self-contained.
+**Reading guide.** Sections 1 to 5 derive the regular formula and its pressure term. Sections 6 and 7 prove the coupled counterexample. Section 8 compares earlier work. Section 9 connects the statements to Lean.
 
 ## 1. The frozen contact problem
 
@@ -194,9 +196,75 @@ Now keep the same response and change only $n$. At $n=0$ the selected off-site c
 
 **Lean reference.** [`JacobianExamples.lean`](../ContactJacobian/JacobianExamples.lean), lines [12–84](../ContactJacobian/JacobianExamples.lean#L12-L84), `blocks`, `shifted`, `coupled_derivative`, `coupled_pressure`, `coupled_tangent` and `coupled_switches`. [`DiskDerivative.lean`](../ContactJacobian/DiskDerivative.lean), lines [288–295](../ContactJacobian/DiskDerivative.lean#L288-L295), `sliding_columns`.
 
-## 6. Significance and earlier work
+## 6. A differentiable residual at coupled switches
 
-The local differentiability criterion determines when the chain rule justifies the Newton matrix. At a switch the same matrix formula still yields a definite value, but its interpretation requires further analysis of the affine shift. The example in Section 3 shows why this distinction matters.
+Can the full residual be differentiable at local switches even when the shifted arguments vary? We construct a family in which every pair of distinct contacts interacts.
+
+**Theorem 4.** For every $1\le N\le 64$ there is a symmetric positive definite response and an exact solution with all shifted triples on positive rims. The full residual has a Fréchet derivative there. For each distinct pair, a unit change in the second tangent at one contact contributes $1/2$ to the same coordinate at the other.
+
+### Construction and solution
+
+Let $e=(0,1,0)$, set $\mu=1$ and write $y_i$ for the second tangent of $x_i$. Take $R_{ii}=I$ and $R_{ij}=ee^\top/2$ for $i\ne j$. Thus $D=I$. Symmetry follows from the blocks. For the Euclidean quadratic form,
+
+$$
+x^\top R x=\sum_i \left(x_{i,1}^2+\frac{y_i^2}{2}+x_{i,3}^2\right)+\frac{1}{2}\left(\sum_i y_i\right)^2\ge\frac{1}{2}\lVert x\rVert_2^2.
+$$
+
+Here coordinate 1 is the first tangent and coordinate 3 is the normal. Take $g_i=(-1,0,-1)$ and $x_i^*=(1,0,1)$. For any raw field the shifted arguments satisfy
+
+$$
+z_i(x)=(1,t_i,1),\qquad t_i=-\frac{1}{2}\sum_{j\ne i}y_j.
+$$
+
+At the proposed solution every $t_i$ vanishes. The projection fixes $(1,0,1)$, so $F_g(x^*)=0$. By Theorem 2 each local disk map is nondifferentiable there.
+
+### Differentiation along the image of the shift
+
+A general perturbation of a local triple can cross the rim. Here the affine shift confines each triple to a line. Its tangent length is $\sqrt{1+t^2}$, strictly greater than one away from zero. Even at zero, the equality branch agrees in value with the smooth formula
+
+$$
+P_1(1,t,1)=\left(\frac{1}{\sqrt{1+t^2}},\frac{t}{\sqrt{1+t^2}},1\right).
+$$
+
+Its derivative at zero is $e$. Composition with each linear $t_i$ therefore gives a Fréchet derivative on the entire impulse space. Section 7 computes its columns.
+
+**Lean reference.** [`CoupledSwitch.lean`](../ContactJacobian/CoupledSwitch.lean#L56-L149), `restricted_disk` and `same_on_image`. [`CoupledFamily.lean`](../ContactJacobian/CoupledFamily.lean#L38-L182), `form_eq`, `coercive`, `solution`, `local_failure` and `coupled_derivative`.
+
+## 7. From one contact to sixty-four
+
+Subtract the derivative of the projected argument from the identity. Write $h_{j,2}$ for the second tangent of the perturbation at site $j$. For any increment $h$,
+
+$$
+(Jh)_i=h_i+\frac{1}{2}\left(\sum_{j\ne i}h_{j,2}\right)e.
+$$
+
+Here $J=R$ at the solution. On the image of the argument derivative, the radial derivative agrees with the identity selected at the rim. Thus the selected matrix gives the full derivative, completing the proof of Theorem 4.
+
+### Five explicit cases
+
+The table counts ordered pairs of distinct contacts. Each pair contributes one nonzero entry between sites. The counts follow from $N(N-1)$.
+
+| Contacts | Dimension | Directed pairs | Lean example |
+|---:|---:|---:|---|
+| 1 | 3 | 0 | [`one_contact`](../ContactJacobian/CoupledFamily.lean#L237) |
+| 2 | 6 | 2 | [`two_contacts`](../ContactJacobian/CoupledFamily.lean#L238) |
+| 3 | 9 | 6 | [`three_contacts`](../ContactJacobian/CoupledFamily.lean#L239) |
+| 4 | 12 | 12 | [`four_contacts`](../ContactJacobian/CoupledFamily.lean#L240) |
+| 5 | 15 | 20 | [`five_contacts`](../ContactJacobian/CoupledFamily.lean#L241) |
+
+In the five-contact system, a perturbation $e$ at contact 0 gives $e$ there and $e/2$ at each of the other four contacts. Remote changes can also cancel in the sum. With just one contact that sum is empty and the derivative is the identity.
+
+### A zero normal and a positive rim together
+
+Choose $p_i$ independently in $\{0,1\}$, put $g_i=(-1,0,-p_i)$ and $x_i^*=(p_i,0,p_i)$. Then $z_i=(1,t_i,p_i)$. At zero pressure the projected triple vanishes along the entire line. At a positive rim the earlier calculation applies. The off-site contribution from $j$ to $i$ is therefore $p_i h_{j,2}e/2$. For two sites with pressures 0 and 1, only the second receives a nonzero contribution. The response remains symmetric while the derivative is asymmetric.
+
+The family gives examples at solutions. It leaves open a general criterion when the affine image crosses a switching surface.
+
+**Lean reference.** [`CoupledSwitch.lean`](../ContactJacobian/CoupledSwitch.lean#L152-L190), `both_rims` and `mixed`. [`CoupledFamily.lean`](../ContactJacobian/CoupledFamily.lean#L181-L243), `cross_column`, `all_rims`, `one_identity` and the five named examples.
+
+## 8. Significance and earlier work
+
+The local differentiability criterion determines when the chain rule justifies the Newton matrix. At a switch the same matrix formula still yields a definite value, but its interpretation requires further analysis of the affine shift. Sections 3 and 6 show how the affine image can remove the obstruction, even with reciprocal coupling.
 
 ### Which normal sets the radius?
 
@@ -216,7 +284,7 @@ In particular, their equations 158 and 160 give the tangential response to chang
 
 The Lean development treats the block formula, the precise local differentiability criterion and the scaling of the selected map as separate statements. This separation specifies which conclusions remain valid at equality.
 
-## 7. Correspondence with the Lean formalization
+## 9. Correspondence with the Lean formalization
 
 The repository contains all project proofs. File paths below are relative to [`ContactJacobian/`](../ContactJacobian/). The Lean names retain the `Photon.Contact` namespace to allow direct comparison with the original declarations. Readers can use the following guide independently of the build tools.
 
@@ -228,11 +296,11 @@ The repository contains all project proofs. File paths below are relative to [`C
 
 **Scaling.** [`Frozen.selectedJacobian_scale`](../ContactJacobian/Jacobian.lean#L108) compares continuous linear maps at jointly scaled inputs. The local selection, including both equality cases, is handled by [`Impulse.selectedD_scale`](../ContactJacobian/DiskDerivative.lean#L68). [`Frozen.residual_scale`](../ContactJacobian/Equation.lean#L140) in [`Equation.lean`](../ContactJacobian/Equation.lean) gives the distinct degree-one law for residual values.
 
-**Limits of the hypothesis.** [`Frozen.SwitchWitness.derivative_at_local_switch`](../ContactJacobian/SwitchWitness.lean#L29) in [`SwitchWitness.lean`](../ContactJacobian/SwitchWitness.lean) proves directly that regularity can fail at a differentiable composite. Theorem 1 supplies no converse.
+**Limits of the hypothesis.** [`Frozen.SwitchWitness.derivative_at_local_switch`](../ContactJacobian/SwitchWitness.lean#L29) in [`SwitchWitness.lean`](../ContactJacobian/SwitchWitness.lean) proves directly that regularity can fail at a differentiable composite. [`CoupledFamily.all_rims`](../ContactJacobian/CoupledFamily.lean#L211-L218) extends this conclusion to every supported count with all local maps at a switch.
 
 ### Evidence and scope
 
-The standalone build uses Lean 4.19.0 and Mathlib revision c44e0c8e. In two separate builds, the transitive dependency check covered 415 safe declarations across eight project modules. The results used only propositional extensionality, classical choice and quotient soundness. No proof placeholder or extra axiom was detected.[^7]
+The standalone build uses Lean 4.19.0 and Mathlib revision c44e0c8e. In two separate builds, the transitive dependency check covered 485 safe declarations across ten project modules. The results used only propositional extensionality, classical choice and quotient soundness. No proof placeholder or extra axiom was detected.[^7]
 
 The audit concerns the stated real-arithmetic model. It does not establish invertibility of the Newton matrix, convergence, membership of the selection in a particular generalized Jacobian, or agreement with floating-point code.
 
