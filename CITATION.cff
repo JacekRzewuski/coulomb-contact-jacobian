@@ -2,7 +2,7 @@
   "cff-version": "1.2.0",
   "message": "Please cite this Lean formalization by version and commit. GPT-Astra 6.3 is the credited AI assistant. See paper/prior-art.md for the mathematical sources.",
   "type": "software",
-  "title": "A Lean 4 verification of the coupled Coulomb contact residual Jacobian",
+  "title": "Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4",
   "authors": [
     {
       "given-names": "Jacek",
@@ -14,11 +14,15 @@
   ],
   "version": "0.1.0",
   "license": "MIT",
+  "abstract": "This Lean 4 formalization identifies the Fréchet derivative of the unweighted residual for coupled contacts with exact Coulomb friction when every shifted contact is regular. It characterizes exactly where the local friction disk map is differentiable. A one-contact example shows that the full residual can remain differentiable at either local switching boundary. Scaling the raw impulses and adjusted free velocities by the same positive factor preserves the selected linear map, including the choices at zero shifted normal pressure and on the rim of a positive-radius friction disk.\n\nJacek Rzewuski used GPT-Astra 6.3 as an AI assistant to write and check the Lean proofs, review earlier work and prepare the accompanying article.",
   "keywords": [
     "Lean 4",
-    "contact mechanics",
-    "Coulomb friction",
-    "Fréchet derivative",
-    "formal verification"
+    "Formal Verification",
+    "Coulomb Friction",
+    "Contact Mechanics",
+    "Fréchet Derivative",
+    "Jacobian",
+    "Computational Mechanics",
+    "Theorem Proving"
   ]
 }

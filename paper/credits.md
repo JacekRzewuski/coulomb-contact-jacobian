@@ -1,6 +1,6 @@
 # Formalization and source attribution
 
-The citation for this distribution is **Jacek Rzewuski and GPT-Astra 6.3 (AI assistant), A Lean 4 verification of the coupled Coulomb contact residual Jacobian, version 0.1.0**. Jacek Rzewuski is the project author. The AI credit identifies assistance with the formalization, verification and exposition. The [MIT license](../LICENSE) covers the project material. Third-party sources retain their respective notices and licenses.
+The citation for this distribution is **Jacek Rzewuski and GPT-Astra 6.3 (AI assistant), Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4, version 0.1.0**. Jacek Rzewuski is the project author. The AI credit identifies assistance with the formalization, verification and exposition. The [MIT license](../LICENSE) covers the project material. Third-party sources retain their respective notices and licenses.
 
 ## Project sources
 
