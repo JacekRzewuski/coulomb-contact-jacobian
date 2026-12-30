@@ -6,7 +6,8 @@
   "authors": [
     {
       "given-names": "Jacek",
-      "family-names": "Rzewuski"
+      "family-names": "Rzewuski",
+      "orcid": "https://orcid.org/0009-0003-1629-7275"
     },
     {
       "name": "GPT-Astra 6.3"
