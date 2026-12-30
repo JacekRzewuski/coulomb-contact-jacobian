@@ -1,0 +1,9 @@
+✔ [2125/2133] Built ContactJacobian.Decision
+✔ [2126/2133] Built ContactJacobian.Projection
+✔ [2127/2133] Built ContactJacobian.Equation
+✔ [2128/2133] Built ContactJacobian.DiskDerivative
+✔ [2129/2133] Built ContactJacobian.Jacobian
+✔ [2130/2133] Built ContactJacobian.SwitchWitness
+✔ [2131/2133] Built ContactJacobian.JacobianExamples
+✔ [2132/2133] Built ContactJacobian
+Build completed successfully.

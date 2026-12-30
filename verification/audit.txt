@@ -1,0 +1,163 @@
+HasFDerivAt.sqrt.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {x : E} {f' : E →L[ℝ] ℝ}
+  (hf : HasFDerivAt f f' x) (hx : f x ≠ 0) : HasFDerivAt (fun y => √(f y)) ((1 / (2 * √(f x))) • f') x
+hasDerivAt_inv.{u} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {x : 𝕜} (x_ne_zero : x ≠ 0) :
+  HasDerivAt (fun y => y⁻¹) (-(x ^ 2)⁻¹) x
+HasFDerivAt.mul.{u_1, u_2, u_6} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {x : E} {𝔸' : Type u_6} [NormedCommRing 𝔸'] [NormedAlgebra 𝕜 𝔸'] {c d : E → 𝔸'} {c' d' : E →L[𝕜] 𝔸'}
+  (hc : HasFDerivAt c c' x) (hd : HasFDerivAt d d' x) : HasFDerivAt (fun y => c y * d y) (c x • d' + d x • c') x
+HasFDerivAt.congr_of_eventuallyEq.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f f₁ : E → F}
+  {f' : E →L[𝕜] F} {x : E} (h : HasFDerivAt f f' x) (h₁ : f₁ =ᶠ[nhds x] f) : HasFDerivAt f₁ f' x
+not_differentiableAt_abs_zero : ¬DifferentiableAt ℝ abs 0
+HasFDerivAt.comp.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_4} [NormedAddCommGroup G]
+  [NormedSpace 𝕜 G] {f : E → F} {f' : E →L[𝕜] F} (x : E) {g : F → G} {g' : F →L[𝕜] G} (hg : HasFDerivAt g g' (f x))
+  (hf : HasFDerivAt f f' x) : HasFDerivAt (g ∘ f) (g'.comp f') x
+hasFDerivAt_pi.{u_1, u_2, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {x : E} {ι : Type u_6} [Fintype ι] {F' : ι → Type u_7} [(i : ι) → NormedAddCommGroup (F' i)]
+  [(i : ι) → NormedSpace 𝕜 (F' i)] {φ : (i : ι) → E → F' i} {φ' : (i : ι) → E →L[𝕜] F' i} :
+  HasFDerivAt (fun x i => φ i x) (ContinuousLinearMap.pi φ') x ↔ ∀ (i : ι), HasFDerivAt (φ i) (φ' i) x
+Photon.Contact.Impulse.disk_hasFDerivAt {μ : ℝ} {z : Photon.Contact.Impulse} (hμ : 0 ≤ μ)
+  (h : Photon.Contact.Impulse.regular μ z) :
+  HasFDerivAt (Photon.Contact.Impulse.diskMap μ) (Photon.Contact.Impulse.selectedD μ z) z.pack
+Photon.Contact.Impulse.disk_differentiable_iff {μ : ℝ} (hμ : 0 ≤ μ) (z : Photon.Contact.Impulse) :
+  DifferentiableAt ℝ (Photon.Contact.Impulse.diskMap μ) z.pack ↔ Photon.Contact.Impulse.regular μ z
+Photon.Contact.Frozen.residual_hasFDerivAt {N : ℕ} (a : Photon.Contact.Frozen N) (g x : Fin N → Photon.Contact.Impulse)
+  (h : ∀ (i : Fin N), Photon.Contact.Impulse.regular a.friction (a.argument g x i)) :
+  HasFDerivAt (a.residualMap g) (a.selectedJacobian g x) fun j => (x j).pack
+Photon.Contact.Frozen.selectedJacobian_single {N : ℕ} (a : Photon.Contact.Frozen N)
+  (g x : Fin N → Photon.Contact.Impulse) (i j : Fin N) (v : Photon.Contact.Impulse.Coordinates) :
+  let e := if i = j then v else 0;
+  let b := a.response i j;
+  let w :=
+    (a.tangentStep i * Photon.Contact.Frozen.dot b.tx (Photon.Contact.Impulse.unpack v),
+      a.tangentStep i * Photon.Contact.Frozen.dot b.ty (Photon.Contact.Impulse.unpack v),
+      a.normalStep i * Photon.Contact.Frozen.dot b.normal (Photon.Contact.Impulse.unpack v));
+  (a.selectedJacobian g x) (Pi.single j v) i =
+    e + (Photon.Contact.Impulse.selectedD a.friction (a.argument g x i)) (w - e)
+Photon.Contact.Frozen.selectedJacobian_scale {N : ℕ} (a : Photon.Contact.Frozen N)
+  (g x : Fin N → Photon.Contact.Impulse) {s : ℝ} (hs : 0 < s) :
+  a.selectedJacobian (Photon.Contact.Frozen.scaleAll s g) (Photon.Contact.Frozen.scaleAll s x) = a.selectedJacobian g x
+'Photon.Contact.nonfinite_first' depends on axioms: [propext]
+'Photon.Contact.accepted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.projection_iff' depends on axioms: [propext]
+'Photon.Contact.coneOnly_iff' depends on axioms: [propext]
+'Photon.Contact.updateLimit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.attempt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.failure_clears' depends on axioms: [propext]
+'Photon.Contact.invalid_first' does not depend on any axioms
+'Photon.Contact.wrapper_results' does not depend on any axioms
+'Photon.Contact.passing_at_limit' depends on axioms: [propext]
+'Photon.Contact.merit_at_limit' depends on axioms: [propext]
+'Photon.Contact.last_direction' depends on axioms: [propext]
+'Photon.Contact.fixed_equality' depends on axioms: [propext]
+'Photon.Contact.diagonal_equality' depends on axioms: [propext]
+'Photon.Contact.cone_equality' depends on axioms: [propext]
+'Photon.Contact.cone_excess' depends on axioms: [propext]
+'Photon.Contact.nonfinite_at_limit' depends on axioms: [propext]
+'Photon.Contact.Impulse.radius_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.radius_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.radius_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.axis_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.radius_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.rim_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.axis_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.rim_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.cone_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.cone_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.cone_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.scale_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.rim_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.cap_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.diskBranch_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.coneNormal_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.cone_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.distance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.distance_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.cone_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.cone_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.cone_nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_rim_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_zero_friction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.cone_zero_friction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.zero_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.cone_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.rim_increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.radius_three_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.negative_normal_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.polar_equality_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.sliding_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.zero_normal_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.zero_capacity_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.rim_equality_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.steps_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.candidate_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.dot_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.velocity_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.shift_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.argument_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.equationPoint_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.residual_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.candidate_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.weightedSq_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.merit_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.diskTest_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.coneTest_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.distanceSq_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.defect_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.fixedDisk_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.diagonalDisk_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.shiftedCone_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.observe_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.row_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.slideD_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.selectedD_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.selectedD_inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.selectedD_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.branch_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.radius_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.sliding_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.slide_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.clamp_not_differentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_not_differentiable_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_not_differentiable_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_differentiable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.rim_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.inactive_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.frictionless_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.sliding_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.responseRow_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.responseRow_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.argumentD_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.argument_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.selectedJacobian_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.selectedJacobian_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.residual_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.selectedJacobian_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.coupled_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.coupled_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.coupled_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.coupled_switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.Frozen.SwitchWitness.derivative_at_local_switch (n : ℝ) (hn : n = 0 ∨ n = 5)
+  (u : Photon.Contact.Frozen.Sites 1) :
+  (∀ (i : Fin 1),
+      ¬Photon.Contact.Impulse.regular Photon.Contact.Frozen.SwitchWitness.unitSystem.friction
+          (Photon.Contact.Frozen.SwitchWitness.unitSystem.argument (Photon.Contact.Frozen.SwitchWitness.drive n)
+            (fun j => Photon.Contact.Impulse.unpack (u j)) i)) ∧
+    HasFDerivAt
+      (Photon.Contact.Frozen.SwitchWitness.unitSystem.residualMap (Photon.Contact.Frozen.SwitchWitness.drive n))
+      (ContinuousLinearMap.id ℝ (Photon.Contact.Frozen.Sites 1)) u
+'Photon.Contact.Frozen.SwitchWitness.constant_argument' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.SwitchWitness.derivative_at_local_switch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checked 415 safe declarations in 8 ContactJacobian modules. Axioms [propext, Quot.sound, Classical.choice]

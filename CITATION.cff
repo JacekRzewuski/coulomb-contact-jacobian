@@ -1,0 +1,24 @@
+{
+  "cff-version": "1.2.0",
+  "message": "Please cite this Lean formalization by version and commit. GPT-Astra 6.3 is the credited AI assistant. See paper/prior-art.md for the mathematical sources.",
+  "type": "software",
+  "title": "A Lean 4 verification of the coupled Coulomb contact residual Jacobian",
+  "authors": [
+    {
+      "given-names": "Jacek",
+      "family-names": "Rzewuski"
+    },
+    {
+      "name": "GPT-Astra 6.3"
+    }
+  ],
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": [
+    "Lean 4",
+    "contact mechanics",
+    "Coulomb friction",
+    "Fréchet derivative",
+    "formal verification"
+  ]
+}

@@ -1,0 +1,67 @@
+# Audit of the Coulomb contact Jacobian
+
+[Po polsku](audit-pl.md) / [Paper](../paper/contact-jacobian.pdf) / [Lean transcript](../verification/audit.txt) / [Prior art](../paper/prior-art.md)
+
+**30 December 2026.** The proof builds without `sorryAx`. It identifies the derivative of a real, unweighted contact residual with respect to the raw impulse. The [algebraic Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) asks about polynomial inverses. This work makes no claim about that problem.
+
+## 1. Does HasFDerivAt prove existence and the formula?
+
+**Yes.** [`residual_hasFDerivAt`](../ContactJacobian/Jacobian.lean#L95-L105) gives a specific continuous linear map. With the adjusted free velocity $g$, response $R$, steps $D$ and friction $\mu$ fixed, set $z=x-D(g+Rx)$ and $F_g(x)=x-P_\mu(z)$, applying the disk map separately to each shifted triple. If all $z_i$ are regular, the statement is
+
+$$
+F_g(x+h)=F_g(x)+Jh+o(\|h\|),\qquad J=I-S(I-DR).
+$$
+
+$S$ acts blockwise by `selectedD`. The [local proof](../ContactJacobian/DiskDerivative.lean#L139-L189) differentiates each smooth formula and transfers it to the actual map on a neighborhood. The [affine shift](../ContactJacobian/Jacobian.lean#L39-L64) and the chain rule give the displayed derivative for arbitrary increments. No finite differences enter the proof.
+
+## 2. Are there holes, including indirect uses of sorryAx?
+
+**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints the axioms of 111 public theorems and separately traverses all 415 safe declarations of the eight imported project modules, including private helpers. No `sorryAx` appeared. The checked sources compile without a replacement axiom.
+
+To check the three principal statements in a file after `lake build`, use
+
+```lean
+import ContactJacobian
+#print axioms Photon.Contact.Impulse.disk_differentiable_iff
+#print axioms Photon.Contact.Frozen.residual_hasFDerivAt
+#print axioms Photon.Contact.Frozen.selectedJacobian_scale
+```
+
+Run `lake env lean Audit.lean` for the full check. The [Lean manual](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) explains the significance of `sorryAx`. The [verification record](../verification/README.md) states the trust assumptions.
+
+## 3. Was the conclusion assumed as an axiom?
+
+**No.** Each of the three results above reports only `propext`, `Classical.choice` and `Quot.sound`. These are propositional extensionality, classical choice and soundness of quotient identification. The audit rejects any other axiom. The hypotheses are visible in the theorem types and in [`Frozen`](../ContactJacobian/Equation.lean#L19-L27). There are 1 to 64 sites, a shared nonnegative friction coefficient and three positive diagonal entries per self-block. These bound the model and make the step denominators positive. The derivative, matrix invertibility, symmetry and convergence are never supplied as hypotheses.
+
+## 4. Is regular too restrictive?
+
+For the **local disk**, [`disk_differentiable_iff`](../ContactJacobian/DiskDerivative.lean#L261-L273) proves necessity and sufficiency at fixed $\mu\ge0$. Write the shifted triple as $(t,n)$, $t\in\mathbb R^2$. The [condition](../ContactJacobian/DiskDerivative.lean#L55-L58) is
+
+$$
+n<0 \quad\text{or}\quad (n>0 \text{ and } (\mu=0 \text{ or } \|t\|_2\ne\mu n)).
+$$
+
+This includes zero tangent inside a positive disk and the frictionless case at positive pressure. For the **composite residual** it is sufficient and can be stronger than necessary. [`derivative_at_local_switch`](../ContactJacobian/SwitchWitness.lean#L21-L44) checks both cases with one site, $R=D=I$, $\mu=1$, $g=(-3,-4,-n)$ and $n=0$ or $5$. The shift is constant at $(3,4,n)$, so $F_g$ subtracts a constant and its derivative is $I$ everywhere. A complete criterion for the composite at arbitrary switches remains open here.
+
+## 5. Are the contacts genuinely coupled?
+
+**Yes.** [`velocity`](../ContactJacobian/Equation.lean#L41-L45) sums every block in each response row. The [block-column theorem](../ContactJacobian/Jacobian.lean#L81-L91) allows $i\ne j$. In the [two-site calculation](../ContactJacobian/JacobianExamples.lean#L43-L72), changing the first tangent of site 1 by a unit increment produces $(3/25,4/25,1/5)$ at site 0. The reciprocal normal perturbation gives $(1,0,0)$ at site 1. These exact nonzero columns rule out an explanation by independent local derivatives alone. A diagonal response is also allowed.
+
+## 6. What is exact about Coulomb friction?
+
+[`disk`](../ContactJacobian/Projection.lean#L19-L50) clamps the shifted normal to $n_+=\max(0,n)$ and projects the tangent onto the circular disk of radius $\mu n_+$. It uses exact real arithmetic, without smoothing, a polygonal cone or a frozen radius. [`disk_nearest`](../ContactJacobian/Projection.lean#L233-L237) compares feasible competitors with that **same** clamped normal. A nearest point in the full three-dimensional cone can have a different normal. Neither the separate cone probe nor the weighted merit enters $F_g$. The formal result concerns this discrete law. It does not certify a physical experiment or compiled floating-point solver.
+
+## 7. Are both switching boundaries covered?
+
+| Shifted input | Why the local derivative fails | Chosen local map |
+|---|---|---|
+| $n=0$, any tangent | Varying the normal gives the corner $\max(0,s)$ in the output normal. | Zero |
+| $n>0$, $\mu>0$, $\|t\|_2=\mu n$ | Replacing $n$ by $n-s$ gives a local loss of output radius $\mu\max(0,s)$. | Identity |
+
+See the [two impossibility proofs](../ContactJacobian/DiskDerivative.lean#L192-L259), [equality conventions](../ContactJacobian/DiskDerivative.lean#L73-L79) and [coupled check](../ContactJacobian/JacobianExamples.lean#L73-L84). The selection is defined at the switches. The development does not establish membership in the Clarke generalized Jacobian.
+
+## 8. What stays invariant under positive scaling?
+
+For **one common** $s>0$ scale every component of $g$ and $x$ together. Keep the system and the perturbation used to test the map fixed. The [argument and residual](../ContactJacobian/Equation.lean#L130-L144) scale by $s$. The [local selection](../ContactJacobian/DiskDerivative.lean#L62-L71) and the [whole linear map](../ContactJacobian/Jacobian.lean#L107-L110) obey $S(sz)=S(z)$ and $J(sg,sx)=J(g,x)$ even at both switches. This asserts neither invariance of the residual value nor a result for zero, negative, independent or impulse-only scaling.
+
+[Attribution and proof dependencies](../paper/credits.md) distinguish the project's Lean proofs from the earlier mathematical results and imported libraries.
