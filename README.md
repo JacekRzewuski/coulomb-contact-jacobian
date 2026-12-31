@@ -2,7 +2,21 @@
 
 **Jacek Rzewuski and GPT-Astra 6.3 (AI assistant)**
 
-[Read the article](paper/contact-jacobian.md) / [Article in PDF](paper/contact-jacobian.pdf) / [Editable article](paper/contact-jacobian.docx) / [English audit](.docs/audit-en.md) / [Audyt po polsku](.docs/audit-pl.md)
+[Comprehensive article](paper/contact-jacobian.md) / [Article in PDF](paper/contact-jacobian.pdf) / [Editable article](paper/contact-jacobian.docx) / [English audit](.docs/audit-en.md) / [Audyt po polsku](.docs/audit-pl.md)
+
+**[Version 0.7.0](CHANGELOG.md).** The selected identity can lie outside the Clarke generalized Jacobian and still give a [nonzero Newton correction](paper/paper-b/generalized-differentiation.md#an-excluded-matrix-gives-a-nonzero-step) that reaches the root in one exact step. The [new results](#conditioning-solutions-and-newton-iteration) also cover conditioning, multiplicity, stability and local quadratic convergence under inverse control.
+
+## Three research papers
+
+Each paper develops a separate question using the same Lean library. The [paper index](paper/README.md) maps all 26 theorems of the comprehensive article to the papers and their source declarations.
+
+| Paper | Research question | Read |
+|---|---|---|
+| A · Classical differentiability and sharp rank | When can a coupled residual be differentiable at simultaneous disk switches? | [Markdown](paper/paper-a/classical-differentiability.md) · [Word](paper/paper-a/classical-differentiability.docx) · [PDF](paper/paper-a/classical-differentiability.pdf) |
+| B · Generalized derivatives and Newton methods | How can a selection outside the Clarke set still give an exact Newton step? | [Markdown](paper/paper-b/generalized-differentiation.md) · [Word](paper/paper-b/generalized-differentiation.docx) · [PDF](paper/paper-b/generalized-differentiation.pdf) |
+| C · Existence, multiplicity and stability | What determines root counts, uniqueness and sensitivity to load? | [Markdown](paper/paper-c/existence-multiplicity-stability.md) · [Word](paper/paper-c/existence-multiplicity-stability.docx) · [PDF](paper/paper-c/existence-multiplicity-stability.pdf) |
+
+## The contact residual
 
 **[Version 0.5.0](CHANGELOG.md).** At a two-contact solution the selected identity lies outside the Clarke generalized Jacobian. [Theorem 8](paper/contact-jacobian.md#14-a-two-contact-obstruction-to-clarke-membership) explains the joint constraint and the [literature comparison](paper/prior-art.md#when-two-admissible-rows-cannot-occur-together) identifies its precedents.
 
@@ -30,7 +44,7 @@ The [same constraint](ContactJacobian/ClarkeCounterexample.lean#L48-L59) holds f
 | Opposite ray | $0$ | $1/4$ | $-1/4$ |
 | Selected identity | $0$ | $0$ | $0$ |
 
-The identity fails the required row difference. The Newton approximation property is a separate question.
+The identity fails the required row difference. Nevertheless, for this same system at zero load, the [proof of Theorem 21](paper/contact-jacobian.md#28-an-exact-newton-step-despite-clarke-exclusion) shows that the selected Newton step reaches zero from every starting impulse.
 
 ## Exact test at switches
 
@@ -84,9 +98,48 @@ In the earlier v0.2.0 family the shift has [rank zero at one site and rank $N$ a
 
 At five contacts, a unit perturbation in the second tangent at one contact gives half a unit at each of the other four. The [general proof](ContactJacobian/CoupledFamily.lean#L148-L218) treats any distinct sender and receiver. In the mixed case the receiving pressure determines the contribution.
 
-The `Frozen` model covers 1 to 64 sites with positive diagonal coefficients in each self-block. The examples establish existence in this model. Physical realization, convergence and implementation accuracy remain separate questions. The mathematical problem is differentiation of a contact law. The [Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) concerns polynomial inverses.
+The `Frozen` model covers 1 to 64 sites with positive diagonal coefficients in each self-block. The examples establish existence in this model. Physical realization, convergence from arbitrary starts in other systems and implementation accuracy remain separate questions. The mathematical problem is differentiation of a contact law. The [Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) concerns polynomial inverses.
 
-## Unreleased proofs
+## Conditioning, solutions and Newton iteration
+
+### How far outside the Clarke set is the identity?
+
+For the same opposing normals at zero load, put $u=x_{0,1}$ and $w=x_{0,n}-x_{1,n}$. [Differentiability holds exactly](ContactJacobian/FourLimits.lean#L48-L86) when $u\ne0$ and $|w|\ne u$. At the origin, the [four limiting matrices](ContactJacobian/FourLimits.lean#L90-L167) are the derivatives on the open regions $u<0$, $u>|w|$, $w>u>0$ and $-w>u>0$, in that order. Their [convex hull is a tetrahedron](ContactJacobian/ClarkeSimplex.lean). Keeping only the two normal entries in the table above projects it to a segment.
+
+The [distance in the Euclidean operator norm](ContactJacobian/ClarkeDistance.lean) is exactly $\sqrt{2}/8$. One nearest matrix gives weights $1/2,0,1/4,1/4$ to the four vertices. [Theorems 23 and 24](paper/contact-jacobian.md#30-four-limiting-matrices-and-a-tetrahedron) explain how the row constraint gives the lower bound and how the tangential terms cancel at this combination.
+
+### How can the excluded matrix still give an exact step?
+
+At zero load the [radial identity](ContactJacobian/Radial.lean) gives $J(x)x=F(x)$ for every frozen system. In the opposing-normal example, [all five selector cases](ContactJacobian/NewtonStep.lean#L78-L152) satisfy $\lVert I-J(x)\rVert_2\le\sqrt{2}/4<1$, including zero normal and both rim equalities. Thus $J(x)s=F(x)$ has [exactly one correction](ContactJacobian/NewtonStep.lean#L154-L179), namely $s=x$. An exact undamped update gives $x-s=0$.
+
+There is also a [general quadratic approximation](ContactJacobian/NewtonRemainder.lean#L156-L234). Fix any finite affine system, nonnegative site frictions and any base $x$. In the product norm, for sufficiently small $h$,
+
+$$
+\lVert F(x+h)-F(x)-J(x+h)h\rVert\le C\lVert h\rVert^2.
+$$
+
+The selector reads the perturbed point. The estimate includes switches and implies a vanishing Newton quotient. [Section 32](paper/contact-jacobian.md#32-local-quadratic-newton-convergence) uses this estimate to prove an iteration rate.
+
+### When do exact Newton steps converge quadratically?
+
+Let $x_*$ be a root. Suppose that throughout a neighborhood the selected matrices are bijective with $\lVert J(x)^{-1}\rVert\le B$ in the product norm. Solve $J(x_k)s_k=F(x_k)$ exactly and take $x_{k+1}=x_k-s_k$. For $e_k=x_k-x_*$, the [iteration theorem](ContactJacobian/NewtonIteration.lean#L42-L78) gives a radius $r>0$ with $BCr<1$. Every start with $\lVert e_0\rVert<r$ gives a unique sequence in that ball and
+
+$$
+\lVert e_{k+1}\rVert\le BC\lVert e_k\rVert^2,\qquad
+\lVert e_k\rVert\le (BCr)^k\lVert e_0\rVert.
+$$
+
+An exact root stays fixed. The ball contains no other root. For a differentiable frozen residual it suffices to check bijectivity at the root. This covers [all binary pressure masks](ContactJacobian/NewtonContact.lean#L106-L135) in the original 1–64 site family, including all rims. The [two intervals of roots](ContactJacobian/NewtonObstructions.lean) preclude the same guarantee. [Theorems 25 and 26](paper/contact-jacobian.md#32-local-quadratic-newton-convergence) give no numerical starting tolerance or guarantee for approximate solves.
+
+### When does every load have exactly one solution?
+
+Fix the steps, response and nonnegative friction coefficients. Let $A=I-DR$ and $L=\max_i\sqrt{1+\mu_i^2}$. The [sharp single-site disk bound and finite-product estimate](ContactJacobian/DiskBound.lean) give a sufficient test in the Euclidean norm. If $q=L\lVert A\rVert_2<1$, the [unweighted residual](ContactJacobian/LoadStability.lean#L88-L130) has exactly one zero for every load. The solution depends Lipschitz continuously on the load with constant at most $L\lVert D\rVert_2/(1-q)$.
+
+The [opposing-normal example](ContactJacobian/ContractionExamples.lean#L34-L85) has $q=1/2$ and load bound $2\sqrt{2}$. The selected matrix can still lie outside the Clarke generalized Jacobian. The test supplies neither a derivative of the solution map nor a Newton convergence rate.
+
+### Which pressure modes determine conditioning?
+
+In the [pressure family](ContactJacobian/PressureSpectrum.lean), each weight $s$ contributes $N-1$ zero-sum modes at $1-s$ and one constant mode at $1+(N-1)s$. Add $N$ untouched directions at 1 and combine dimensions whenever eigenvalues agree. For $N\ge2$ and $0\le a\le b<1$, the [exact Euclidean condition number](ContactJacobian/Conditioning.lean#L191-L227) is $(1+(N-1)b)/(1-b)$. Choosing both weights equal to $\theta/(N-1)$ for $0<\theta<1$ bounds it by $(1+\theta)/(1-\theta)$, with equality at two sites.
 
 For the original coupled family with 1 to 64 sites, every binary pressure profile gives an invertible **classical residual derivative** at its specified solution. The [full row formula and two-sided inverse](ContactJacobian/MixedInverse.lean) include the effect of each site's own increment. With all pressures one and $N\ge2$, the [eigenspace dimensions](ContactJacobian/Spectrum.lean) for $1/2,1,(N+1)/2$ are $N-1,2N,1$. The [Euclidean condition number](ContactJacobian/Conditioning.lean) is $N+1$, hence 65 at 64 sites. At one site it is 1. In the pressure-dependent family, the choice $\lambda=1/(N+1)$ gives condition number 2 for every finite $N\ge2$, with decreasing pairwise coupling.
 
@@ -96,7 +149,13 @@ For general frozen systems, [a nonzero fixed direction of the projected incremen
 - [Unit pressure coupling](ContactJacobian/PressureEndpoint.lean) lets pressure move between sites while preserving the same load. The derivative at the positive all-rim root is singular.
 - In [a frictionless two-site example](ContactJacobian/NoSolution.lean), no solution exists. Both normal velocities would have to be nonnegative and their sum is always $-2$.
 
-[Sections 17–20 of the working article](paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask) present the proofs. The archived reports cover v0.5.0. The [verification guide](verification/README.md#working-manuscript) gives the checks for the current sources.
+### Can two regular solutions both have invertible Jacobians?
+
+Yes. Consider [one contact](ContactJacobian/OneSite.lean) with $A=B=1$, $c=2$ and $\mu=5/4$ in [Theorem 18](paper/contact-jacobian.md#25-two-invertible-jacobians-for-the-same-problem). The response is symmetric positive definite. The [complete solution set](ContactJacobian/ThreeRoots.lean#L47-L73) consists of zero, the sliding impulse $(1/3,1/4,1/3)$ and the sticking impulse $(1,1/2,1)$. The last two roots are isolated, with determinants $-9/100$ and $1/2$. Both persist throughout $\sqrt5/2<\mu<\sqrt2$.
+
+For $A,c>0$ and arbitrary $B$, the [scalar reduction](ContactJacobian/SlipRoots.lean) gives an [exact count](ContactJacobian/SlipCounts.lean) when $B\ne0$ and $c\ne1$. Otherwise a [closed interval of roots](ContactJacobian/SlipInterval.lean) occurs at critical friction. On strict slip in this family, [invertibility is equivalent to isolation](ContactJacobian/SlipDerivative.lean#L123-L145). The [planar reductions](ContactJacobian/PlanarSlip.lean) compare the earlier example with the equations of [Preclik and Hild–Renard](paper/prior-art.md#two-exact-reductions-for-the-original-interval).
+
+[Sections 17–33 of the comprehensive article](paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask) present the proofs. The [verification guide](verification/README.md) records the inputs and checks for v0.7.0.
 
 ## Reproduce the proof
 
@@ -111,11 +170,13 @@ lake env lean verification/Inventory.lean
 
 The [toolchain](lean-toolchain) selects Lean 4.19.0. The first build requires network access for missing dependencies. Keep [lake-manifest.json](lake-manifest.json) unchanged. It locks Mathlib and eight supporting packages. The project requires no Photon checkout. The root module is `ContactJacobian` and declaration names retain `Photon.Contact`.
 
-Version 0.5.0 retains all 215 earlier public axiom reports and adds 19. The audit checks 737 safe declarations in 19 modules. Windows and Debian agreed on all 304 project rows. With a common dependency cache the complete audits and all 21,091 inventory rows matched byte for byte. The [cross-platform comparison](verification/README.md#linux-comparison) documents 18 differences in generated Mathlib names with separate caches.
+Version 0.7.0 retains all 234 public axiom reports from v0.5.0 and adds 173. The audit checks 1,342 safe declarations in 46 modules. With matching dependencies the Windows and Debian builds agreed byte for byte on the manifest, all 407 reports and all 25,137 inventory rows. The [cross-platform comparison](verification/README.md#linux-comparison) accounts for 22 differences in generated Mathlib names when using the alternate cache.
 
 The [verification record](verification/README.md) includes the build, axiom report, theorem inventory and input hashes. See [source attribution](paper/credits.md), the [comparison with earlier work](paper/prior-art.md), [citation metadata](CITATION.cff) and the [MIT license](LICENSE).
 
 ## Opis i instrukcja
+
+[Trzy artykuły](paper/README.md) omawiają kolejno różniczkowalność i rząd, wybór macierzy w metodzie Newtona oraz istnienie, liczbę i stabilność rozwiązań. Tabela wskazuje odpowiedniki wszystkich 26 twierdzeń z artykułu zbiorczego i ich dowody w Lean.
 
 Biblioteka formalizuje pochodną Frécheta funkcji resztowej dla sprzężonych kontaktów z tarciem Coulomba. Wykazuje, jak zmiana impulsu w jednym kontakcie wpływa na promień dysku tarcia w innym. Rozróżnia pochodną w punktach regularnych i wybór macierzy na granicach przełączania.
 
@@ -127,6 +188,14 @@ W wersji 0.4.0 [oszacowanie rzędu](ContactJacobian/SwitchRank.lean#L87-L103) do
 
 W wersji 0.5.0 w [kontrprzykładzie z dwoma kontaktami](ContactJacobian/ClarkeCounterexample.lean#L151-L160) wybrana macierz jednostkowa przy zerowym rozwiązaniu nie należy ani do zbioru granic klasycznych jakobianów, ani do uogólnionego jakobianu Clarke’a. Dla jednostkowego przyrostu pierwszej składowej stycznej w kontakcie 0 różnica wierszy normalnych wynosi w obu zbiorach $-1/4$, a dla macierzy jednostkowej wynosi zero. [Obliczenie w Lean](ContactJacobian/ClarkeCounterexample.lean#L123-L139) daje pary $(-1/4,0)$ i $(0,1/4)$ dla przeciwnych kierunków oraz $(0,0)$ dla wybranej macierzy.
 
-[Rozdziały 17–20 wersji roboczej](paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask) opisują odwracalność i uwarunkowanie jakobianu. Dodatnio określona macierz odpowiedzi dopuszcza cały przedział rozwiązań w poślizgu. Osobny przykład bez tarcia nie ma rozwiązania.
+[Rozdziały 17–25 artykułu w wersji 0.7.0](paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask) opisują odwracalność i uwarunkowanie jakobianu. Dodatnio określona macierz odpowiedzi dopuszcza cały przedział rozwiązań w poślizgu. Osobny przykład bez tarcia nie ma rozwiązania. W [przykładzie z trzema rozwiązaniami](paper/contact-jacobian.md#25-two-invertible-jacobians-for-the-same-problem) rozwiązania w poślizgu i przy przywieraniu mają odwracalne jakobiany mimo braku globalnej jednoznaczności.
+
+[Twierdzenie 19](paper/contact-jacobian.md#26-one-solution-for-every-load) podaje warunek wystarczający na istnienie dokładnie jednego rozwiązania dla każdego obciążenia i oszacowanie jego zmiany. Dla dwóch przeciwnych składowych normalnych współczynnik kontrakcji wynosi $1/2$. [Twierdzenie 20](paper/contact-jacobian.md#27-the-complete-pressure-spectrum) wyznacza krotności wartości własnych dla obu wag i uwarunkowanie przy $0\le a\le b<1$ oraz $N\ge2$.
+
+[Twierdzenie 21](paper/contact-jacobian.md#28-an-exact-newton-step-despite-clarke-exclusion) pokazuje, że przy zerowym obciążeniu w przykładzie z dwiema przeciwnymi składowymi normalnymi jeden pełny krok Newtona z dokładnym rozwiązaniem układu liniowego prowadzi do zera z dowolnego punktu startowego. [Twierdzenie 22](paper/contact-jacobian.md#29-quadratic-error-at-the-perturbed-point) daje lokalne oszacowanie kwadratowe błędu aproksymacji dla wszystkich skończonych układów afinicznych z nieujemnymi współczynnikami tarcia. Macierz wyznacza się w punkcie po zaburzeniu.
+
+[Twierdzenia 23 i 24](paper/contact-jacobian.md#30-four-limiting-matrices-and-a-tetrahedron) opisują cały uogólniony jakobian Clarke’a w zerze dla tego przykładu. Jest on czworościanem o czterech wierzchołkach będących granicami klasycznych jakobianów. Odległość od wybranej macierzy jednostkowej w normie operatorowej indukowanej przez normę euklidesową wynosi $\sqrt{2}/8$.
+
+[Twierdzenia 25 i 26](paper/contact-jacobian.md#32-local-quadratic-newton-convergence) dowodzą lokalnej zbieżności co najmniej kwadratowej przy pełnych krokach Newtona i dokładnym rozwiązywaniu układów liniowych. Wystarczy wspólne ograniczenie norm macierzy odwrotnych w otoczeniu rozwiązania. W pierwotnej rodzinie warunek ten zachodzi dla każdego układu ciśnień równych 0 lub 1, także gdy wszystkie kontakty leżą na obrzeżach dysków.
 
 Po instalacji Lean przez Elan oraz programu Git należy uruchomić powyższe polecenia w katalogu repozytorium. [Polski audyt](.docs/audit-pl.md) omawia dziewięć pytań, w tym zupełność dowodu, założenia, obie granice oraz dodatnie skalowanie. [Artykuł angielski](paper/contact-jacobian.md) zawiera wyprowadzenie wzorów i odnośniki do kodu Lean.

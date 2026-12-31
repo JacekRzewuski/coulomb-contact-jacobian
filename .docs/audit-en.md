@@ -1,10 +1,12 @@
 # Audit of the Coulomb contact Jacobian
 
-[Po polsku](audit-pl.md) / [Paper](../paper/contact-jacobian.pdf) / [v0.5.0 transcript](../verification/audit.txt) / [Prior art](../paper/prior-art.md)
+[Po polsku](audit-pl.md) / [Comprehensive article](../paper/contact-jacobian.pdf) / [Three papers and theorem index](../paper/README.md) / [v0.7.0 transcript](../verification/audit.txt) / [Prior art](../paper/prior-art.md)
 
-**Version 0.5.0, 31 December 2026.** Section 7 explains the [counterexample in Theorem 8](../paper/contact-jacobian.md#14-a-two-contact-obstruction-to-clarke-membership). The proof builds without `sorryAx`. It identifies the derivative of a real, unweighted contact residual with respect to the raw impulse. The [algebraic Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) asks about polynomial inverses. This work makes no claim about that problem.
+**Version 0.7.0, 31 December 2026.** Section 7 explains the [counterexample in Theorem 8](../paper/contact-jacobian.md#14-a-two-contact-obstruction-to-clarke-membership). The proof builds without `sorryAx`. It identifies the derivative of a real, unweighted contact residual with respect to the raw impulse. The [algebraic Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) asks about polynomial inverses. This work makes no claim about that problem.
 
-**Unreleased proofs.** The current [audit](../Audit.lean) also checks the [mixed inverse](../ContactJacobian/MixedInverse.lean), [all-rim spectrum](../ContactJacobian/Spectrum.lean) and [Euclidean conditioning](../ContactJacobian/Conditioning.lean). The [general invertibility tests](../ContactJacobian/Invertibility.lean) use the original product norm. Compare the [regular sliding interval](../ContactJacobian/SlidingInterval.lean), [singular pressure endpoint](../ContactJacobian/PressureEndpoint.lean) and [incompatible normal velocities](../ContactJacobian/NoSolution.lean). The transcript covers v0.5.0. The article includes the working results.
+**Additional results.** The current [audit](../Audit.lean) also checks the [mixed inverse](../ContactJacobian/MixedInverse.lean), [all-rim spectrum](../ContactJacobian/Spectrum.lean) and [Euclidean conditioning](../ContactJacobian/Conditioning.lean). The [general invertibility tests](../ContactJacobian/Invertibility.lean) use the original product norm. Compare the [regular sliding interval](../ContactJacobian/SlidingInterval.lean), [singular pressure endpoint](../ContactJacobian/PressureEndpoint.lean) and [incompatible normal velocities](../ContactJacobian/NoSolution.lean). The transcript includes the exact Newton iteration and the full limiting set.
+
+**Varying the load.** The [disk estimate](../ContactJacobian/DiskBound.lean) uses Euclidean distances across both switches. With response and steps fixed, $q=\sqrt{1+\mu^2}\lVert I-DR\rVert_2<1$ implies [one root for every load and Lipschitz dependence](../ContactJacobian/LoadStability.lean). The [two-contact example](../ContactJacobian/ContractionExamples.lean) has $q=1/2$ even though the Clarke exclusion holds at zero. The [pressure spectrum](../ContactJacobian/PressureSpectrum.lean) concerns a different question, the derivative with the load held fixed. Its formula adds dimensions at coincident eigenvalues.
 
 ## 1. Does HasFDerivAt prove existence and the formula?
 
@@ -18,7 +20,7 @@ $S$ acts blockwise by `selectedD`. The [local proof](../ContactJacobian/DiskDeri
 
 ## 2. Are there holes, including indirect uses of sorryAx?
 
-**The transitive check found no proof placeholders.** In v0.5.0, [`Audit.lean`](../Audit.lean) prints the axioms of 234 public theorems and separately traverses all 737 safe declarations of the nineteen imported project modules, including private helpers. The working audit covers 269 public theorems and 877 safe declarations in 26 modules. Neither audit found `sorryAx`. The checked sources compile without a replacement axiom.
+**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints 407 public axiom reports and separately checks all 1,342 safe declarations across 46 project modules, including private helpers. It found no `sorryAx` or other unreviewed axiom.
 
 To check twelve statements in a file after `lake build`, use
 
@@ -38,7 +40,7 @@ import ContactJacobian
 #print axioms Photon.Contact.Frozen.OpposingNormals.normal_column_endpoints
 ```
 
-Run `lake env lean Audit.lean` for the full check. The [Lean manual](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) explains the significance of `sorryAx`. The v0.5.0 [verification record](../verification/README.md) states the trust assumptions. With the same compiled dependency set, the Windows and Linux audits and all 21,091 inventory rows matched byte for byte. The [comparison](../verification/README.md#linux-comparison) also records the 18 generated Mathlib differences seen with separate caches.
+Run `lake env lean Audit.lean` for the full check. The [Lean manual](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) explains the significance of `sorryAx`. The v0.7.0 [verification record](../verification/README.md) states the trust assumptions. With the same compiled dependency set, the Windows and Linux audits and all 25,137 inventory rows matched byte for byte. The [comparison](../verification/README.md#linux-comparison) also records the 22 generated Mathlib differences seen with separate caches.
 
 ## 3. Was the conclusion assumed as an axiom?
 
@@ -85,7 +87,13 @@ In the v0.2.0 family at positive rims, each ordered pair of distinct contacts gi
 
 See the [two impossibility proofs](../ContactJacobian/DiskDerivative.lean#L192-L259), [equality conventions](../ContactJacobian/DiskDerivative.lean#L73-L79) and [coupled check](../ContactJacobian/JacobianExamples.lean#L73-L84). The selection is defined at the switches. The [two-contact example](../ContactJacobian/OpposingNormals.lean#L65-L106) shows how a choice at each site can violate a constraint on the full matrix.
 
-For the first tangent $u$ of site 0, the shifted normals are $u/4$ and $-u/4$. Their positive parts differ by $u/4$. Every classical Jacobian of the residual therefore gives $-1/4$ when we apply the difference of the normal rows to the first tangent unit vector. [Taking limits and the closed convex hull](../ContactJacobian/ClarkeCounterexample.lean#L18-L59) preserves the constraint. Both sites must use the same sequence of raw impulses. [The two rays](../ContactJacobian/ClarkeCounterexample.lean#L94-L121) give the [normal pairs](../ContactJacobian/ClarkeCounterexample.lean#L123-L139) $(-1/4,0)$ and $(0,1/4)$ on this same column. The selected identity gives $(0,0)$, so its difference is zero. The [counterexample](../ContactJacobian/ClarkeCounterexample.lean#L151-L160) proves local Lipschitz continuity, supplies an attainable Jacobian and excludes the selection from both sets. It leaves the Newton approximation property open.
+For the first tangent $u$ of site 0, the shifted normals are $u/4$ and $-u/4$. Their positive parts differ by $u/4$. Every classical Jacobian of the residual therefore gives $-1/4$ when we apply the difference of the normal rows to the first tangent unit vector. [Taking limits and the closed convex hull](../ContactJacobian/ClarkeCounterexample.lean#L18-L59) preserves the constraint. Both sites must use the same sequence of raw impulses. [The two rays](../ContactJacobian/ClarkeCounterexample.lean#L94-L121) give the [normal pairs](../ContactJacobian/ClarkeCounterexample.lean#L123-L139) $(-1/4,0)$ and $(0,1/4)$ on this same column. The selected identity gives $(0,0)$, so its difference is zero. The [counterexample](../ContactJacobian/ClarkeCounterexample.lean#L151-L160) proves local Lipschitz continuity, supplies an attainable Jacobian and excludes the selection from both sets. The [exact-step proof](../ContactJacobian/NewtonStep.lean) goes further. With these data, the actual selector is invertible at every starting impulse and the unique exact step reaches zero.
+
+The earlier two-ray argument suffices for exclusion. The full calculation [classifies all four limits](../ContactJacobian/FourLimits.lean) at the origin. Their [three-dimensional convex hull](../ContactJacobian/ClarkeSimplex.lean) projects to the segment joining the two normal pairs. The [distance proof](../ContactJacobian/ClarkeDistance.lean) uses the full six-coordinate Euclidean operator norm. A nearest matrix differs from the identity by opposite normal increments of magnitude $1/8$ on the first tangent unit column, giving distance $\sqrt{2}/8$.
+
+At zero load the [radial identity](../ContactJacobian/Radial.lean) yields $J(x)x=F(x)$. For general fixed affine data the [quadratic bound](../ContactJacobian/NewtonRemainder.lean) controls $F(x+h)-F(x)-J(x+h)h$ at every base point. Both proofs work without assuming Clarke membership. The convergence proof adds uniform control of nearby inverses.
+
+For [Theorem 25](../paper/contact-jacobian.md#32-local-quadratic-newton-convergence), check that the [matrix in the solve](../ContactJacobian/NewtonIteration.lean#L18-L54) is evaluated at the current iterate. The uniform estimate $\lVert v\rVert\le B\lVert J(x)v\rVert$ applies to every vector, and bijectivity gives a unique correction. With $BCr<1$, the error is bounded geometrically and each new error is at most $BC$ times the square of the old one. Starting exactly at the root gives the constant sequence.
 
 ## 8. What stays invariant under positive scaling?
 
@@ -97,6 +105,12 @@ At the specified binary-pressure roots of the original family, `solve_jac` and `
 
 The [sliding interval](../ContactJacobian/SlidingInterval.lean#L62-L117) consists of non-isolated solutions with singular derivatives under a positive definite response. At [unit plane coupling](../ContactJacobian/PressureEndpoint.lean#L35-L96), pressure can move between sites without changing velocity. In [the frictionless example](../ContactJacobian/NoSolution.lean#L14-L66) the sum of the normal velocities rules out any solution. The [comparison](../paper/prior-art.md#inverses-conditioning-and-solution-sets) identifies earlier slip continua and the kinematic feasibility test.
 
-The [working manuscript](../paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask) treats these cases in Sections 17–20. To review the working proofs run the audit and inventory again with the current checkout. The stored v0.5.0 transcript predates the 35 additions.
+In the [two-tangent one-site family](../ContactJacobian/OneSite.lean), check the [complete reduction](../ContactJacobian/SlipRoots.lean) before interpreting the [finite count](../ContactJacobian/SlipCounts.lean). It allows every raw impulse. The [original example](../ContactJacobian/SlipInterval.lean) has a closed segment of roots at unit friction. Its derivative has rank two on the open segment and fails at both ends. The [two planar comparisons](../ContactJacobian/PlanarSlip.lean) concern equivalence of solutions for the specified data.
+
+For strict slide, [the determinant](../ContactJacobian/SlipDerivative.lean) vanishes exactly when the root is non-isolated in this family. The [three-root example](../ContactJacobian/ThreeRoots.lean#L11-L73) is a useful check on the quantifiers. At $\mu=5/4$, two different regular roots have invertible derivatives for the same response and load. A local inverse therefore cannot select a unique global solution.
+
+[Theorem 26](../ContactJacobian/NewtonContact.lean#L80-L135) uses smoothness of the assembled residual near a differentiable root. The selection equals its derivative there. If the root derivative is bijective, continuity of inversion gives the common bound $\lVert F'(x_*)^{-1}\rVert+1$. This covers all binary masks. The [two interval examples](../ContactJacobian/NewtonObstructions.lean) violate local uniqueness, even with exact steps. The existence proof supplies no numerical radius.
+
+The [comprehensive article](../paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask) treats the solution examples in Sections 17–25 and the exact iteration in [Sections 32–33](../paper/contact-jacobian.md#32-local-quadratic-newton-convergence). Repeat the audit and inventory on the v0.7.0 sources. The transcript includes all 173 additions since v0.5.0.
 
 [Attribution and proof dependencies](../paper/credits.md) distinguish the project's Lean proofs from the earlier mathematical results and imported libraries.

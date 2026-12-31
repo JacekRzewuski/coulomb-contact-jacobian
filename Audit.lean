@@ -439,6 +439,257 @@ import Lean.Util.CollectAxioms
 #print axioms Photon.Contact.Frozen.NoSolution.normal_sum
 #print axioms Photon.Contact.Frozen.NoSolution.no_solution
 
+-- One-site classification, planar comparisons and isolated multiple solutions
+#check Photon.Contact.Frozen.OneSite.response_spd
+#check Photon.Contact.Frozen.OneSite.roots
+#check Photon.Contact.Frozen.OneSite.state_velocity
+#check Photon.Contact.Frozen.OneSite.monotone_threshold
+#check Photon.Contact.Frozen.OneSite.sliding_iff
+#check Photon.Contact.Frozen.OneSite.root_count
+#check Photon.Contact.Frozen.OneSite.isolated_slip_iff
+#check Photon.Contact.Frozen.OneSite.slip_det
+#check Photon.Contact.Frozen.OneSite.slip_bijective_iff
+#check Photon.Contact.Frozen.OneSite.stick_regular
+#check Photon.Contact.Frozen.OneSite.constant_roots
+#check Photon.Contact.Frozen.OneSite.original_roots
+#check Photon.Contact.Frozen.OneSite.original_endpoints
+#check Photon.Contact.Frozen.OneSite.original_rank
+#check Photon.Contact.Frozen.OneSite.preclik_iff
+#check Photon.Contact.Frozen.OneSite.hild_renard_iff
+#check Photon.Contact.Frozen.OneSite.coexistence
+#check Photon.Contact.Frozen.OneSite.sample_classification
+#check Photon.Contact.Frozen.OneSite.sample_determinants
+#check Photon.Contact.Frozen.OneSite.sample_isolation
+#check Photon.Contact.Frozen.OneSite.moving_continuous
+#check Photon.Contact.Frozen.OneSite.moving_slip
+#check Photon.Contact.Frozen.OneSite.moving_endpoints
+#print axioms Photon.Contact.Frozen.OneSite.at_zero
+#print axioms Photon.Contact.Frozen.OneSite.step_pos
+#print axioms Photon.Contact.Frozen.OneSite.response_spd
+#print axioms Photon.Contact.Frozen.OneSite.shifted
+#print axioms Photon.Contact.Frozen.OneSite.row
+#print axioms Photon.Contact.Frozen.OneSite.root_iff
+#print axioms Photon.Contact.Frozen.OneSite.zero_root
+#print axioms Photon.Contact.Frozen.OneSite.derivative
+#print axioms Photon.Contact.Frozen.OneSite.three_roots
+#print axioms Photon.Contact.Frozen.OneSite.first_pos
+#print axioms Photon.Contact.Frozen.OneSite.gain_pos
+#print axioms Photon.Contact.Frozen.OneSite.state_injective
+#print axioms Photon.Contact.Frozen.OneSite.state_ne_zero
+#print axioms Photon.Contact.Frozen.OneSite.arg_state
+#print axioms Photon.Contact.Frozen.OneSite.level_le
+#print axioms Photon.Contact.Frozen.OneSite.level_eq
+#print axioms Photon.Contact.Frozen.OneSite.state_radius
+#print axioms Photon.Contact.Frozen.OneSite.strict_slip
+#print axioms Photon.Contact.Frozen.OneSite.state_root
+#print axioms Photon.Contact.Frozen.OneSite.roots
+#print axioms Photon.Contact.Frozen.OneSite.state_velocity
+#print axioms Photon.Contact.Frozen.OneSite.normalized_level
+#print axioms Photon.Contact.Frozen.OneSite.sticking_level
+#print axioms Photon.Contact.Frozen.OneSite.sticking_iff
+#print axioms Photon.Contact.Frozen.OneSite.constant_level
+#print axioms Photon.Contact.Frozen.OneSite.monotone_threshold
+#print axioms Photon.Contact.Frozen.OneSite.sliding_unique
+#print axioms Photon.Contact.Frozen.OneSite.sliding_iff
+#print axioms Photon.Contact.Frozen.OneSite.branches
+#print axioms Photon.Contact.Frozen.OneSite.finite_branches
+#print axioms Photon.Contact.Frozen.OneSite.root_count
+#print axioms Photon.Contact.Frozen.OneSite.isolated_of_split
+#print axioms Photon.Contact.Frozen.OneSite.isolated_slip_iff
+#print axioms Photon.Contact.Frozen.OneSite.slip_regular
+#print axioms Photon.Contact.Frozen.OneSite.slip_det
+#print axioms Photon.Contact.Frozen.OneSite.bijective_iff_det
+#print axioms Photon.Contact.Frozen.OneSite.slip_bijective_iff
+#print axioms Photon.Contact.Frozen.OneSite.stick_regular
+#print axioms Photon.Contact.Frozen.OneSite.zero_corner
+#print axioms Photon.Contact.Frozen.OneSite.stick_corner
+#print axioms Photon.Contact.Frozen.OneSite.constant_roots
+#print axioms Photon.Contact.Frozen.OneSite.original_roots
+#print axioms Photon.Contact.Frozen.OneSite.original_residual
+#print axioms Photon.Contact.Frozen.OneSite.original_switches
+#print axioms Photon.Contact.Frozen.OneSite.original_endpoints
+#print axioms Photon.Contact.Frozen.OneSite.original_rank
+#print axioms Photon.Contact.Frozen.OneSite.preclik_segment
+#print axioms Photon.Contact.Frozen.OneSite.planar_roots
+#print axioms Photon.Contact.Frozen.OneSite.preclik_iff
+#print axioms Photon.Contact.Frozen.OneSite.hild_renard_iff
+#print axioms Photon.Contact.Frozen.OneSite.coexistence
+#print axioms Photon.Contact.Frozen.OneSite.sample_classification
+#print axioms Photon.Contact.Frozen.OneSite.sample_determinants
+#print axioms Photon.Contact.Frozen.OneSite.sample_isolation
+#print axioms Photon.Contact.Frozen.OneSite.moving_continuous
+#print axioms Photon.Contact.Frozen.OneSite.moving_slip
+#print axioms Photon.Contact.Frozen.OneSite.moving_endpoints
+
+-- Global disk bound, strict contraction and controls
+#check Photon.Contact.Impulse.disk_distance_bound
+#check Photon.Contact.Impulse.disk_distance_sharp
+#check Photon.Contact.DiskProduct.project_max
+#check Photon.Contact.DiskProduct.unique
+#check Photon.Contact.DiskProduct.stability
+#check Photon.Contact.Frozen.residual_zero_iff_fixed
+#check Photon.Contact.Frozen.unique_root
+#check Photon.Contact.Frozen.load_stability
+#check Photon.Contact.Frozen.OpposingNormals.half_factor
+#check Photon.Contact.Frozen.OpposingNormals.all_loads
+#check Photon.Contact.Frozen.OpposingNormals.stable
+
+#print axioms Photon.Contact.Impulse.disk_tangent_bound
+#print axioms Photon.Contact.Impulse.disk_distance_bound
+#print axioms Photon.Contact.Impulse.disk_distance_sharp
+#print axioms Photon.Contact.DiskProduct.project_bound
+#print axioms Photon.Contact.DiskProduct.project_max
+#print axioms Photon.Contact.DiskProduct.contracting
+#print axioms Photon.Contact.DiskProduct.unique
+#print axioms Photon.Contact.DiskProduct.stability
+#print axioms Photon.Contact.Frozen.euclideanOp_apply
+#print axioms Photon.Contact.Frozen.residual_zero_iff_fixed
+#print axioms Photon.Contact.Frozen.unique_root
+#print axioms Photon.Contact.Frozen.load_stability
+#print axioms Photon.Contact.Frozen.OpposingNormals.shift_norm
+#print axioms Photon.Contact.Frozen.OpposingNormals.half_factor
+#print axioms Photon.Contact.Frozen.OpposingNormals.all_loads
+#print axioms Photon.Contact.Frozen.OpposingNormals.stable
+#print axioms Photon.Contact.Frozen.SlidingInterval.factor_ge_one
+#print axioms Photon.Contact.Frozen.NoSolution.factor_ge_one
+#print axioms Photon.Contact.PressureFamily.endpoint_factor_ge_one
+
+-- Pressure eigenspaces and the two induced norms
+#check Photon.Contact.PressureFamily.pressure_norms
+#check Photon.Contact.PressureFamily.pressure_condition
+#check Photon.Contact.PressureFamily.neighbour_condition
+#check Photon.Contact.PressureFamily.pressure_spectrum
+#check Photon.Contact.PressureFamily.pressure_no_other
+#check Photon.Contact.PressureFamily.equal_pressure_spectrum
+#check Photon.Contact.PressureFamily.unequal_pressure_spectrum
+#check Photon.Contact.PressureFamily.zero_pressure_weight
+#check Photon.Contact.PressureFamily.one_pressure_spectrum
+
+#print axioms Photon.Contact.PressureFamily.pressure_norms
+#print axioms Photon.Contact.PressureFamily.pressure_condition
+#print axioms Photon.Contact.PressureFamily.neighbour_condition
+#print axioms Photon.Contact.PressureFamily.pressure_spectrum
+#print axioms Photon.Contact.PressureFamily.pressure_no_other
+#print axioms Photon.Contact.PressureFamily.equal_pressure_spectrum
+#print axioms Photon.Contact.PressureFamily.unequal_pressure_spectrum
+#print axioms Photon.Contact.PressureFamily.zero_pressure_weight
+#print axioms Photon.Contact.PressureFamily.one_pressure_spectrum
+
+-- Radial action, exact Newton solve and quadratic approximation
+#check Photon.Contact.Impulse.rim_contDiffAt
+#check Photon.Contact.Frozen.OpposingNormals.residual_clipped
+#check Photon.Contact.Impulse.slideD_radial
+#check Photon.Contact.Impulse.selectedD_radial
+#check Photon.Contact.Frozen.selected_zero_load
+#check Photon.Contact.Frozen.zero_load_origin
+#check Photon.Contact.Frozen.zero_load_remainder
+#check Photon.Contact.Frozen.OpposingNormals.selected_action
+#check Photon.Contact.Frozen.OpposingNormals.active_det
+#check Photon.Contact.Frozen.OpposingNormals.selected_norm_bound
+#check Photon.Contact.Frozen.OpposingNormals.selected_bijective
+#check Photon.Contact.Frozen.OpposingNormals.solve_iff
+#check Photon.Contact.Frozen.OpposingNormals.exact_step
+#check Photon.Contact.Frozen.OpposingNormals.root_iff
+#check Photon.Contact.Frozen.OpposingNormals.exact_despite_exclusion
+#check Photon.Contact.Impulse.disk_newton_bound
+#check Photon.Contact.AffineResidual.newton_quadratic
+#check Photon.Contact.AffineResidual.newton_bound
+#check Photon.Contact.AffineResidual.newton_limit
+#check Photon.Contact.Frozen.selected_quadratic
+
+#print axioms Photon.Contact.Impulse.rim_contDiffAt
+#print axioms Photon.Contact.Frozen.OpposingNormals.residual_clipped
+#print axioms Photon.Contact.Impulse.slideD_radial
+#print axioms Photon.Contact.Impulse.selectedD_radial
+#print axioms Photon.Contact.Frozen.selected_zero_load
+#print axioms Photon.Contact.Frozen.zero_load_origin
+#print axioms Photon.Contact.Frozen.zero_load_remainder
+#print axioms Photon.Contact.Frozen.OpposingNormals.selected_action
+#print axioms Photon.Contact.Frozen.OpposingNormals.active_det
+#print axioms Photon.Contact.Frozen.OpposingNormals.selected_norm_bound
+#print axioms Photon.Contact.Frozen.OpposingNormals.selected_bijective
+#print axioms Photon.Contact.Frozen.OpposingNormals.solve_iff
+#print axioms Photon.Contact.Frozen.OpposingNormals.exact_step
+#print axioms Photon.Contact.Frozen.OpposingNormals.root_iff
+#print axioms Photon.Contact.Frozen.OpposingNormals.exact_despite_exclusion
+#print axioms Photon.Contact.Impulse.disk_newton_bound
+#print axioms Photon.Contact.AffineResidual.newton_quadratic
+#print axioms Photon.Contact.AffineResidual.newton_bound
+#print axioms Photon.Contact.AffineResidual.newton_limit
+#print axioms Photon.Contact.Frozen.selected_quadratic
+
+-- All limiting Jacobians, Clarke tetrahedron and exact Euclidean distance
+#check Photon.Contact.Frozen.OpposingNormals.locally_linear
+#check Photon.Contact.Frozen.OpposingNormals.strict_derivative
+#check Photon.Contact.Frozen.OpposingNormals.differentiable_iff_strict
+#check Photon.Contact.Frozen.OpposingNormals.ray_strict
+#check Photon.Contact.Frozen.OpposingNormals.vertex_apply
+#check Photon.Contact.Frozen.OpposingNormals.derivative_mem_vertices
+#check Photon.Contact.Frozen.OpposingNormals.vertex_limiting
+#check Photon.Contact.Frozen.OpposingNormals.limiting_eq_vertices
+#check Photon.Contact.Frozen.OpposingNormals.clarke_eq_hull
+#check Photon.Contact.Frozen.OpposingNormals.vertex_rows
+#check Photon.Contact.Frozen.OpposingNormals.vertices_independent
+#check Photon.Contact.Frozen.OpposingNormals.limiting_card
+#check Photon.Contact.Frozen.OpposingNormals.clarke_dimension
+#check Photon.Contact.Frozen.OpposingNormals.normalPair_image
+#check Photon.Contact.Frozen.OpposingNormals.closest_mem
+#check Photon.Contact.Frozen.OpposingNormals.closest_action
+#check Photon.Contact.Frozen.OpposingNormals.closest_norm
+#check Photon.Contact.Frozen.OpposingNormals.clarke_distance
+
+#print axioms Photon.Contact.Frozen.OpposingNormals.locally_linear
+#print axioms Photon.Contact.Frozen.OpposingNormals.strict_derivative
+#print axioms Photon.Contact.Frozen.OpposingNormals.differentiable_iff_strict
+#print axioms Photon.Contact.Frozen.OpposingNormals.ray_strict
+#print axioms Photon.Contact.Frozen.OpposingNormals.vertex_apply
+#print axioms Photon.Contact.Frozen.OpposingNormals.derivative_mem_vertices
+#print axioms Photon.Contact.Frozen.OpposingNormals.vertex_limiting
+#print axioms Photon.Contact.Frozen.OpposingNormals.limiting_eq_vertices
+#print axioms Photon.Contact.Frozen.OpposingNormals.clarke_eq_hull
+#print axioms Photon.Contact.Frozen.OpposingNormals.vertex_rows
+#print axioms Photon.Contact.Frozen.OpposingNormals.vertices_independent
+#print axioms Photon.Contact.Frozen.OpposingNormals.limiting_card
+#print axioms Photon.Contact.Frozen.OpposingNormals.clarke_dimension
+#print axioms Photon.Contact.Frozen.OpposingNormals.normalPair_image
+#print axioms Photon.Contact.Frozen.OpposingNormals.closest_mem
+#print axioms Photon.Contact.Frozen.OpposingNormals.closest_action
+#print axioms Photon.Contact.Frozen.OpposingNormals.closest_norm
+#print axioms Photon.Contact.Frozen.OpposingNormals.clarke_distance
+
+-- Local quadratic convergence of the exact selected Newton iteration
+#check Photon.Contact.Newton.step_bound
+#check Photon.Contact.Newton.LocalQuadratic.correction
+#check Photon.Contact.Newton.LocalQuadratic.stationary
+#check Photon.Contact.Newton.LocalQuadratic.isolated
+#check Photon.Contact.Newton.of_bounds
+#check Photon.Contact.Newton.of_quadratic
+#check Photon.Contact.Newton.inverse_near
+#check Photon.Contact.AffineResidual.newton_convergence
+#check Photon.Contact.Frozen.newton_convergence
+#check Photon.Contact.Frozen.newton_regular
+#check Photon.Contact.Frozen.newton_of_bijective
+#check Photon.Contact.Frozen.CoupledFamily.binary_newton
+#check Photon.Contact.Frozen.CoupledFamily.all_rims_newton
+#check Photon.Contact.Frozen.SlidingInterval.no_local_newton
+#check Photon.Contact.PressureFamily.endpoint_no_local_newton
+
+#print axioms Photon.Contact.Newton.step_bound
+#print axioms Photon.Contact.Newton.LocalQuadratic.correction
+#print axioms Photon.Contact.Newton.LocalQuadratic.stationary
+#print axioms Photon.Contact.Newton.LocalQuadratic.isolated
+#print axioms Photon.Contact.Newton.of_bounds
+#print axioms Photon.Contact.Newton.of_quadratic
+#print axioms Photon.Contact.Newton.inverse_near
+#print axioms Photon.Contact.AffineResidual.newton_convergence
+#print axioms Photon.Contact.Frozen.newton_convergence
+#print axioms Photon.Contact.Frozen.newton_regular
+#print axioms Photon.Contact.Frozen.newton_of_bijective
+#print axioms Photon.Contact.Frozen.CoupledFamily.binary_newton
+#print axioms Photon.Contact.Frozen.CoupledFamily.all_rims_newton
+#print axioms Photon.Contact.Frozen.SlidingInterval.no_local_newton
+#print axioms Photon.Contact.PressureFamily.endpoint_no_local_newton
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -453,8 +704,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 26 do
-    throwError m!"Expected the library root and twenty-five source modules, found {modules}"
+  unless modules == 46 do
+    throwError m!"Expected the library root and forty-five source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

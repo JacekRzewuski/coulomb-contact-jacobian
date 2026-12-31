@@ -11,3 +11,12 @@ import ContactJacobian.Invertibility
 import ContactJacobian.SlidingInterval
 import ContactJacobian.PressureEndpoint
 import ContactJacobian.NoSolution
+import ContactJacobian.PlanarSlip
+import ContactJacobian.ThreeRoots
+import ContactJacobian.ContractionExamples
+import ContactJacobian.PressureSpectrum
+import ContactJacobian.NewtonStep
+import ContactJacobian.NewtonRemainder
+import ContactJacobian.ClarkeDistance
+import ContactJacobian.NewtonContact
+import ContactJacobian.NewtonObstructions

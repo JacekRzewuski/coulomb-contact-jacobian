@@ -1,6 +1,6 @@
 {
   "title": "Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4",
-  "description": "This Lean 4 library characterizes classical differentiability of the unweighted Coulomb contact residual with respect to the raw impulses at fixed data. At a two-contact solution with a symmetric positive definite response and unit steps, the residual is locally Lipschitz but the selected identity lies outside both the limiting Jacobians and the Clarke generalized Jacobian. Two opposite rays give distinct limiting Jacobians. The difference of their two normal entries in the first tangent column is −1/4 in each case, whereas the identity gives zero. For N contacts and k irregular shifted sites, the linear part of the affine shift has rank at most 3N − k whenever the residual is differentiable. A symmetric positive definite pressure-coupled family attains 2N when all sites lie on friction rims and N ≥ 2. For the prescribed-step system with 2 ≤ N ≤ 64 and coupling strictly between zero and one, the same root has shift rank 2N and residual Jacobian rank 3N. A transverse perturbation can preserve positive definiteness and the root after a load adjustment while destroying differentiability. The library also characterizes diagonal step changes in the earlier family.\n\nJacek Rzewuski used GPT-Astra 6.3 as an AI assistant to write and check the Lean proofs, review earlier work and prepare the accompanying article.",
+  "description": "This Lean 4 library characterizes classical differentiability of a coupled Coulomb contact residual with respect to the raw impulses at fixed affine data. It proves sharp rank bounds and studies the inverse, spectrum and Euclidean conditioning of the derivative. A two-contact example has four limiting Jacobians at zero. Their convex hull is a tetrahedron at Euclidean operator distance √2/8 from the selected identity. Despite this exclusion, one exact full Newton step solves that zero-load problem from any start. For arbitrary finite affine systems with nonnegative site frictions the selection gives a quadratic approximation. Local quadratic convergence follows under uniform inverse control. The library verifies this condition for every binary pressure mask in the original 1–64 contact family.\n\nA one-contact family exhibits explicit friction thresholds, a solution interval and three isolated roots including two regular roots with invertible derivatives. Other examples show pressure redistribution and nonexistence. A strict contraction test ensures uniqueness for every load and Lipschitz stability. The comprehensive article and three standalone manuscripts share one formalization. The results concern exact real arithmetic.\n\nJacek Rzewuski used GPT-Astra 6.3 as an AI assistant to write and check the Lean proofs, review earlier work and prepare the accompanying article.",
   "creators": [
     {
       "name": "Rzewuski, Jacek",
@@ -8,7 +8,7 @@
     }
   ],
   "upload_type": "software",
-  "version": "0.5.0",
+  "version": "0.7.0",
   "access_right": "open",
   "license": "mit",
   "language": "eng",
@@ -20,6 +20,8 @@
     "Fréchet Derivative",
     "Jacobian",
     "Clarke Generalized Jacobian",
+    "Newton Methods",
+    "Solution Multiplicity",
     "Computational Mechanics",
     "Theorem Proving"
   ]

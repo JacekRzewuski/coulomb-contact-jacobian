@@ -776,4 +776,683 @@ Photon.Contact.Frozen.OpposingNormals.counterexample :
  Quot.sound]
 'Photon.Contact.Frozen.OpposingNormals.selection_not_clarke' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Photon.Contact.Frozen.OpposingNormals.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 737 safe declarations in 19 ContactJacobian modules. Axioms [propext, Quot.sound, Classical.choice]
+Photon.Contact.Frozen.CoupledFamily.jac_apply {N : ℕ} (size : 0 < N ∧ N ≤ 64) (p : Fin N → ℝ)
+  (hp : ∀ (i : Fin N), p i = 0 ∨ p i = 1) (v : Photon.Contact.Frozen.Sites N) (i : Fin N) :
+  (Photon.Contact.Frozen.CoupledFamily.jac size p) v i =
+    ((v i).1, (1 - p i / 2) * (v i).2.1 + p i / 2 * ∑ j, (v j).2.1, (v i).2.2)
+Photon.Contact.Frozen.CoupledFamily.solve_jac {N : ℕ} (size : 0 < N ∧ N ≤ 64) (p : Fin N → ℝ)
+  (hp : ∀ (i : Fin N), p i = 0 ∨ p i = 1) (v : Photon.Contact.Frozen.Sites N) :
+  Photon.Contact.Frozen.CoupledFamily.solve p ((Photon.Contact.Frozen.CoupledFamily.jac size p) v) = v
+Photon.Contact.Frozen.CoupledFamily.jac_solve {N : ℕ} (size : 0 < N ∧ N ≤ 64) (p : Fin N → ℝ)
+  (hp : ∀ (i : Fin N), p i = 0 ∨ p i = 1) (b : Photon.Contact.Frozen.Sites N) :
+  (Photon.Contact.Frozen.CoupledFamily.jac size p) (Photon.Contact.Frozen.CoupledFamily.solve p b) = b
+Photon.Contact.Frozen.CoupledFamily.jac_rank {N : ℕ} (size : 0 < N ∧ N ≤ 64) (p : Fin N → ℝ)
+  (hp : ∀ (i : Fin N), p i = 0 ∨ p i = 1) :
+  Module.finrank ℝ ↥(LinearMap.range ↑(Photon.Contact.Frozen.CoupledFamily.jac size p)) = 3 * N
+Photon.Contact.Frozen.CoupledFamily.one_mask (q : Fin 1 → ℝ) (hq : ∀ (i : Fin 1), q i = 0 ∨ q i = 1) :
+  Photon.Contact.Frozen.CoupledFamily.jac ⋯ q = ContinuousLinearMap.id ℝ (Photon.Contact.Frozen.Sites 1) ∧
+    Photon.Contact.Frozen.CoupledFamily.solve q = id
+Photon.Contact.Frozen.CoupledFamily.all_rims_spectrum {N : ℕ} (size : 0 < N ∧ N ≤ 64) (hN : 2 ≤ N) :
+  Module.finrank ℝ ↥(Photon.Contact.Frozen.CoupledFamily.modes size (1 / 2)) = N - 1 ∧
+    Module.finrank ℝ ↥(Photon.Contact.Frozen.CoupledFamily.modes size 1) = 2 * N ∧
+      Module.finrank ℝ ↥(Photon.Contact.Frozen.CoupledFamily.modes size ((↑N + 1) / 2)) = 1 ∧
+        ∀ (t : ℝ), t ≠ 1 / 2 → t ≠ 1 → t ≠ (↑N + 1) / 2 → Photon.Contact.Frozen.CoupledFamily.modes size t = ⊥
+Photon.Contact.PressureFamily.released_condition {N : ℕ} (size : 0 < N ∧ N ≤ 64) (hN : 2 ≤ N) :
+  Photon.Contact.PressureFamily.Condition₂ (Photon.Contact.Frozen.CoupledFamily.jac size fun x => 1) (↑N + 1)
+Photon.Contact.PressureFamily.scaled_condition {N : ℕ} (hN : 2 ≤ N) :
+  let c := 1 / (↑N + 1);
+  Photon.Contact.PressureFamily.Condition₂
+    (fderiv ℝ (Photon.Contact.PressureFamily.problem (Photon.Contact.PressureFamily.rows c c))
+      Photon.Contact.PressureFamily.root)
+    2
+'Photon.Contact.Frozen.CoupledFamily.jac_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.solve_jac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.jac_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.jac_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.jac_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.zero_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.all_rims_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.one_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.all_rims_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.euclidean_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.response_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.released_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.one_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.scaled_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.Frozen.singular_iff_fixed {N : ℕ} (a : Photon.Contact.Frozen N) (g x : Fin N → Photon.Contact.Impulse)
+  (hd : DifferentiableAt ℝ (a.residualMap g) fun i => (x i).pack) :
+  ¬Function.Bijective ⇑(fderiv ℝ (a.residualMap g) fun i => (x i).pack) ↔ ∃ v, v ≠ 0 ∧ (a.feedback g x) v = v
+Photon.Contact.Frozen.bijective_of_feedback_lt {N : ℕ} (a : Photon.Contact.Frozen N)
+  (g x : Fin N → Photon.Contact.Impulse) (hd : DifferentiableAt ℝ (a.residualMap g) fun i => (x i).pack)
+  (h : ‖a.feedback g x‖ < 1) : Function.Bijective ⇑(fderiv ℝ (a.residualMap g) fun i => (x i).pack)
+Photon.Contact.Frozen.bijective_of_row_bounds {N : ℕ} (a : Photon.Contact.Frozen N)
+  (g x : Fin N → Photon.Contact.Impulse) (hd : DifferentiableAt ℝ (a.residualMap g) fun i => (x i).pack)
+  (h : ∀ (i : Fin N), ‖Photon.Contact.Impulse.selectedD a.friction (a.argument g x i)‖ * ‖a.argumentD i‖ < 1) :
+  Function.Bijective ⇑(fderiv ℝ (a.residualMap g) fun i => (x i).pack)
+Photon.Contact.Frozen.SlidingInterval.nonisolated {s : ℝ} (hs : 0 < s) (ht : s < 5 / 2)
+  (U : Set (Photon.Contact.Frozen.Sites 1)) (hU : U ∈ nhds (Photon.Contact.Frozen.SlidingInterval.path s)) :
+  ∃ y ∈ U,
+    y ≠ Photon.Contact.Frozen.SlidingInterval.path s ∧
+      Photon.Contact.Frozen.SlidingInterval.system.residualMap Photon.Contact.Frozen.SlidingInterval.load y = 0
+Photon.Contact.Frozen.SlidingInterval.singular {s : ℝ} (hs : 0 < s) (ht : s < 5 / 2) :
+  let F := Photon.Contact.Frozen.SlidingInterval.system.residualMap Photon.Contact.Frozen.SlidingInterval.load;
+  DifferentiableAt ℝ F (Photon.Contact.Frozen.SlidingInterval.path s) ∧
+    (fderiv ℝ F (Photon.Contact.Frozen.SlidingInterval.path s)) Photon.Contact.Frozen.SlidingInterval.direction = 0 ∧
+      ¬Function.Bijective ⇑(fderiv ℝ F (Photon.Contact.Frozen.SlidingInterval.path s))
+Photon.Contact.PressureFamily.endpoint_solution {N : ℕ} (p : Fin N → ℝ) (hp : ∀ (i : Fin N), 0 ≤ p i)
+  (hs : ∑ i, p i = ↑N) :
+  Photon.Contact.PressureFamily.problem (Photon.Contact.PressureFamily.rows 1 1)
+      (Photon.Contact.PressureFamily.rayProfile p) =
+    0
+Photon.Contact.PressureFamily.endpoint_singular {N : ℕ} (hN : 2 ≤ N) :
+  let A := Photon.Contact.PressureFamily.rows 1 1;
+  (∀ (x : Photon.Contact.Frozen.Sites N), 0 ≤ Photon.Contact.PressureFamily.form A x x) ∧
+    Photon.Contact.PressureFamily.problem A Photon.Contact.PressureFamily.root = 0 ∧
+      HasFDerivAt (Photon.Contact.PressureFamily.problem A) (Photon.Contact.PressureFamily.response A)
+          Photon.Contact.PressureFamily.root ∧
+        ¬Function.Bijective ⇑(Photon.Contact.PressureFamily.response A)
+Photon.Contact.PressureFamily.endpoint_interval {N : ℕ} (hN : 2 ≤ N) :
+  ∃ f,
+    Continuous f ∧
+      Function.Injective f ∧
+        f 0 = Photon.Contact.PressureFamily.root ∧
+          ∀ t ∈ Set.Icc (-1) 1, Photon.Contact.PressureFamily.problem (Photon.Contact.PressureFamily.rows 1 1) (f t) = 0
+Photon.Contact.Frozen.normal_nonneg_of_zero {N : ℕ} (a : Photon.Contact.Frozen N) (g : Fin N → Photon.Contact.Impulse)
+  (x : Photon.Contact.Frozen.Sites N) (h : a.residualMap g x = 0) (i : Fin N) :
+  0 ≤ (a.velocity g (fun j => Photon.Contact.Impulse.unpack (x j)) i).normal
+Photon.Contact.Frozen.NoSolution.no_solution :
+  ¬∃ x, Photon.Contact.Frozen.NoSolution.system.residualMap Photon.Contact.Frozen.NoSolution.load x = 0
+'Photon.Contact.Frozen.singular_iff_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.bijective_of_feedback_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.bijective_of_row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.SlidingInterval.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.SlidingInterval.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.SlidingInterval.path_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.SlidingInterval.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.SlidingInterval.sliding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.SlidingInterval.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.SlidingInterval.nonisolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.SlidingInterval.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.endpoint_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.endpoint_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.endpoint_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.endpoint_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.endpoint_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.normal_nonneg_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.NoSolution.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.NoSolution.semidefinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.NoSolution.normal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.NoSolution.no_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.Frozen.OneSite.response_spd (d : Photon.Contact.Frozen.OneSite) :
+  (∀ (v w : Photon.Contact.Impulse), d.form v w = d.form w v) ∧
+    ∀ (v : Photon.Contact.Impulse), v ≠ Photon.Contact.Impulse.axis 0 → 0 < d.form v v
+Photon.Contact.Frozen.OneSite.roots (d : Photon.Contact.Frozen.OneSite) (v : Photon.Contact.Frozen.Sites 1) :
+  d.F v = 0 ↔ v = 0 ∨ ∃ a, d.admissible a ∧ v = d.state a
+Photon.Contact.Frozen.OneSite.state_velocity (d : Photon.Contact.Frozen.OneSite) {a : ℝ} (ha : 0 ≤ a) (i : Fin 1) :
+  d.system.velocity d.load (fun j => Photon.Contact.Impulse.unpack (d.state a j)) i =
+    { x := -a * d.first a, y := -a * d.second a, normal := 0 }
+Photon.Contact.Frozen.OneSite.monotone_threshold (d : Photon.Contact.Frozen.OneSite) (h : d.splits) :
+  d.c < 1 ∧ StrictMonoOn d.threshold (Set.Icc 0 1) ∨ 1 < d.c ∧ StrictAntiOn d.threshold (Set.Icc 0 1)
+Photon.Contact.Frozen.OneSite.sliding_iff (d : Photon.Contact.Frozen.OneSite) (h : d.splits) :
+  (∃ a, d.sliding a) ↔ d.between
+Photon.Contact.Frozen.OneSite.root_count (d : Photon.Contact.Frozen.OneSite) (h : d.splits) :
+  d.solutions.Finite ∧ d.solutions.ncard = (1 + if d.threshold 1 ≤ d.μ ^ 2 then 1 else 0) + if d.between then 1 else 0
+Photon.Contact.Frozen.OneSite.isolated_slip_iff (d : Photon.Contact.Frozen.OneSite) {a : ℝ} (ha : d.sliding a) :
+  d.isolated (d.state a) ↔ d.splits
+Photon.Contact.Frozen.OneSite.slip_det (d : Photon.Contact.Frozen.OneSite) {a : ℝ} (h : d.sliding a) :
+  d.detJ (d.state a) = (1 - 1 / d.μ ^ 2) * d.step * (1 - d.c) / (1 + d.step * a)
+Photon.Contact.Frozen.OneSite.slip_bijective_iff (d : Photon.Contact.Frozen.OneSite) {a : ℝ} (h : d.sliding a) :
+  Function.Bijective ⇑(d.J (d.state a)) ↔ d.isolated (d.state a)
+Photon.Contact.Frozen.OneSite.stick_regular (d : Photon.Contact.Frozen.OneSite) (h : d.threshold 1 < d.μ ^ 2) :
+  Photon.Contact.Impulse.diskBranch d.μ (d.ray 0) = Photon.Contact.Impulse.DiskBranch.inside ∧
+    DifferentiableAt ℝ d.F (d.state 0) ∧ d.detJ (d.state 0) = d.c * d.step ^ 2 ∧ Function.Bijective ⇑(d.J (d.state 0))
+Photon.Contact.Frozen.OneSite.constant_roots (d : Photon.Contact.Frozen.OneSite) (h : ¬d.splits)
+  (v : Photon.Contact.Frozen.Sites 1) :
+  d.F v = 0 ↔
+    v = 0 ∨ d.threshold 0 ≤ d.μ ^ 2 ∧ v = d.state 0 ∨ d.threshold 0 = d.μ ^ 2 ∧ ∃ t, 0 < t ∧ t < 1 ∧ v = t • d.state 0
+Photon.Contact.Frozen.OneSite.original_roots (μ : ℝ) (hμ : 0 ≤ μ) (v : Photon.Contact.Frozen.Sites 1) :
+  (Photon.Contact.Frozen.OneSite.original μ hμ).F v = 0 ↔
+    v = 0 ∨
+      1 ≤ μ ∧ v = Photon.Contact.Frozen.SlidingInterval.path (5 / 2) ∨
+        μ = 1 ∧ ∃ s, 0 < s ∧ s < 5 / 2 ∧ v = Photon.Contact.Frozen.SlidingInterval.path s
+Photon.Contact.Frozen.OneSite.original_endpoints :
+  let F := Photon.Contact.Frozen.SlidingInterval.system.residualMap Photon.Contact.Frozen.SlidingInterval.load;
+  F 0 = 0 ∧
+    F (Photon.Contact.Frozen.SlidingInterval.path (5 / 2)) = 0 ∧
+      ¬DifferentiableAt ℝ F 0 ∧ ¬DifferentiableAt ℝ F (Photon.Contact.Frozen.SlidingInterval.path (5 / 2))
+Photon.Contact.Frozen.OneSite.original_rank (s : ℝ) (hs : 0 < s) (ht : s < 5 / 2) :
+  let f :=
+    fderiv ℝ (Photon.Contact.Frozen.SlidingInterval.system.residualMap Photon.Contact.Frozen.SlidingInterval.load)
+      (Photon.Contact.Frozen.SlidingInterval.path s);
+  LinearMap.ker ↑f = Submodule.span ℝ {Photon.Contact.Frozen.SlidingInterval.direction} ∧
+    Module.finrank ℝ ↥(LinearMap.range ↑f) = 2
+Photon.Contact.Frozen.OneSite.preclik_iff (p t y : ℝ) :
+  Photon.Contact.Frozen.SlidingInterval.system.residualMap Photon.Contact.Frozen.SlidingInterval.load
+        (Photon.Contact.Frozen.OneSite.pt (5 / 4 * t) y (5 / 4 * p)) =
+      0 ↔
+    y = 0 ∧ Photon.Contact.Frozen.OneSite.preclik p t
+Photon.Contact.Frozen.OneSite.hild_renard_iff {μ r : ℝ} (hμ : 0 ≤ μ) (hr' : 0 < r) (uN uT p t : ℝ) :
+  Photon.Contact.Frozen.OneSite.hr μ r uN uT (-p) (√2 * t) ↔
+    uN = t - p ∧
+      √2 * uT = 2 * t - p - 5 / 2 ∧
+        (Photon.Contact.Frozen.OneSite.original μ hμ).F (Photon.Contact.Frozen.OneSite.pt t 0 p) = 0
+Photon.Contact.Frozen.OneSite.coexistence (μ : ℝ) (hμ : 0 ≤ μ) (lo : √5 / 2 < μ) (hi : μ < √2) :
+  let d := Photon.Contact.Frozen.OneSite.exampleData μ hμ;
+  d.solutions.ncard = 3 ∧
+    ∃ a,
+      d.sliding a ∧
+        d.state a ≠ d.state 0 ∧
+          (∀ (v : Photon.Contact.Frozen.Sites 1), d.F v = 0 ↔ v = 0 ∨ v = d.state 0 ∨ v = d.state a) ∧
+            Photon.Contact.Impulse.diskBranch μ (d.ray 0) = Photon.Contact.Impulse.DiskBranch.inside ∧
+              Photon.Contact.Impulse.diskBranch μ (d.arg (d.first a) (d.second a) (d.first a)) =
+                  Photon.Contact.Impulse.DiskBranch.sliding ∧
+                ∀ (v : Photon.Contact.Frozen.Sites 1),
+                  v = d.state 0 ∨ v = d.state a → DifferentiableAt ℝ d.F v ∧ Function.Bijective ⇑(d.J v) ∧ d.isolated v
+Photon.Contact.Frozen.OneSite.sample_classification (v : Photon.Contact.Frozen.Sites 1) :
+  Photon.Contact.Frozen.OneSite.sample.F v = 0 ↔
+    v = 0 ∨
+      v = Photon.Contact.Frozen.OneSite.pt 1 (1 / 2) 1 ∨ v = Photon.Contact.Frozen.OneSite.pt (1 / 3) (1 / 4) (1 / 3)
+Photon.Contact.Frozen.OneSite.sample_determinants :
+  Photon.Contact.Frozen.OneSite.sample.detJ (Photon.Contact.Frozen.OneSite.pt (1 / 3) (1 / 4) (1 / 3)) = -9 / 100 ∧
+    Photon.Contact.Frozen.OneSite.sample.detJ (Photon.Contact.Frozen.OneSite.pt 1 (1 / 2) 1) = 1 / 2
+Photon.Contact.Frozen.OneSite.sample_isolation (v : Photon.Contact.Frozen.Sites 1) :
+  Photon.Contact.Frozen.OneSite.sample.F v = 0 →
+    v ≠ 0 →
+      DifferentiableAt ℝ Photon.Contact.Frozen.OneSite.sample.F v ∧
+        Function.Bijective ⇑(Photon.Contact.Frozen.OneSite.sample.J v) ∧ Photon.Contact.Frozen.OneSite.sample.isolated v
+Photon.Contact.Frozen.OneSite.moving_continuous :
+  ContinuousOn Photon.Contact.Frozen.OneSite.moving (Set.Icc (√5 / 2) √2)
+Photon.Contact.Frozen.OneSite.moving_slip (μ : ℝ) (hμ : 0 ≤ μ) (lo : √5 / 2 < μ) (hi : μ < √2) :
+  let d := Photon.Contact.Frozen.OneSite.exampleData μ hμ;
+  ∃ a, d.sliding a ∧ Photon.Contact.Frozen.OneSite.moving μ = d.state a
+Photon.Contact.Frozen.OneSite.moving_endpoints :
+  Photon.Contact.Frozen.OneSite.moving (√5 / 2) = Photon.Contact.Frozen.OneSite.pt 1 (1 / 2) 1 ∧
+    Photon.Contact.Frozen.OneSite.moving √2 = 0
+'Photon.Contact.Frozen.OneSite.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.step_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.response_spd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.root_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.zero_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.three_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.first_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.gain_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.state_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.state_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.arg_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.level_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.level_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.state_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.strict_slip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.state_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.state_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.normalized_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.sticking_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.sticking_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.constant_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.monotone_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.sliding_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.sliding_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.finite_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.root_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.isolated_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.isolated_slip_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.slip_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.slip_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.bijective_iff_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.slip_bijective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.stick_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.zero_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.stick_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.constant_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.original_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.original_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.original_switches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.original_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.original_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.preclik_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.planar_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.preclik_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.hild_renard_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.coexistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.sample_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.sample_determinants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.sample_isolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.moving_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.moving_slip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OneSite.moving_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.Impulse.disk_distance_bound {μ : ℝ} (hμ : 0 ≤ μ) (z w : Photon.Contact.Impulse) :
+  (Photon.Contact.Impulse.disk μ z).distanceSq (Photon.Contact.Impulse.disk μ w) ≤ (1 + μ ^ 2) * z.distanceSq w
+Photon.Contact.Impulse.disk_distance_sharp {μ : ℝ} (hμ : 0 ≤ μ) :
+  ∃ z w, z.distanceSq w = 1 ∧ (Photon.Contact.Impulse.disk μ z).distanceSq (Photon.Contact.Impulse.disk μ w) = 1 + μ ^ 2
+Photon.Contact.DiskProduct.project_max {N : ℕ} (hN : 0 < N) {μ : Fin N → ℝ} (hμ : ∀ (i : Fin N), 0 ≤ μ i)
+  (x y : Photon.Contact.PressureFamily.EuclideanSites N) :
+  ‖Photon.Contact.DiskProduct.project μ x - Photon.Contact.DiskProduct.project μ y‖ ≤
+    (Finset.univ.sup' ⋯ fun i => √(1 + μ i ^ 2)) * ‖x - y‖
+Photon.Contact.DiskProduct.unique {N : ℕ} {μ : Fin N → ℝ} {L : ℝ}
+  (A D : Photon.Contact.PressureFamily.EuclideanSites N →L[ℝ] Photon.Contact.PressureFamily.EuclideanSites N)
+  (hμ : ∀ (i : Fin N), 0 ≤ μ i) (hL : 0 ≤ L) (bound : ∀ (i : Fin N), √(1 + μ i ^ 2) ≤ L) (hq : L * ‖A‖ < 1)
+  (g : Photon.Contact.PressureFamily.EuclideanSites N) : ∃! x, Photon.Contact.DiskProduct.update A D μ g x = x
+Photon.Contact.DiskProduct.stability {N : ℕ} {μ : Fin N → ℝ} {L : ℝ}
+  (A D : Photon.Contact.PressureFamily.EuclideanSites N →L[ℝ] Photon.Contact.PressureFamily.EuclideanSites N)
+  (hμ : ∀ (i : Fin N), 0 ≤ μ i) (hL : 0 ≤ L) (bound : ∀ (i : Fin N), √(1 + μ i ^ 2) ≤ L) (hq : L * ‖A‖ < 1)
+  {g k x y : Photon.Contact.PressureFamily.EuclideanSites N} (hx : Photon.Contact.DiskProduct.update A D μ g x = x)
+  (hy : Photon.Contact.DiskProduct.update A D μ k y = y) : ‖x - y‖ ≤ L * ‖D‖ / (1 - L * ‖A‖) * ‖g - k‖
+Photon.Contact.Frozen.residual_zero_iff_fixed {N : ℕ} (a : Photon.Contact.Frozen N) (g : Fin N → Photon.Contact.Impulse)
+  (x : Photon.Contact.Frozen.Sites N) :
+  a.residualMap g x = 0 ↔
+    Photon.Contact.DiskProduct.update a.shiftOp a.stepOp (fun x => a.friction) (Photon.Contact.Frozen.loadVector g)
+        (Photon.Contact.PressureFamily.readSites.symm x) =
+      Photon.Contact.PressureFamily.readSites.symm x
+Photon.Contact.Frozen.unique_root {N : ℕ} (a : Photon.Contact.Frozen N) (hq : a.contractionFactor < 1)
+  (g : Fin N → Photon.Contact.Impulse) : ∃! x, a.residualMap g x = 0
+Photon.Contact.Frozen.load_stability {N : ℕ} (a : Photon.Contact.Frozen N) (hq : a.contractionFactor < 1)
+  {g k : Fin N → Photon.Contact.Impulse} {x y : Photon.Contact.Frozen.Sites N} (hx : a.residualMap g x = 0)
+  (hy : a.residualMap k y = 0) :
+  ‖Photon.Contact.PressureFamily.readSites.symm x - Photon.Contact.PressureFamily.readSites.symm y‖ ≤
+    √(1 + a.friction ^ 2) * ‖a.stepOp‖ / (1 - a.contractionFactor) *
+      ‖Photon.Contact.Frozen.loadVector g - Photon.Contact.Frozen.loadVector k‖
+Photon.Contact.Frozen.OpposingNormals.half_factor :
+  Photon.Contact.Frozen.OpposingNormals.system.contractionFactor = 1 / 2
+Photon.Contact.Frozen.OpposingNormals.all_loads (g : Fin 2 → Photon.Contact.Impulse) :
+  ∃! x, Photon.Contact.Frozen.OpposingNormals.system.residualMap g x = 0
+Photon.Contact.Frozen.OpposingNormals.stable {g k : Fin 2 → Photon.Contact.Impulse}
+  {x y : Photon.Contact.Frozen.Sites 2} (hx : Photon.Contact.Frozen.OpposingNormals.system.residualMap g x = 0)
+  (hy : Photon.Contact.Frozen.OpposingNormals.system.residualMap k y = 0) :
+  ‖Photon.Contact.PressureFamily.readSites.symm x - Photon.Contact.PressureFamily.readSites.symm y‖ ≤
+    2 * √2 * ‖Photon.Contact.Frozen.loadVector g - Photon.Contact.Frozen.loadVector k‖
+'Photon.Contact.Impulse.disk_tangent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_distance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.disk_distance_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.DiskProduct.project_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.DiskProduct.project_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.DiskProduct.contracting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.DiskProduct.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.DiskProduct.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.euclideanOp_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.residual_zero_iff_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.unique_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.load_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.shift_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.half_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.all_loads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.SlidingInterval.factor_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.NoSolution.factor_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.endpoint_factor_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.PressureFamily.pressure_norms {N : ℕ} (hN : 2 ≤ N) {a c : ℝ} (ha : 0 ≤ a) (hac : a ≤ c) (h1 : c < 1) :
+  ∃ e,
+    (∀ (x : Photon.Contact.Frozen.Sites N),
+        e (Photon.Contact.PressureFamily.readSites.symm x) =
+          Photon.Contact.PressureFamily.readSites.symm
+            ((Photon.Contact.PressureFamily.response (Photon.Contact.PressureFamily.rows a c)) x)) ∧
+      ‖↑e‖ = 1 - c + c * ↑N ∧ ‖↑e.symm‖ = 1 / (1 - c)
+Photon.Contact.PressureFamily.pressure_condition {N : ℕ} (hN : 2 ≤ N) {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b)
+  (hb : b < 1) :
+  Photon.Contact.PressureFamily.Condition₂
+    (Photon.Contact.PressureFamily.response (Photon.Contact.PressureFamily.rows a b)) ((1 + (↑N - 1) * b) / (1 - b))
+Photon.Contact.PressureFamily.neighbour_condition {N : ℕ} (hN : 2 ≤ N) {θ : ℝ} (hθ : 0 < θ) (ht : θ < 1) :
+  let c := θ / (↑N - 1);
+  0 < c ∧
+    c < 1 ∧
+      Photon.Contact.PressureFamily.Condition₂
+          (fderiv ℝ (Photon.Contact.PressureFamily.problem (Photon.Contact.PressureFamily.rows c c))
+            Photon.Contact.PressureFamily.root)
+          ((1 + θ) / (1 - c)) ∧
+        (1 + θ) / (1 - c) ≤ (1 + θ) / (1 - θ) ∧ (N = 2 → (1 + θ) / (1 - c) = (1 + θ) / (1 - θ))
+Photon.Contact.PressureFamily.pressure_spectrum {N : ℕ} (hN : 0 < N) (a b t : ℝ) :
+  Module.finrank ℝ ↥(Photon.Contact.PressureFamily.pressureModes N a b t) =
+    (if t = 1 then N else 0) +
+      (((if t = 1 - a then N - 1 else 0) + if t = 1 + (↑N - 1) * a then 1 else 0) +
+        ((if t = 1 - b then N - 1 else 0) + if t = 1 + (↑N - 1) * b then 1 else 0))
+Photon.Contact.PressureFamily.pressure_no_other {N : ℕ} (hN : 0 < N) {a b t : ℝ} (h : t ≠ 1) (ha : t ≠ 1 - a)
+  (ha' : t ≠ 1 + (↑N - 1) * a) (hb : t ≠ 1 - b) (hb' : t ≠ 1 + (↑N - 1) * b) :
+  Photon.Contact.PressureFamily.pressureModes N a b t = ⊥
+Photon.Contact.PressureFamily.equal_pressure_spectrum {N : ℕ} (hN : 2 ≤ N) {c : ℝ} (hc : 0 < c) :
+  Module.finrank ℝ ↥(Photon.Contact.PressureFamily.pressureModes N c c (1 - c)) = 2 * (N - 1) ∧
+    Module.finrank ℝ ↥(Photon.Contact.PressureFamily.pressureModes N c c 1) = N ∧
+      Module.finrank ℝ ↥(Photon.Contact.PressureFamily.pressureModes N c c (1 + (↑N - 1) * c)) = 2
+Photon.Contact.PressureFamily.unequal_pressure_spectrum {N : ℕ} (hN : 2 ≤ N) {a b : ℝ} (ha : 0 < a) (hab : a < b) :
+  Module.finrank ℝ ↥(Photon.Contact.PressureFamily.pressureModes N a b (1 - b)) = N - 1 ∧
+    Module.finrank ℝ ↥(Photon.Contact.PressureFamily.pressureModes N a b (1 - a)) = N - 1 ∧
+      Module.finrank ℝ ↥(Photon.Contact.PressureFamily.pressureModes N a b 1) = N ∧
+        Module.finrank ℝ ↥(Photon.Contact.PressureFamily.pressureModes N a b (1 + (↑N - 1) * a)) = 1 ∧
+          Module.finrank ℝ ↥(Photon.Contact.PressureFamily.pressureModes N a b (1 + (↑N - 1) * b)) = 1
+Photon.Contact.PressureFamily.zero_pressure_weight {N : ℕ} (hN : 2 ≤ N) {b : ℝ} (hb : 0 < b) :
+  Module.finrank ℝ ↥(Photon.Contact.PressureFamily.pressureModes N 0 b 1) = 2 * N
+Photon.Contact.PressureFamily.one_pressure_spectrum (a b t : ℝ) :
+  Module.finrank ℝ ↥(Photon.Contact.PressureFamily.pressureModes 1 a b t) = if t = 1 then 3 else 0
+'Photon.Contact.PressureFamily.pressure_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.pressure_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.neighbour_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.pressure_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.pressure_no_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.equal_pressure_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.unequal_pressure_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.zero_pressure_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.one_pressure_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.Impulse.rim_contDiffAt (μ : ℝ) {z : Photon.Contact.Impulse} (hr : 0 < z.radius) :
+  ContDiffAt ℝ ⊤
+    (fun v =>
+      (Photon.Contact.Impulse.rim μ (Photon.Contact.Impulse.unpack v).normal (Photon.Contact.Impulse.unpack v)).pack)
+    z.pack
+Photon.Contact.Frozen.OpposingNormals.residual_clipped (x : Photon.Contact.Frozen.Sites 2) :
+  let u := (x 0).1;
+  let w := (x 0).2.2 - (x 1).2.2;
+  let p := max 0 (u / 4);
+  Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin x 0 =
+      x 0 - (max (-p) (min p (w / 4)), 0, p) ∧
+    Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin x 1 =
+      x 1 - (0, 0, max 0 (-u / 4))
+Photon.Contact.Impulse.slideD_radial (μ : ℝ) (z : Photon.Contact.Impulse) :
+  (Photon.Contact.Impulse.slideD μ z) z.pack = (Photon.Contact.Impulse.rim μ z.normal z).pack
+Photon.Contact.Impulse.selectedD_radial (μ : ℝ) (z : Photon.Contact.Impulse) :
+  (Photon.Contact.Impulse.selectedD μ z) z.pack = (Photon.Contact.Impulse.disk μ z).pack
+Photon.Contact.Frozen.selected_zero_load {N : ℕ} (a : Photon.Contact.Frozen N) (x : Photon.Contact.Frozen.Sites N) :
+  (a.selectedJacobian (fun x => Photon.Contact.Impulse.axis 0) fun i => Photon.Contact.Impulse.unpack (x i)) x =
+    a.residualMap (fun x => Photon.Contact.Impulse.axis 0) x
+Photon.Contact.Frozen.zero_load_origin {N : ℕ} (a : Photon.Contact.Frozen N) :
+  a.residualMap (fun x => Photon.Contact.Impulse.axis 0) 0 = 0
+Photon.Contact.Frozen.zero_load_remainder {N : ℕ} (a : Photon.Contact.Frozen N) (h : Photon.Contact.Frozen.Sites N) :
+  a.residualMap (fun x => Photon.Contact.Impulse.axis 0) h - a.residualMap (fun x => Photon.Contact.Impulse.axis 0) 0 -
+      (a.selectedJacobian (fun x => Photon.Contact.Impulse.axis 0) fun i => Photon.Contact.Impulse.unpack (h i)) h =
+    0
+Photon.Contact.Frozen.OpposingNormals.selected_action (x v : Photon.Contact.Frozen.Sites 2) :
+  (Photon.Contact.Frozen.OpposingNormals.J x) v =
+    v - Photon.Contact.Frozen.OpposingNormals.correction (Photon.Contact.Frozen.OpposingNormals.regionAt x) v
+Photon.Contact.Frozen.OpposingNormals.active_det (x : Photon.Contact.Frozen.Sites 2) :
+  (Photon.Contact.Frozen.OpposingNormals.activeBlock x).det =
+    match Photon.Contact.Frozen.OpposingNormals.regionAt x with
+    | Photon.Contact.Frozen.OpposingNormals.Region.tie => 1
+    | Photon.Contact.Frozen.OpposingNormals.Region.negative => 1
+    | Photon.Contact.Frozen.OpposingNormals.Region.inside => 15 / 16
+    | Photon.Contact.Frozen.OpposingNormals.Region.upper => 3 / 4
+    | Photon.Contact.Frozen.OpposingNormals.Region.lower => 5 / 4
+Photon.Contact.Frozen.OpposingNormals.selected_norm_bound (x : Photon.Contact.Frozen.Sites 2) :
+  ‖Photon.Contact.Frozen.euclideanOp
+        (ContinuousLinearMap.id ℝ (Photon.Contact.Frozen.Sites 2) - Photon.Contact.Frozen.OpposingNormals.J x)‖ ≤
+    √2 / 4
+Photon.Contact.Frozen.OpposingNormals.selected_bijective (x : Photon.Contact.Frozen.Sites 2) :
+  Function.Bijective ⇑(Photon.Contact.Frozen.OpposingNormals.J x)
+Photon.Contact.Frozen.OpposingNormals.solve_iff (x s : Photon.Contact.Frozen.Sites 2) :
+  (Photon.Contact.Frozen.OpposingNormals.J x) s =
+      Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin x ↔
+    s = x
+Photon.Contact.Frozen.OpposingNormals.exact_step (x : Photon.Contact.Frozen.Sites 2) :
+  (∃! s,
+      (Photon.Contact.Frozen.OpposingNormals.J x) s =
+        Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin x) ∧
+    ∀ (s : Photon.Contact.Frozen.Sites 2),
+      (Photon.Contact.Frozen.OpposingNormals.J x) s =
+          Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin x →
+        x - s = 0
+Photon.Contact.Frozen.OpposingNormals.root_iff (x : Photon.Contact.Frozen.Sites 2) :
+  Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin x = 0 ↔ x = 0
+Photon.Contact.Frozen.OpposingNormals.exact_despite_exclusion :
+  let F := Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin;
+  F 0 = 0 ∧
+    ¬DifferentiableAt ℝ F 0 ∧
+      Photon.Contact.Frozen.OpposingNormals.J 0 ∉ Photon.Contact.Frozen.limitingJacobians F 0 ∧
+        Photon.Contact.Frozen.OpposingNormals.J 0 ∉ Photon.Contact.Frozen.clarkeJacobian F 0 ∧
+          (∀ (x : Photon.Contact.Frozen.Sites 2), F x = 0 ↔ x = 0) ∧
+            ∀ (x : Photon.Contact.Frozen.Sites 2),
+              Function.Bijective ⇑(Photon.Contact.Frozen.OpposingNormals.J x) ∧
+                (∃! s, (Photon.Contact.Frozen.OpposingNormals.J x) s = F x) ∧
+                  ∀ (s : Photon.Contact.Frozen.Sites 2), (Photon.Contact.Frozen.OpposingNormals.J x) s = F x → x - s = 0
+Photon.Contact.Impulse.disk_newton_bound {μ : ℝ} (hμ : 0 ≤ μ) (z : Photon.Contact.Impulse) :
+  ∃ C,
+    0 ≤ C ∧
+      ∀ᶠ (v : Photon.Contact.Impulse.Coordinates) in nhds z.pack,
+        ‖Photon.Contact.Impulse.diskMap μ v - (Photon.Contact.Impulse.disk μ z).pack -
+              (Photon.Contact.Impulse.selectedD μ (Photon.Contact.Impulse.unpack v)) (v - z.pack)‖ ≤
+          C * ‖v - z.pack‖ ^ 2
+Photon.Contact.AffineResidual.newton_quadratic.{u_1} {ι : Type u_1} [Fintype ι] {μ : ι → ℝ}
+  (z : ι → Photon.Contact.Impulse)
+  (A : ι → (ι → Photon.Contact.Impulse.Coordinates) →L[ℝ] Photon.Contact.Impulse.Coordinates)
+  (x : ι → Photon.Contact.Impulse.Coordinates) (hμ : ∀ (i : ι), 0 ≤ μ i) :
+  Photon.Contact.AffineResidual.newtonError μ z A x =O[nhds 0] fun h => ‖h‖ ^ 2
+Photon.Contact.AffineResidual.newton_bound.{u_1} {ι : Type u_1} [Fintype ι] {μ : ι → ℝ} (z : ι → Photon.Contact.Impulse)
+  (A : ι → (ι → Photon.Contact.Impulse.Coordinates) →L[ℝ] Photon.Contact.Impulse.Coordinates)
+  (x : ι → Photon.Contact.Impulse.Coordinates) (hμ : ∀ (i : ι), 0 ≤ μ i) :
+  ∃ C r,
+    0 ≤ C ∧
+      0 < r ∧
+        ∀ (h : ι → Photon.Contact.Impulse.Coordinates),
+          ‖h‖ < r → ‖Photon.Contact.AffineResidual.newtonError μ z A x h‖ ≤ C * ‖h‖ ^ 2
+Photon.Contact.AffineResidual.newton_limit.{u_1} {ι : Type u_1} [Fintype ι] {μ : ι → ℝ} (z : ι → Photon.Contact.Impulse)
+  (A : ι → (ι → Photon.Contact.Impulse.Coordinates) →L[ℝ] Photon.Contact.Impulse.Coordinates)
+  (x : ι → Photon.Contact.Impulse.Coordinates) (hμ : ∀ (i : ι), 0 ≤ μ i) :
+  Filter.Tendsto (fun h => ‖Photon.Contact.AffineResidual.newtonError μ z A x h‖ / ‖h‖) (nhds 0) (nhds 0)
+Photon.Contact.Frozen.selected_quadratic {N : ℕ} (a : Photon.Contact.Frozen N) (g : Fin N → Photon.Contact.Impulse)
+  (x : Photon.Contact.Frozen.Sites N) :
+  (fun h =>
+      a.residualMap g (x + h) - a.residualMap g x -
+        (a.selectedJacobian g fun j => Photon.Contact.Impulse.unpack ((x + h) j)) h) =O[nhds 0]
+    fun h => ‖h‖ ^ 2
+'Photon.Contact.Impulse.rim_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.residual_clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.slideD_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Impulse.selectedD_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.selected_zero_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.zero_load_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.zero_load_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.selected_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.active_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.selected_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.selected_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.solve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.exact_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.root_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.exact_despite_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Photon.Contact.Impulse.disk_newton_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.AffineResidual.newton_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.AffineResidual.newton_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.AffineResidual.newton_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.selected_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.Frozen.OpposingNormals.locally_linear {x : Photon.Contact.Frozen.Sites 2}
+  (hx : Photon.Contact.Frozen.OpposingNormals.StrictPoint x) :
+  Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin =ᶠ[nhds x]
+    ⇑(Photon.Contact.Frozen.OpposingNormals.J x)
+Photon.Contact.Frozen.OpposingNormals.strict_derivative {x : Photon.Contact.Frozen.Sites 2}
+  (hx : Photon.Contact.Frozen.OpposingNormals.StrictPoint x) :
+  HasFDerivAt (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin)
+    (Photon.Contact.Frozen.OpposingNormals.J x) x
+Photon.Contact.Frozen.OpposingNormals.differentiable_iff_strict (x : Photon.Contact.Frozen.Sites 2) :
+  DifferentiableAt ℝ
+      (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin) x ↔
+    Photon.Contact.Frozen.OpposingNormals.StrictPoint x
+Photon.Contact.Frozen.OpposingNormals.ray_strict (i : Fin 4) :
+  Photon.Contact.Frozen.OpposingNormals.StrictPoint (Photon.Contact.Frozen.OpposingNormals.ray i) ∧
+    Photon.Contact.Frozen.OpposingNormals.regionAt (Photon.Contact.Frozen.OpposingNormals.ray i) =
+      Photon.Contact.Frozen.OpposingNormals.sector i
+Photon.Contact.Frozen.OpposingNormals.vertex_apply (i : Fin 4) (v : Photon.Contact.Frozen.Sites 2) :
+  (Photon.Contact.Frozen.OpposingNormals.vertex i) v =
+    v - Photon.Contact.Frozen.OpposingNormals.correction (Photon.Contact.Frozen.OpposingNormals.sector i) v
+Photon.Contact.Frozen.OpposingNormals.derivative_mem_vertices {x : Photon.Contact.Frozen.Sites 2}
+  {D : Photon.Contact.Frozen.Sites 2 →L[ℝ] Photon.Contact.Frozen.Sites 2}
+  (hd :
+    HasFDerivAt (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin)
+      D x) :
+  D ∈ Set.range Photon.Contact.Frozen.OpposingNormals.vertex
+Photon.Contact.Frozen.OpposingNormals.vertex_limiting (i : Fin 4) :
+  Photon.Contact.Frozen.OpposingNormals.vertex i ∈
+    Photon.Contact.Frozen.limitingJacobians
+      (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin) 0
+Photon.Contact.Frozen.OpposingNormals.limiting_eq_vertices :
+  Photon.Contact.Frozen.limitingJacobians
+      (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin) 0 =
+    Set.range Photon.Contact.Frozen.OpposingNormals.vertex
+Photon.Contact.Frozen.OpposingNormals.clarke_eq_hull :
+  Photon.Contact.Frozen.clarkeJacobian
+      (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin) 0 =
+    (convexHull ℝ) (Set.range Photon.Contact.Frozen.OpposingNormals.vertex)
+Photon.Contact.Frozen.OpposingNormals.vertex_rows (v : Photon.Contact.Frozen.Sites 2) :
+  (Photon.Contact.Frozen.OpposingNormals.vertex 0) v =
+      v - Photon.Contact.Frozen.OpposingNormals.correction Photon.Contact.Frozen.OpposingNormals.Region.negative v ∧
+    (Photon.Contact.Frozen.OpposingNormals.vertex 1) v =
+        v - Photon.Contact.Frozen.OpposingNormals.correction Photon.Contact.Frozen.OpposingNormals.Region.inside v ∧
+      (Photon.Contact.Frozen.OpposingNormals.vertex 2) v =
+          v - Photon.Contact.Frozen.OpposingNormals.correction Photon.Contact.Frozen.OpposingNormals.Region.upper v ∧
+        (Photon.Contact.Frozen.OpposingNormals.vertex 3) v =
+          v - Photon.Contact.Frozen.OpposingNormals.correction Photon.Contact.Frozen.OpposingNormals.Region.lower v
+Photon.Contact.Frozen.OpposingNormals.vertices_independent :
+  AffineIndependent ℝ Photon.Contact.Frozen.OpposingNormals.vertex
+Photon.Contact.Frozen.OpposingNormals.limiting_card :
+  (Photon.Contact.Frozen.limitingJacobians
+        (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin)
+        0).ncard =
+    4
+Photon.Contact.Frozen.OpposingNormals.clarke_dimension :
+  Module.finrank ℝ
+      ↥(affineSpan ℝ
+            (Photon.Contact.Frozen.clarkeJacobian
+              (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin)
+              0)).direction =
+    3
+Photon.Contact.Frozen.OpposingNormals.normalPair_image :
+  ⇑Photon.Contact.Frozen.OpposingNormals.normalPair ''
+      Photon.Contact.Frozen.clarkeJacobian
+        (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin) 0 =
+    segment ℝ (0, 1 / 4) (-1 / 4, 0)
+Photon.Contact.Frozen.OpposingNormals.closest_mem :
+  Photon.Contact.Frozen.OpposingNormals.closest ∈
+    Photon.Contact.Frozen.clarkeJacobian
+      (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin) 0
+Photon.Contact.Frozen.OpposingNormals.closest_action (v : Photon.Contact.Frozen.Sites 2) :
+  (Photon.Contact.Frozen.OpposingNormals.closest - ContinuousLinearMap.id ℝ (Photon.Contact.Frozen.Sites 2)) v =
+    fun i => (0, 0, if i = 0 then -((v 0).1 / 8) else (v 0).1 / 8)
+Photon.Contact.Frozen.OpposingNormals.closest_norm :
+  ‖Photon.Contact.Frozen.euclideanOp
+        (Photon.Contact.Frozen.OpposingNormals.closest - ContinuousLinearMap.id ℝ (Photon.Contact.Frozen.Sites 2))‖ =
+    √2 / 8
+Photon.Contact.Frozen.OpposingNormals.clarke_distance :
+  let I := ContinuousLinearMap.id ℝ (Photon.Contact.PressureFamily.EuclideanSites 2);
+  let K :=
+    Photon.Contact.Frozen.euclideanOp ''
+      Photon.Contact.Frozen.clarkeJacobian
+        (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin) 0;
+  Photon.Contact.Frozen.euclideanOp (Photon.Contact.Frozen.OpposingNormals.J 0) = I ∧
+    Photon.Contact.Frozen.euclideanOp Photon.Contact.Frozen.OpposingNormals.closest ∈ K ∧
+      dist I (Photon.Contact.Frozen.euclideanOp Photon.Contact.Frozen.OpposingNormals.closest) = √2 / 8 ∧
+        Metric.infDist I K = √2 / 8
+'Photon.Contact.Frozen.OpposingNormals.locally_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.strict_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.differentiable_iff_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.ray_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.vertex_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.derivative_mem_vertices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.vertex_limiting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.limiting_eq_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.clarke_eq_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.vertex_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.vertices_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.limiting_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.clarke_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.normalPair_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.closest_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.closest_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.closest_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.clarke_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.Newton.step_bound.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : E → E}
+  {J : E → E →L[ℝ] E} {z x s : E} {B C : ℝ} (hz : F z = 0) (hB : 0 ≤ B)
+  (hi : Photon.Contact.Newton.InverseBound (J x) B) (he : ‖F x - F z - (J x) (x - z)‖ ≤ C * ‖x - z‖ ^ 2)
+  (hs : (J x) s = F x) : ‖x - s - z‖ ≤ B * C * ‖x - z‖ ^ 2
+Photon.Contact.Newton.LocalQuadratic.correction.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {F : E → E} {J : E → E →L[ℝ] E} {z x : E} {B C r : ℝ} (h : Photon.Contact.Newton.LocalQuadratic F J z B C r)
+  (hx : ‖x - z‖ < r) : ∃! s, (J x) s = F x
+Photon.Contact.Newton.LocalQuadratic.stationary.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {F : E → E} {J : E → E →L[ℝ] E} {z : E} {B C r : ℝ} (h : Photon.Contact.Newton.LocalQuadratic F J z B C r) {u : ℕ → E}
+  (hu : Photon.Contact.Newton.Orbit F J z u) : u = fun x => z
+Photon.Contact.Newton.LocalQuadratic.isolated.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : E → E}
+  {J : E → E →L[ℝ] E} {z x : E} {B C r : ℝ} (h : Photon.Contact.Newton.LocalQuadratic F J z B C r) (hx : ‖x - z‖ < r)
+  (hf : F x = 0) : x = z
+Photon.Contact.Newton.of_bounds.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : E → E}
+  {J : E → E →L[ℝ] E} {z : E} {B C r : ℝ} (hz : F z = 0) (hB : 0 ≤ B) (hC : 0 ≤ C) (hr : 0 < r) (small : B * C * r < 1)
+  (hi : ∀ (x : E), ‖x - z‖ < r → Photon.Contact.Newton.InverseBound (J x) B)
+  (he : ∀ (x : E), ‖x - z‖ < r → ‖F x - F z - (J x) (x - z)‖ ≤ C * ‖x - z‖ ^ 2) :
+  Photon.Contact.Newton.LocalQuadratic F J z B C r
+Photon.Contact.Newton.of_quadratic.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : E → E}
+  {J : E → E →L[ℝ] E} {z : E} {B : ℝ} (hz : F z = 0) (hB : 0 ≤ B)
+  (hi : ∀ᶠ (x : E) in nhds z, Photon.Contact.Newton.InverseBound (J x) B)
+  (he : (fun h => F (z + h) - F z - (J (z + h)) h) =O[nhds 0] fun h => ‖h‖ ^ 2) :
+  ∃ C r, Photon.Contact.Newton.LocalQuadratic F J z B C r
+Photon.Contact.Newton.inverse_near.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {J : E → E →L[ℝ] E} {z : E} (hc : ContinuousAt J z) (hb : Function.Bijective ⇑(J z)) :
+  ∀ᶠ (x : E) in nhds z, Photon.Contact.Newton.InverseBound (J x) (‖(J z).inverse‖ + 1)
+Photon.Contact.AffineResidual.newton_convergence.{u_1} {ι : Type u_1} [Fintype ι] {μ : ι → ℝ}
+  (z : ι → Photon.Contact.Impulse)
+  (A : ι → (ι → Photon.Contact.Impulse.Coordinates) →L[ℝ] Photon.Contact.Impulse.Coordinates)
+  (x : ι → Photon.Contact.Impulse.Coordinates) (hμ : ∀ (i : ι), 0 ≤ μ i)
+  (hz : Photon.Contact.AffineResidual.residual μ z A x x = 0) {B : ℝ} (hB : 0 ≤ B)
+  (hi :
+    ∀ᶠ (y : ι → Photon.Contact.Impulse.Coordinates) in nhds x,
+      Photon.Contact.Newton.InverseBound (Photon.Contact.AffineResidual.selectedAt μ z A x y) B) :
+  ∃ C r,
+    Photon.Contact.Newton.LocalQuadratic (Photon.Contact.AffineResidual.residual μ z A x)
+      (Photon.Contact.AffineResidual.selectedAt μ z A x) x B C r
+Photon.Contact.Frozen.newton_convergence {N : ℕ} (a : Photon.Contact.Frozen N) (g : Fin N → Photon.Contact.Impulse)
+  (x : Photon.Contact.Frozen.Sites N) (hz : a.residualMap g x = 0) {B : ℝ} (hB : 0 ≤ B)
+  (hi : ∀ᶠ (y : Photon.Contact.Frozen.Sites N) in nhds x, Photon.Contact.Newton.InverseBound (a.newtonMatrix g y) B) :
+  ∃ C r, Photon.Contact.Newton.LocalQuadratic (a.residualMap g) (a.newtonMatrix g) x B C r
+Photon.Contact.Frozen.newton_regular {N : ℕ} (a : Photon.Contact.Frozen N) (g : Fin N → Photon.Contact.Impulse)
+  (x : Photon.Contact.Frozen.Sites N) (hd : DifferentiableAt ℝ (a.residualMap g) x) :
+  ∃ K,
+    ∃ U ∈ nhds x,
+      LipschitzOnWith K (fderiv ℝ (a.residualMap g)) U ∧ ∀ y ∈ U, HasFDerivAt (a.residualMap g) (a.newtonMatrix g y) y
+Photon.Contact.Frozen.newton_of_bijective {N : ℕ} (a : Photon.Contact.Frozen N) (g : Fin N → Photon.Contact.Impulse)
+  (x : Photon.Contact.Frozen.Sites N) (hz : a.residualMap g x = 0) (hd : DifferentiableAt ℝ (a.residualMap g) x)
+  (hb : Function.Bijective ⇑(fderiv ℝ (a.residualMap g) x)) :
+  ∃ C r,
+    Photon.Contact.Newton.LocalQuadratic (a.residualMap g) (a.newtonMatrix g) x
+      (‖(fderiv ℝ (a.residualMap g) x).inverse‖ + 1) C r
+Photon.Contact.Frozen.CoupledFamily.binary_newton {N : ℕ} (size : 0 < N ∧ N ≤ 64) (p : Fin N → ℝ)
+  (hp : ∀ (i : Fin N), p i = 0 ∨ p i = 1) :
+  ∃ C r,
+    Photon.Contact.Newton.LocalQuadratic
+      ((Photon.Contact.Frozen.CoupledFamily.system size).residualMap (Photon.Contact.Frozen.CoupledFamily.drive p))
+      ((Photon.Contact.Frozen.CoupledFamily.system size).newtonMatrix (Photon.Contact.Frozen.CoupledFamily.drive p))
+      (fun i => (Photon.Contact.Frozen.CoupledFamily.base p i).pack)
+      (‖(Photon.Contact.Frozen.CoupledFamily.jac size p).inverse‖ + 1) C r
+Photon.Contact.Frozen.CoupledFamily.all_rims_newton {N : ℕ} (size : 0 < N ∧ N ≤ 64) :
+  let p := fun x => 1;
+  ∃ C r,
+    Photon.Contact.Newton.LocalQuadratic
+      ((Photon.Contact.Frozen.CoupledFamily.system size).residualMap (Photon.Contact.Frozen.CoupledFamily.drive p))
+      ((Photon.Contact.Frozen.CoupledFamily.system size).newtonMatrix (Photon.Contact.Frozen.CoupledFamily.drive p))
+      (fun i => (Photon.Contact.Frozen.CoupledFamily.base p i).pack)
+      (‖(Photon.Contact.Frozen.CoupledFamily.jac size p).inverse‖ + 1) C r
+Photon.Contact.Frozen.SlidingInterval.no_local_newton {s : ℝ} (hs : 0 < s) (ht : s < 5 / 2)
+  (J : Photon.Contact.Frozen.Sites 1 → Photon.Contact.Frozen.Sites 1 →L[ℝ] Photon.Contact.Frozen.Sites 1) (B C r : ℝ) :
+  ¬Photon.Contact.Newton.LocalQuadratic
+      (Photon.Contact.Frozen.SlidingInterval.system.residualMap Photon.Contact.Frozen.SlidingInterval.load) J
+      (Photon.Contact.Frozen.SlidingInterval.path s) B C r
+Photon.Contact.PressureFamily.endpoint_no_local_newton {N : ℕ} (hN : 2 ≤ N)
+  (J : Photon.Contact.Frozen.Sites N → Photon.Contact.Frozen.Sites N →L[ℝ] Photon.Contact.Frozen.Sites N) (B C r : ℝ) :
+  ¬Photon.Contact.Newton.LocalQuadratic (Photon.Contact.PressureFamily.problem (Photon.Contact.PressureFamily.rows 1 1))
+      J Photon.Contact.PressureFamily.root B C r
+'Photon.Contact.Newton.step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Newton.LocalQuadratic.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Newton.LocalQuadratic.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Newton.LocalQuadratic.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Newton.of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Newton.of_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Newton.inverse_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.AffineResidual.newton_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.newton_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.newton_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.newton_of_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.binary_newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.CoupledFamily.all_rims_newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.SlidingInterval.no_local_newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.PressureFamily.endpoint_no_local_newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 1342 safe declarations in 46 ContactJacobian modules. Axioms [propext, Quot.sound, Classical.choice]

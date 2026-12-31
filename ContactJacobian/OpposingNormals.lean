@@ -214,4 +214,14 @@ theorem locallyLipschitz : LocallyLipschitz (system.residualMap origin) := by
   rw [residual_eq]
   exact LocallyLipschitz.id.sub (insert.lipschitz.locallyLipschitz.comp hi)
 
+/-- All six residual coordinates, including equality at the clipping endpoints. -/
+theorem residual_clipped (x : Sites 2) :
+    let u := (x 0).1
+    let w := (x 0).2.2 - (x 1).2.2
+    let p := max 0 (u / 4)
+    system.residualMap origin x 0 = x 0 - (max (-p) (min p (w / 4)), 0, p) ∧
+    system.residualMap origin x 1 = x 1 - (0, 0, max 0 (-u / 4)) := by
+  rw [residual_eq]
+  simp [insert, inputs, gap_apply, dx, dy, dn]
+
 end Photon.Contact.Frozen.OpposingNormals

@@ -341,4 +341,10 @@ theorem transverse_rim :
 
 end AffineExamples
 
+/-- The radial formula is analytic at any positive tangent radius,
+even if the actual disk selects another formula at that point. -/
+theorem rim_contDiffAt (μ : ℝ) {z : Impulse} (hr : 0 < z.radius) :
+    ContDiffAt ℝ ω (fun v => pack (rim μ (unpack v).normal (unpack v))) (pack z) :=
+  radial_smooth μ hr
+
 end Photon.Contact.Impulse

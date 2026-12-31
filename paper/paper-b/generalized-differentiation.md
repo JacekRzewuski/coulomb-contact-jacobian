@@ -1,0 +1,302 @@
+# Beyond Clarke Membership: Generalized Derivative Selections and Newton Methods for Coupled Coulomb Contact Residuals
+
+**Jacek Rzewuski**
+
+*31 December 2026 · Research manuscript B · Lean 4 formalization*
+
+**Abstract.** We study a prescribed matrix selection for a coupled Coulomb residual as the raw impulses vary at fixed data. In a symmetric positive definite two-contact example, the selected identity lies outside the Clarke generalized Jacobian on an entire switching plane. At the origin we determine all four limiting derivatives, prove that their hull is a tetrahedron, and compute its distance from the identity in Euclidean operator norm. One exact undamped Newton step reaches the unique root from every start, including nonzero points on the plane. For arbitrary finite affine shifts and fixed nonnegative frictions, the same selection gives a quadratic approximation at every base point. We prove local quadratic convergence under a uniform inverse bound and verify that bound in an interacting family with simultaneous switches.
+
+**Keywords.** Newton differentiability, Clarke generalized Jacobian, Coulomb contact, Lean 4.
+
+## 1. Two tests of a matrix selection
+
+At a corner, a branch rule decides which formula a program evaluates. The matrix obtained by differentiating the selected formula raises two questions. Can it arise as a limit of classical derivatives or as a convex combination of such limits? Does it approximate changes of the residual well enough to give a Newton iteration?
+
+The first question tests one matrix against limits of full derivatives. The second compares a matrix at a nearby point with the residual increment leading to that point. A zero-load example separates the tests exactly. In that example we prove all three statements
+
+$$
+J(0)\notin\partial_C F(0),\qquad J(x)x=F(x),\qquad J(x)\text{ bijective for all }x.
+$$
+
+The radial identity identifies the correction. Bijectivity makes it unique. A change of load can destroy the radial relation. For that reason the second part of the paper returns to general affine shifts and estimates the approximation error directly.
+
+**Guide.** [Selection](#2-a-prescribed-selection-and-its-radial-action)  ·  [Constraint](#3-opposite-normal-changes-force-a-joint-constraint)  ·  [Step](#4-every-initial-impulse-gives-the-same-next-point)  ·  [Limits](#5-four-limiting-matrices-and-a-tetrahedron)  ·  [Distance](#6-the-operator-distance-to-the-selection)  ·  [Estimate](#7-a-quadratic-estimate-beyond-zero-load)  ·  [Iteration](#8-from-approximation-to-exact-iteration)  ·  [Inverses](#9-checking-the-inverse-hypothesis-at-one-point)  ·  [Sources](#10-what-the-example-establishes)
+
+## 2. A prescribed selection and its radial action
+
+At each of finitely many sites, the input is $z=(t,n)$ with tangent $t\in\mathbb R^2$ and scalar normal $n$. Let $r=\lVert t\rVert_2$ and $p=\max(0,n)$. For fixed $\mu\geq0$, $P_\mu(z)$ has normal $p$. It preserves $t$ if $r\leq\mu p$ and otherwise returns tangent $(\mu p/r)t$. This is the shifted-normal disk law [1]. The global $P$ applies each site's own coefficient.
+
+Fix a linear map $A$ and offset $b$. On the whole space of raw impulses put
+
+$$
+z(x)=Ax+b,\qquad F(x)=x-P(z(x)),\qquad J(x)=I-S(z(x))A.
+$$
+
+Here $S$ is block diagonal. In a response model $A=I-DR$ and $b=-Dg$ with fixed steps $D$, response $R$ and adjusted free velocity $g$. Derivatives throughout are with respect to the impulse.
+
+### The equality conventions matter
+
+At $n\leq0$, choose zero. For $n>0$ and zero friction, send $(v,w)$ to $(0,w)$. For positive normal and friction choose the identity on the closed disk, including the rim. In strict sliding write $q=t/r$ and set
+
+$$
+S_\mu(z)(v,w)=\left(\frac{\mu n}{r}(I-qq^\top)v+\mu q w,\ w\right).
+$$
+
+**Lemma B1.** At every input, $S_\mu(z)z=P_\mu(z)$. The three linear choices have the claimed action directly. In sliding the projector kills $t$, and the normal column supplies $\mu n q$. At the apex both sides vanish.
+
+If $b=0$, substitution yields $F(0)=0$ and $J(x)x=F(x)$ for every $x$. This gives one solution of the Newton equation. To deduce a unique step we must also control the kernel. Nothing in the site identity alone rules out singular matrices.
+
+**Lean.** DiskDerivative.lean · [selectedD_inactive](../../ContactJacobian/DiskDerivative.lean#L73-L74), [selectedD_rim](../../ContactJacobian/DiskDerivative.lean#L76-L78), [sliding_columns](../../ContactJacobian/DiskDerivative.lean#L288-L293). Radial.lean · [selectedD_radial](../../ContactJacobian/Radial.lean#L19-L28), [selected_zero_load](../../ContactJacobian/Radial.lean#L38-L45), [zero_load_remainder](../../ContactJacobian/Radial.lean#L50-L54).
+
+## 3. Opposite normal changes force a joint constraint
+
+Use two sites, unit steps and friction one, with zero load. For raw triples $x_i=(u_i,v_i,n_i)$, put $u=u_0$, $w=n_0-n_1$ and $a=1/4$. Denote the unit vectors of $u,n_0,n_1$ by $e,f_0,f_1$, respectively, and write $d=f_0-f_1$. Define
+
+$$
+R=I-a(ed^\top+de^\top).
+$$
+
+This response is symmetric. Bounding each cross term by $2|uv|\leq u^2+v^2$ gives
+
+$$
+x^\top R x=\lVert x\rVert_2^2-2au(n_0-n_1)\geq\frac{1}{2}\lVert x\rVert_2^2.
+$$
+
+The tangent step is two divided by the sum of the tangent diagonals of the self-block. The normal step is the reciprocal normal diagonal. Both equal one here.
+
+The shifted inputs are $(aw,0,au)$ and $(0,0,-au)$. Put $p=\max(0,au)$ and $q=\max(0,-au)$. Then
+
+$$
+F(x)=x-e\max(-p,\min(p,aw))-f_0p-f_1q.
+$$
+
+This formula proves local Lipschitz continuity in all six coordinates. On the plane $u=0$ both local selections vanish, so $J(x)=I$. The positive part in the first normal row prevents classical differentiability everywhere on this plane.
+
+### A separating linear functional
+
+**Theorem B2.** The identity is neither a limiting derivative nor a member of the Clarke generalized Jacobian at the origin.
+
+Indeed $p-q=au$, so $d^\top F(x)=w-au$. At every differentiability point its derivative $M$ satisfies
+
+$$
+d^\top M=d^\top-ae^\top,\qquad d^\top M e=-a.
+$$
+
+Define the Bouligand limiting set at $x$ by taking operator-norm limits of derivatives along sequences of differentiability points tending to $x$. Every row must use the same sequence. The Clarke set is the closed convex hull of these limits. The row constraint holds at every differentiability point, so it survives both operations at any $x$. The identity violates it because $d^\top I e=0$ while $-a=-1/4$.
+
+**Corollary.** For every $x$ on the plane $u=0$, the same argument excludes $J(x)=I$ from both sets at $x$. The row constraint holds independently of the point approached.
+
+**Lean.** OpposingNormals.lean · [positive](../../ContactJacobian/OpposingNormals.lean#L41-L60), [residual_clipped](../../ContactJacobian/OpposingNormals.lean#L217-L225), [locallyLipschitz](../../ContactJacobian/OpposingNormals.lean#L191-L215), [derivative_row](../../ContactJacobian/OpposingNormals.lean#L99-L106). ClarkeCounterexample.lean · [limiting_row](../../ContactJacobian/ClarkeCounterexample.lean#L48-L52), [clarke_row](../../ContactJacobian/ClarkeCounterexample.lean#L54-L59), [normal_column_endpoints](../../ContactJacobian/ClarkeCounterexample.lean#L123-L139), [counterexample](../../ContactJacobian/ClarkeCounterexample.lean#L149-L160).
+
+## 4. Every initial impulse gives the same next point
+
+**Theorem B3.** In Section 3, for each $x$ the only solution of $J(x)s=F(x)$ is $s=x$. The undamped step reaches zero, which is the unique root.
+
+For an increment $h$, set $\sigma=e^\top h$ and $\tau=d^\top h$. The vector $(I-J(x))h$ can be nonzero only along $e,f_0,f_1$. The middle column lists its coordinates in that order, divided by $a$. The determinant refers to the active three-dimensional block of $J(x)$.
+
+| Condition | Scaled coordinates | Determinant |
+|---|---|---|
+| $u=0$ | $(0,0,0)$ | $1$ |
+| $u<0$ | $(0,0,-\sigma)$ | $1$ |
+| $u>0$, $-u\leq w\leq u$ | $(\tau,\sigma,0)$ | $15/16$ |
+| $w>u>0$ | $(\sigma,\sigma,0)$ | $3/4$ |
+| $-w>u>0$ | $(-\sigma,\sigma,0)$ | $5/4$ |
+
+At $u=0$ both shifted normals vanish, even when $w$ is nonzero. This gives the first row. For negative $u$ only the second normal survives. For positive $u$ the first disk is active. Inside it, the first tangent follows $aw$, while outside it the tangent follows the signed cap. The two positive rim ties belong to the inside row.
+
+Since $\tau^2\leq2(h_{0,n}^2+h_{1,n}^2)$, the table gives a uniform bound in the Euclidean norm of all six coordinates,
+
+$$
+\lVert I-J(x)\rVert_2\leq \sqrt{2}/4<1.
+$$
+
+A nonzero kernel vector would contradict this bound. In finite dimension the square operator is therefore bijective. Lemma B1 identifies the correction. If $F(x)=0$, then both $0$ and $x$ solve the linear system, so $x=0$. The algebra uses the actual equality choices throughout.
+
+### An excluded matrix gives a nonzero step
+
+Take $x=f_0$, the unit normal impulse at site 0. Then $u=0$ and $w=1$. Both shifted normals vanish. The clipped tangent vanishes too. The residual and the first row of the table give
+
+$$
+F(f_0)=f_0,\qquad J(f_0)=I,\qquad s=f_0,\qquad f_0-s=0.
+$$
+
+The corollary to Theorem B2 excludes this identity from the Clarke set at the starting point itself. The Newton solve uses it to compute a nonzero correction.
+
+For $0<\varepsilon<1$, the point $f_0-\varepsilon e$ lies in the region $u<0$, while $f_0+\varepsilon e$ lies in $w>u>0$. As $\varepsilon$ decreases to zero, these paths give two distinct limiting derivatives at $f_0$, the matrices $M_1$ and $M_3$ of Section 5.
+
+**Lean.** NewtonStep.lean · [selected_action](../../ContactJacobian/NewtonStep.lean#L77-L89), [active_det](../../ContactJacobian/NewtonStep.lean#L105-L116), [selected_norm_bound](../../ContactJacobian/NewtonStep.lean#L125-L135), [solve_iff](../../ContactJacobian/NewtonStep.lean#L153-L156), [exact_despite_exclusion](../../ContactJacobian/NewtonStep.lean#L169-L179).
+
+## 5. Four limiting matrices and a tetrahedron
+
+Let $M_1,M_2,M_3,M_4$ be the four nonidentity choices of Section 4 in table order. Write $\mathcal B$ for the limiting set at zero and $\mathcal C$ for its closed convex hull.
+
+**Theorem B4.** The full limiting set is $\{M_1,M_2,M_3,M_4\}$. These operators are affinely independent. Their convex hull equals $\mathcal C$ and has affine dimension three.
+
+**Exhaustion.** A classical derivative exists precisely when $u\ne0$ and $|w|\ne u$. On each of the four strict regions the matrix is locally constant. The radial identity makes the residual locally linear with this matrix. On $u=0$ the first normal output has unequal one-sided slopes. At $u>0$ and $w=\pm u$, vary $w$ through the boundary by changing $n_0$. The clipped first tangent has slopes $a$ and zero. These scalar tests exclude every boundary.
+
+For the four regions take positive multiples of impulses with respective coordinates
+
+$$
+(u,w)=(-1,0),\quad (1,0),\quad (1,2),\quad (1,-2).
+$$
+
+Set $n_1=0$ and unused coordinates zero. Each ray yields a constant full derivative approaching the origin. Conversely every derivative belongs to the displayed finite set, which is closed. Its convex hull is compact. This agrees with the active-piece characterization in [4]. The extra choice on the tie plane contributes no fifth limit.
+
+**Dimension.** Suppose $\sum_i c_iM_i=0$ and $\sum_i c_i=0$. Reading the $f_1$ row in the $e$ column gives $c_1=0$. Reading the $e$ row in the $f_0$ column gives $c_2=0$. The $e$ diagonal then gives $c_3=c_4$, and the coefficient sum forces both to vanish.
+
+The projected normal pair $(f_0^\top M e,f_1^\top M e)$ ranges only over the segment from $(0,a)$ to $(-a,0)$. Thus the row obstruction detects exclusion while losing two dimensions of the hull.
+
+**Lean.** FourLimits.lean · [differentiable_iff_strict](../../ContactJacobian/FourLimits.lean#L58-L86), [vertex_limiting](../../ContactJacobian/FourLimits.lean#L139-L159), [limiting_eq_vertices](../../ContactJacobian/FourLimits.lean#L161-L168). ClarkeSimplex.lean · [clarke_eq_hull](../../ContactJacobian/ClarkeSimplex.lean#L11-L14), [vertices_independent](../../ContactJacobian/ClarkeSimplex.lean#L24-L43), [clarke_dimension](../../ContactJacobian/ClarkeSimplex.lean#L55-L59), [normalPair_image](../../ContactJacobian/ClarkeSimplex.lean#L69-L94).
+
+## 6. The operator distance to the selection
+
+**Theorem B5.** With the operator norm induced by the Euclidean norm on the whole six-dimensional space,
+
+$$
+\inf_{M\in\mathcal C}\lVert M-I\rVert_2=\frac{\sqrt{2}}{8}.
+$$
+
+One minimizer has barycentric weights $(1/2,0,1/4,1/4)$ in the order of Section 5.
+
+### A lower bound from one column
+
+For $M\in\mathcal C$ let $v=(M-I)e$. The row constraint gives $d^\top v=-a$ and $\lVert d\rVert_2=\sqrt{2}$. By Cauchy–Schwarz and the unit length of $e$,
+
+$$
+a\leq\sqrt{2}\lVert v\rVert_2\leq\sqrt{2}\lVert M-I\rVert_2.
+$$
+
+The closest projected normal pair would be $(-a/2,a/2)$. This calculation alone cannot exclude a larger norm coming from the tangent row or other columns.
+
+### Attaining the bound on the full space
+
+Averaging $M_3$ and $M_4$ cancels their opposite first-tangent changes. The remaining change is in the first normal. Averaging this result with $M_1$ gives
+
+$$
+M_*=\frac{1}{2}M_1+\frac{1}{4}M_3+\frac{1}{4}M_4
+=I+\frac{1}{8}(f_1-f_0)e^\top.
+$$
+
+Thus $(M_*-I)h$ has norm $\sqrt{2}|e^\top h|/8$. The upper bound holds for every unit vector and equality holds at $e$. This proves attainment without a uniqueness assumption.
+
+The norm choice matters for this quantitative statement. In Lean both the entire Clarke set and the selection are transported to Euclidean coordinates before taking the metric infimum. The default product norm is used for the approximation and iteration estimates below.
+
+**Lean.** ClarkeDistance.lean · [closest_mem](../../ContactJacobian/ClarkeDistance.lean#L17-L23), [closest_action](../../ContactJacobian/ClarkeDistance.lean#L25-L35), [closest_norm](../../ContactJacobian/ClarkeDistance.lean#L62-L72), [clarke_distance](../../ContactJacobian/ClarkeDistance.lean#L85-L107).
+
+## 7. A quadratic estimate beyond zero load
+
+**Theorem B6.** Fix the finite affine shift, the nonnegative site frictions and any base $x$. In the product norm there are $C\geq0$ and $\rho>0$ such that
+
+$$
+\lVert F(x+h)-F(x)-J(x+h)h\rVert\leq C\lVert h\rVert^2
+$$
+
+for $\lVert h\rVert<\rho$. The base need not be a root. Dividing by $\lVert h\rVert$ and passing to zero through nonzero increments gives the Newton approximation condition [5].
+
+### A branch chosen at the other endpoint
+
+At one site denote the base input by $z$ and the new input by $y$. For $y$ sufficiently close, any branch used at $y$ must have its weak inequalities satisfied at $z$. This follows by continuity of the normal, tangent length and capacity. The linear inactive, frictionless and inside formulas then give the correct value also at $z$, so their errors vanish.
+
+Suppose the new branch is sliding. The base normal is nonnegative, the coefficient is positive and the base tangent length is at least the cap. A zero base tangent therefore forces the apex. There Lemma B1 gives zero error exactly. Otherwise use the smooth extension
+
+$$
+G(t,n)=(\mu n t/\lVert t\rVert_2,n).
+$$
+
+It gives the correct base value even at zero pressure with nonzero tangent, or at a positive rim. Its derivative at $y$ is precisely the selected matrix there.
+
+### A bound uniform over nearby branch choices
+
+On a small ball, $\lVert DG(w)-DG(z)\rVert\leq K\lVert w-z\rVert$ by differentiability of $DG$ at $z$. Along the segment to $y$, comparison with $DG(y)$ costs at most $2K\lVert y-z\rVert$. Apply the mean value inequality to $G(w)-DG(y)w$. This gives the quadratic estimate at a single site. Composition with each row $A_i$ multiplies the constant by at most $\lVert A_i\rVert^2$. A finite maximum and a common neighborhood finish the proof. The empty system is trivial.
+
+**Lean.** NewtonRemainder.lean · [disk_newton_bound](../../ContactJacobian/NewtonRemainder.lean#L110-L144), [newton_bound](../../ContactJacobian/NewtonRemainder.lean#L191-L204), [newton_limit](../../ContactJacobian/NewtonRemainder.lean#L206-L212), [selected_quadratic](../../ContactJacobian/NewtonRemainder.lean#L218-L235).
+
+## 8. From approximation to exact iteration
+
+Approximation controls an error after multiplication by a matrix. To control the impulse error we need a bound in the reverse direction.
+
+**Theorem B7.** Suppose $F(z)=0$ and the hypotheses of Theorem B6 hold. In a neighborhood of $z$, assume that $J(x)$ is bijective and that a common $B\geq0$ satisfies
+
+$$
+\lVert v\rVert\leq B\lVert J(x)v\rVert
+$$
+
+for every $v$. Then all sufficiently close starts yield a unique exact full-step iteration converging at least quadratically to $z$. It remains in one open ball. This conclusion requires no classical derivative at $z$.
+
+### One step
+
+Write $e=x-z$. Solve $J(x)s=F(x)$ exactly and take the next impulse to be $x-s$. The new error is $e-s$, and
+
+$$
+J(x)(e-s)=-[F(x)-F(z)-J(x)e].
+$$
+
+Theorem B6 at base $z$ gives $\lVert e-s\rVert\leq BC\lVert e\rVert^2$. The selection is evaluated at the current iterate in both the error formula and the solve.
+
+### The whole sequence
+
+Let $e_k=x_k-z$. Choose a radius $r>0$ for both estimates with $q=BCr<1$. Starting from $\lVert e_0\rVert<r$, induction gives
+
+$$
+\lVert e_{k+1}\rVert\leq BC\lVert e_k\rVert^2\leq q\lVert e_k\rVert,\qquad \lVert e_k\rVert\leq q^k\lVert e_0\rVert.
+$$
+
+Each new point stays inside the ball. Bijectivity gives the next step and forces any other sequence satisfying the same equations to agree. The geometric bound proves convergence. No division by a current error was used, so an exact start stays fixed, also when $BC=0$. A second zero in the ball would give a constant orbit and hence would equal $z$.
+
+This is the local Newton argument of [5, theorem 9.1] with the quadratic remainder of Theorem B6. It supplies no computed starting tolerance.
+
+**Lean.** NewtonIteration.lean · [step_bound](../../ContactJacobian/NewtonIteration.lean#L21-L32), [of_bounds](../../ContactJacobian/NewtonIteration.lean#L72-L122), [of_quadratic](../../ContactJacobian/NewtonIteration.lean#L124-L150), [correction](../../ContactJacobian/NewtonIteration.lean#L56-L58), [stationary](../../ContactJacobian/NewtonIteration.lean#L60-L63), [isolated](../../ContactJacobian/NewtonIteration.lean#L65-L70). NewtonContact.lean · [AffineResidual.newton_convergence](../../ContactJacobian/NewtonContact.lean#L56-L62), [Frozen.newton_convergence](../../ContactJacobian/NewtonContact.lean#L73-L76).
+
+## 9. Checking the inverse hypothesis at one point
+
+For fixed affine data the projection can be smooth along the actual shift image even at a switch. At a differentiable base, a zero shifted normal must have zero normal increment. At a positive rim, a shifted increment $(v,w)$ must satisfy $q^\top v=\mu w$ with $q=t/\lVert t\rVert_2$. The conditions follow by differentiating the touching bounds on the normal and the squared projected length. Conversely, the first condition makes the projection constant zero on that image. The second gives
+
+$$
+\lVert t+v\rVert_2\geq q^\top(t+v)=\mu(n+w),
+$$
+
+so the smooth sliding formula agrees locally, including equality. Its derivative on the image equals the inside selection. Thus the assembled derivative is locally Lipschitz and the selection agrees with it throughout a neighborhood.
+
+**Corollary B8.** For the prescribed system of 1–64 sites with fixed response, load, steps and common friction, assume differentiability at a zero $z$. Then bijectivity of $DF(z)$ suffices for Theorem B7. Indeed, injectivity is open in finite dimension, the maps are square, and continuity of inversion allows $B=\lVert DF(z)^{-1}\rVert+1$ on a smaller ball.
+
+### A coupled family and two obstructions
+
+For $1\leq N\leq64$ take unit steps and friction one. Set $R_{ii}=I$ and $R_{ij}=ff^\top/2$ for distinct sites, where $f=(0,1,0)$. For any $p_i\in\{0,1\}$ put $g_i=(-1,0,-p_i)$. The point $x_i^*=(p_i,0,p_i)$ solves the equation. The shifted triple is $(1,0,p_i)$ and only its second tangent can vary. Both tests pass. The derivative fixes first tangents and normals. On second tangents it maps $y$ to
+
+$$
+b_i=(1-p_i/2)y_i+(p_i/2)\sum_j y_j.
+$$
+
+Multiplying by $1+p_i$ and summing recovers $\sum_j y_j$ with denominator $1+\sum_i p_i$. Thus every mask qualifies. By contrast, a regular sliding interval and a unit-weight pressure-transfer path both contain other solutions arbitrarily near the chosen zero. Local isolation from Section 8 excludes the guarantee there for any matrix field.
+
+**Lean.** NewtonContact.lean · [inverse_near](../../ContactJacobian/NewtonContact.lean#L25-L42), [newton_regular](../../ContactJacobian/NewtonContact.lean#L78-L102), [newton_of_bijective](../../ContactJacobian/NewtonContact.lean#L104-L115), [binary_newton](../../ContactJacobian/NewtonContact.lean#L121-L127), [all_rims_newton](../../ContactJacobian/NewtonContact.lean#L129-L135). MixedInverse.lean · [jac_bijective](../../ContactJacobian/MixedInverse.lean#L77-L79). NewtonObstructions.lean · [no_local_newton](../../ContactJacobian/NewtonObstructions.lean#L18-L25), [endpoint_no_local_newton](../../ContactJacobian/NewtonObstructions.lean#L31-L49).
+
+## 10. What the example establishes
+
+The cancellation of two positive parts has a scalar precedent [2]. The distinction between joint limits and a product of component choices also occurs in generalized differentiation [3]. Here the two normal rows must respond to opposite signs of a single impulse coordinate. The strict regions determine the complete hull, and a rank-one difference realizes the operator distance. On the switching plane the excluded identity takes every nonzero start to the root in one step.
+
+One-step convergence from arbitrary starts uses the special zero-load system. General affine shifts give the approximation estimate. Convergence then needs inverse control. These results do not settle joint attainability of other selections, convergence with damping or inexact solves, or floating-point performance.
+
+**Related manuscripts.** This work develops Sections 14–16 and 28–33 of the [comprehensive article](../contact-jacobian.md). Paper A proves the switch criterion and the binary inverse used in Section 9. Paper C analyzes the two non-isolated examples and treats the same opposing normals at arbitrary loads. The selection, examples and formal sources are shared. No priority claim is made.
+
+**Formalization.** The shared library [6] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
+
+**Source snapshot.** SHA-256 of the sorted Lean input manifest, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+
+`73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`
+
+**Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
+
+### References
+
+[1] P. Alart and A. Curnier, “[A Mixed Formulation for Frictional Contact Problems Prone to Newton Like Solution Methods](https://doi.org/10.1016/0045-7825(91)90022-X)”, Computer Methods in Applied Mechanics and Engineering 92 (1991), 353–375.
+
+[2] S. Kakade and J. D. Lee, “[Provably Correct Automatic Subdifferentiation for Qualified Programs](https://arxiv.org/pdf/1809.08530v2#page=2)”, NeurIPS (2018), preprint version 2, p. 2.
+
+[3] P. Stechlinski, J. Jäschke and P. I. Barton, “[Generalized Sensitivity Analysis of Nonlinear Programs Using a Sequence of Quadratic Programs](https://jaschke.folk.ntnu.no/preprints/2019/Stechlinski_GeneralizedDerivatives/NLP_SequentialQPs_secondsubmission_blackfont.pdf#page=5)”, Optimization 68 (2019), sec. 2, item 3.
+
+[4] Z. Páles and V. Zeidan, “[Infinite Dimensional Clarke Generalized Jacobian](https://journalofconvexanalysis.com/articles/jca14028/jca14028.pdf#page=18)”, Journal of Convex Analysis 14 (2007), theorem 5.5, equation (45).
+
+[5] C. Clason, “[Nonsmooth Analysis and Optimization](https://static.uni-graz.at/fileadmin/_Persoenliche_Webseite/clason_c/skripte/NonsmoothNotes23.pdf#page=102)”, University of Graz lecture notes (2024), section 9, equation (9.2) and theorem 9.1.
+
+[6] J. Rzewuski, with GPT-Astra 6.3 (AI assistant). [Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4](https://github.com/JacekRzewuski/coulomb-contact-jacobian). Software and accompanying comprehensive article, 31 December 2026. Working proof snapshot identified above.

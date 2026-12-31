@@ -2,9 +2,9 @@
 
 **Jacek Rzewuski and GPT-Astra 6.3 (AI assistant)**
 
-*31 December 2026. Working manuscript following the v0.5.0 release.*
+*31 December 2026. Comprehensive article for software version 0.7.0.*
 
-**Abstract.** When can coupled Coulomb contacts hide local corners? We characterize differentiability by the accessible increments of an affine shift. With $k$ irregular sites its rank is at most $3N-k$. A pressure-dependent family attains $2N$ at simultaneous rims with Euclidean condition number 2 for the residual derivative. We also give an explicit inverse for mixed pressure profiles. A positive definite one-site system has an interval of regular sliding solutions with singular derivatives. At a different root the selected identity lies outside the Clarke generalized Jacobian. Lean 4 checks the proofs.
+**Abstract.** We characterize differentiability at coupled switches and prove sharp rank bounds. In a two-contact example the selected identity lies outside the Clarke tetrahedron yet one Newton step solves the system. We prove local quadratic convergence under an inverse bound and verify it for every binary pressure mask in the original family.
 
 ## Contents
 
@@ -30,9 +30,22 @@
 | [18. Spectrum and Euclidean conditioning](#18-spectrum-and-euclidean-conditioning) | [19](contact-jacobian.pdf#page=19) |
 | [19. A regular sliding interval with singular derivative](#19-a-regular-sliding-interval-with-singular-derivative) | [20](contact-jacobian.pdf#page=20) |
 | [20. Pressure redistribution and failure of existence](#20-pressure-redistribution-and-failure-of-existence) | [21](contact-jacobian.pdf#page=21) |
-| [21. Correspondence with the Lean formalization](#21-correspondence-with-the-lean-formalization) | [22](contact-jacobian.pdf#page=22) |
+| [21. The original interval and two planar models](#21-the-original-interval-and-two-planar-models) | [22](contact-jacobian.pdf#page=22) |
+| [22. Reducing the two-tangent problem to one scalar](#22-reducing-the-two-tangent-problem-to-one-scalar) | [23](contact-jacobian.pdf#page=23) |
+| [23. When the sliding interval splits](#23-when-the-sliding-interval-splits) | [24](contact-jacobian.pdf#page=24) |
+| [24. A determinant test for isolated sliding](#24-a-determinant-test-for-isolated-sliding) | [25](contact-jacobian.pdf#page=25) |
+| [25. Two invertible Jacobians for the same problem](#25-two-invertible-jacobians-for-the-same-problem) | [26](contact-jacobian.pdf#page=26) |
+| [26. One solution for every load](#26-one-solution-for-every-load) | [27](contact-jacobian.pdf#page=27) |
+| [27. The complete pressure spectrum](#27-the-complete-pressure-spectrum) | [28](contact-jacobian.pdf#page=28) |
+| [28. An exact Newton step despite Clarke exclusion](#28-an-exact-newton-step-despite-clarke-exclusion) | [29](contact-jacobian.pdf#page=29) |
+| [29. Quadratic error at the perturbed point](#29-quadratic-error-at-the-perturbed-point) | [30](contact-jacobian.pdf#page=30) |
+| [30. Four limiting matrices and a tetrahedron](#30-four-limiting-matrices-and-a-tetrahedron) | [31](contact-jacobian.pdf#page=31) |
+| [31. Distance to the selected identity](#31-distance-to-the-selected-identity) | [32](contact-jacobian.pdf#page=32) |
+| [32. Local quadratic Newton convergence](#32-local-quadratic-newton-convergence) | [33](contact-jacobian.pdf#page=33) |
+| [33. Newton convergence at coupled switches](#33-newton-convergence-at-coupled-switches) | [34](contact-jacobian.pdf#page=34) |
+| [34. Correspondence with the Lean formalization](#34-correspondence-with-the-lean-formalization) | [35](contact-jacobian.pdf#page=35) |
 
-**Reading guide.** Sections 1–5 prove the criterion. Sections 6–13 develop the rank examples and Sections 14–16 the Clarke obstruction. Sections 17–20 examine linear solves and solution sets. Section 21 links the proofs to Lean.
+**Reading guide.** See Sections 14–16 for the example, 28–33 for the new results and 34 for Lean.
 
 ## 1. The exact test for an affine residual
 
@@ -536,7 +549,7 @@ Acary, Brémond and Huber describe a path through smooth inputs in Section 5.2 o
 
 The classical derivative at fixed data, when it exists, gives one linear approximation for all raw increments. Lean uses the product norm on coordinates and sites. Equivalent norms in finite dimensions give the same derivative. The disk uses Euclidean tangent length.
 
-Theorem 8 concerns the selected value at a single solution. A Newton approximation estimate tests matrices at perturbed points. The exclusion at the solution alone does not decide that estimate or the convergence of an iteration.
+Theorem 8 concerns the selected value at a single solution. A Newton approximation estimate tests matrices at perturbed points. Sections 28–29 prove an exact step for this example and a quadratic approximation estimate for all finite affine systems.
 
 Implicit differentiation asks how a solution moves with the data. Bolte and coauthors show why formal inversion of Clarke matrices can fail to give the Clarke Jacobian of an inverse.[^10] Hild and Renard give conditions for locally unique Lipschitz continuation in the friction coefficient for an elastostatic problem.[^11] Theorem 8 fixes both load and friction throughout.
 
@@ -602,7 +615,7 @@ $$
 
 At 64 sites the original value is 65. In the plane family $c=1/(N+1)$ keeps the ratio at 2 by reducing each pairwise coupling as the number of sites grows.
 
-**Lean reference.** [Spectrum.lean](../ContactJacobian/Spectrum.lean#L134-L153) computes the eigenspaces. [Conditioning.lean](../ContactJacobian/Conditioning.lean#L19-L115) defines the norm change and proves sharp bounds using [sums of squares](../ContactJacobian/Conditioning.lean#L117-L256).
+**Lean reference.** [Spectrum.lean](../ContactJacobian/Spectrum.lean#L134-L153) computes the eigenspaces. [Conditioning.lean](../ContactJacobian/Conditioning.lean#L19-L115) defines the norm change and proves sharp bounds using [sums of squares](../ContactJacobian/Conditioning.lean#L119-L274).
 
 ## 19. A regular sliding interval with singular derivative
 
@@ -662,7 +675,365 @@ The normal quadratic form is $(p_1-p_2)^2$. At any solution the normal equation 
 
 **Lean reference.** [PressureEndpoint.lean](../ContactJacobian/PressureEndpoint.lean#L16-L96) proves the profile and path results. [NoSolution.lean](../ContactJacobian/NoSolution.lean#L14-L66) derives the necessary inequality and the contradiction.
 
-## 21. Correspondence with the Lean formalization
+## 21. The original interval and two planar models
+
+**Theorem 14.** Keep the response and load of Theorem 11. For $0\le\mu<1$ the only root is zero. At $\mu=1$ the roots are exactly $(s,0,s)$ for $0\le s\le5/2$. For $\mu>1$ just the two endpoints remain. At critical friction the residual is nondifferentiable at both endpoints. At every interior root its derivative has rank two and kernel spanned by $(1,0,1)$.
+
+### The two switches
+
+For a raw impulse $(t,y,p)$ the shifted normal is $t$ and the second shifted tangent is $y/3$. Disk clipping multiplies the tangents by a factor in $[0,1]$, so every root has $y=0$. The normal equation gives $p=\max(0,t)$. A nonzero root therefore has $p=t>0$, and its first tangent must satisfy
+
+$$
+t=\min(\mu t,(t+5)/3).
+$$
+
+This gives the three cases above. At zero, a first-tangent increment changes the shifted normal. At the upper endpoint with unit friction, a normal increment changes the first shifted tangent but leaves the shifted normal fixed. Both violate Theorem 1. In the interior the derivative sends $(u,v,w)$ to $(0,5v/(s+5),w-u)$.
+
+### Two changes of variables
+
+Preclik’s planar example has the same two active response rows after exchanging the normal and tangent coordinates.[^15] His load magnitude is 2. Multiplying both impulse and load by $5/4$ gives the interval of Theorem 11, including the zero and static solutions when all admissible reactions are retained.
+
+In Hild and Renard’s equation (33), take stiffness entries $a=2$, $b=\sqrt{2}$, loads $(L,-\sqrt{2}L)$ with $L=5/2$, and friction $\sqrt{2}\mu$. Write their multipliers as $(-p,\sqrt{2}t)$. Eliminating the displacements gives
+
+$$
+u_N=t-p,\qquad \sqrt{2}u_T=2t-p-L.
+$$
+
+For every positive projection step their two fixed-point equations reduce to the same planar root conditions. At a root the projected normal equals $p$, which reconciles the two friction radii. The residuals away from their zeros and their Jacobians need not agree.
+
+**Lean reference.** [SlipInterval.lean](../ContactJacobian/SlipInterval.lean) gives the endpoints and kernel. [PlanarSlip.lean](../ContactJacobian/PlanarSlip.lean) proves both correspondences for the stated algebraic laws.
+
+## 22. Reducing the two-tangent problem to one scalar
+
+**Theorem 15.** Choose $A>0$, $B\in\mathbb R$, $c>0$ and $\mu\ge0$. Use the following fixed response, load and prescribed steps for one contact.
+
+$$
+R_c=\begin{pmatrix}2&0&-1\\0&c&0\\-1&0&1\end{pmatrix},\qquad g=(-A,-B,0).
+$$
+
+$$
+d=2/(2+c),\qquad D=\operatorname{diag}(d,d,1).
+$$
+
+The response is symmetric positive definite since its quadratic form is $t^2+cy^2+(t-p)^2$. Zero always solves the residual equation. Every other root has the form $X(\alpha)=(t,y,t)$ with a unique $\alpha\ge0$, where
+
+$$
+t=\frac{A}{1+\alpha},\qquad y=\frac{B}{c+\alpha},\qquad H(\alpha)=1+(y/t)^2.
+$$
+
+The necessary and sufficient conditions are $H(0)\le\mu^2$ for $\alpha=0$ and $H(\alpha)=\mu^2$ for $\alpha>0$.
+
+### Why these candidates are exhaustive
+
+The shifted normal is $t$. If it is nonpositive the projected triple vanishes, so a nonzero solution has $p=t>0$. Its tangential velocity is $(t-A,cy-B)$. The disk either leaves its argument unchanged or shortens it radially. The shifted tangent must therefore be $k(t,y)$ for some $k\ge1$. With $\alpha=(k-1)/d$ the velocity is $-\alpha(t,y)$, giving the formulas above.
+
+Conversely, at $X(\alpha)$ the shifted tangent is $(1+d\alpha)(t,y)$. For $\alpha=0$ the disk fixes this vector exactly when it is feasible, including equality. For $\alpha>0$ the stated equality places the impulse on the disk boundary, and the longer shifted tangent projects to it. The first coordinate decreases strictly with $\alpha$, so no two parameters give the same root. Zero friction leaves only zero.
+
+**Lean reference.** [OneSite.lean](../ContactJacobian/OneSite.lean) defines the frozen system. [SlipRoots.lean](../ContactJacobian/SlipRoots.lean) proves the equivalence for arbitrary raw impulses.
+
+## 23. When the sliding interval splits
+
+**Theorem 16.** In Theorem 15 put $q=t/A=1/(1+\alpha)$. For strict slip, $0<q<1$. Express the required squared friction as a function of $q$ and extend it continuously to both ends.
+
+$$
+T(q)=1+\frac{(B/A)^2}{(1+(c-1)q)^2}.
+$$
+
+The endpoint $q=1$ corresponds to sticking. The value at $q=0$ is a limit as the impulse tends to zero. The zero impulse is already a root for every friction coefficient.
+
+### A constant threshold
+
+If $B=0$ or $c=1$, the function $T$ is constant. Below this value of squared friction only zero remains. At equality the entire closed segment from zero to $X(0)$ consists of roots. Above it just the endpoints remain. Indeed $X(\alpha)=qX(0)$ in both cases. This recovers Theorem 14 for the earlier data.
+
+### Two distinct thresholds
+
+Otherwise the denominator stays positive and varies strictly with $q$. The function increases for $c<1$ and decreases for $c>1$. The intermediate value theorem and strict monotonicity now count every solution.
+
+**Zero.** Count one root unconditionally.
+
+**Sticking.** Add $X(0)$ precisely when $\mu^2\ge T(1)$. Equality gives a positive rim with zero velocity.
+
+**Sliding.** Add exactly one strict sliding root when $\mu^2$ lies strictly between $T(0)$ and $T(1)$. There is no strict sliding contribution at either endpoint.
+
+For $c>1$ the sticking threshold is lower. The intermediate range then contains three distinct roots. For $c<1$ the sliding root appears first and there are two roots in that range. Every root in the finite cases is isolated. In the constant-threshold case a strict sliding root has other roots arbitrarily close to it.
+
+**Lean reference.** [SlipCounts.lean](../ContactJacobian/SlipCounts.lean) proves the monotonicity, existence, exact finite count and isolation criterion. [SlipInterval.lean](../ContactJacobian/SlipInterval.lean) describes the constant case.
+
+## 24. A determinant test for isolated sliding
+
+**Theorem 17.** At any strict sliding root of Theorem 15, with the data fixed during differentiation, the classical Jacobian satisfies
+
+$$
+\det J=\frac{(1-1/\mu^2)d(1-c)}{1+d\alpha}.
+$$
+
+Within this branch the derivative is bijective exactly when the solution is isolated. The equivalence depends on the structure of this family.
+
+### Computing the determinant
+
+Let $(u,v)$ be the unit direction of the shifted tangent and put $k=1/(1+d\alpha)$. At a strict sliding root the normal pressure is $t$ and the impulse has tangent length $\mu t$. Hence $\mu u=1$ and $v^2=1-1/\mu^2$. The positive pressure and strict inequality put the shifted point on a regular branch.
+
+The normal residual increment at $(h_1,h_2,h_3)$ is $h_3-h_1$. Eliminate the third column from the first two rows using this normal row. In the remaining two coordinates the shift increments are $(1-d)h_1$ and $(1-dc)h_2$. With $a=1-d$ and $b=1-dc$, the two rows after elimination are
+
+$$
+(1-kv^2a-\mu u,\;kuvb),\qquad (kuva-\mu v,\;1-ku^2b).
+$$
+
+Expanding and using $\mu u=1$ leaves $kv^2(b-a)$. Since $b-a=d(1-c)$, this gives the stated formula. Lean computes the determinant of the complete linear map in three coordinates.
+
+### What changes at the other branches?
+
+The factor $v$ vanishes precisely when $B=0$. The determinant therefore vanishes exactly in the constant-threshold cases of Section 23. At strict sticking the Jacobian is $DR_c$ with determinant $cd^2>0$. At the sticking threshold the shifted point is on a positive rim. A raw normal increment changes only the first shifted tangent, violating the rim equation. At zero the shifted normal varies with the first raw tangent. The classical derivative fails at both switches.
+
+**Lean reference.** [SlipDerivative.lean](../ContactJacobian/SlipDerivative.lean) connects the full determinant, the isolation criterion and both switch tests.
+
+## 25. Two invertible Jacobians for the same problem
+
+**Theorem 18.** Set $A=B=1$ and $c=2$ in Theorem 15. For every friction coefficient in the interval
+
+$$
+\frac{\sqrt{5}}{2}<\mu<\sqrt{2}
+$$
+
+there are exactly three solutions. Both positive-pressure solutions are isolated and regular. Each has an invertible Jacobian. Thus even a successful local invertibility check at two roots does not select a unique global solution.
+
+### An exact example
+
+At $\mu=5/4$ the three roots are
+
+$$
+(0,0,0),\qquad (1/3,1/4,1/3),\qquad (1,1/2,1).
+$$
+
+The zero impulse has zero pressure. At the middle root the velocity is $(-2/3,-1/2,0)$ and the slip factor is 2. The shifted tangent is $(2/3,1/2)$, with length $5/6$. Its capacity is $5/12$. The tangential impulse has length $5/12$. The disk halves the shifted tangent, recovering the impulse. Theorem 17 gives determinant $-9/100$.
+
+The last root has zero velocity. Its tangent length $\sqrt{5}/2$ is strictly less than its capacity $5/4$. The derivative on this branch has determinant $1/2$. These two determinants have opposite signs even though the same symmetric positive definite response governs both roots.
+
+### Following the sliding point
+
+The two squared thresholds are $T(1)=5/4$ and $T(0)=2$. In the open interval put $r=\sqrt{\mu^2-1}$. The sliding point is
+
+$$
+X=(1/r-1,1-r,1/r-1).
+$$
+
+This formula is continuous on the closed interval. At its lower end $r=1/2$ and the point coincides with the sticking solution. At its upper end $r=1$ and it reaches zero. The endpoints no longer give distinct strict sliding roots. The proof concerns the solution set and the local derivative at fixed data. It makes no prediction about which root an algorithm will return.
+
+**Lean reference.** [ThreeRoots.lean](../ContactJacobian/ThreeRoots.lean) proves coexistence, the exact classification and determinants at $5/4$, isolation and the continuous path.
+
+## 26. One solution for every load
+
+**Theorem 19.** Fix the linear maps $A,D$ on a finite Euclidean product of triples and the friction coefficients $\mu_i\geq0$. Let $P$ apply the normal-first disk at each site and let $L$ be the maximum of $\sqrt{1+\mu_i^2}$. Use $L=0$ for the empty product. If $q=L\Vert A\Vert _2<1$, then $x=P(Ax-Dg)$ has exactly one solution for every load $g$. Two solutions at different loads satisfy
+
+$$
+\Vert x(g)-x(k)\Vert _2\leq\frac{L\Vert D\Vert _2}{1-q}\Vert g-k\Vert _2.
+$$
+
+### The cap can move
+
+At one site let $r,u$ be the two input tangent lengths and $p,s$ the two clamped pressures. Write $T$ for the squared tangent distance. The angular contribution $T-(r-u)^2$ is nonnegative by Cauchy–Schwarz. Clipping multiplies the tangents by factors in $[0,1]$. Expansion shows that their product multiplies this angular contribution. This identity still holds when a tangent vanishes.
+
+The new lengths are $\min(r,\mu p)$ and $\min(u,\mu s)$. Their squared difference is at most $(r-u)^2+\mu^2(p-s)^2$. Adding back the angular contribution and the squared normal difference gives an output distance squared of at most $T+(1+\mu^2)(p-s)^2$. Clamping cannot increase the normal difference. The bound is sharp. Fix the tangent $(2\mu+1,0)$ and change the normal from 1 to 2. The squared distance changes from 1 to $1+\mu^2$.
+
+### Applying the contraction
+
+Sum the squared estimates. For fixed $g$ the update has Lipschitz constant at most $q$. Banach’s theorem gives a unique fixed point. Changing $g$ to $k$ changes the update at any fixed argument by at most $L\Vert D\Vert _2\Vert g-k\Vert _2$. Moving the contraction term to the left gives the displayed estimate.
+
+In Section 14 the active input $(u,n_0,n_1)$ maps to $((n_0-n_1)/4,u/4,-u/4)$. The inequality $(n_0-n_1)^2\leq2(n_0^2+n_1^2)$ gives $\Vert A\Vert _2=\sqrt{2}/4$, attained on the first tangent. Unit steps and unit friction give $q=1/2$ and load bound $2\sqrt{2}$. Sections 19–20 force $q\geq1$ in all three examples. No converse, derivative or Newton rate follows.
+
+Earlier contraction and load estimates for a normal-multiplier map use a small-friction condition.[^16] Here the full impulse update passes the test even at unit friction in Section 14.
+
+**Lean reference.** [DiskBound.lean](../ContactJacobian/DiskBound.lean), [LoadStability.lean](../ContactJacobian/LoadStability.lean) and [ContractionExamples.lean](../ContactJacobian/ContractionExamples.lean) use the actual disk and the unweighted frozen residual.
+
+## 27. The complete pressure spectrum
+
+**Theorem 20.** For $N\geq1$ and real weights $a,b$, the derivative at the all-rim root of the pressure family admits a basis of real eigenvectors. The weights can coincide. A mode contributes its dimension to the eigenspace at its own eigenvalue, so dimensions add at a collision.
+
+### Three directions at each site
+
+The direction $(1,0,-1)$ is untouched. Its coefficient can vary independently at all $N$ sites, giving $N$ dimensions at 1. The pressure direction $(1,0,1)$ carries weight $a$. The second tangent $(0,1,0)$ carries weight $b$. For either weight $s$ the derivative acts on the corresponding scalar profile $y$ by
+
+$$
+y_i\longmapsto (1-s)y_i+s\sum_j y_j.
+$$
+
+Every profile splits uniquely into its average and a zero-sum remainder. The latter contributes $N-1$ dimensions at $1-s$. The constant profile contributes one at $1+(N-1)s$. This accounts for all $3N$ dimensions. At one site only the eigenvalue 1 remains. At $a=0$ the pressure profile joins the untouched space. At $b=1$ the zero-sum second tangents lie in the kernel.
+
+For $N\geq2$ and $a=b=c>0$, the dimensions at $1-c$, $1$ and $1+(N-1)c$ are $2(N-1)$, $N$ and 2. With two zero weights the derivative is the identity.
+
+### A second choice of coupling
+
+For $N\geq2$ and $0\leq a\leq b<1$, the largest stretch is $1+(N-1)b$ and the inverse norm is $1/(1-b)$. The two second-tangent profiles attain the extremes. Section 18 chose $a=b=1/(N+1)$ for condition number 2. Instead take $a=b=\theta/(N-1)$ with $0<\theta<1$. Then
+
+$$
+\kappa_2=\frac{1+\theta}{1-\theta/(N-1)}\leq\frac{1+\theta}{1-\theta}.
+$$
+
+Equality holds at two sites. Both choices reduce the individual coupling as the number of contacts grows. With $b>0$ fixed, the ratio grows linearly in $N$.
+
+**Lean reference.** [PressureSpectrum.lean](../ContactJacobian/PressureSpectrum.lean) computes the dimension at every real value. [Conditioning.lean](../ContactJacobian/Conditioning.lean) proves both induced norms and the bound.
+
+## 28. An exact Newton step despite Clarke exclusion
+
+**Theorem 21.** For the two opposing normals of Section 14 at zero load, the prescribed matrix $J(x)$ is invertible for every raw impulse $x$. The equation $J(x)s=F(x)$ has the unique solution $s=x$. One undamped update therefore gives $x-s=0$, the unique root, even though Theorem 8 excludes $J(0)$ from both the limiting and Clarke sets.
+
+### The radial identity
+
+For the local choice in Section 2, $S_\mu(z)z=P_\mu(z)$. At nonpositive normal both sides vanish. At positive normal and zero friction only the normal remains. Inside the disk, including the positive rim tie, the choice is the identity. In strict sliding the tangent projector annihilates its own radial direction. The pressure column supplies exactly the clipped tangent.
+
+At zero load the shift is linear. Applying this identity at each site of any frozen system gives $J(x)x=F(x)$ and $F(0)=0$. This proves that $x$ solves the linear system. Uniqueness still requires a separate argument.
+
+### All five choices in the example
+
+Put $u=x_{0,1}$ and $w=x_{0,n}-x_{1,n}$. For a direction $v$ write $s_1=v_{0,1}$ and $t=v_{0,n}-v_{1,n}$. The only possibly nonzero coordinates of $(I-J(x))v$ are the first tangent and the two normals, in that order. The following triples must each be divided by four.
+
+For $u=0$ the triple is $(0,0,0)$ for every $w$. For $u<0$ it is $(0,0,-s_1)$. For $u>0$ the choices are $(t,s_1,0)$ when $|w|\leq u$, $(s_1,s_1,0)$ when $w>u$, and $(-s_1,s_1,0)$ when $w<-u$. The active determinants of $J(x)$ in this order are $1,1,15/16,3/4,5/4$.
+
+Since $t^2\leq 2(v_{0,n}^2+v_{1,n}^2)$, each choice gives $\lVert I-J(x)\rVert_2\leq\sqrt{2}/4<1$. A nonzero kernel vector would violate this inequality. Finite dimension now gives bijectivity. The result assumes an exact solve and a full step. At the unit normal impulse of site 0, the selected identity is excluded by the same row constraint as at zero. It gives a nonzero correction equal to that impulse. See [Paper B, Section 4](paper-b/generalized-differentiation.md#an-excluded-matrix-gives-a-nonzero-step).
+
+**Lean reference.** [Radial.lean](../ContactJacobian/Radial.lean) treats all frozen systems at zero load. [NewtonStep.lean](../ContactJacobian/NewtonStep.lean) proves the example, including all six rows, the determinants and the norm bound.
+
+## 29. Quadratic error at the perturbed point
+
+**Theorem 22.** Fix any finite affine system of Section 1 with nonnegative site frictions. At every base point $x$ there are constants $C\geq0$ and $r>0$ such that, in the product norm, for $\lVert h\rVert<r$,
+
+$$
+\lVert F(x+h)-F(x)-J(x+h)h\rVert\leq C\lVert h\rVert^2.
+$$
+
+The matrix reads the branches at the new point. Dividing by $\lVert h\rVert$ and taking the limit through nonzero increments gives zero. This is the Newton approximation condition for the specified selection.[^17] The base point need not be a solution or a point of classical differentiability.
+
+### Which branch can occur nearby?
+
+A strict inequality at the base persists nearby. Thus every branch chosen sufficiently close satisfies its weak defining inequalities at the base. On the inactive, frictionless and inside branches the corresponding linear formula gives the correct value at both endpoints. Its remainder vanishes.
+
+For sliding at positive friction the base normal must be nonnegative and the radius must be at least the cap. If the base tangent radius is zero, these inequalities force the apex. Section 28 gives exact radial action there. Otherwise the radial formula is analytic near the base. It gives the correct base value even at zero pressure or at a positive rim, and its derivative is the selected sliding matrix at the new point.
+
+### Bounding the error
+
+Write $G$ for this smooth extension and $z,v$ for the two inputs. Differentiability of $DG$ at $z$ bounds $\lVert DG(y)-DG(z)\rVert$ by $K\lVert y-z\rVert$ nearby. On the closed ball about $z$ of radius $\lVert v-z\rVert$, the difference from $DG(v)$ is therefore at most $2K\lVert v-z\rVert$. The mean-value inequality gives the quadratic estimate.
+
+Each affine row takes $h$ to $A_i h$. The row bound gains a factor $\lVert A_i\rVert^2$. Finiteness gives a common neighborhood and constant. Section 32 uses this estimate together with a bound on the selected inverses.
+
+**Lean reference.** [NewtonRemainder.lean](../ContactJacobian/NewtonRemainder.lean) proves the disk bound, the finite affine estimate and limit, and the specialization to the frozen residual.
+
+## 30. Four limiting matrices and a tetrahedron
+
+**Theorem 23.** For the opposing normals in Section 14 at zero load, the set $B(0)$ of limiting Jacobians consists of four affinely independent matrices. The Clarke generalized Jacobian $C(0)$ is their convex hull, a three-dimensional simplex in the space of six-by-six matrices.
+
+### Where does the derivative exist?
+
+Write $u=x_{0,1}$ and $w=x_{0,n}-x_{1,n}$. In the order used below, the four open regions are
+
+$$
+u<0,\qquad u>|w|,\qquad w>u>0,\qquad -w>u>0.
+$$
+
+Call the corresponding matrices from Section 28 $M_1,M_2,M_3,M_4$. Each strict inequality persists nearby. The selected operator is therefore constant in a neighborhood of each point in a region. Since $F(y)=J(y)y$, the same operator gives the classical derivative throughout that region.
+
+At a boundary, increase the first tangents by four at both sites. The shifted increment at site 0 is $(0,0,1)$. At $u=0$ this contradicts the zero-normal test of Theorem 1. At $u>0$ with $|w|=u$, the tangent side of the rim equation is zero while its pressure side is positive. Thus the four open regions exhaust the differentiability points. In particular, picking the inside matrix at a positive rim does not give a classical derivative there.
+
+### One sequence per matrix
+
+Take $(u,w)$ equal to $(-1,0)$, $(1,0)$, $(1,2)$ and $(1,-2)$, with the second normal and unused coordinates zero. Along positive multiples approaching zero each full derivative remains its own $M_i$. Conversely, the four-element set is closed, so every converging sequence of classical derivatives has its limit in that set. Its convex hull is compact and already closed. This agrees with the active-piece formula for continuous selections of smooth functions.[^18]
+
+For affine independence, suppose $\sum_i c_i=0$ and $\sum_i c_i M_i=0$. Read the site 1 normal in the first tangent column, then the first tangent in the site 0 normal column. These give $c_1=c_2=0$. The first diagonal entry gives $c_3=c_4$, so both vanish.
+
+**Lean reference.** [FourLimits.lean](../ContactJacobian/FourLimits.lean) classifies the derivatives and limits. [ClarkeSimplex.lean](../ContactJacobian/ClarkeSimplex.lean) proves affine independence and dimension three.
+
+## 31. Distance to the selected identity
+
+**Theorem 24.** In the Euclidean induced operator norm, the distance from the prescribed identity at the origin to the Clarke tetrahedron is $\sqrt{2}/8$. A matrix on the face spanned by $M_1,M_3,M_4$ attains this distance.
+
+### What two entries reveal
+
+Let $e$ be the first tangent unit vector at site 0 and let $f_0,f_1$ be the two normal unit vectors. Project $Ce$ onto its two normal entries.
+
+The first vertex gives $(0,1/4)$. The other three give $(-1/4,0)$. Linear projection commutes with the convex hull, so these two points determine the whole projected segment. It records the common row constraint but loses the distinction between the last three vertices.
+
+For any $C$ in the tetrahedron put $v=(C-I)e$. Its normal entries satisfy $p-q=-1/4$. Thus
+
+$$
+\frac{1}{16}=(p-q)^2\leq 2(p^2+q^2)\leq 2\lVert v\rVert_2^2.
+$$
+
+Since $e$ has unit length, every such $C$ satisfies $\lVert C-I\rVert_2\geq\sqrt{2}/8$. A bound from one column alone need not be attainable in the full matrix norm.
+
+### A matrix that attains the bound
+
+Average the two sliding matrices and then average the result with the negative-region matrix. The tangential changes cancel. The result is
+
+$$
+C_*=\frac{1}{2} M_1+\frac{1}{4} M_3+\frac{1}{4} M_4=I+\frac{1}{8}(f_1-f_0)e^\top.
+$$
+
+Thus $(C_*-I)h$ has just two possible nonzero entries, $-h_{0,1}/8$ and $h_{0,1}/8$. Their squared sum is at most $\lVert h\rVert_2^2/32$, with equality at $e$. This proves the matching upper bound and identifies a nearest matrix.
+
+**Lean reference.** [ClarkeDistance.lean](../ContactJacobian/ClarkeDistance.lean) transports the identity and the whole set to the Euclidean coordinates of Section 18 before taking the metric infimum.
+
+## 32. Local quadratic Newton convergence
+
+**Theorem 25.** Fix a finite affine system as in Theorem 22 and a zero $x_*$ of its raw residual $F$. Suppose that throughout a neighborhood of $x_*$ the selected matrix $J(x)$ is bijective and, in the product norm,
+
+$$
+\lVert v\rVert\leq B\lVert J(x)v\rVert
+$$
+
+for every $v$, with a common $B\geq0$. Then every sufficiently close start gives a unique sequence of exact full steps converging at least quadratically to $x_*$. No classical derivative is required.[^19]
+
+### One exact solve
+
+Write $e=x-x_*$ and solve $J(x)s=F(x)$. The new error is $e-s$. Theorem 22 bounds its image because the matrix is selected at the current iterate. Indeed,
+
+$$
+J(x)(e-s)=-[F(x)-F(x_*)-J(x)e].
+$$
+
+Consequently $\lVert e-s\rVert\leq BC\lVert e\rVert^2$ for a fixed $C\geq0$ near the root. Replacing $J(x)$ by $J(x_*)$ in the solve would break this argument.
+
+### One radius for every step
+
+Choose a ball of radius $r>0$ inside both neighborhoods with $q=BCr<1$. Write $e_k=x_k-x_*$ for the error at step $k$. For the full update $x_{k+1}=x_k-s_k$ we have
+
+$$
+\lVert e_{k+1}\rVert\leq BC\lVert e_k\rVert^2\leq q\lVert e_k\rVert
+$$
+
+whenever $\lVert e_k\rVert<r$. Thus every start in the ball stays there. Each subsequent solve exists and is unique. By induction,
+
+$$
+\lVert e_k\rVert\leq q^k\lVert e_0\rVert.
+$$
+
+The geometric bound proves convergence. The one-step inequality gives the quadratic rate even if an iterate hits the root, where the correction is zero. Another zero in the ball would generate a constant sequence converging to $x_*$, so the root is locally unique.
+
+**Lean reference.** [NewtonIteration.lean](../ContactJacobian/NewtonIteration.lean) constructs the orbit on the ball. [NewtonContact.lean](../ContactJacobian/NewtonContact.lean) applies the estimate to affine and frozen residuals.
+
+## 33. Newton convergence at coupled switches
+
+**Theorem 26.** In the original family with 1–64 contacts, take any pressure mask $p_i$ in $\{0,1\}$. Fix its load and prescribed steps. Exact full Newton steps with the specified selection converge locally at least quadratically to the constructed solution. This includes the case in which every contact lies on the positive rim.
+
+### Why checking one matrix suffices here
+
+More generally, suppose a frozen residual is differentiable at its zero $x_*$ and its derivative there is bijective. Theorem 1 gives a smooth neighborhood where $J(x)=F'(x)$. On a smaller ball the second derivative is bounded by continuity. The mean value inequality then makes $F'$ Lipschitz on that ball.
+
+In finite dimension, injectivity persists for nearby matrices and implies bijectivity for these square maps. By continuity of inversion we may shrink the ball again and take
+
+$$
+B=\lVert F'(x_*)^{-1}\rVert+1.
+$$
+
+This is the common inverse bound in Theorem 25. For the binary masks the derivative exists despite each local disk being at a switch. The inverse formula of Section 17 supplies bijectivity at the root, including mixed masks and the zero mask. The proof gives a positive radius for each fixed problem. It supplies no numerical starting tolerance.
+
+### Two checks on the hypotheses
+
+The strict sliding interval of Section 19 contains another zero in every neighborhood of each interior point. At the unit weights of Section 20, a small pressure transfer between two sites has the same effect. Local uniqueness fails in both cases. No choice of matrix field can give the full conclusion of Theorem 25 there with unique exact solves.
+
+The argument concerns exact real arithmetic. It gives no guarantee for damping, approximate solves, a fixed iteration budget or arbitrary starting points.
+
+**Lean reference.** [NewtonContact.lean](../ContactJacobian/NewtonContact.lean) proves the inverse bound and both family results. [NewtonObstructions.lean](../ContactJacobian/NewtonObstructions.lean) treats the two intervals.
+
+## 34. Correspondence with the Lean formalization
 
 All declarations below use the `Photon.Contact` namespace in [ContactJacobian/](../ContactJacobian/).
 
@@ -676,13 +1047,13 @@ All declarations below use the `Photon.Contact` namespace in [ContactJacobian/](
 
 **Theorem 8.** [`row_identity` and `derivative_row`](../ContactJacobian/OpposingNormals.lean#L88-L106) fix the normal-row difference. [`locallyLipschitz`](../ContactJacobian/OpposingNormals.lean#L191-L215) covers all six coordinates. [`Frozen.OpposingNormals.counterexample`](../ContactJacobian/ClarkeCounterexample.lean#L149-L160) uses the positive ray for nonemptiness. [`opposite_ray_limit` and `normal_column_endpoints`](../ContactJacobian/ClarkeCounterexample.lean#L108-L139) verify the other ray and all three rows of the comparison in Section 15.
 
-**Theorems 9–13.** Sections 17–20 link each proof to its file. The inverse and spectrum concern the original coupled family. The scaled bound and singular endpoint use the plane family. The two remaining examples use fixed data in `Frozen`.
+**Theorems 9–26.** Sections 17–20 link the inverse, conditioning and counterexamples to Lean. Sections 21–25 identify the `Frozen.OneSite` proofs of the planar reductions, root counts and determinant test. Sections 26–33 link contraction, spectrum, Clarke geometry and Newton convergence to Lean.
 
 ### Evidence and limits
 
-The working proofs use Lean 4.19.0 and Mathlib c44e0c8e. The audit reports 269 public theorems and checks all 877 safe declarations in 26 modules. Only propositional extensionality, classical choice and quotient soundness appear.[^15]
+The audit for v0.7.0 under Lean 4.19.0 and Mathlib c44e0c8e reports 407 public theorems and checks every safe declaration in 46 project modules. Only propositional extensionality, classical choice and quotient soundness appear.[^20]
 
-Windows and Debian agreed on all 400 project rows. With shared dependencies the full audit and all 22,703 inventory rows matched byte for byte. Separate caches differed on 18 generated Mathlib rows. Independent reproduction and human review remain open.
+The [verification guide](../verification/README.md) records the checks. The [paper index](README.md) links three companion studies to these results. Independent reproduction and human review remain open.
 
 *See [`paper/credits.md`](credits.md) for attribution and [`paper/prior-art.md`](prior-art.md) for the comparison and its limits.*
 
@@ -714,4 +1085,14 @@ Windows and Debian agreed on all 400 project rows. With shared dependencies the 
 
 [^14]: V. Acary and F. Cadoux, “[Applications of an Existence Result for the Coulomb Friction Problem](https://tripop.inrialpes.fr/people/acary/publications/Acary.Cadoux_LNACM2013.pdf#page=5)”, chapter 4 (2013), condition (A′) and figure 4.2.
 
-[^15]: Lean contributors, “[Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)”, The Lean Language Reference, discussion of `#print axioms` and `sorryAx`. See [Audit.lean](../Audit.lean) for the current checks.
+[^15]: T. Preclik, “[Models and Algorithms for Ultrascale Simulations of Non-smooth Granular Dynamics](https://www10.cs.fau.de/publications/dissertations/Diss_2014-Preclik.pdf)”, dissertation, Friedrich-Alexander-Universität Erlangen-Nürnberg (2014), chapter 3, p. 36, equation (3.14) and the spatial examples that follow.
+
+[^16]: P. Beremlijski, J. Haslinger, M. Kočvara, R. Kučera and J. V. Outrata, “[Shape Optimization in Three-Dimensional Contact Problems with Coulomb Friction](https://homel.vsb.cz/~kuc14/papers_in_progress/3D2r.pdf#page=9)”, SIAM Journal on Optimization (2009), author manuscript, theorem 3.7 and proposition 3.9.
+
+[^17]: C. Clason, “[Nonsmooth Analysis and Optimization](https://static.uni-graz.at/fileadmin/_Persoenliche_Webseite/clason_c/skripte/NonsmoothNotes23.pdf#page=102)”, University of Graz lecture notes (2024), section 9, equation (9.2).
+
+[^18]: Z. Páles and V. Zeidan, “[Infinite Dimensional Clarke Generalized Jacobian](https://journalofconvexanalysis.com/articles/jca14028/jca14028.pdf#page=18)”, Journal of Convex Analysis 14 (2007), theorem 5.5, equation (45).
+
+[^19]: C. Clason, “[Nonsmooth Analysis and Optimization](https://static.uni-graz.at/fileadmin/_Persoenliche_Webseite/clason_c/skripte/NonsmoothNotes23.pdf#page=103)”, University of Graz lecture notes (2024), theorem 9.1. Here the quadratic estimate in Theorem 22 gives the rate.
+
+[^20]: Lean contributors, “[Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)”, The Lean Language Reference, discussion of `#print axioms` and `sorryAx`. See [Audit.lean](../Audit.lean) for the current checks.

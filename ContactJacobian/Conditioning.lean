@@ -51,7 +51,9 @@ private theorem sharp_condition (J : Sites N →L[ℝ] Sites N) {l u : ℝ}
       innerSum (J x) (J x) ≤ u ^ 2 * innerSum x x)
     (low : ∃ x, x ≠ 0 ∧ J x = l • x)
     (high : ∃ x, x ≠ 0 ∧ J x = u • x) :
-    Condition₂ J (u / l) := by
+    ∃ e : EuclideanSites N ≃L[ℝ] EuclideanSites N,
+      (∀ x, e (readSites.symm x) = readSites.symm (J x)) ∧
+      ‖e.toContinuousLinearMap‖ = u ∧ ‖e.symm.toContinuousLinearMap‖ = 1 / l := by
   have est (x : Sites N) :
       l * ‖readSites.symm x‖ ≤ ‖readSites.symm (J x)‖ ∧
       ‖readSites.symm (J x)‖ ≤ u * ‖readSites.symm x‖ := by
@@ -106,7 +108,7 @@ private theorem sharp_condition (J : Sites N →L[ℝ] Sites N) {l u : ℝ}
     change ‖e.symm (e _)‖ ≤ _
     rw [e.symm_apply_apply, action, one_div, le_inv_mul_iff₀ hl]
     exact (est x).1
-  exact ⟨e, action, by rw [upper, lower, ← mul_div_assoc, mul_one]⟩
+  exact ⟨e, action, upper, lower⟩
 
 
 private def energy (y : Fin N → ℝ) := ∑ i, (y i) ^ 2
@@ -114,38 +116,35 @@ private def energy (y : Fin N → ℝ) := ∑ i, (y i) ^ 2
 private def mix (c : ℝ) (y : Fin N → ℝ) (i : Fin N) :=
   (1 - c) * y i + c * ∑ j, y j
 
-private theorem mix_bounds (hN : 2 ≤ N) {c : ℝ} (hc : 0 < c) (h1 : c < 1)
-    {a : ℝ} (ha : a = 0 ∨ a = c) (y : Fin N → ℝ) :
+private theorem mix_bounds (hN : 2 ≤ N) {a c : ℝ} (ha : 0 ≤ a) (hac : a ≤ c) (h1 : c < 1)
+    (y : Fin N → ℝ) :
     (1 - c) ^ 2 * energy y ≤ energy (mix a y) ∧
     energy (mix a y) ≤ (1 - c + c * N) ^ 2 * energy y := by
   have hn : (2 : ℝ) ≤ N := by exact_mod_cast hN
-  have hpos : 0 < 1 - c := sub_pos.mpr h1
-  rcases ha with rfl | rfl
-  · have he : 0 ≤ energy y := Finset.sum_nonneg fun _ _ => sq_nonneg _
-    have hl : (1 - c) ^ 2 ≤ 1 := by nlinarith
-    have hu : 1 ≤ (1 - c + c * N) ^ 2 := by
-      have : 1 ≤ 1 - c + c * N := by nlinarith
-      nlinarith
-    have eq : mix 0 y = y := by funext i; simp [mix]
-    rw [eq]
-    exact ⟨mul_le_of_le_one_left he hl, le_mul_of_one_le_left he hu⟩
-  · let d := 2 * (1 - a) * a + N * a ^ 2
-    have hd : 0 ≤ d := by unfold d; positivity
-    have eq : energy (mix a y) = (1 - a) ^ 2 * energy y + d * (∑ j, y j) ^ 2 := by
-      have expand (i : Fin N) : (mix a y i) ^ 2 =
-          (1 - a) ^ 2 * (y i) ^ 2 + (2 * (1 - a) * a * ∑ j, y j) * y i +
-            (a * ∑ j, y j) ^ 2 := by unfold mix; ring
-      simp only [energy, expand, Finset.sum_add_distrib, ← Finset.mul_sum,
-        Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, d]
-      ring
-    have cs : (∑ j, y j) ^ 2 ≤ N * energy y := by
-      simpa [energy] using Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun _ => (1 : ℝ)) y
-    rw [eq]
-    refine ⟨le_add_of_nonneg_right (mul_nonneg hd (sq_nonneg _)), ?_⟩
-    calc
-      _ ≤ (1 - a) ^ 2 * energy y + d * (N * energy y) :=
-        add_le_add_left (mul_le_mul_of_nonneg_left cs hd) _
-      _ = _ := by unfold d; ring
+  have hpos : 0 < 1 - a := sub_pos.mpr (lt_of_le_of_lt hac h1)
+  let d := 2 * (1 - a) * a + N * a ^ 2
+  have hd : 0 ≤ d := by unfold d; positivity
+  have eq : energy (mix a y) = (1 - a) ^ 2 * energy y + d * (∑ j, y j) ^ 2 := by
+    have expand (i : Fin N) : (mix a y i) ^ 2 =
+        (1 - a) ^ 2 * (y i) ^ 2 + (2 * (1 - a) * a * ∑ j, y j) * y i +
+          (a * ∑ j, y j) ^ 2 := by unfold mix; ring
+    simp only [energy, expand, Finset.sum_add_distrib, ← Finset.mul_sum,
+      Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, d]
+    ring
+  have cs : (∑ j, y j) ^ 2 ≤ N * energy y := by
+    simpa [energy] using Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun _ => (1 : ℝ)) y
+  rw [eq]
+  have he : 0 ≤ energy y := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have low := pow_le_pow_left₀ (sub_nonneg.mpr h1.le) (sub_le_sub_left hac 1) 2
+  have high : 1 - a + a * N ≤ 1 - c + c * N := by
+    nlinarith only [mul_nonneg (sub_nonneg.mpr hac) (show (0 : ℝ) ≤ N - 1 by linarith)]
+  refine ⟨(mul_le_mul_of_nonneg_right low he).trans
+    (le_add_of_nonneg_right (mul_nonneg hd (sq_nonneg _))), ?_⟩
+  calc
+    _ ≤ (1 - a) ^ 2 * energy y + d * (N * energy y) :=
+      add_le_add_left (mul_le_mul_of_nonneg_left cs hd) _
+    _ = (1 - a + a * N) ^ 2 * energy y := by unfold d; ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) high 2) he
 
 private def diff (x : Sites N) (i : Fin N) := ((x i).1 - (x i).2.2) / 2
 
@@ -157,8 +156,8 @@ private theorem energy_split (x : Sites N) :
   unfold diff mean tang
   ring
 
-private theorem response_bounds (hN : 2 ≤ N) {a c : ℝ} (hc : 0 < c) (h1 : c < 1)
-    (ha : a = 0 ∨ a = c) (x : Sites N) :
+private theorem response_bounds (hN : 2 ≤ N) {a c : ℝ} (ha : 0 ≤ a) (hac : a ≤ c)
+    (h1 : c < 1) (x : Sites N) :
     let y := response (rows a c) x
     (1 - c) ^ 2 * innerSum x x ≤ innerSum y y ∧
     innerSum y y ≤ (1 - c + c * N) ^ 2 * innerSum x x := by
@@ -179,9 +178,9 @@ private theorem response_bounds (hN : 2 ≤ N) {a c : ℝ} (hc : 0 < c) (h1 : c 
     unfold mix remote tang
     ring
   rw [energy_split, energy_split, hd, hm, ht]
-  obtain ⟨d₁, d₂⟩ := mix_bounds hN hc h1 (Or.inl rfl) (diff x)
-  obtain ⟨m₁, m₂⟩ := mix_bounds hN hc h1 ha (mean x)
-  obtain ⟨t₁, t₂⟩ := mix_bounds hN hc h1 (Or.inr rfl) (tang x)
+  obtain ⟨d₁, d₂⟩ := mix_bounds hN le_rfl (ha.trans hac) h1 (diff x)
+  obtain ⟨m₁, m₂⟩ := mix_bounds hN ha hac h1 (mean x)
+  obtain ⟨t₁, t₂⟩ := mix_bounds hN (ha.trans hac) le_rfl h1 (tang x)
   constructor
   · linarith only [d₁, m₁, t₁]
   · linarith only [d₂, m₂, t₂]
@@ -189,11 +188,14 @@ private theorem response_bounds (hN : 2 ≤ N) {a c : ℝ} (hc : 0 < c) (h1 : c 
 
 /-- A difference of two second tangents and a constant second tangent
 attain the bounds in both families. -/
-theorem response_condition (hN : 2 ≤ N) {a c : ℝ} (hc : 0 < c) (h1 : c < 1)
-    (ha : a = 0 ∨ a = c) :
-    Condition₂ (response (N := N) (rows a c)) ((1 - c + c * N) / (1 - c)) := by
+theorem pressure_norms (hN : 2 ≤ N) {a c : ℝ} (ha : 0 ≤ a) (hac : a ≤ c) (h1 : c < 1) :
+    ∃ e : EuclideanSites N ≃L[ℝ] EuclideanSites N,
+      (∀ x, e (readSites.symm x) = readSites.symm (response (rows a c) x)) ∧
+      ‖e.toContinuousLinearMap‖ = 1 - c + c * N ∧
+      ‖e.symm.toContinuousLinearMap‖ = 1 / (1 - c) := by
   have hl := sub_pos.mpr h1
-  apply sharp_condition _ hl (by positivity) (response_bounds hN hc h1 ha)
+  have hc := ha.trans hac
+  apply sharp_condition _ hl (by positivity) (response_bounds hN ha hac h1)
   · let i : Fin N := ⟨0, by omega⟩
     let j : Fin N := ⟨1, by omega⟩
     have hij : i ≠ j := by simp [i, j]
@@ -218,6 +220,19 @@ theorem response_condition (hN : 2 ≤ N) {a c : ℝ} (hc : 0 < c) (h1 : c < 1)
       simp [response, rows_apply, remote, mean, tang, v]
       ring
 
+/-- The larger weight determines both extremes, including when both weights vanish. -/
+theorem pressure_condition (hN : 2 ≤ N) {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b < 1) :
+    Condition₂ (response (N := N) (rows a b)) ((1 + (N - 1 : ℝ) * b) / (1 - b)) := by
+  obtain ⟨e, he, hu, hl⟩ := pressure_norms hN ha hab hb
+  exact ⟨e, he, by rw [hu, hl]; ring⟩
+
+theorem response_condition (hN : 2 ≤ N) {a c : ℝ} (hc : 0 < c) (h1 : c < 1)
+    (ha : a = 0 ∨ a = c) :
+    Condition₂ (response (N := N) (rows a c)) ((1 - c + c * N) / (1 - c)) := by
+  have hm : 0 ≤ a ∧ a ≤ c := by rcases ha with rfl | rfl <;> constructor <;> linarith
+  rw [show 1 - c + c * N = 1 + (N - 1 : ℝ) * c by ring]
+  exact pressure_condition hN hm.1 hm.2 h1
+
 /-- At the original all-rim solution only the second tangents interact. -/
 theorem released_condition (size : 0 < N ∧ N ≤ 64) (hN : 2 ≤ N) :
     Condition₂ (CoupledFamily.jac size (fun _ => 1)) (N + 1) := by
@@ -237,8 +252,9 @@ theorem one_condition (p : Fin 1 → ℝ) (hp : ∀ i, p i = 0 ∨ p i = 1) :
   rw [(CoupledFamily.one_mask p hp).1]
   have eigen : ∃ x : Sites 1, x ≠ 0 ∧ ContinuousLinearMap.id ℝ _ x = (1 : ℝ) • x :=
     ⟨fun _ => (0, 1, 0), fun h => by have := congrFun h 0; simp at this, by simp⟩
-  simpa using sharp_condition (ContinuousLinearMap.id ℝ (Sites 1))
+  obtain ⟨e, he, hu, hl⟩ := sharp_condition (ContinuousLinearMap.id ℝ (Sites 1))
     zero_lt_one zero_lt_one (by intro; simp) eigen eigen
+  exact ⟨e, he, by simp [hu, hl]⟩
 
 /-- Shrinking every off-site plane coefficient as the count grows gives
 uniform conditioning at the root for every finite count of at least two. -/
@@ -255,5 +271,27 @@ theorem scaled_condition (hN : 2 ≤ N) :
     linarith
   rw [(derivative c c).fderiv, ← hk]
   exact response_condition hN hc h1 (.inr rfl)
+
+/-- Scaling by the number of neighbours gives a tunable uniform bound.
+At two sites the denominator is exactly 1 - θ. -/
+theorem neighbour_condition (hN : 2 ≤ N) {θ : ℝ} (hθ : 0 < θ) (ht : θ < 1) :
+    let c := θ / (N - 1 : ℝ)
+    0 < c ∧ c < 1 ∧
+    Condition₂ (fderiv ℝ (problem (N := N) (rows c c)) root) ((1 + θ) / (1 - c)) ∧
+    (1 + θ) / (1 - c) ≤ (1 + θ) / (1 - θ) ∧
+    (N = 2 → (1 + θ) / (1 - c) = (1 + θ) / (1 - θ)) := by
+  intro c
+  have hn : (2 : ℝ) ≤ N := by exact_mod_cast hN
+  have hp : (0 : ℝ) < N - 1 := by linarith
+  have hc : 0 < c := div_pos hθ hp
+  have hle : c ≤ θ := div_le_self hθ.le (by linarith)
+  have h1 := hle.trans_lt ht
+  refine ⟨hc, h1, ?_, ?_, ?_⟩
+  · have eq : ((N : ℝ) - 1) * c = θ := mul_div_cancel₀ _ hp.ne'
+    rw [(derivative c c).fderiv]
+    simpa only [eq] using pressure_condition hN hc.le le_rfl h1
+  · exact div_le_div_of_nonneg_left (by positivity) (sub_pos.mpr ht) (sub_le_sub_left hle 1)
+  · intro hn2
+    norm_num [c, hn2]
 
 end Photon.Contact.PressureFamily

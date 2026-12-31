@@ -1,10 +1,23 @@
 # Release notes
 
-## Unreleased
+## 0.7.0 · Conditioning, solution sets and Newton convergence
+
+This version combines the two research milestones since [v0.5.0](https://github.com/JacekRzewuski/coulomb-contact-jacobian/compare/v0.5.0...v0.7.0). There is no separate v0.6.0 release.
+
+- Added [three standalone manuscripts](paper/README.md) on differentiability and rank, generalized differentiation and Newton iteration, and solution multiplicity and stability. Each has Markdown, editable Word and PDF editions. The comprehensive article and shared Lean library remain available.
 
 - Proved a two-sided inverse and rank $3N$ for every binary pressure profile in the original coupled family. Computed the all-rim eigenspaces and the exact Euclidean condition numbers for the original and scaled families.
 - Characterized singularity by a nonzero fixed direction and proved two sufficient norm tests. Verified a regular sliding interval, pressure redistribution at unit coupling and a frictionless system with no solution.
-- Added [Theorems 9–13](paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask) and a [comparison with prior work](paper/prior-art.md#inverses-conditioning-and-solution-sets). The working audit covers 269 public theorem reports and 877 safe declarations in 26 modules.
+- Classified the one-contact family under both orders of the friction thresholds, including the case where they coincide. Proved the determinant criterion for isolated strict sliding and exhibited two isolated regular roots with invertible Jacobians for one fixed problem.
+- Added the exact [planar solution correspondences](paper/prior-art.md#two-exact-reductions-for-the-original-interval) and the [continuous path of sliding roots](paper/contact-jacobian.md#25-two-invertible-jacobians-for-the-same-problem).
+- Proved the sharp Euclidean disk bound, unique solvability and load stability under strict contraction. Verified the factor $1/2$ for the opposing-normal example and three obstructions to the strict hypothesis.
+- Computed every real pressure eigenspace dimension, including coincident eigenvalues. Proved the exact two induced norms for ordered nonnegative weights below one and a second uniform bound with decreasing coupling.
+- Proved the radial identity and exact zero-load Newton error. In the opposing-normal example every selected matrix is invertible, including all ties, and one exact full step reaches the unique root from every start despite Clarke exclusion.
+- Proved a local quadratic error bound with the selector evaluated at the perturbed point for arbitrary finite affine systems. The estimate includes switching base points.
+- Classified all differentiability points for the opposing-normal example. At zero its four limiting Jacobians span a Clarke tetrahedron. Proved the exact two-entry projection and an attained Euclidean operator distance of $\sqrt{2}/8$ from the selected identity.
+- [Paper B](paper/paper-b/generalized-differentiation.md#an-excluded-matrix-gives-a-nonzero-step) exhibits a nonzero step using the excluded identity. [Paper C](paper/paper-c/existence-multiplicity-stability.md#5-two-regular-solutions-at-the-same-load) distinguishes the shifted tangent length from the impulse length in the three-root example.
+- Proved local quadratic convergence of the exact selected Newton iteration under a uniform inverse bound. Verified it for all binary masks of the original family and ruled out this guarantee at two non-isolated roots.
+- Added [Theorems 9–26](paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask) and a [comparison with prior work](paper/prior-art.md#inverses-conditioning-and-solution-sets). The [audit](verification/README.md) retains the 234 earlier reports and adds 173. It checks 1,342 safe declarations in 46 modules. With matching dependencies the Windows and Debian manifests, audits and all 25,137 inventory rows agree byte for byte.
 
 ## 0.5.0 · A selected matrix outside the Clarke generalized Jacobian
 
