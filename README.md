@@ -4,6 +4,8 @@
 
 [Read the article](paper/contact-jacobian.md) / [Article in PDF](paper/contact-jacobian.pdf) / [Editable article](paper/contact-jacobian.docx) / [English audit](.docs/audit-en.md) / [Audyt po polsku](.docs/audit-pl.md)
 
+**[Version 0.5.0](CHANGELOG.md).** At a two-contact solution the selected identity lies outside the Clarke generalized Jacobian. [Theorem 8](paper/contact-jacobian.md#14-a-two-contact-obstruction-to-clarke-membership) explains the joint constraint and the [literature comparison](paper/prior-art.md#when-two-admissible-rows-cannot-occur-together) identifies its precedents.
+
 **[Version 0.4.0](CHANGELOG.md).** For $N$ contacts and $k$ irregular sites, differentiability forces [the rank of the shift](ContactJacobian/SwitchRank.lean#L87-L103) to be at most $3N-k$. The [all-rim construction](ContactJacobian/ResponsePerturbation.lean#L155-L175) attains $2N$ for every $N\ge2$ with a symmetric positive definite response. For $2\le N\le64$ and $0<\lambda<1$, [`system_full_rank`](ContactJacobian/ResponsePerturbation.lean#L177-L200) proves the root, the derivative and both ranks for the prescribed steps. At 64 contacts the shift has rank 128 and the residual Jacobian has full rank 192.
 
 [Version 0.3.0](CHANGELOG.md) gives a necessary and sufficient test for the Fréchet derivative of the unweighted Coulomb contact residual. A local friction disk can have a corner while the full residual is smooth. The decisive question is which changes in the shifted input the raw impulses can produce.
@@ -13,6 +15,22 @@ For fixed adjusted free velocity $g$, block response $R$, diagonal steps $D$ and
 $$
 F_g(x)=x-P_\mu(z),\qquad D_x F_g=I-S(z)A\quad\text{whenever the derivative exists}.
 $$
+
+## Can the selection lie outside the Clarke generalized Jacobian?
+
+**Yes.** The [two-contact proof](ContactJacobian/ClarkeCounterexample.lean#L151-L160) uses unit friction, zero load, unit steps and a symmetric positive definite response. At the zero solution the residual is locally Lipschitz and the selected matrix is the identity.
+
+Number the sites 0 and 1 as in Lean. Let $u$ be the first tangent of site 0. The shifted normals are $u/4$ and $-u/4$. The [difference of the normal residuals](ContactJacobian/OpposingNormals.lean#L88-L106) is exactly $x_{0,n}-x_{1,n}-u/4$. Every classical Jacobian therefore gives $-1/4$ in that row difference on the unit $u$ direction. The selected identity gives zero.
+
+The [same constraint](ContactJacobian/ClarkeCounterexample.lean#L48-L59) holds for limits along one sequence of full impulses and for their closed convex hull. The row mismatch excludes the selection from both sets. [Two opposite rays](ContactJacobian/ClarkeCounterexample.lean#L94-L121) give distinct limiting Jacobians. The [Lean column calculation](ContactJacobian/ClarkeCounterexample.lean#L123-L139) evaluates each matrix on the same unit increment of $u$.
+
+| Matrix | Site 0 normal | Site 1 normal | Difference |
+|---|---:|---:|---:|
+| Positive ray | $-1/4$ | $0$ | $-1/4$ |
+| Opposite ray | $0$ | $1/4$ | $-1/4$ |
+| Selected identity | $0$ | $0$ | $0$ |
+
+The identity fails the required row difference. The Newton approximation property is a separate question.
 
 ## Exact test at switches
 
@@ -81,7 +99,7 @@ lake env lean verification/Inventory.lean
 
 The [toolchain](lean-toolchain) selects Lean 4.19.0. The first build requires network access for missing dependencies. Keep [lake-manifest.json](lake-manifest.json) unchanged. It locks Mathlib and eight supporting packages. The project requires no Photon checkout. The root module is `ContactJacobian` and declaration names retain `Photon.Contact`.
 
-Two clean Windows builds and an offline Debian build verified 215 public theorem reports and 653 safe declarations across 17 modules. All 246 project inventory rows agreed. The [cross-platform comparison](verification/README.md#linux-comparison) traced 18 differing generated Mathlib rows to the compiled dependencies. Using a common dependency cache reproduced all 20,908 inventory rows and the audit byte for byte.
+Version 0.5.0 retains all 215 earlier public axiom reports and adds 19. The audit checks 737 safe declarations in 19 modules. Windows and Debian agreed on all 304 project rows. With a common dependency cache the complete audits and all 21,091 inventory rows matched byte for byte. The [cross-platform comparison](verification/README.md#linux-comparison) documents 18 differences in generated Mathlib names with separate caches.
 
 The [verification record](verification/README.md) includes the build, axiom report, theorem inventory and input hashes. See [source attribution](paper/credits.md), the [comparison with earlier work](paper/prior-art.md), [citation metadata](CITATION.cff) and the [MIT license](LICENSE).
 
@@ -94,5 +112,7 @@ W wersji 0.2.0 dla każdej liczby kontaktów od 1 do 64 skonstruowano dokładne 
 W wersji 0.3.0 [pełne kryterium](ContactJacobian/ResidualCriterion.lean#L98-L124) rozstrzyga różniczkowalność także przy dowolnej kombinacji granic przełączania. Jeśli pochodna istnieje, jest równa wybranemu jakobianowi, a funkcja resztowa jest gładka w otwartym otoczeniu badanego punktu. [Przykład zmiany kroku](ContactJacobian/CriterionExamples.lean#L106-L149) pokazuje, że zachowanie tego samego rozwiązania nie gwarantuje zachowania różniczkowalności.
 
 W wersji 0.4.0 [oszacowanie rzędu](ContactJacobian/SwitchRank.lean#L87-L103) dotyczy przesunięcia $A=I-DR$. Przy $k$ nieregularnych kontaktach jego rząd nie przekracza $3N-k$. Dla każdego $N\ge2$ [nowa rodzina](ContactJacobian/ResponsePerturbation.lean#L155-L175) osiąga $2N$ przy wszystkich argumentach na brzegach dysków. Jednostkowy przyrost normalny w jednym kontakcie zmienia składową styczną i normalną w każdym innym. Dla $2\le N\le64$ i $0<\lambda<1$ [jakobian funkcji resztowej ma pełny rząd](ContactJacobian/ResponsePerturbation.lean#L177-L200) $3N$. Przy 64 kontaktach rząd przesunięcia wynosi 128, a rząd jakobianu 192.
+
+W wersji 0.5.0 w [kontrprzykładzie z dwoma kontaktami](ContactJacobian/ClarkeCounterexample.lean#L151-L160) wybrana macierz jednostkowa przy zerowym rozwiązaniu nie należy ani do zbioru granic klasycznych jakobianów, ani do uogólnionego jakobianu Clarke’a. Dla jednostkowego przyrostu pierwszej składowej stycznej w kontakcie 0 różnica wierszy normalnych wynosi w obu zbiorach $-1/4$, a dla macierzy jednostkowej wynosi zero. [Obliczenie w Lean](ContactJacobian/ClarkeCounterexample.lean#L123-L139) daje pary $(-1/4,0)$ i $(0,1/4)$ dla przeciwnych kierunków oraz $(0,0)$ dla wybranej macierzy.
 
 Po instalacji Lean przez Elan oraz programu Git należy uruchomić powyższe polecenia w katalogu repozytorium. [Polski audyt](.docs/audit-pl.md) omawia osiem pytań, w tym zupełność dowodu, założenia, obie granice oraz dodatnie skalowanie. [Artykuł angielski](paper/contact-jacobian.md) zawiera wyprowadzenie wzorów i odnośniki do kodu Lean.

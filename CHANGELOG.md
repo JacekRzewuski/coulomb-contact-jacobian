@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.5.0 · A selected matrix outside the Clarke generalized Jacobian
+
+- [Two opposing shifted normals](ContactJacobian/OpposingNormals.lean#L34-L106) force every classical Jacobian to satisfy a common row equality. The system has unit steps, unit friction, zero load, a symmetric positive definite response and an exact zero solution.
+- [The counterexample](ContactJacobian/ClarkeCounterexample.lean#L149-L160) proves local Lipschitz continuity and excludes the selected identity from the limiting Jacobians and their closed convex hull. [Two regular rays](ContactJacobian/ClarkeCounterexample.lean#L94-L121) supply distinct limiting Jacobians. Their [normal entries](ContactJacobian/ClarkeCounterexample.lean#L123-L139) give a difference of $-1/4$ in the first tangent column, while the selected identity gives zero. The existing selection is unchanged.
+- [Theorem 8](paper/contact-jacobian.md#14-a-two-contact-obstruction-to-clarke-membership) and the [prior-work comparison](paper/prior-art.md#when-two-admissible-rows-cannot-occur-together) distinguish the contact construction from known positive-part and vector examples. The [Word](paper/contact-jacobian.docx) and [PDF](paper/contact-jacobian.pdf) editions include the proof.
+- [Verification](verification/README.md) retains all 215 earlier public reports and adds 19. The transitive audit covers 737 safe declarations in 19 modules. With the same upstream artifacts Windows and Debian matched on all 21,091 inventory rows. The 16 earlier source modules and all dependency revisions are unchanged.
+
 ## 0.4.0 · Sharp rank bounds and pressure-dependent coupling
 
 - [Independent switch constraints](ContactJacobian/SwitchRank.lean#L46-L118) imply $\mathrm{rank}(I-DR)+k\le3N$ at a differentiable residual with $k$ irregular sites. A surjective shift precludes hidden switches. The bound requires no root assumption.

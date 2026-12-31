@@ -1,8 +1,8 @@
 # Audyt jakobianu dla kontaktów z tarciem Coulomba
 
-[English](audit-en.md) / [Artykuł](../paper/contact-jacobian.pdf) / [Wynik audytu Lean dla v0.4.0](../verification/audit.txt) / [Wcześniejsze prace](../paper/prior-art.md)
+[English](audit-en.md) / [Artykuł](../paper/contact-jacobian.pdf) / [Wynik audytu Lean dla v0.5.0](../verification/audit.txt) / [Wcześniejsze prace](../paper/prior-art.md)
 
-**Wersja 0.4.0, 31 grudnia 2026 r.** Dowód kompiluje się bez `sorryAx`. Wyznacza pochodną nieważonej funkcji resztowej względem wektora impulsów przed rzutowaniem. [Hipoteza jakobianowa w geometrii algebraicznej](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) dotyczy istnienia odwrotności wielomianowych. Pozostaje poza zakresem tej pracy.
+**Wersja 0.5.0, 31 grudnia 2026 r.** Punkt 7 omawia [kontrprzykład z twierdzenia 8](../paper/contact-jacobian.md#14-a-two-contact-obstruction-to-clarke-membership). Dowód kompiluje się bez `sorryAx`. Wyznacza pochodną nieważonej funkcji resztowej względem wektora impulsów przed rzutowaniem. [Hipoteza jakobianowa w geometrii algebraicznej](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) dotyczy istnienia odwrotności wielomianowych. Pozostaje poza zakresem tej pracy.
 
 ## 1. Czy HasFDerivAt dowodzi istnienia i postaci pochodnej Frécheta?
 
@@ -16,9 +16,9 @@ Blokami $S$ są odwzorowania `selectedD`. [Dowód lokalny](../ContactJacobian/Di
 
 ## 2. Czy w dowodzie występują sorry lub sorryAx?
 
-**Nie wykryto luk.** [`Audit.lean`](../Audit.lean) wypisuje aksjomaty dla 215 publicznych twierdzeń. Osobno sprawdza zależności wszystkich 653 bezpiecznych deklaracji w siedemnastu modułach projektu, w tym prywatnych lematów. W żadnym z tych sprawdzeń nie pojawia się `sorryAx`. Kod źródłowy w repozytorium kompiluje się bez tego aksjomatu.
+**Nie wykryto luk.** [`Audit.lean`](../Audit.lean) wypisuje aksjomaty dla 234 publicznych twierdzeń. Osobno sprawdza zależności wszystkich 737 bezpiecznych deklaracji w dziewiętnastu modułach projektu, w tym prywatnych lematów. W żadnym z tych sprawdzeń nie pojawia się `sorryAx`. Kod źródłowy w repozytorium kompiluje się bez tego aksjomatu.
 
-Po wykonaniu `lake build` poniższe polecenia w pliku Lean pozwalają sprawdzić dziesięć twierdzeń.
+Po wykonaniu `lake build` poniższe polecenia w pliku Lean pozwalają sprawdzić dwanaście twierdzeń.
 
 ```lean
 import ContactJacobian
@@ -32,13 +32,15 @@ import ContactJacobian
 #print axioms Photon.Contact.PressureFamily.sharp_pressure
 #print axioms Photon.Contact.PressureFamily.system_full_rank
 #print axioms Photon.Contact.PressureFamily.robustness
+#print axioms Photon.Contact.Frozen.OpposingNormals.opposite_ray_limit
+#print axioms Photon.Contact.Frozen.OpposingNormals.normal_column_endpoints
 ```
 
-Pełny audyt uruchamia polecenie `lake env lean Audit.lean`. [Dokumentacja Lean](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) wyjaśnia znaczenie `sorryAx`. [Opis weryfikacji wersji 0.4.0](../verification/README.md) podaje zakres kontroli i jej ograniczenia. Po użyciu tych samych skompilowanych zależności w Windows i Linuksie wyniki audytu i wszystkie 20 908 wierszy wykazu były identyczne bajt po bajcie. [Porównanie](../verification/README.md#linux-comparison) opisuje też 18 różnic wśród pomocniczych twierdzeń Mathlib przy użyciu różnych zestawów zależności.
+Pełny audyt uruchamia polecenie `lake env lean Audit.lean`. [Dokumentacja Lean](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) wyjaśnia znaczenie `sorryAx`. [Opis weryfikacji wersji 0.5.0](../verification/README.md) podaje zakres kontroli i jej ograniczenia. Po użyciu tych samych skompilowanych zależności w Windows i Linuksie wyniki audytu i wszystkie 21 091 wierszy wykazu były identyczne bajt po bajcie. [Porównanie](../verification/README.md#linux-comparison) opisuje też 18 różnic wśród pomocniczych twierdzeń Mathlib przy użyciu różnych zestawów zależności.
 
 ## 3. Czy kluczowy wynik przyjęto jako aksjomat?
 
-**Nie.** Dla każdego z dziesięciu powyższych twierdzeń Lean podaje wyłącznie `propext`, `Classical.choice` i `Quot.sound`. Są to odpowiednio ekstensjonalność zdań, aksjomat wyboru i zasada utożsamiania elementów równoważnych w typie ilorazowym. Audyt odrzuca każdy inny aksjomat. Jawne założenia wynikają z treści twierdzeń i definicji [`Frozen`](../ContactJacobian/Equation.lean#L19-L27). Model obejmuje od 1 do 64 kontaktów, wspólny nieujemny współczynnik tarcia i trzy dodatnie elementy przekątnej każdego bloku własnego. Zapewnia to dodatniość mianowników we wzorach na kroki. Równoważność nie wymaga różniczkowalności, zerowania się funkcji resztowej, odwracalności ani symetrii. Twierdzenia o postaci pochodnej i o gładkości w otoczeniu zakładają różniczkowalność. Równoważność pozwala ją wywnioskować z warunków na wiersze. [Ogólne twierdzenie afiniczne](../ContactJacobian/ResidualCriterion.lean#L17-L67) obejmuje dowolny skończony zbiór kontaktów bez narzuconych kroków. Każdy kontakt może mieć własny ustalony nieujemny współczynnik tarcia.
+**Nie.** Dla każdego z dwunastu powyższych twierdzeń Lean podaje wyłącznie `propext`, `Classical.choice` i `Quot.sound`. Są to odpowiednio ekstensjonalność zdań, aksjomat wyboru i zasada utożsamiania elementów równoważnych w typie ilorazowym. Audyt odrzuca każdy inny aksjomat. Jawne założenia wynikają z treści twierdzeń i definicji [`Frozen`](../ContactJacobian/Equation.lean#L19-L27). Model obejmuje od 1 do 64 kontaktów, wspólny nieujemny współczynnik tarcia i trzy dodatnie elementy przekątnej każdego bloku własnego. Zapewnia to dodatniość mianowników we wzorach na kroki. Równoważność nie wymaga różniczkowalności, zerowania się funkcji resztowej, odwracalności ani symetrii. Twierdzenia o postaci pochodnej i o gładkości w otoczeniu zakładają różniczkowalność. Równoważność pozwala ją wywnioskować z warunków na wiersze. [Ogólne twierdzenie afiniczne](../ContactJacobian/ResidualCriterion.lean#L17-L67) obejmuje dowolny skończony zbiór kontaktów bez narzuconych kroków. Każdy kontakt może mieć własny ustalony nieujemny współczynnik tarcia.
 
 ## 4. Czy definicja regular jest zbyt restrykcyjna?
 
@@ -79,7 +81,9 @@ Gdy wszystkie argumenty leżą na brzegach dysków o dodatnim promieniu, każda 
 | $n=0$, dowolne $t$ | Przy zmianie składowej normalnej na wyjściu pojawia się załamanie $\max(0,s)$. | Zerowe |
 | $n>0$, $\mu>0$, $\|t\|_2=\mu n$ | Po zastąpieniu $n$ przez $n-s$ promień wyniku maleje lokalnie o $\mu\max(0,s)$. | Identycznościowe |
 
-Zobacz [oba dowody braku różniczkowalności](../ContactJacobian/DiskDerivative.lean#L192-L259), [wybór przy równości](../ContactJacobian/DiskDerivative.lean#L73-L79) i [test sprzężony](../ContactJacobian/JacobianExamples.lean#L73-L84). Wybór macierzy jest określony również na granicy. Nie wykazano ogólnego twierdzenia o przynależności do uogólnionego jakobianu Clarke’a.
+Zobacz [oba dowody braku różniczkowalności](../ContactJacobian/DiskDerivative.lean#L192-L259), [wybór przy równości](../ContactJacobian/DiskDerivative.lean#L73-L79) i [test sprzężony](../ContactJacobian/JacobianExamples.lean#L73-L84). Wybór macierzy jest określony również na granicy. [Przykład z dwoma kontaktami](../ContactJacobian/OpposingNormals.lean#L65-L106) pokazuje, jak niezależne wybory lokalne mogą naruszyć warunek dotyczący całej macierzy.
+
+Niech $u$ oznacza pierwszą składową styczną impulsu w kontakcie 0. Przesunięte składowe normalne wynoszą $u/4$ i $-u/4$. Różnica ich części dodatnich wynosi $u/4$. Dlatego różnica wierszy normalnych każdego klasycznego jakobianu funkcji resztowej daje $-1/4$ dla jednostkowego przyrostu $u$. [Przejście do granicy i do domkniętej otoczki wypukłej](../ContactJacobian/ClarkeCounterexample.lean#L18-L59) zachowuje ten warunek. Oba kontakty muszą korzystać z tego samego ciągu impulsów. [Dla obu półprostych](../ContactJacobian/ClarkeCounterexample.lean#L94-L121) otrzymujemy w tej samej kolumnie [pary składowych normalnych](../ContactJacobian/ClarkeCounterexample.lean#L123-L139) $(-1/4,0)$ i $(0,1/4)$. Dla wybranej macierzy jednostkowej para wynosi $(0,0)$, więc różnica jest równa zeru. [Kontrprzykład](../ContactJacobian/ClarkeCounterexample.lean#L151-L160) potwierdza lokalny warunek Lipschitza, wskazuje osiągalny jakobian i wyklucza wybraną macierz ze zbioru granic klasycznych jakobianów oraz z uogólnionego jakobianu Clarke’a. Warunek aproksymacji dla pochodnej Newtona pozostaje osobną kwestią.
 
 ## 8. Co pozostaje niezmienne przy dodatnim skalowaniu?
 

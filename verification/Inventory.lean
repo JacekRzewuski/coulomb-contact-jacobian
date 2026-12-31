@@ -76,7 +76,17 @@ run_cmd do
     ``Photon.Contact.PressureFamily.positive,
     ``Photon.Contact.PressureFamily.robustness,
     ``Photon.Contact.PressureFamily.sharp_pressure,
-    ``Photon.Contact.PressureFamily.system_full_rank]
+    ``Photon.Contact.PressureFamily.system_full_rank,
+    ``Photon.Contact.Frozen.OpposingNormals.symmetric,
+    ``Photon.Contact.Frozen.OpposingNormals.positive,
+    ``Photon.Contact.Frozen.OpposingNormals.steps,
+    ``Photon.Contact.Frozen.OpposingNormals.row_identity,
+    ``Photon.Contact.Frozen.OpposingNormals.derivative_row,
+    ``Photon.Contact.Frozen.OpposingNormals.locallyLipschitz,
+    ``Photon.Contact.Frozen.OpposingNormals.ray_limit,
+    ``Photon.Contact.Frozen.OpposingNormals.opposite_ray_limit,
+    ``Photon.Contact.Frozen.OpposingNormals.normal_column_endpoints,
+    ``Photon.Contact.Frozen.OpposingNormals.counterexample]
   let (_, deps) := ((claims.forM CollectAxioms.collect).run env).run {}
   let mut lines := #[]
   for name in deps.visited do

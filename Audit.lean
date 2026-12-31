@@ -346,6 +346,42 @@ import Lean.Util.CollectAxioms
 #print axioms Photon.Contact.PressureFamily.sharp_pressure
 #print axioms Photon.Contact.PressureFamily.system_full_rank
 
+-- OpposingNormals
+#print axioms Photon.Contact.Frozen.OpposingNormals.symmetric
+#print axioms Photon.Contact.Frozen.OpposingNormals.positive
+#print axioms Photon.Contact.Frozen.OpposingNormals.steps
+#print axioms Photon.Contact.Frozen.OpposingNormals.shifted
+#print axioms Photon.Contact.Frozen.OpposingNormals.row_identity
+#print axioms Photon.Contact.Frozen.OpposingNormals.derivative_row
+#print axioms Photon.Contact.Frozen.OpposingNormals.solution
+#print axioms Photon.Contact.Frozen.OpposingNormals.selection
+#print axioms Photon.Contact.Frozen.OpposingNormals.selection_violates_row
+#print axioms Photon.Contact.Frozen.OpposingNormals.locallyLipschitz
+
+-- ClarkeCounterexample
+#check Photon.Contact.Frozen.limitingJacobians
+#check Photon.Contact.Frozen.clarkeJacobian
+#check Photon.Contact.Frozen.OpposingNormals.positive
+#check Photon.Contact.Frozen.OpposingNormals.shifted
+#check Photon.Contact.Frozen.OpposingNormals.row_identity
+#check Photon.Contact.Frozen.OpposingNormals.derivative_row
+#check Photon.Contact.Frozen.OpposingNormals.locallyLipschitz
+#check Photon.Contact.Frozen.OpposingNormals.limiting_row
+#check Photon.Contact.Frozen.OpposingNormals.clarke_row
+#check Photon.Contact.Frozen.OpposingNormals.ray_limit
+#check Photon.Contact.Frozen.OpposingNormals.opposite_ray_limit
+#check Photon.Contact.Frozen.OpposingNormals.normal_column_endpoints
+#check Photon.Contact.Frozen.OpposingNormals.counterexample
+#print axioms Photon.Contact.Frozen.OpposingNormals.limiting_row
+#print axioms Photon.Contact.Frozen.OpposingNormals.clarke_row
+#print axioms Photon.Contact.Frozen.OpposingNormals.nondifferentiable
+#print axioms Photon.Contact.Frozen.OpposingNormals.ray_limit
+#print axioms Photon.Contact.Frozen.OpposingNormals.opposite_ray_limit
+#print axioms Photon.Contact.Frozen.OpposingNormals.normal_column_endpoints
+#print axioms Photon.Contact.Frozen.OpposingNormals.selection_not_limiting
+#print axioms Photon.Contact.Frozen.OpposingNormals.selection_not_clarke
+#print axioms Photon.Contact.Frozen.OpposingNormals.counterexample
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -360,8 +396,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 17 do
-    throwError m!"Expected the library root and sixteen source modules, found {modules}"
+  unless modules == 19 do
+    throwError m!"Expected the library root and eighteen source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

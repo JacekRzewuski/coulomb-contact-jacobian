@@ -2,9 +2,9 @@
 
 **Jacek Rzewuski and GPT-Astra 6.3 (AI assistant)**
 
-*31 December 2026. Lean 4 formalization, version 0.4.0.*
+*31 December 2026. Lean 4 formalization, version 0.5.0.*
 
-**Abstract.** How many independent changes can reach local friction disks at their switching boundaries while the coupled residual stays differentiable? For a fixed affine shift of $N$ contact impulses, we give an exact test. At a zero shifted normal, its variation must vanish. At a positive friction rim, all accessible increments must be tangent. The $k$ irregular sites impose $k$ independent constraints, so the shift has rank at most $3N-k$. We attain $2N$ when all sites are on rims and $N\ge2$, with a positive definite response and shifted pressure that varies with remote impulses. For prescribed steps and $2\le N\le64$, the residual Jacobian has full rank $3N$ at that root. A symmetric perturbation can preserve the root after a load adjustment while destroying differentiability. We prove these results in Lean 4.
+**Abstract.** When can coupled Coulomb contacts hide local corners? For an affine shift of $N$ raw impulses, we characterize classical differentiability by a test on accessible increments. With $k$ irregular sites the shift has rank at most $3N-k$. A positive definite family attains $2N$ at simultaneous rims for $N\ge2$ and has a full-rank residual derivative for $2\le N\le64$. At a different two-contact solution the selected identity violates a row constraint shared by every member of the Clarke generalized Jacobian. We prove both the positive results and the counterexample in Lean 4.
 
 ## Contents
 
@@ -23,10 +23,12 @@
 | [11. Attaining the bound with moving pressure](#11-attaining-the-bound-with-moving-pressure) | [12](contact-jacobian.pdf#page=12) |
 | [12. Which changes preserve differentiability?](#12-which-changes-preserve-differentiability) | [13](contact-jacobian.pdf#page=13) |
 | [13. Comparison with earlier work](#13-comparison-with-earlier-work) | [14](contact-jacobian.pdf#page=14) |
-| [14. What the derivative describes](#14-what-the-derivative-describes) | [15](contact-jacobian.pdf#page=15) |
-| [15. Correspondence with the Lean formalization](#15-correspondence-with-the-lean-formalization) | [16](contact-jacobian.pdf#page=16) |
+| [14. A two-contact obstruction to Clarke membership](#14-a-two-contact-obstruction-to-clarke-membership) | [15](contact-jacobian.pdf#page=15) |
+| [15. Why the constraint survives convexification](#15-why-the-constraint-survives-convexification) | [16](contact-jacobian.pdf#page=16) |
+| [16. What the counterexample establishes](#16-what-the-counterexample-establishes) | [17](contact-jacobian.pdf#page=17) |
+| [17. Correspondence with the Lean formalization](#17-correspondence-with-the-lean-formalization) | [18](contact-jacobian.pdf#page=18) |
 
-**Reading guide.** Sections 1–5 give the criterion and its proof. Sections 6–9 work through examples. Sections 10–12 prove the rank bound, attain it and test perturbations. Sections 13–15 compare earlier work and identify the Lean results.
+**Reading guide.** Sections 1–5 prove the criterion. Sections 6–13 develop the examples and sharp rank bound. Sections 14–16 explain the counterexample and its precedents. Section 17 maps the results to Lean.
 
 ## 1. The exact test for an affine residual
 
@@ -452,35 +454,95 @@ Siconos also separates zero radius from the positive-radius equality branch.[^6]
 
 The rank bound in Theorem 5 follows by applying rank–nullity to the independent switch equations. The substantive question is whether a symmetric positive definite response can attain it while the pressure varies. Theorem 6 constructs such a response for every $N\ge2$. Theorem 7 separates preservation of positive definiteness from preservation of tangency. We found no statement combining these hypotheses and conclusions in the passages examined. Historical priority remains open.
 
-## 14. What the derivative describes
+## 14. A two-contact obstruction to Clarke membership
 
-### One linear approximation for all directions
+**Theorem 8.** A symmetric positive definite response with unit friction and the prescribed steps can have a zero solution at which the residual is locally Lipschitz, yet the selected matrix belongs to neither the set of limiting Jacobians nor the Clarke generalized Jacobian.
 
-At fixed data, the classical derivative $J$ approximates the residual for every sufficiently small perturbation of the raw impulses. Its error satisfies
+### One tangent drives two switches
+
+Write $x_i=(u_i,v_i,n_i)$ for the raw impulses at sites 0 and 1. Set $u=u_0$, $a=1/4$ and $g=0$. Start with the identity response. In the column of $u$ put $-a$ in the row of $n_0$ and $a$ in the row of $n_1$. Put the same coefficients in the transposed positions. The diagonal stays equal to one, so $D=I$. The quadratic form satisfies
 
 $$
-\lim_{h\to 0,\ h\ne 0}\frac{\lVert F_g(x+h)-F_g(x)-Jh\rVert}{\lVert h\rVert}=0.
+x^\top R x=\lVert x\rVert_2^2-2au(n_0-n_1)\ge\frac{1}{2}\lVert x\rVert_2^2.
 $$
 
-Lean uses the product norm on coordinates and sites. All norms on the finite impulse space are equivalent, so the derivative is unchanged. The friction disk always uses the Euclidean tangent length.
+This follows by applying $2|uv|\le u^2+v^2$ with $v=n_0$ and $v=n_1$. The shifted triples are
 
-A one-sided directional derivative can depend nonlinearly on the direction. For a locally Lipschitz map in finite dimensions the limiting Jacobians are limits of ordinary Jacobians at differentiability points approaching the base point. The Clarke generalized Jacobian is their closed convex hull. A limiting matrix for the coupled system requires a single sequence of raw inputs for all its blocks.
+$$
+z_0=(a(n_0-n_1),0,au),\qquad z_1=(0,0,-au).
+$$
 
-The branch rules give one selected matrix even when Theorem 1 fails. The rules by themselves prove neither limiting nor Clarke membership. The distinction also arises when differentiating compositions of positive parts.[^7] A Newton derivative would require its own approximation estimate using matrices evaluated at perturbed points.
+At zero both disks return zero. Both local selections are zero by the inactive branch, so $F_0(0)=0$ and $J(0,0)=I$. Theorem 1 rules out a classical derivative there because the shifted normals vary with $u$.
 
-### Fixed data and physical interpretation
+### A row that every derivative must reproduce
 
-The response sends impulses to changes in contact velocity. The normal coordinate here measures impulse. The term pressure refers to the clamped normal used to size the disk. The adjusted free velocity already includes any target correction. Assembly from geometry, masses and inertias lies outside the proof. A zero of this residual is a fixed point of the stated disk law. Realizing a particular matrix in a mechanical system requires separate evidence.
+Put $d(x)=n_0-n_1$ and $s_+=\max(0,s)$. The cancellation $s_+-(-s)_+=s$ also appears in the automatic differentiation example of Kakade and Lee.[^7] Applied to the two normal outputs it gives, for every raw impulse,
 
-Differentiating a solution as a load or friction varies is a different question. For example, Hild and Renard give sufficient conditions for locally unique Lipschitz continuation as friction varies in a discrete elastostatic problem.[^8] Our criterion requires no solution and yields no such continuation.
+$$
+d(F_0(x))=d(x)-(au)_++(-au)_+=d(x)-au.
+$$
 
-The neighborhood conclusion uses exact affinity. As a calculus illustration, a nonlinear normal input $s^3$ has zero derivative at the origin, yet $\max(0,s^3)$ lacks a third derivative there. This illustration is separate from the formal results.
+At any differentiability point, the chain rule therefore forces its Jacobian $M$ to satisfy $d(Mh)=d(h)-ah_{0,1}$ for every increment $h$, where $h_{0,1}$ is the increment of $u$. Let $e$ increase only $u$ by one. Then $d(Me)=-1/4$, whereas $d(Ie)=0$.
 
-## 15. Correspondence with the Lean formalization
+**Lean reference.** [OpposingNormals.lean](../ContactJacobian/OpposingNormals.lean#L34-L132) proves positivity, the shifts, the row identity and the mismatch.
 
-The library uses the `Photon.Contact` namespace. The source files are in [`ContactJacobian/`](../ContactJacobian/). No external application checkout is required.
+## 15. Why the constraint survives convexification
 
-### Main declarations and hypotheses
+### The full residual is locally Lipschitz
+
+The tangential coordinates matter even though a single column separates the matrices. Write $b=a(n_0-n_1)$, $p=(au)_+$ and $q=(-au)_+$. The two projected triples are
+
+$$
+(\max(-p,\min(p,b)),0,p),\qquad (0,0,q).
+$$
+
+At site 0 the disk cuts the first tangent axis in the interval $[-p,p]$. The formula includes both endpoints and the collapsed interval at $p=0$. Site 1 has zero tangent. Linear maps, minimum and maximum preserve local Lipschitz continuity under these operations. Subtracting these outputs from $x$ gives the claim for all six components.
+
+### One sequence for the entire matrix
+
+Let $B(x)$ consist of limits in operator norm of $DF_0(x_k)$ along sequences of differentiability points $x_k$ tending to $x$. Every row uses the same $x_k$. Write $C(x)$ for the Clarke generalized Jacobian, the closed convex hull of $B(x)$.
+
+The map $M\mapsto d\circ M$ is continuous and linear. The condition in Section 14 prescribes one value of this map. Its inverse image is closed and convex. It contains every classical Jacobian and hence every member of $B(0)$ and $C(0)$. The selected identity violates the condition. This proves both exclusions.
+
+### Two attainable matrices and the selected identity
+
+Take $x_0=x_1=(t,0,0)$. For $t>0$, site 0 is inside its disk and site 1 has negative shifted normal. For $t<0$ their roles reverse. Both rays are regular. By Theorem 3 the derivative is constant on each ray, so each gives a limiting Jacobian at zero.
+
+Apply each matrix to the same unit increment $e$ from Section 14. Subtract the site 1 normal entry from the site 0 entry.
+
+| Matrix | Site 0 normal | Site 1 normal | Difference |
+|---|---:|---:|---:|
+| Positive ray | $-1/4$ | $0$ | $-1/4$ |
+| Opposite ray | $0$ | $1/4$ | $-1/4$ |
+| Selected identity | $0$ | $0$ | $0$ |
+
+Each zero normal entry occurs separately. Taking both together gives zero instead of the required $-1/4$. A similar restriction on pairs of rows occurs in the vector example of Stechlinski, Jäschke and Barton.[^8]
+
+**Lean reference.** [The two limits](../ContactJacobian/ClarkeCounterexample.lean#L94-L121) and [`normal_column_endpoints`](../ContactJacobian/ClarkeCounterexample.lean#L123-L139) give the table. [Theorem 8](../ContactJacobian/ClarkeCounterexample.lean#L149-L160) needs only one witness.
+
+## 16. What the counterexample establishes
+
+### From positive parts to contact impulses
+
+Lee, Park and Aiken exhibit both a differentiable scalar identity and a nondifferentiable scalar function for which selecting zero at the positive-part corner gives a value outside the Clarke set.[^9] In Theorem 8 the difference of two normal outputs is linear even though the full residual is nondifferentiable. That linear combination detects the error in the whole matrix.
+
+Acary, Brémond and Huber describe a path through smooth inputs in Section 5.2 of their manuscript. Their equations 156 and 157 select zero velocity coefficient and unit reaction coefficient at zero shifted normal. Those are exactly the normal rows tested here after velocity substitution. Equation 159 puts a zero tangent at zero capacity in the tangential equality case. Our inactive rule takes precedence there. The normal-row argument requires no agreement of the tangential rows.
+
+### Three derivative questions
+
+The classical derivative at fixed data, when it exists, gives one linear approximation for all raw increments. Lean uses the product norm on coordinates and sites. Equivalent norms in finite dimensions give the same derivative. The disk uses Euclidean tangent length.
+
+Theorem 8 concerns the selected value at a single solution. A Newton approximation estimate tests matrices at perturbed points. The exclusion at the solution alone does not decide that estimate or the convergence of an iteration.
+
+Implicit differentiation asks how a solution moves with the data. Bolte and coauthors show why formal inversion of Clarke matrices can fail to give the Clarke Jacobian of an inverse.[^10] Hild and Renard give conditions for locally unique Lipschitz continuation in the friction coefficient for an elastostatic problem.[^11] Theorem 8 fixes both load and friction throughout.
+
+### Scope
+
+The contribution is the realization of a known obstruction within this particular shifted Coulomb law and its verification in Lean. The response is specified algebraically. Deriving it from contact geometry, masses and inertias requires a separate argument. The literature comparison gives no basis for a claim of historical priority.
+
+## 17. Correspondence with the Lean formalization
+
+All declarations below use the `Photon.Contact` namespace in [ContactJacobian/](../ContactJacobian/).
 
 **Theorem 1.** [`Impulse.affineDisk_differentiable_iff`](../ContactJacobian/AffineDisk.lean#L285-L289) treats a continuous linear perturbation on any real normed space. [`AffineResidual.differentiable_iff`](../ContactJacobian/ResidualCriterion.lean#L49-L58) assembles finite products with fixed sitewise friction. [`Frozen.residual_differentiable_iff`](../ContactJacobian/ResidualCriterion.lean#L97-L101) specializes the test to prescribed steps. [`residual_fderiv` through `residual_smooth_neighborhood`](../ContactJacobian/ResidualCriterion.lean#L108-L124) identify the derivative and local regularity.
 
@@ -490,11 +552,13 @@ The library uses the `Photon.Contact` namespace. The source files are in [`Conta
 
 **Theorems 6 and 7.** [`sharp_pressure`](../ContactJacobian/ResponsePerturbation.lean#L155-L175) attains the bound. [`system_problem`](../ContactJacobian/PressureFamily.lean#L181-L202) identifies the prescribed-step residual for 1–64 sites. [`system_full_rank`](../ContactJacobian/ResponsePerturbation.lean#L177-L200) proves the root, derivative and both ranks for 2–64 sites. [`robustness`](../ContactJacobian/ResponsePerturbation.lean#L138-L152) covers both families with the load reset. [`diagonal_control`](../ContactJacobian/CouplingRank.lean#L90-L112) keeps the earlier response and load fixed.
 
+**Theorem 8.** [`row_identity` and `derivative_row`](../ContactJacobian/OpposingNormals.lean#L88-L106) fix the normal-row difference. [`locallyLipschitz`](../ContactJacobian/OpposingNormals.lean#L191-L215) covers all six coordinates. [`Frozen.OpposingNormals.counterexample`](../ContactJacobian/ClarkeCounterexample.lean#L149-L160) uses the positive ray for nonemptiness. [`opposite_ray_limit` and `normal_column_endpoints`](../ContactJacobian/ClarkeCounterexample.lean#L108-L139) verify the other ray and all three rows of the comparison in Section 15.
+
 ### Evidence and limits
 
-Lean 4.19.0 with Mathlib revision c44e0c8e checked 215 public theorem reports and the dependencies of 653 safe declarations in 17 modules, including private helpers. Only propositional extensionality, classical choice and quotient soundness were used.[^9]
+Lean 4.19.0 and Mathlib c44e0c8e checked 234 public theorem reports and all 737 safe declarations in 19 modules. Only propositional extensionality, classical choice and quotient soundness were used.[^12]
 
-Windows and Debian builds agreed on all 246 project rows. With different dependency caches, 18 generated Mathlib rows differed. Using the same compiled dependencies on both platforms gave byte-identical audits and complete inventories of 20,908 rows. These checks ran on one host. Independent reproduction and human review remain open.
+Windows and Debian agreed on all 304 project rows. With distinct dependency caches, 18 generated Mathlib rows differed. Shared compiled dependencies gave identical audits and all 21,091 inventory rows on both platforms. Independent reproduction and human review remain open.
 
 *See [`paper/credits.md`](credits.md) for attribution and [`paper/prior-art.md`](prior-art.md) for the comparison and its limits.*
 
@@ -510,8 +574,14 @@ Windows and Debian builds agreed on all 246 project rows. With different depende
 
 [^6]: Siconos contributors, “[computeAlartCurnierSTD](https://github.com/siconos/siconos/blob/5803acd8f56dfe8ad339d58bfe113e3618529249/numerics/src/FrictionContact/fc3d_AlartCurnier_functions.c#L502-L647)”, fc3d_AlartCurnier_functions.c, lines 502–647, revision 5803acd8 (2026).
 
-[^7]: W. Lee, S. Park and A. Aiken, “[On the Correctness of Automatic Differentiation for Neural Networks with Machine-Representable Parameters](https://proceedings.mlr.press/v202/lee23p/lee23p.pdf#page=1)”, ICML (2023), p. 1.
+[^7]: S. Kakade and J. D. Lee, “[Provably Correct Automatic Subdifferentiation for Qualified Programs](https://arxiv.org/pdf/1809.08530v2#page=2)”, NeurIPS (2018), preprint version 2, p. 2.
 
-[^8]: P. Hild and Y. Renard, “[Local Uniqueness and Continuation of Solutions for the Discrete Coulomb Friction Problem in Elastostatics](https://www.math.univ-toulouse.fr/~phild/Publications/Q_Appl_Math1.pdf#page=14)”, Quarterly of Applied Mathematics (2005), theorem 1.
+[^8]: P. Stechlinski, J. Jäschke and P. I. Barton, “[Generalized Sensitivity Analysis of Nonlinear Programs Using a Sequence of Quadratic Programs](https://jaschke.folk.ntnu.no/preprints/2019/Stechlinski_GeneralizedDerivatives/NLP_SequentialQPs_secondsubmission_blackfont.pdf#page=5)”, Optimization 68 (2019), sec. 2, item 3.
 
-[^9]: Lean contributors, “[Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)”, The Lean Language Reference, discussion of `#print axioms` and `sorryAx`. See also [`Audit.lean`](../Audit.lean) and [`verification/audit.txt`](../verification/audit.txt) in this repository.
+[^9]: W. Lee, S. Park and A. Aiken, “[On the Correctness of Automatic Differentiation for Neural Networks with Machine-Representable Parameters](https://proceedings.mlr.press/v202/lee23p/lee23p.pdf#page=1)”, ICML (2023), p. 1.
+
+[^10]: J. Bolte, T. Le, E. Pauwels and A. Silveti-Falls, “[Nonsmooth Implicit Differentiation for Machine Learning and Optimization](https://arxiv.org/pdf/2106.04350v2#page=18)”, NeurIPS (2021), preprint version 2, example 1, pp. 18–19.
+
+[^11]: P. Hild and Y. Renard, “[Local Uniqueness and Continuation of Solutions for the Discrete Coulomb Friction Problem in Elastostatics](https://www.math.univ-toulouse.fr/~phild/Publications/Q_Appl_Math1.pdf#page=14)”, Quarterly of Applied Mathematics (2005), theorem 1.
+
+[^12]: Lean contributors, “[Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)”, The Lean Language Reference, discussion of `#print axioms` and `sorryAx`. See also [`Audit.lean`](../Audit.lean) and [`verification/audit.txt`](../verification/audit.txt) in this repository.

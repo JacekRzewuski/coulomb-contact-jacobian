@@ -4,3 +4,4 @@ import ContactJacobian.CoupledSwitch
 import ContactJacobian.CoupledFamily
 import ContactJacobian.CriterionExamples
 import ContactJacobian.ResponsePerturbation
+import ContactJacobian.ClarkeCounterexample

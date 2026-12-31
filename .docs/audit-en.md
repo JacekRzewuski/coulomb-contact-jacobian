@@ -1,8 +1,8 @@
 # Audit of the Coulomb contact Jacobian
 
-[Po polsku](audit-pl.md) / [Paper](../paper/contact-jacobian.pdf) / [v0.4.0 transcript](../verification/audit.txt) / [Prior art](../paper/prior-art.md)
+[Po polsku](audit-pl.md) / [Paper](../paper/contact-jacobian.pdf) / [v0.5.0 transcript](../verification/audit.txt) / [Prior art](../paper/prior-art.md)
 
-**Version 0.4.0, 31 December 2026.** The proof builds without `sorryAx`. It identifies the derivative of a real, unweighted contact residual with respect to the raw impulse. The [algebraic Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) asks about polynomial inverses. This work makes no claim about that problem.
+**Version 0.5.0, 31 December 2026.** Section 7 explains the [counterexample in Theorem 8](../paper/contact-jacobian.md#14-a-two-contact-obstruction-to-clarke-membership). The proof builds without `sorryAx`. It identifies the derivative of a real, unweighted contact residual with respect to the raw impulse. The [algebraic Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) asks about polynomial inverses. This work makes no claim about that problem.
 
 ## 1. Does HasFDerivAt prove existence and the formula?
 
@@ -16,9 +16,9 @@ $S$ acts blockwise by `selectedD`. The [local proof](../ContactJacobian/DiskDeri
 
 ## 2. Are there holes, including indirect uses of sorryAx?
 
-**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints the axioms of 215 public theorems and separately traverses all 653 safe declarations of the seventeen imported project modules, including private helpers. No `sorryAx` appeared. The checked sources compile without a replacement axiom.
+**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints the axioms of 234 public theorems and separately traverses all 737 safe declarations of the nineteen imported project modules, including private helpers. No `sorryAx` appeared. The checked sources compile without a replacement axiom.
 
-To check ten statements in a file after `lake build`, use
+To check twelve statements in a file after `lake build`, use
 
 ```lean
 import ContactJacobian
@@ -32,13 +32,15 @@ import ContactJacobian
 #print axioms Photon.Contact.PressureFamily.sharp_pressure
 #print axioms Photon.Contact.PressureFamily.system_full_rank
 #print axioms Photon.Contact.PressureFamily.robustness
+#print axioms Photon.Contact.Frozen.OpposingNormals.opposite_ray_limit
+#print axioms Photon.Contact.Frozen.OpposingNormals.normal_column_endpoints
 ```
 
-Run `lake env lean Audit.lean` for the full check. The [Lean manual](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) explains the significance of `sorryAx`. The v0.4.0 [verification record](../verification/README.md) states the trust assumptions. With the same compiled dependency set, the Windows and Linux audits and all 20,908 inventory rows matched byte for byte. The [comparison](../verification/README.md#linux-comparison) also records the 18 generated Mathlib differences seen with separate caches.
+Run `lake env lean Audit.lean` for the full check. The [Lean manual](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) explains the significance of `sorryAx`. The v0.5.0 [verification record](../verification/README.md) states the trust assumptions. With the same compiled dependency set, the Windows and Linux audits and all 21,091 inventory rows matched byte for byte. The [comparison](../verification/README.md#linux-comparison) also records the 18 generated Mathlib differences seen with separate caches.
 
 ## 3. Was the conclusion assumed as an axiom?
 
-**No.** Each of the ten results above reports only `propext`, `Classical.choice` and `Quot.sound`. These are propositional extensionality, classical choice and soundness of quotient identification. The audit rejects any other axiom. The hypotheses are visible in the theorem types and in [`Frozen`](../ContactJacobian/Equation.lean#L19-L27). There are 1 to 64 sites, a shared nonnegative friction coefficient and three positive diagonal entries per self-block. These bound the model and make the step denominators positive. The equivalence assumes no differentiability, root, invertibility or symmetry. The derivative identification and neighborhood theorems each take differentiability as a hypothesis. The equivalence supplies it exactly when the rows pass. The [general affine theorem](../ContactJacobian/ResidualCriterion.lean#L17-L67) drops the size bound and prescribed steps and permits a separate fixed nonnegative friction coefficient at each site.
+**No.** Each of the twelve results above reports only `propext`, `Classical.choice` and `Quot.sound`. These are propositional extensionality, classical choice and soundness of quotient identification. The audit rejects any other axiom. The hypotheses are visible in the theorem types and in [`Frozen`](../ContactJacobian/Equation.lean#L19-L27). There are 1 to 64 sites, a shared nonnegative friction coefficient and three positive diagonal entries per self-block. These bound the model and make the step denominators positive. The equivalence assumes no differentiability, root, invertibility or symmetry. The derivative identification and neighborhood theorems each take differentiability as a hypothesis. The equivalence supplies it exactly when the rows pass. The [general affine theorem](../ContactJacobian/ResidualCriterion.lean#L17-L67) drops the size bound and prescribed steps and permits a separate fixed nonnegative friction coefficient at each site.
 
 ## 4. Is regular too restrictive?
 
@@ -79,7 +81,9 @@ In the v0.2.0 family at positive rims, each ordered pair of distinct contacts gi
 | $n=0$, any tangent | Varying the normal gives the corner $\max(0,s)$ in the output normal. | Zero |
 | $n>0$, $\mu>0$, $\|t\|_2=\mu n$ | Replacing $n$ by $n-s$ gives a local loss of output radius $\mu\max(0,s)$. | Identity |
 
-See the [two impossibility proofs](../ContactJacobian/DiskDerivative.lean#L192-L259), [equality conventions](../ContactJacobian/DiskDerivative.lean#L73-L79) and [coupled check](../ContactJacobian/JacobianExamples.lean#L73-L84). The selection is defined at the switches. The development does not establish membership in the Clarke generalized Jacobian.
+See the [two impossibility proofs](../ContactJacobian/DiskDerivative.lean#L192-L259), [equality conventions](../ContactJacobian/DiskDerivative.lean#L73-L79) and [coupled check](../ContactJacobian/JacobianExamples.lean#L73-L84). The selection is defined at the switches. The [two-contact example](../ContactJacobian/OpposingNormals.lean#L65-L106) shows how a choice at each site can violate a constraint on the full matrix.
+
+For the first tangent $u$ of site 0, the shifted normals are $u/4$ and $-u/4$. Their positive parts differ by $u/4$. Every classical Jacobian of the residual therefore gives $-1/4$ when we apply the difference of the normal rows to the first tangent unit vector. [Taking limits and the closed convex hull](../ContactJacobian/ClarkeCounterexample.lean#L18-L59) preserves the constraint. Both sites must use the same sequence of raw impulses. [The two rays](../ContactJacobian/ClarkeCounterexample.lean#L94-L121) give the [normal pairs](../ContactJacobian/ClarkeCounterexample.lean#L123-L139) $(-1/4,0)$ and $(0,1/4)$ on this same column. The selected identity gives $(0,0)$, so its difference is zero. The [counterexample](../ContactJacobian/ClarkeCounterexample.lean#L151-L160) proves local Lipschitz continuity, supplies an attainable Jacobian and excludes the selection from both sets. It leaves the Newton approximation property open.
 
 ## 8. What stays invariant under positive scaling?
 

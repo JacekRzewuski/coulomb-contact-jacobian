@@ -675,4 +675,105 @@ Photon.Contact.PressureFamily.system_full_rank {N : ℕ} (size : 0 < N ∧ N ≤
 'Photon.Contact.PressureFamily.robustness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Photon.Contact.PressureFamily.sharp_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Photon.Contact.PressureFamily.system_full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 653 safe declarations in 17 ContactJacobian modules. Axioms [propext, Quot.sound, Classical.choice]
+'Photon.Contact.Frozen.OpposingNormals.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.row_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.derivative_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.selection_violates_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.locallyLipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Photon.Contact.Frozen.limitingJacobians {N : ℕ} (F : Photon.Contact.Frozen.Sites N → Photon.Contact.Frozen.Sites N)
+  (x : Photon.Contact.Frozen.Sites N) : Set (Photon.Contact.Frozen.Sites N →L[ℝ] Photon.Contact.Frozen.Sites N)
+Photon.Contact.Frozen.clarkeJacobian {N : ℕ} (F : Photon.Contact.Frozen.Sites N → Photon.Contact.Frozen.Sites N)
+  (x : Photon.Contact.Frozen.Sites N) : Set (Photon.Contact.Frozen.Sites N →L[ℝ] Photon.Contact.Frozen.Sites N)
+Photon.Contact.Frozen.OpposingNormals.positive {x : Fin 2 → Photon.Contact.Impulse}
+  (hx : x ≠ Photon.Contact.Frozen.OpposingNormals.origin) : 0 < Photon.Contact.Frozen.OpposingNormals.form x x
+Photon.Contact.Frozen.OpposingNormals.shifted (x : Fin 2 → Photon.Contact.Impulse) (i : Fin 2) :
+  Photon.Contact.Frozen.OpposingNormals.system.argument Photon.Contact.Frozen.OpposingNormals.origin x i =
+    if i = 0 then { x := ((x 0).normal - (x 1).normal) / 4, y := 0, normal := (x 0).x / 4 }
+    else Photon.Contact.Impulse.axis (-(x 0).x / 4)
+Photon.Contact.Frozen.OpposingNormals.row_identity (x : Photon.Contact.Frozen.Sites 2) :
+  Photon.Contact.Frozen.OpposingNormals.normalGap
+      (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin x) =
+    Photon.Contact.Frozen.OpposingNormals.jointRow x
+Photon.Contact.Frozen.OpposingNormals.derivative_row {x : Photon.Contact.Frozen.Sites 2}
+  {J : Photon.Contact.Frozen.Sites 2 →L[ℝ] Photon.Contact.Frozen.Sites 2}
+  (h :
+    HasFDerivAt (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin)
+      J x) :
+  Photon.Contact.Frozen.OpposingNormals.normalGap.comp J = Photon.Contact.Frozen.OpposingNormals.jointRow
+Photon.Contact.Frozen.OpposingNormals.locallyLipschitz :
+  LocallyLipschitz
+    (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin)
+Photon.Contact.Frozen.OpposingNormals.limiting_row {x : Photon.Contact.Frozen.Sites 2}
+  {J : Photon.Contact.Frozen.Sites 2 →L[ℝ] Photon.Contact.Frozen.Sites 2}
+  (h :
+    J ∈
+      Photon.Contact.Frozen.limitingJacobians
+        (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin) x) :
+  Photon.Contact.Frozen.OpposingNormals.normalGap.comp J = Photon.Contact.Frozen.OpposingNormals.jointRow
+Photon.Contact.Frozen.OpposingNormals.clarke_row {x : Photon.Contact.Frozen.Sites 2}
+  {J : Photon.Contact.Frozen.Sites 2 →L[ℝ] Photon.Contact.Frozen.Sites 2}
+  (h :
+    J ∈
+      Photon.Contact.Frozen.clarkeJacobian
+        (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin) x) :
+  Photon.Contact.Frozen.OpposingNormals.normalGap.comp J = Photon.Contact.Frozen.OpposingNormals.jointRow
+Photon.Contact.Frozen.OpposingNormals.ray_limit :
+  Photon.Contact.Frozen.OpposingNormals.system.selectedJacobian Photon.Contact.Frozen.OpposingNormals.origin
+      Photon.Contact.Frozen.OpposingNormals.direction ∈
+    Photon.Contact.Frozen.limitingJacobians
+      (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin) 0
+Photon.Contact.Frozen.OpposingNormals.opposite_ray_limit :
+  Photon.Contact.Frozen.OpposingNormals.system.selectedJacobian Photon.Contact.Frozen.OpposingNormals.origin
+      Photon.Contact.Frozen.OpposingNormals.opposite ∈
+    Photon.Contact.Frozen.limitingJacobians
+      (Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin) 0
+Photon.Contact.Frozen.OpposingNormals.normal_column_endpoints :
+  let e := Pi.single 0 (1, 0, 0);
+  let A :=
+    Photon.Contact.Frozen.OpposingNormals.system.selectedJacobian Photon.Contact.Frozen.OpposingNormals.origin
+      Photon.Contact.Frozen.OpposingNormals.direction;
+  let B :=
+    Photon.Contact.Frozen.OpposingNormals.system.selectedJacobian Photon.Contact.Frozen.OpposingNormals.origin
+      Photon.Contact.Frozen.OpposingNormals.opposite;
+  let J :=
+    Photon.Contact.Frozen.OpposingNormals.system.selectedJacobian Photon.Contact.Frozen.OpposingNormals.origin
+      Photon.Contact.Frozen.OpposingNormals.origin;
+  ((A e 0).2.2, (A e 1).2.2) = (-1 / 4, 0) ∧
+    ((B e 0).2.2, (B e 1).2.2) = (0, 1 / 4) ∧
+      ((J e 0).2.2, (J e 1).2.2) = (0, 0) ∧ Photon.Contact.Frozen.OpposingNormals.normalGap (J e) = 0
+Photon.Contact.Frozen.OpposingNormals.counterexample :
+  let F := Photon.Contact.Frozen.OpposingNormals.system.residualMap Photon.Contact.Frozen.OpposingNormals.origin;
+  let J :=
+    Photon.Contact.Frozen.OpposingNormals.system.selectedJacobian Photon.Contact.Frozen.OpposingNormals.origin
+      Photon.Contact.Frozen.OpposingNormals.origin;
+  let A :=
+    Photon.Contact.Frozen.OpposingNormals.system.selectedJacobian Photon.Contact.Frozen.OpposingNormals.origin
+      Photon.Contact.Frozen.OpposingNormals.direction;
+  F 0 = 0 ∧
+    LocallyLipschitz F ∧
+      ¬DifferentiableAt ℝ F 0 ∧
+        J = ContinuousLinearMap.id ℝ (Photon.Contact.Frozen.Sites 2) ∧
+          A ∈ Photon.Contact.Frozen.limitingJacobians F 0 ∧
+            A ∈ Photon.Contact.Frozen.clarkeJacobian F 0 ∧
+              J ∉ Photon.Contact.Frozen.limitingJacobians F 0 ∧ J ∉ Photon.Contact.Frozen.clarkeJacobian F 0
+'Photon.Contact.Frozen.OpposingNormals.limiting_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.clarke_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.nondifferentiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.ray_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.opposite_ray_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.normal_column_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.selection_not_limiting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.selection_not_clarke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Photon.Contact.Frozen.OpposingNormals.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 737 safe declarations in 19 ContactJacobian modules. Axioms [propext, Quot.sound, Classical.choice]
