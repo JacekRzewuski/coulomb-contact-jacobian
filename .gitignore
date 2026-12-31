@@ -16,6 +16,8 @@ AGENTS.override.md
 /SESSION_HANDOFF.md
 /.docs/RESEARCH_PLAN.md
 /.docs/reviewer-concerns.md
+# Private mechanics review questionnaires and completed responses
+/.reviews/.questionnaires/
 
 # AgentMap runtime, maps, generated indexes and installer backups
 .agentmap/

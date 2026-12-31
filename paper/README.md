@@ -1,6 +1,6 @@
 # Three papers on coupled Coulomb contact
 
-The v0.7.0 [comprehensive article](contact-jacobian.md) ([Word](contact-jacobian.docx) · [PDF](contact-jacobian.pdf)) gives the full argument in repository order. The three manuscripts below reorganize that material around independent questions. Each includes its own definitions, proofs, limitations, bibliography and Lean references.
+The working [comprehensive article](contact-jacobian.md) ([Word](contact-jacobian.docx) · [PDF](contact-jacobian.pdf)) gives the full argument in repository order. The three manuscripts below reorganize that material around independent questions. Each includes its own definitions, proofs, limitations, bibliography and Lean references.
 
 | Manuscript | Central question | Editions |
 |---|---|---|
@@ -10,13 +10,13 @@ The v0.7.0 [comprehensive article](contact-jacobian.md) ([Word](contact-jacobian
 
 ## Scope and overlap
 
-Paper A studies derivatives with respect to the raw impulses at fixed data. Paper B reuses A’s switch test and binary inverse to verify a local Newton hypothesis. Its global one-step result concerns a specific zero-load example. Paper C uses the same opposing normals at variable loads to demonstrate strict contraction. Its solution intervals also supply the failure cases in B. The three papers share one formalization and some examples. The common statements represent a single body of evidence.
+Paper A develops the impulse derivative, sharp rank, first-order transfer to nonlinear inputs and the guided two-site realization. Paper B uses the switch test and binary inverse before proving global convergence under contraction. Paper C analyzes the solution map under controlled load changes and shows how a unique root can fail a linear error test. The papers share one formalization. Their common examples and lemmas count once.
 
-Paper C compares the classification with [earlier planar and spatial examples](prior-art.md#two-exact-reductions-for-the-original-interval). The complete count concerns the stated one-contact family. The multi-contact constructions establish examples and sufficient conditions. Mechanical realization, fixed-load continuation under response changes, general compatibility of selections and differentiability of solution maps require separate arguments.
+Paper C compares its one-contact classification with [earlier planar and spatial examples](prior-art.md#two-exact-reductions-for-the-original-interval). Its tied-pad classification covers every signed drive in the specified mechanism. Fixed-load continuation under response changes, moving geometry, general compatibility of selections and independent mechanical validation remain open.
 
 ## Correspondence with the comprehensive article
 
-Each row identifies a theorem in the comprehensive article, the primary treatment in a manuscript and one entry point in Lean. The source notes within each paper give further dependencies, including the equality cases, complementary results and counterexamples. A section number without a new theorem label denotes a result incorporated into that section’s argument.
+The 37 rows link each comprehensive result to its primary treatment in a companion manuscript and to audited Lean declarations. A section number without a theorem label indicates an argument incorporated into that section. The article and papers use the same working source snapshot. The [v0.7.0 tree](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/paper) preserves the earlier 26-result editions.
 
 | Theorem | Subject | Paper and result | Lean entry point |
 |---:|---|---|---|
@@ -46,6 +46,17 @@ Each row identifies a theorem in the comprehensive article, the primary treatmen
 | [24](contact-jacobian.md#31-distance-to-the-selected-identity) | Attained Euclidean distance | [B · B5](paper-b/generalized-differentiation.md#6-the-operator-distance-to-the-selection) | [`Frozen.OpposingNormals.clarke_distance`](../ContactJacobian/ClarkeDistance.lean#L85-L107) |
 | [25](contact-jacobian.md#32-local-quadratic-newton-convergence) | Unique orbit, invariance, convergence and rate | [B · B7](paper-b/generalized-differentiation.md#8-from-approximation-to-exact-iteration) | [`Newton.of_quadratic`](../ContactJacobian/NewtonIteration.lean#L124-L150) |
 | [26](contact-jacobian.md#33-newton-convergence-at-coupled-switches) | Binary family and two obstructions | [B · B8](paper-b/generalized-differentiation.md#9-checking-the-inverse-hypothesis-at-one-point) | [`Frozen.CoupledFamily.binary_newton`](../ContactJacobian/NewtonContact.lean#L121-L127) |
+| [27](contact-jacobian.md#34-which-impulses-satisfy-the-discrete-contact-law) | Discrete law and positive step invariance | [C · C10](paper-c/existence-multiplicity-stability.md#10-from-a-contact-law-to-a-stopping-test) | [`Frozen.residual_zero_iff_law`](../ContactJacobian/DiscreteLaw.lean#L227-L231), [`Frozen.positive_steps_same_roots`](../ContactJacobian/DiscreteLaw.lean#L233-L238) |
+| [28](contact-jacobian.md#35-how-far-is-a-trial-impulse-from-the-solution) | Two-sided residual bounds and stopping | [C · C11](paper-c/existence-multiplicity-stability.md#10-from-a-contact-law-to-a-stopping-test) | [`ResidualEstimate.difference`](../ContactJacobian/ResidualCertificate.lean#L26-L33), [`Frozen.certify`](../ContactJacobian/ResidualCertificate.lean#L173-L179) |
+| [29](contact-jacobian.md#36-uniform-inverses-at-every-trial-impulse) | Inverse bounds and local convergence | [B · B9](paper-b/generalized-differentiation.md#10-uniform-inverses-under-strict-contraction) | [`DiskProduct.jacobian_condition`](../ContactJacobian/UniformInverse.lean#L133-L151), [`DiskProduct.contraction_newton`](../ContactJacobian/UniformInverse.lean#L212-L231) |
+| [30](contact-jacobian.md#37-differentiable-shifts-on-a-control-space) | Differentiable shifts on a control space | [A · A8](paper-a/classical-differentiability.md#10-differentiable-shifts-on-a-control-space) | [`Impulse.nonlinearDisk_differentiable_iff`](../ContactJacobian/ShiftTransfer.lean#L76-L79), [`DiskProduct.project_differentiable_iff`](../ContactJacobian/ShiftTransfer.lean#L113-L119) |
+| [31](contact-jacobian.md#38-when-is-the-solution-differentiable-in-the-load) | Solution derivative on accessible directions | [C · C13](paper-c/existence-multiplicity-stability.md#12-an-exact-test-for-the-solution-derivative) | [`DiskProduct.Strict.solution_differentiable_iff`](../ContactJacobian/Sensitivity.lean#L125-L128), [`DiskProduct.Strict.full_load_iff`](../ContactJacobian/Sensitivity.lean#L190-L195) |
+| [32](contact-jacobian.md#39-one-sided-responses-at-a-switch) | One-sided load responses and a kink | [C · C14](paper-c/existence-multiplicity-stability.md#13-one-sided-response-without-a-classical-derivative) | [`DiskProduct.Strict.solution_right_path`](../ContactJacobian/Directional.lean#L296-L323), [`DiskProduct.LoadExample.normal_directions`](../ContactJacobian/LoadExample.lean#L80-L94) |
+| [33](contact-jacobian.md#40-when-do-full-newton-steps-converge-globally) | Full steps below one third | [B · B10](paper-b/generalized-differentiation.md#11-full-newton-steps-from-arbitrary-starts) | [`DiskProduct.Strict.full_convergence`](../ContactJacobian/GlobalNewton.lean#L88-L116) |
+| [34](contact-jacobian.md#41-a-residual-safeguard-for-every-strict-contraction) | Independent threshold and eventual quadratic error | [B · B11](paper-b/generalized-differentiation.md#12-a-safeguard-with-any-positive-threshold-below-one) | [`DiskProduct.Strict.relaxed_guard`](../ContactJacobian/Safeguard.lean#L59-L88), [`DiskProduct.Strict.relaxed_quadratic`](../ContactJacobian/Safeguard.lean#L125-L141) |
+| [35](contact-jacobian.md#42-two-shoes-on-guided-pads) | Two guided contacts and the remote derivative | [A · A9](paper-a/classical-differentiability.md#11-two-interacting-contacts-on-guides) | [`Frozen.Guided.kinematics`](../ContactJacobian/Guided.lean#L38-L43), [`Frozen.Guided.assembly`](../ContactJacobian/Guided.lean#L95-L103), [`Frozen.Guided.two_rims`](../ContactJacobian/Guided.lean#L123-L144) |
+| [36](contact-jacobian.md#43-what-changes-when-the-pads-are-tied) | Tied pads at every drive and the mass test in C16 | [C · C15](paper-c/existence-multiplicity-stability.md#14-tied-pads-and-every-signed-drive) | [`Frozen.Guided.tied_all_drives`](../ContactJacobian/TiedPads.lean#L92-L128), [`Frozen.Guided.tied_saturated`](../ContactJacobian/TiedPads.lean#L130-L154), [`Frozen.Guided.rim_differentiable`](../ContactJacobian/TiedPads.lean#L211-L237), [`Frozen.Guided.rim_singular`](../ContactJacobian/TiedPads.lean#L239-L258) |
+| [37](contact-jacobian.md#44-when-a-unique-root-has-no-linear-error-bound) | Necessary injectivity and failure of a linear certificate | [C · C16](paper-c/existence-multiplicity-stability.md#15-uniqueness-without-linear-error-control) | [`ResidualEstimate.injective_of_error_bound`](../ContactJacobian/ResidualCertificate.lean#L201-L227), [`Frozen.Guided.tied_no_linear_certificate`](../ContactJacobian/TiedPads.lean#L262-L270), [`Frozen.Guided.tied_no_euclidean_certificate`](../ContactJacobian/TiedPads.lean#L272-L288) |
 
 ## Shared source and reproducibility
 
@@ -59,7 +70,7 @@ lake env lean verification/Inventory.lean
 
 The [verification record](../verification/README.md) explains the whole-library audit, the narrower theorem inventory and the influence of compiled dependencies. The [credits](credits.md) distinguish source attribution and AI assistance from the human manuscript byline. No journal acceptance, independent review or historical priority is implied.
 
-To identify the proof sources independently of package metadata, all three manuscripts give the same digest of the 48 Lean files. Reproduce it from the repository root with Python 3.
+The three manuscripts identify the same 60 Lean sources, including the root, audit and inventory. From the working tree run the following Python 3 code.
 
 ```python
 from hashlib import sha256
@@ -74,4 +85,4 @@ lines = [
 print(len(lines), sha256("".join(lines).encode("utf-8")).hexdigest())
 ```
 
-Expected output for these manuscripts is `48 73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`. This identifies exact source bytes. The [v0.7.0 manifest](../verification/inputs.sha256) also covers the toolchain and Lake files. The manuscripts retain their original research snapshot identifiers.
+Expected output for the expanded papers is `60 eabe02d5649f2deb21693a0ade0322a7b4ea17478383030fec9cc09da6ed6bb5`. The v0.7.0 editions used `48 73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`. The [working verification record](../verification/README.md#working-manuscript) also covers the toolchain and Lake files. The [stored manifest](../verification/inputs.sha256) belongs to v0.7.0.

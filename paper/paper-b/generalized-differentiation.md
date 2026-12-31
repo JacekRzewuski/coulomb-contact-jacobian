@@ -4,7 +4,7 @@
 
 *31 December 2026 · Research manuscript B · Lean 4 formalization*
 
-**Abstract.** We study a prescribed matrix selection for a coupled Coulomb residual as the raw impulses vary at fixed data. In a symmetric positive definite two-contact example, the selected identity lies outside the Clarke generalized Jacobian on an entire switching plane. At the origin we determine all four limiting derivatives, prove that their hull is a tetrahedron, and compute its distance from the identity in Euclidean operator norm. One exact undamped Newton step reaches the unique root from every start, including nonzero points on the plane. For arbitrary finite affine shifts and fixed nonnegative frictions, the same selection gives a quadratic approximation at every base point. We prove local quadratic convergence under a uniform inverse bound and verify that bound in an interacting family with simultaneous switches.
+**Abstract.** In a symmetric positive definite two-contact system a prescribed matrix lies outside the Clarke generalized Jacobian on a whole switching plane. At the origin we identify the four limiting derivatives, their convex hull and the distance to the selection. One exact Newton step solves this example from every start. For finite affine shifts we prove a quadratic remainder at every point. Under strict contraction every selected matrix is invertible, and a residual safeguard gives global convergence with eventual quadratic error for any fixed threshold between zero and one. We formalize the results in Lean 4.
 
 **Keywords.** Newton differentiability, Clarke generalized Jacobian, Coulomb contact, Lean 4.
 
@@ -20,7 +20,7 @@ $$
 
 The radial identity identifies the correction. Bijectivity makes it unique. A change of load can destroy the radial relation. For that reason the second part of the paper returns to general affine shifts and estimates the approximation error directly.
 
-**Guide.** [Selection](#2-a-prescribed-selection-and-its-radial-action)  ·  [Constraint](#3-opposite-normal-changes-force-a-joint-constraint)  ·  [Step](#4-every-initial-impulse-gives-the-same-next-point)  ·  [Limits](#5-four-limiting-matrices-and-a-tetrahedron)  ·  [Distance](#6-the-operator-distance-to-the-selection)  ·  [Estimate](#7-a-quadratic-estimate-beyond-zero-load)  ·  [Iteration](#8-from-approximation-to-exact-iteration)  ·  [Inverses](#9-checking-the-inverse-hypothesis-at-one-point)  ·  [Sources](#10-what-the-example-establishes)
+**Guide.** [Selection](#2-a-prescribed-selection-and-its-radial-action)  ·  [Constraint](#3-opposite-normal-changes-force-a-joint-constraint)  ·  [Step](#4-every-initial-impulse-gives-the-same-next-point)  ·  [Limits](#5-four-limiting-matrices-and-a-tetrahedron)  ·  [Distance](#6-the-operator-distance-to-the-selection)  ·  [Estimate](#7-a-quadratic-estimate-beyond-zero-load)  ·  [Iteration](#8-from-approximation-to-exact-iteration)  ·  [Inverses](#9-checking-the-inverse-hypothesis-at-one-point)  ·  [Bounds](#10-uniform-inverses-under-strict-contraction)  ·  [Full steps](#11-full-newton-steps-from-arbitrary-starts)  ·  [Safeguard](#12-a-safeguard-with-any-positive-threshold-below-one)  ·  [Sources](#13-what-the-example-establishes)
 
 ## 2. A prescribed selection and its radial action
 
@@ -271,19 +271,103 @@ Multiplying by $1+p_i$ and summing recovers $\sum_j y_j$ with denominator $1+\su
 
 **Lean.** NewtonContact.lean · [inverse_near](../../ContactJacobian/NewtonContact.lean#L25-L42), [newton_regular](../../ContactJacobian/NewtonContact.lean#L78-L102), [newton_of_bijective](../../ContactJacobian/NewtonContact.lean#L104-L115), [binary_newton](../../ContactJacobian/NewtonContact.lean#L121-L127), [all_rims_newton](../../ContactJacobian/NewtonContact.lean#L129-L135). MixedInverse.lean · [jac_bijective](../../ContactJacobian/MixedInverse.lean#L77-L79). NewtonObstructions.lean · [no_local_newton](../../ContactJacobian/NewtonObstructions.lean#L18-L25), [endpoint_no_local_newton](../../ContactJacobian/NewtonObstructions.lean#L31-L49).
 
-## 10. What the example establishes
+## 10. Uniform inverses under strict contraction
+
+Use Euclidean coordinates throughout Sections 10–12. For the affine data of Section 2 put $T(x)=P(Ax+b)$ and $F=I-T$. Take $L\geq0$ bounding each $\sqrt{1+\mu_i^2}$. Put $q=L\lVert A\rVert_2$.
+
+**Theorem B9.** If $q<1$, each offset gives a unique root $z$. At every trial point, including switches, the prescribed $J(x)$ is invertible and, in positive dimension,
+
+$$
+\lVert J(x)^{-1}\rVert_2\leq\frac{1}{1-q},\qquad \kappa_2(J(x))\leq\frac{1+q}{1-q}.
+$$
+
+### Two bounds with different roles
+
+The disk map has Lipschitz constant $\sqrt{1+\mu_i^2}$. Indeed, decompose squared tangent distance into squared length difference and the angular term. Clipping decreases the angular term, and the difference of clipped lengths is bounded by the larger of the original length difference and the change of radius. The positive part is nonexpansive. Squaring and summing over sites gives a contraction of factor $q$ and a unique fixed point.
+
+The selected linear maps need their own estimate at ties. The inactive, frictionless and identity choices have norm at most one. On a strict slide the two tangent terms in Section 2 are orthogonal. For increment $(v,w)$ the squared output length is bounded by $\lVert v\rVert_2^2+(1+\mu_i^2)w^2$. Therefore $\lVert SA\rVert_2\leq q$. Applying both triangle inequalities to $J=I-SA$ gives
+
+$$
+(1-q)\lVert h\rVert_2\leq\lVert Jh\rVert_2\leq(1+q)\lVert h\rVert_2.
+$$
+
+Injectivity gives bijectivity in finite dimension. This proves both estimates. Theorem B6 transfers to these coordinates by norm equivalence. If $U$ reads Euclidean coordinates in the product space, the remainder constant becomes $\lVert U^{-1}\rVert C\lVert U\rVert^2$. Apply Theorem B7 at $z$.
+
+**Lean.** UniformInverse.lean · [selectedD_sq](../../ContactJacobian/UniformInverse.lean#L36-L60), [selected_norm](../../ContactJacobian/UniformInverse.lean#L95-L105), [jacobian_inverse](../../ContactJacobian/UniformInverse.lean#L119-L131), [jacobian_condition](../../ContactJacobian/UniformInverse.lean#L133-L151), [DiskProduct.contraction_newton](../../ContactJacobian/UniformInverse.lean#L212-L231).
+
+## 11. Full Newton steps from arbitrary starts
+
+**Theorem B10.** Under Theorem B9, the exact correction $J(x)s=F(x)$ gives a unique full candidate $y=x-s$. For every starting impulse,
+
+$$
+\lVert y-z\rVert_2\leq\rho\lVert x-z\rVert_2,\qquad \rho=\frac{2q}{1-q}.
+$$
+
+If $q<1/3$, the unique full-step orbit converges to $z$ and the error eventually satisfies a quadratic bound.
+
+### The two sources of error
+
+Put $M=S(Ax+b)A$. Subtract the correction equation from $J(x)(x-z)$. Since $z=T(z)$,
+
+$$
+J(x)(y-z)=T(x)-T(z)-M(x-z).
+$$
+
+The contraction inequality bounds the first difference by $q\lVert x-z\rVert_2$. The selected matrix estimate bounds the last term by the same quantity. The inverse estimate of Theorem B9 gives the result.
+
+At each iterate the correction exists and is unique. By induction the error after $n$ full steps is bounded by $\rho^n\lVert x_0-z\rVert_2$. When $\rho<1$ the sequence converges. Its tail lies in the neighborhood of Theorem B7, so for some fixed $K\geq0$ we have
+
+$$
+\lVert x_{n+1}-z\rVert_2\leq K\lVert x_n-z\rVert_2^2
+$$
+
+for all sufficiently large $n$. An exact root remains fixed.
+
+### Limits of the sufficient bound
+
+At $q=0$ the first full step suffices. At $q=1/3$ the factor reaches one, and this calculation ceases to guarantee a strict decrease. For the opposing normals in Theorem B3, $q=1/2$ at zero load. The radial identity still gives an exact step from any start. The threshold is sufficient and need not be necessary.
+
+**Lean.** GlobalNewton.lean · [fullStep_eq_iff](../../ContactJacobian/GlobalNewton.lean#L22-L28), [full_orbit](../../ContactJacobian/GlobalNewton.lean#L33-L48), [full_error](../../ContactJacobian/GlobalNewton.lean#L50-L71), [full_quadratic](../../ContactJacobian/GlobalNewton.lean#L73-L86), [full_convergence](../../ContactJacobian/GlobalNewton.lean#L88-L116). SafeguardExample.lean · [full_step_half](../../ContactJacobian/SafeguardExample.lean#L112-L121).
+
+## 12. A safeguard with any positive threshold below one
+
+**Theorem B11.** Keep $q<1$ and choose $0<\eta<1$. Accept the exact full candidate $y$ when $\lVert F(y)\rVert_2\leq\eta\lVert F(x)\rVert_2$. Otherwise use $T(x)$. Starting anywhere, the iterates converge to $z$. Every sufficiently late step is a full step with a quadratic error bound.
+
+### The test and the convergence factor
+
+If the test fails, the contraction inequality gives
+
+$$
+\lVert F(T(x))\rVert_2=\lVert T(x)-T(T(x))\rVert_2\leq q\lVert F(x)\rVert_2.
+$$
+
+The test still uses $\eta$ when $\eta<q$. The common factor for both decisions is $r=\max(q,\eta)$. By induction the residual norm after $n$ steps is at most $r^n\lVert F(x_0)\rVert_2$. Comparing $F(x)$ with $F(z)=0$ yields
+
+$$
+(1-q)e\leq\lVert F(x)\rVert_2\leq(1+q)e,\qquad e=\lVert x-z\rVert_2.
+$$
+
+Thus $e$ tends to zero. Near $z$, Theorem B7 gives $\lVert F(y)\rVert_2\leq(1+q)Ke^2$. Eventually $(1+q)Ke\leq\eta(1-q)$, proving acceptance even when $e=0$ or $K=0$. For $\eta=0$ the geometric argument survives, but it no longer ensures eventual acceptance.
+
+### Both decisions occur
+
+On the frictionless normal line take $T(t)=\max(0,3t/4-3/4)$. With $\eta=7/8$, the full candidate $-3$ is rejected from $2$ and accepted at equality from $75/7$. In the first case the next iterate is $3/4$. The inactive tie at $1$ yields zero. Algorithm 2 in [7] compares two trial residuals in an inexact method. Here the exact candidate is tested against the current residual before any fallback.
+
+**Lean.** Safeguard.lean · [safe_decrease](../../ContactJacobian/Safeguard.lean#L51-L57), [relaxed_guard](../../ContactJacobian/Safeguard.lean#L59-L88), [accept_near](../../ContactJacobian/Safeguard.lean#L98-L123), [relaxed_quadratic](../../ContactJacobian/Safeguard.lean#L125-L141). SafeguardExample.lean · [rejected](../../ContactJacobian/SafeguardExample.lean#L74-L88), [accepted_equal](../../ContactJacobian/SafeguardExample.lean#L90-L99), [inactive_tie](../../ContactJacobian/SafeguardExample.lean#L101-L106).
+
+## 13. What the example establishes
 
 The cancellation of two positive parts has a scalar precedent [2]. The distinction between joint limits and a product of component choices also occurs in generalized differentiation [3]. Here the two normal rows must respond to opposite signs of a single impulse coordinate. The strict regions determine the complete hull, and a rank-one difference realizes the operator distance. On the switching plane the excluded identity takes every nonzero start to the root in one step.
 
-One-step convergence from arbitrary starts uses the special zero-load system. General affine shifts give the approximation estimate. Convergence then needs inverse control. These results do not settle joint attainability of other selections, convergence with damping or inexact solves, or floating-point performance.
+One-step exactness uses zero load. The global safeguards require contraction. Inexact solves and floating-point errors remain open.
 
-**Related manuscripts.** This work develops Sections 14–16 and 28–33 of the [comprehensive article](../contact-jacobian.md). Paper A proves the switch criterion and the binary inverse used in Section 9. Paper C analyzes the two non-isolated examples and treats the same opposing normals at arbitrary loads. The selection, examples and formal sources are shared. No priority claim is made.
+**Related manuscripts.** Sections 14–16, 28–33, 36 and 40–41 of the [comprehensive article](../contact-jacobian.md) give the shared results. Paper A supplies the switch criterion and binary inverse. Paper C treats the disk estimate, stability and non-isolated examples. No priority claim is made.
 
 **Formalization.** The shared library [6] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted Lean input manifest, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 60 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`
+`eabe02d5649f2deb21693a0ade0322a7b4ea17478383030fec9cc09da6ed6bb5`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 
@@ -300,3 +384,5 @@ One-step convergence from arbitrary starts uses the special zero-load system. Ge
 [5] C. Clason, “[Nonsmooth Analysis and Optimization](https://static.uni-graz.at/fileadmin/_Persoenliche_Webseite/clason_c/skripte/NonsmoothNotes23.pdf#page=102)”, University of Graz lecture notes (2024), section 9, equation (9.2) and theorem 9.1.
 
 [6] J. Rzewuski, with GPT-Astra 6.3 (AI assistant). [Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4](https://github.com/JacekRzewuski/coulomb-contact-jacobian). Software and accompanying comprehensive article, 31 December 2026. Working proof snapshot identified above.
+
+[7] A. Alphonse et al., “[A globalized inexact semismooth Newton method for nonsmooth fixed-point equations involving variational inequalities](https://link.springer.com/article/10.1007/s10589-025-00722-8)”, Computational Optimization and Applications 93 (2026), algorithm 2 and theorem 2.4.

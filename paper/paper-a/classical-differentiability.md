@@ -4,7 +4,7 @@
 
 *31 December 2026 · Research manuscript A · Lean 4 formalization*
 
-**Abstract.** We characterize Fréchet differentiability of a finite, unweighted Coulomb contact residual with respect to the full raw impulse at fixed affine data. At each irregular shifted input, one scalar row must annihilate the attainable increments. At a positive friction rim this row couples tangential motion to the change in pressure. The condition is sufficient for local smoothness and gives the complete Jacobian. With $k$ irregular sites among $N$, the shift rank is at most $3N-k$. We attain $2N$ at an all-rim solution with a symmetric positive definite response and show how the residual derivative can simultaneously have full rank. We also compute the pressure spectrum, an inverse for mixed switches and sharp Euclidean condition numbers. The proofs are formalized in Lean 4.
+**Abstract.** We characterize Fréchet differentiability of a finite Coulomb contact residual. At each irregular site one row must annihilate the attainable shifted increments. With $k$ irregular sites among $N$, the affine shift has rank at most $3N-k$. A symmetric positive definite response attains $2N$ at an all-rim solution with an invertible residual derivative. We compute spectra and condition numbers, extend the first-order test to differentiable shifts, and derive a two-site example from ideal guided motion. The proofs are formalized in Lean 4.
 
 **Keywords.** Coulomb friction, Fréchet derivative, affine restriction, rank, conditioning.
 
@@ -20,7 +20,7 @@ This formula is smooth through zero. What property of the accessible inputs make
 
 The shifted contact formulation [1] and its directional linearizations [2] motivate the question. We ask for a single linear approximation on all impulse increments. The answer depends on the orientation of a subspace. Its dimension gives a further obstruction, and equality can hold at an interacting solution where pressure moves at every site.
 
-**Guide.** [Disk](#2-local-projection-and-the-assembled-operator)  ·  [Criterion](#3-an-exact-criterion-on-the-affine-image)  ·  [Blocks](#4-pressure-enters-the-off-diagonal-blocks)  ·  [Rank](#5-counting-the-lost-directions)  ·  [Attainment](#6-attainment-with-a-moving-normal)  ·  [Perturbations](#7-a-solution-can-survive-a-failed-derivative-test)  ·  [Inverse](#8-inverting-the-derivative-at-mixed-switches)  ·  [Spectrum](#9-the-spectrum-and-its-dependence-on-size)  ·  [Sources](#10-comparison-and-formal-evidence)
+**Guide.** [Disk](#2-local-projection-and-the-assembled-operator)  ·  [Criterion](#3-an-exact-criterion-on-the-affine-image)  ·  [Blocks](#4-pressure-enters-the-off-diagonal-blocks)  ·  [Rank](#5-counting-the-lost-directions)  ·  [Attainment](#6-attainment-with-a-moving-normal)  ·  [Perturbations](#7-a-solution-can-survive-a-failed-derivative-test)  ·  [Inverse](#8-inverting-the-derivative-at-mixed-switches)  ·  [Spectrum](#9-the-spectrum-and-its-dependence-on-size)  ·  [Control](#10-differentiable-shifts-on-a-control-space)  ·  [Guides](#11-two-interacting-contacts-on-guides)  ·  [Sources](#12-comparison-and-formal-evidence)
 
 ## 2. Local projection and the assembled operator
 
@@ -271,19 +271,70 @@ For the line family the condition number is $N+1$. The choice $a=b=1/(N+1)$ give
 
 **Lean.** PressureSpectrum.lean · [pressure_spectrum](../../ContactJacobian/PressureSpectrum.lean#L162-L182), [pressure_no_other](../../ContactJacobian/PressureSpectrum.lean#L184-L189). Spectrum.lean · [all_rims_spectrum](../../ContactJacobian/Spectrum.lean#L134-L153). Conditioning.lean · [pressure_norms](../../ContactJacobian/Conditioning.lean#L189-L221), [pressure_condition](../../ContactJacobian/Conditioning.lean#L223-L227), [scaled_condition](../../ContactJacobian/Conditioning.lean#L259-L273), [neighbour_condition](../../ContactJacobian/Conditioning.lean#L275-L295).
 
-## 10. Comparison and formal evidence
+## 10. Differentiable shifts on a control space
+
+A change of control can curve the path of a shifted input. Does that curvature affect the existence of the first derivative at a switch?
+
+**Theorem A8.** Let $z$ map a real normed space to a contact triple and suppose it has Fréchet derivative $E$ at $u$. Fix the friction. The projection $P_\mu\circ z$ is differentiable at $u$ exactly when the tests of Theorem A2 hold on the image of $E$. In that case the derivative is $S_\mu(z(u))E$.
+
+### Replacing a path by its linear approximation
+
+Write $a(h)=z(u)+Eh$. The two shifted inputs differ by $o(\lVert h\rVert)$. The Euclidean disk bound, proved in the shared library and developed in Paper C, gives
+
+$$
+\lVert P_\mu(z(u+h))-P_\mu(a(h))\rVert_2
+\leq\sqrt{1+\mu^2}\,\lVert z(u+h)-a(h)\rVert_2.
+$$
+
+For this bound, separate the squared tangent distance into the squared difference of lengths and an angular term. Clipping decreases the angular term. The difference of clipped lengths is bounded by the larger of the original length difference and $\mu$ times the normal difference. Squaring, adding the normal term and using the Lipschitz bound for the positive part proves the estimate.
+
+The projected maps agree at the base. Their difference is of smaller order than the control increment, so any Fréchet derivative of either map is a derivative of the other. The affine proof in Section 3 applies on the control space. For a finite product apply the test to every row. Subtracting the projected output from a differentiable map preserves this equivalence.
+
+### Contact with the rim
+
+For unit friction and $z(s)=(1,s,1-cs^2)$, every real $c$ gives the same derivative $(0,1,0)$ at zero. The radial test sees no first-order change of capacity or tangent length. The sign of $1+2c$ can nevertheless change which formula applies nearby. The nonlinear conclusion is limited to first order.
+
+**Lean.** ShiftTransfer.lean · [disk_affine_error](../../ContactJacobian/ShiftTransfer.lean#L52-L60), [nonlinearDisk_differentiable_iff](../../ContactJacobian/ShiftTransfer.lean#L76-L79), [nonlinearDisk_hasFDerivAt](../../ContactJacobian/ShiftTransfer.lean#L81-L84), [project_differentiable_iff](../../ContactJacobian/ShiftTransfer.lean#L113-L119). DiskBound.lean · [disk_distance_bound](../../ContactJacobian/DiskBound.lean#L82-L90).
+
+## 11. Two interacting contacts on guides
+
+**Theorem A9.** Two guided shoes and two independent pads realize the two-site all-rim response with second-tangent coupling $1/2$. Each ambient disk is irregular. The residual has a classical derivative with the same cross coefficient.
+
+Use numerical SI units. Two 1 kg shoes touch separate 2 kg pads at $X=-1,1$ on a horizontal plane. The normal points up. Guides lock rotation and can carry reaction moments without work on allowed motions. The shoes move independently in $X,Z$ and share a carriage in $Y$. Each pad moves only in $Y$. The generalized rates and relative velocity are
+
+$$
+q=(u_0,u_1,w_0,w_1,s,b_0,b_1),\qquad (Gq)_i=(u_i,s-b_i,w_i).
+$$
+
+For impulses $x_i=(a_i,c_i,p_i)$, pairing with these velocities gives
+
+$$
+G^\top x=(a_0,a_1,p_0,p_1,c_0+c_1,-c_0,-c_1).
+$$
+
+The kinetic energy gives mass diagonal $(1,1,1,1,2,2,2)$. In the reduction of [4, eqs. 27–31], $R=GM^{-1}G^\top$ has identity diagonal blocks. The carriage adds half the sum of the second tangents, and recoil adds half the local one. Thus each remote block has a single nonzero entry $1/2$ in $Y,Y$.
+
+### What changes under a remote impulse?
+
+Take friction and both steps equal to one, and $g_i=(-1,0,-1)$. The impulse $(1,0,1)$ at each site gives zero corrected velocity. A remote $Y$ increment changes the local velocity by half the increment. Its shifted contribution has the opposite sign. Every shifted increment lies in the second tangent, which passes Theorem A2. Subtracting the projection restores the positive sign in the residual derivative.
+
+This calculation assumes ideal constraints at a frozen pose. It realizes one member of the earlier family. The pressure-coupled construction in Section 6 has different blocks.
+
+**Lean.** Guided.lean · [kinematics](../../ContactJacobian/Guided.lean#L38-L43), [virtual_work](../../ContactJacobian/Guided.lean#L54-L59), [mass_form](../../ContactJacobian/Guided.lean#L75-L79), [assembly](../../ContactJacobian/Guided.lean#L95-L103), [independent](../../ContactJacobian/Guided.lean#L116-L121), [two_rims](../../ContactJacobian/Guided.lean#L123-L144).
+
+## 12. Comparison and formal evidence
 
 The directional formula of Christensen and coauthors [2, eq. 20] contains a minimum comparing the tangential radial change with the change in capacity. They use the unshifted normal reaction for that capacity. Here the normal has already been shifted. Even at unit friction, changing the capacity from 1 to $1/2$ moves a tangent of length $3/4$ across the boundary. Transferring a formula therefore requires identifying the pressure argument first.
 
-The regular pressure column in [4] is consistent with the assembled chain rule. Our criterion tests every accessible increment at equality. Its rank consequence counts independent restrictions on the shift. The attaining response shows why those restrictions can coexist with a full-rank derivative. We make no historical priority claim.
+The regular pressure column in [4] agrees with the chain rule. At equality the tests restrict the shift rank, while the residual derivative can still have full rank. We make no priority claim.
 
-**Related manuscripts.** This paper develops the classical results in Sections 1–13, 17–19 and 27 of the [comprehensive article](../contact-jacobian.md). Paper B uses the switch criterion and binary inverse for Newton iteration. Paper C uses the criterion to distinguish regular roots from corners. All three share the disk law and formalization. Their uses of these lemmas overlap.
+**Related manuscripts.** Sections 1–13, 17–19, 27, 37 and 42 of the [comprehensive article](../contact-jacobian.md) give the shared results. Paper B uses the switch test and inverse. Paper C uses the first-order test and changes the lower guides.
 
 **Formalization.** The shared library [6] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted Lean input manifest, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 60 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`
+`eabe02d5649f2deb21693a0ade0322a7b4ea17478383030fec9cc09da6ed6bb5`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 

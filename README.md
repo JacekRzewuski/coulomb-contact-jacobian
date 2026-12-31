@@ -4,11 +4,47 @@
 
 [Comprehensive article](paper/contact-jacobian.md) / [Article in PDF](paper/contact-jacobian.pdf) / [Editable article](paper/contact-jacobian.docx) / [English audit](.docs/audit-en.md) / [Audyt po polsku](.docs/audit-pl.md)
 
-**[Version 0.7.0](CHANGELOG.md).** The selected identity can lie outside the Clarke generalized Jacobian and still give a [nonzero Newton correction](paper/paper-b/generalized-differentiation.md#an-excluded-matrix-gives-a-nonzero-step) that reaches the root in one exact step. The [new results](#conditioning-solutions-and-newton-iteration) also cover conditioning, multiplicity, stability and local quadratic convergence under inverse control.
+**Working draft after [v0.7.0](CHANGELOG.md).** At a coupled switch, an exact Newton step can reach the root using a matrix outside the Clarke set. Under strict contraction any fixed acceptance threshold between zero and one gives global safeguarded convergence. At a different, uniquely solvable guided contact, no local linear bound converts residual size to impulse error. The [working verification](verification/README.md#working-manuscript) covers 536 public reports. The tagged version retains its original 407 reports.
+
+**Which impulses solve the contact law?** [Theorem 27](paper/contact-jacobian.md#34-which-impulses-satisfy-the-discrete-contact-law) proves that a raw impulse solves the unweighted equation exactly when every site satisfies normal complementarity and minimizes tangential work. The [Lean proof](ContactJacobian/DiscreteLaw.lean) covers positive sitewise normal and tangent steps, including zero friction, zero pressure and stick–slip ties. See the [working checks](verification/README.md#working-manuscript).
+
+**How close is a trial impulse to a solution?** [Theorem 28](paper/contact-jacobian.md#35-how-far-is-a-trial-impulse-from-the-solution) gives a stopping test at fixed load. Under the [strict contraction hypothesis](#when-does-every-load-have-exactly-one-solution), the Euclidean norm of the raw, unweighted residual gives both bounds
+
+$$
+\frac{\lVert F_g(x)\rVert_2}{1+q}\le\lVert x-x_*\rVert_2\le\frac{\lVert F_g(x)\rVert_2}{1-q}.
+$$
+
+With opposing normals, $q=1/2$ at every load. A residual norm at most half the desired tolerance suffices. The [Lean proof](ContactJacobian/ResidualCertificate.lean) assumes exact real arithmetic. A floating-point certificate would also need verified error bounds.
+
+**When is every selected Jacobian invertible?** Under the same hypothesis $q<1$, [Theorem 29](paper/contact-jacobian.md#36-uniform-inverses-at-every-trial-impulse) bounds the inverse and the condition number at **every load and trial impulse**, including switches.
+
+$$
+\lVert J^{-1}\rVert_2\le\frac{1}{1-q},\qquad \kappa_2(J)\le\frac{1+q}{1-q}.
+$$
+
+The [Lean proof](ContactJacobian/UniformInverse.lean) gives local quadratic convergence of exact Newton steps at the unique solution for each load. The neighborhood can depend on the load. For opposing normals the bounds are 2 and 3, even though the zero-load selection at the root lies outside the Clarke set.
+
+**When can we differentiate the solution?** Keep the response, steps and friction fixed. Let a differentiable control law vary the load, with derivative $G$. Under strict contraction form the candidate response $K$ and the induced change $E$ of the shifted input at the solution,
+
+$$
+K=-(I-SA)^{-1}SDG,\qquad E=AK-DG.
+$$
+
+[Theorem 30](paper/contact-jacobian.md#37-differentiable-shifts-on-a-control-space) transfers the affine switch test to differentiable shifts. [Theorem 31](paper/contact-jacobian.md#38-when-is-the-solution-differentiable-in-the-load) proves that $K$ is the solution derivative exactly when **every contact passes that test on the directions of $E$**. With unrestricted loads and invertible steps this requires regularity at every shifted site.
+
+Even when this test fails, [Theorem 32](paper/contact-jacobian.md#39-one-sided-responses-at-a-switch) gives each right derivative by a separate contraction. The [one-site example](ContactJacobian/LoadExample.lean) has an identity impulse Jacobian and a load kink. A tangent control line and curved paths with the same initial velocity still have the same solution derivative.
+
+**Which iteration converges from any start?** At a fixed load, solve $J(x)s=F(x)$ exactly and put $y=x-s$. For $q<1/3$, [full steps](ContactJacobian/GlobalNewton.lean) converge with the geometric error factor $2q/(1-q)$. At $q=1/3$ the factor is one. The bound is sufficient, and the zero-load opposing normals reach the root in one step even at $q=1/2$.
+
+For any $q<1$, choose $0<\eta<1$ independently of $q$. The [safeguard](ContactJacobian/Safeguard.lean) accepts the Newton candidate when $\lVert F(y)\rVert_2\le\eta\lVert F(x)\rVert_2$ and otherwise takes $T(x)$. The global residual factor is $\max(q,\eta)$. Eventually every trial passes and the errors satisfy a quadratic bound. [Theorems 33–34](paper/contact-jacobian.md#40-when-do-full-newton-steps-converge-globally) and the [branch examples](ContactJacobian/SafeguardExample.lean) assume exact solves.
+
+**Two guided contacts.** [Theorem 35](paper/contact-jacobian.md#42-two-shoes-on-guided-pads) derives the two-site rim response from independent pads and a shared shoe carriage. A rigid crossmember tying the pads makes the response singular. With unit approach, unit friction and signed drive $t$, put $a=\max(-1,\min(t,1))$. By [Theorem 36](paper/contact-jacobian.md#43-what-changes-when-the-pads-are-tied), the complete set of impulses is $(a,c,1)$ and $(a,-c,1)$ with $a^2+c^2\le1$. For $|t|>1$ the unique impulse opposes slip.
+
+**A small residual can hide impulse error.** At unit drive the prescribed residual is differentiable exactly for a total tied mass of 2 kg. Its derivative is singular, yet the impulse is unique. [Theorem 37](paper/contact-jacobian.md#44-when-a-unique-root-has-no-linear-error-bound) rules out any fixed local linear error bound in the product and Euclidean norms at this root. The counterexample tests arbitrary nearby raw impulses. Independent validation of the ideal guides remains open.
 
 ## Three research papers
 
-Each paper develops a separate question using the same Lean library. The [paper index](paper/README.md) maps all 26 theorems of the comprehensive article to the papers and their source declarations.
+The [paper index](paper/README.md) connects all 37 numbered results to the expanded manuscripts and the common Lean source snapshot. The [earlier editions](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/paper) cover Theorems 1–26.
 
 | Paper | Research question | Read |
 |---|---|---|
@@ -58,7 +94,7 @@ Write $z_i=(t_i,n_i)$ and $(Ah)_i=(v_i,w_i)$. The [complete residual criterion](
 
 These conditions are necessary and sufficient. Whenever the derivative exists it equals `selectedJacobian`, and the residual is [smooth on one open neighborhood](ContactJacobian/ResidualCriterion.lean#L114-L124). The [finite-product theorem](ContactJacobian/ResidualCriterion.lean#L17-L67) also permits independent fixed friction coefficients and arbitrary linear rows on any finite set of sites. The existing `Frozen` model keeps its original assumptions.
 
-For example, at friction two and shifted input $(3,4,5/2)$, the increment $(2,1,1)$ satisfies the rim equation since both sides equal 10. A [two-dimensional image](ContactJacobian/AffineDisk.lean#L311-L342) containing this increment passes the test. A pure normal change fails. In the v0.2.0 all-rim family, [scaling the unit step](ContactJacobian/CriterionExamples.lean#L106-L149) keeps the root fixed but preserves differentiability there only at scale one. These results concern raw impulses at fixed data. Solution sensitivity to external loads remains a separate question.
+For example, at friction two and shifted input $(3,4,5/2)$, the increment $(2,1,1)$ satisfies the rim equation since both sides equal 10. A [two-dimensional image](ContactJacobian/AffineDisk.lean#L311-L342) containing this increment passes the test. A pure normal change fails. In the v0.2.0 all-rim family, [scaling the unit step](ContactJacobian/CriterionExamples.lean#L106-L149) keeps the root fixed but preserves differentiability there only at scale one. These results concern raw impulses at fixed data. The [load criterion](paper/contact-jacobian.md#38-when-is-the-solution-differentiable-in-the-load) additionally assumes strict contraction.
 
 Here $S$ uses local derivatives on regular branches, zero at a zero shifted normal and the identity at a positive rim. A passing test identifies the entire classical derivative even away from a solution. At a failing site the formula still defines a selection. The [proof](paper/contact-jacobian.md#4-proof-of-the-affine-criterion) explains why no other site can cancel that failure.
 
@@ -98,7 +134,7 @@ In the earlier v0.2.0 family the shift has [rank zero at one site and rank $N$ a
 
 At five contacts, a unit perturbation in the second tangent at one contact gives half a unit at each of the other four. The [general proof](ContactJacobian/CoupledFamily.lean#L148-L218) treats any distinct sender and receiver. In the mixed case the receiving pressure determines the contribution.
 
-The `Frozen` model covers 1 to 64 sites with positive diagonal coefficients in each self-block. The examples establish existence in this model. Physical realization, convergence from arbitrary starts in other systems and implementation accuracy remain separate questions. The mathematical problem is differentiation of a contact law. The [Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) concerns polynomial inverses.
+The `Frozen` model covers 1 to 64 sites with positive diagonal coefficients in each self-block. The examples establish existence in this model. Independent mechanics review, realization of the other families, convergence from arbitrary starts in other systems and implementation accuracy remain separate questions. The mathematical problem is differentiation of a contact law. The [Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) concerns polynomial inverses.
 
 ## Conditioning, solutions and Newton iteration
 
@@ -176,7 +212,7 @@ The [verification record](verification/README.md) includes the build, axiom repo
 
 ## Opis i instrukcja
 
-[Trzy artykuły](paper/README.md) omawiają kolejno różniczkowalność i rząd, wybór macierzy w metodzie Newtona oraz istnienie, liczbę i stabilność rozwiązań. Tabela wskazuje odpowiedniki wszystkich 26 twierdzeń z artykułu zbiorczego i ich dowody w Lean.
+[Trzy artykuły](paper/README.md) omawiają kolejno różniczkowalność i rząd, wybór macierzy w metodzie Newtona oraz istnienie, liczbę i stabilność rozwiązań. Tabela wiąże 37 wyników z artykułu zbiorczego z odpowiednimi fragmentami trzech prac i dowodami w Lean.
 
 Biblioteka formalizuje pochodną Frécheta funkcji resztowej dla sprzężonych kontaktów z tarciem Coulomba. Wykazuje, jak zmiana impulsu w jednym kontakcie wpływa na promień dysku tarcia w innym. Rozróżnia pochodną w punktach regularnych i wybór macierzy na granicach przełączania.
 
@@ -197,5 +233,11 @@ W wersji 0.5.0 w [kontrprzykładzie z dwoma kontaktami](ContactJacobian/ClarkeCo
 [Twierdzenia 23 i 24](paper/contact-jacobian.md#30-four-limiting-matrices-and-a-tetrahedron) opisują cały uogólniony jakobian Clarke’a w zerze dla tego przykładu. Jest on czworościanem o czterech wierzchołkach będących granicami klasycznych jakobianów. Odległość od wybranej macierzy jednostkowej w normie operatorowej indukowanej przez normę euklidesową wynosi $\sqrt{2}/8$.
 
 [Twierdzenia 25 i 26](paper/contact-jacobian.md#32-local-quadratic-newton-convergence) dowodzą lokalnej zbieżności co najmniej kwadratowej przy pełnych krokach Newtona i dokładnym rozwiązywaniu układów liniowych. Wystarczy wspólne ograniczenie norm macierzy odwrotnych w otoczeniu rozwiązania. W pierwotnej rodzinie warunek ten zachodzi dla każdego układu ciśnień równych 0 lub 1, także gdy wszystkie kontakty leżą na obrzeżach dysków.
+
+[Twierdzenie 33](paper/contact-jacobian.md#40-when-do-full-newton-steps-converge-globally) daje globalną zbieżność pełnych kroków Newtona dla $q<1/3$. Dla każdego $q<1$ [twierdzenie 34](paper/contact-jacobian.md#41-a-residual-safeguard-for-every-strict-contraction) dopuszcza powrót do kroku iteracji prostej. Dla dowolnego $0<\eta<1$ przyjmujemy pełny krok, gdy norma reszty po nim nie przekracza $\eta$ razy normy bieżącej reszty. Norma reszty maleje ze współczynnikiem co najwyżej $\max(q,\eta)$. Od pewnego miejsca każdy pełny krok spełnia test, a błąd maleje co najmniej kwadratowo. Zakładamy dokładne obliczenia.
+
+[Twierdzenie 35](paper/contact-jacobian.md#42-two-shoes-on-guided-pads) wyprowadza model dwóch kontaktów z ruchu dwóch ślizgaczy i niezależnych podpór. Po sztywnym połączeniu podpór macierz odpowiedzi jest osobliwa. Przy jednostkowej prędkości zbliżania i tarciu jednostkowym [twierdzenie 36](paper/contact-jacobian.md#43-what-changes-when-the-pads-are-tied) opisuje wszystkie rozwiązania dla każdego wymuszenia stycznego $t$. Gdy $|t|<1$, tworzą one przedział. Dla $|t|\ge1$ rozwiązanie jest jednoznaczne, a przy $|t|>1$ występuje poślizg.
+
+Przy $t=1$ i zadanej regule doboru kroków pochodna reszty istnieje dokładnie dla łącznej masy podpór 2 kg i jest osobliwa. [Twierdzenie 37](paper/contact-jacobian.md#44-when-a-unique-root-has-no-linear-error-bound) wyklucza wtedy lokalne liniowe oszacowanie błędu impulsu przez normę reszty. Model prowadnic wymaga niezależnej oceny.
 
 Po instalacji Lean przez Elan oraz programu Git należy uruchomić powyższe polecenia w katalogu repozytorium. [Polski audyt](.docs/audit-pl.md) omawia dziewięć pytań, w tym zupełność dowodu, założenia, obie granice oraz dodatnie skalowanie. [Artykuł angielski](paper/contact-jacobian.md) zawiera wyprowadzenie wzorów i odnośniki do kodu Lean.

@@ -4,7 +4,7 @@
 
 *31 December 2026 · Research manuscript C · Lean 4 formalization*
 
-**Abstract.** We count zeros of an unweighted, shifted Coulomb contact residual and study their dependence on the adjusted load. We classify all solutions as friction varies in a three-parameter family with one contact, two tangential components, a symmetric positive definite response and zero free normal velocity. Two explicit friction thresholds govern the transitions between one, two and three solutions. Coincident thresholds give a segment at equality. On strict slip, isolation is equivalent to invertibility of the classical derivative with respect to the raw impulse at fixed data. Two isolated regular roots can have determinants of opposite signs. For finite systems we exhibit nonexistence and pressure redistribution, then prove uniqueness for every load and Lipschitz stability under a strict contraction test. The results are formalized in Lean 4.
+**Abstract.** We classify zeros of a discrete Coulomb residual in a one-contact family with a positive definite response. Two friction thresholds govern multiplicity. On strict slip, isolation is equivalent to invertibility of the classical derivative. For coupled systems under strict contraction we bound impulse error, characterize solution differentiability along load variations and determine the one-sided response. A redundant two-contact assembly has a unique impulse at a critical drive yet admits no local linear bound on error from the residual. The results are formalized in Lean 4.
 
 **Keywords.** Coulomb friction, multiplicity, critical friction, load stability, fixed points.
 
@@ -20,7 +20,7 @@ Although $R$ is positive definite, the residual defined in Section 2 has three z
 
 We retain all zeros of the specified discrete law [1]. No additional rule chooses sticking, separation or sliding when states coexist. Earlier planar and spatial examples already exhibit multiplicity [2–4]. We ask which thresholds split a continuum into isolated states, how the derivative detects that split, and which quantitative condition instead ensures one solution at every load. These questions require different hypotheses.
 
-**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Sources](#10-comparison-and-formal-evidence)
+**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sources](#16-comparison-and-formal-evidence)
 
 ## 2. One contact reduces to one scalar
 
@@ -274,17 +274,172 @@ The interval at unit friction in Section 6 and both examples in Section 7 force 
 
 **Lean.** LoadStability.lean · [unique](../../ContactJacobian/LoadStability.lean#L37-L41), [stability](../../ContactJacobian/LoadStability.lean#L43-L57), [residual_zero_iff_fixed](../../ContactJacobian/LoadStability.lean#L88-L112), [unique_root](../../ContactJacobian/LoadStability.lean#L114-L120), [load_stability](../../ContactJacobian/LoadStability.lean#L122-L129). ContractionExamples.lean · [half_factor](../../ContactJacobian/ContractionExamples.lean#L56-L60), [all_loads](../../ContactJacobian/ContractionExamples.lean#L74-L76), [stable](../../ContactJacobian/ContractionExamples.lean#L78-L85), [endpoint_factor_ge_one](../../ContactJacobian/ContractionExamples.lean#L114-L141).
 
-## 10. Comparison and formal evidence
+## 10. From a contact law to a stopping test
 
-The one-site classification covers both threshold orders and their collapse. The all-load theorem gives a sufficient criterion for a different regime. Mechanical realization and continuation at fixed load under changes of response remain open. We make no priority claim.
+At each site write the raw impulse as $(r,p)$, with $r$ its tangent, and the corrected velocity as $v=(v_T,v_n)$. Evaluate $v=g+Rx$ using the same full impulse at all sites. Use a single positive tangent step $d$ on both tangent coordinates and a positive normal step $e$. The steps can vary by site.
 
-**Related manuscripts.** This paper develops Sections 19–26 of the [comprehensive article](../contact-jacobian.md). Its derivative calculations use the disk and switch formulas of Paper A. The intervals supply obstructions in Paper B, whose two-contact example reappears here with variable load. All use the same library.
+**Proposition C10.** The shifted disk fixes the impulse exactly when
+
+$$
+p\geq0,\qquad v_n\geq0,\qquad p v_n=0,\qquad \lVert r\rVert_2\leq\mu p
+$$
+
+and $v_T\cdot r\leq v_T\cdot y$ for all $y$ in that disk.
+
+The normal equation $p=\max(0,p-ev_n)$ gives complementarity in both directions. The radius is now $\mu p$. A point $r$ in the disk is nearest to $r-dv_T$ exactly when the displacement $-dv_T$ has nonpositive inner product with every $y-r$. Necessity follows by moving from $r$ toward $y$ and taking the first variation of squared distance. Conversely expand the squared distance to $y$. Dividing by $d$ gives the work condition. A collapsed disk permits only zero. When $v_T=0$ every feasible tangent minimizes. Otherwise the minimizer is $-\mu p v_T/\lVert v_T\rVert_2$. The root set is independent of these positive steps.
+
+### A certificate under strict contraction
+
+**Proposition C11.** In Theorem C9 let $F_g=I-T_g$. At every raw trial $x$,
+
+$$
+\frac{\lVert F_g(x)\rVert_2}{1+\gamma}\leq\lVert x-x(g)\rVert_2
+\leq\frac{\lVert F_g(x)\rVert_2}{1-\gamma}.
+$$
+
+Apply both triangle inequalities to the difference of the trial and root residuals. The difference of their updates costs at most $\gamma$ times the impulse error. A residual at most $(1-\gamma)\tau$ therefore certifies error at most $\tau$ for exact data. Floating-point use needs its own enclosures.
+
+**Lean.** DiscreteLaw.lean · [disk_shift_iff_law](../../ContactJacobian/DiscreteLaw.lean#L183-L192), [positive_steps_same_roots](../../ContactJacobian/DiscreteLaw.lean#L233-L238), [velocity_zero_of_rim](../../ContactJacobian/DiscreteLaw.lean#L240-L261). ResidualCertificate.lean · [difference](../../ContactJacobian/ResidualCertificate.lean#L26-L33), [DiskProduct.error_bounds](../../ContactJacobian/ResidualCertificate.lean#L98-L102), [certify](../../ContactJacobian/ResidualCertificate.lean#L173-L179).
+
+## 11. Which control directions reach the corner?
+
+Let $z$ be a differentiable shifted input at a control $u$, with derivative $E$. Fix friction. At one site write the input as $(t,n)$ and the increment $Eh$ as $(v,w)$.
+
+**Lemma C12.** The disk composed with this input is differentiable at $u$ exactly when the following conditions hold for every $h$. At $n=0$, require $w=0$. At a positive rim with $\mu>0$, $n>0$ and $\lVert t\rVert_2=\mu n$, require
+
+$$
+t^\top v=\mu^2 n w.
+$$
+
+Regular sites impose no condition. For finite products test every site.
+
+### Reading the derivative
+
+Write $S$ for the block selection at the base. Choose zero on nonpositive normal, the normal projection for positive normal and zero friction, and identity inside a positive disk including its rim. Outside, with $a=t/\lVert t\rVert_2$ and $\alpha=\mu n/\lVert t\rVert_2$, choose
+
+$$
+S_i(v,w)=(\alpha(v-a(a^\top v))+\mu w a,w).
+$$
+
+The derivative is $SE$ when the tests hold. To see this, Lemma C8 lets us replace $z(u+h)$ by $z(u)+Eh$ at a cost of smaller order than $\lVert h\rVert$. At zero normal the positive part is linear on the image exactly when the normal row vanishes. At a positive rim the first variation of the output length is the minimum of $a^\top v$ and $\mu w$. These linear forms must agree by testing $h$ and $-h$. Conversely when they agree, the two smooth formulas have the same derivative on the accessible increments. Their remainders give the same first-order expansion. This proves the claim without requiring smoothness of the path on a neighborhood.
+
+Orthogonality of the two tangent terms gives $\lVert S_i(v,w)\rVert_2^2\leq\lVert v\rVert_2^2+(1+\mu^2)w^2$. The other cases satisfy the same estimate, so $\lVert S\rVert_2\leq L$.
+
+**Lean.** ShiftTransfer.lean · [nonlinearDisk_differentiable_iff](../../ContactJacobian/ShiftTransfer.lean#L76-L79), [project_hasFDerivAt](../../ContactJacobian/ShiftTransfer.lean#L102-L111), [project_differentiable_iff](../../ContactJacobian/ShiftTransfer.lean#L113-L119). UniformInverse.lean · [selected_norm](../../ContactJacobian/UniformInverse.lean#L95-L105).
+
+## 12. An exact test for the solution derivative
+
+Let a control $u$ vary the load $g(u)$ with derivative $G$ at $u_0$. Keep $M,D$ and the site frictions fixed as in Theorem C9. Evaluate the selection of Section 11 at the base shifted input $z=Mx(g(u_0))-Dg(u_0)$. Form the two linear maps
+
+$$
+K=-(I-SM)^{-1}SDG,\qquad E=MK-DG.
+$$
+
+Both $SM$ and $MS$ have norm at most $\gamma<1$. Subtraction from the identity gives invertible operators in finite dimensions.
+
+**Theorem C13.** The map $u\mapsto x(g(u))$ has a Fréchet derivative at $u_0$ exactly when $E$ satisfies Lemma C12 at every site. Its derivative is then $K$.
+
+### Why the test is necessary
+
+Start with any derivative $H$ of the solution. The actual input derivative would be $MH-DG$. The fixed-point equation identifies its projection with the solution. By Lemma C12 this input must pass the tests and $H=S(MH-DG)$. The invertible solve gives $H=K$.
+
+### Why the test is sufficient
+
+At the new load $g(u_0+h)$ try $y=x(g(u_0))+Kh$. The trial input has derivative $E$. Under the tests its projection has derivative $SE=K$. Thus the trial residual is $o(\lVert h\rVert)$. Apply Proposition C11 at that same new load to obtain
+
+$$
+\lVert x(g(u_0+h))-y\rVert_2\leq
+\frac{\lVert F_{g(u_0+h)}(y)\rVert_2}{1-\gamma}=o(\lVert h\rVert).
+$$
+
+For unrestricted loads $G=I$ and $(I-MS)E=-D$. If $D$ is invertible, $E$ is onto. Every irregular site then fails a test, so differentiability is equivalent to regularity of all sites. Restricted inputs can behave differently.
+
+**Lean.** Sensitivity.lean · [necessary](../../ContactJacobian/Sensitivity.lean#L77-L90), [sufficient](../../ContactJacobian/Sensitivity.lean#L92-L123), [solution_differentiable_iff](../../ContactJacobian/Sensitivity.lean#L125-L128), [solution_fderiv](../../ContactJacobian/Sensitivity.lean#L130-L132), [effective_full](../../ContactJacobian/Sensitivity.lean#L155-L173), [full_load_iff](../../ContactJacobian/Sensitivity.lean#L190-L195), [load_differentiable_iff](../../ContactJacobian/Sensitivity.lean#L237-L243).
+
+## 13. One-sided response without a classical derivative
+
+**Theorem C14.** Assume Theorem C9. At a base load $b$, put $z=Mx(b)-Db$. If a load path through $b$ has right derivative $v$ at zero, its solution has right derivative $w$, uniquely specified by
+
+$$
+w=P'(z,Mw-Dv).
+$$
+
+Here the prime denotes a positive directional quotient limit. The map in the direction argument may be nonlinear.
+
+### Determining the right side
+
+At a regular site apply the usual derivative. At the apex use the disk map of the direction by positive homogeneity. At zero normal with nonzero tangent $t$, an entering direction $(v_T,w_n)$ with $w_n>0$ gives $(\mu w_n t/\lVert t\rVert_2,w_n)$. Otherwise the first variation is zero there. At a positive rim the sliding formula applies for $t^\top v_T>\mu^2 n w_n$. Use the identity for the other directions. At equality the two linear maps agree on this increment.
+
+The difference quotients inherit the common Lipschitz bound $L$ on directions, which passes to their limits. The equation for $w$ is a contraction. For $s>0$ insert $x(b)+sw$ at load $b+sv$. By the equation above its residual divided by $s$ tends to zero. Proposition C11 transfers the limit to the solution. Theorem C9 absorbs the smaller-order difference between a curved load and the ray.
+
+### A kink with an identity impulse derivative
+
+Let $M=0$, $D=I$, $\mu=1$ and $-b=(1,0,1)$. The first tangent at load $b+se_3$ is $\min(1,1-s)$ for $s<1$. The responses to $e_3$ and $-e_3$ are $(-1,0,-1)$ and $(0,0,1)$. By contrast, the solutions for loads $b-se_2+cs^2e_3$ have derivative $e_2$ at zero for every real $c$.
+
+**Lean.** Directional.lean · [disk_right](../../ContactJacobian/Directional.lean#L175-L191), [direction_bound](../../ContactJacobian/Directional.lean#L221-L232), [response_iff](../../ContactJacobian/Directional.lean#L254-L257), [solution_right_path](../../ContactJacobian/Directional.lean#L296-L323), [control_right](../../ContactJacobian/Directional.lean#L325-L334). LoadExample.lean · [identity_and_kink](../../ContactJacobian/LoadExample.lean#L32-L47), [normal_directions](../../ContactJacobian/LoadExample.lean#L80-L94), [tangent_paths](../../ContactJacobian/LoadExample.lean#L100-L132).
+
+## 14. Tied pads and every signed drive
+
+Two 1 kg shoes touch two horizontal pads. A carriage shares the shoes' $Y$ rate $s$, leaving each $X,Z$ rate independent. A rigid crossmember transmits shear and moments between the pads and gives them one $Y$ rate $b$. Ideal guides lock rotations. Use numerical SI units, total pad mass $m>0$ and unit friction. For impulses $x_i=(a_i,c_i,p_i)$ the common shoe rate changes by $(c_0+c_1)/2$ and the pad rate by $-(c_0+c_1)/m$.
+
+Thus the relative free $Y$ velocities must agree. Conversely any such load is attainable, since the four other components are independent. Put $k=1/2+1/m$. The response is
+
+$$
+(Rx)_i=(a_i,k(c_0+c_1),p_i).
+$$
+
+Its quadratic form is $\sum_i(a_i^2+p_i^2)+k(c_0+c_1)^2$. Equal and opposite second tangents span the kernel. A common translation is invisible to all contact velocities.
+
+**Theorem C15.** For $s=b=0$ and free triples $(-t,0,-1)$, take any real $t$ and put $a=\max(-1,\min(t,1))$. All roots are precisely
+
+$$
+x_0=(a,c,1),\qquad x_1=(a,-c,1),\qquad a^2+c^2\leq1.
+$$
+
+Complementarity forces $p_i=1$. Compare with $(a,0)$ in Proposition C10. Since $|a_i|\leq1$, the projection inequality gives $(a-t)(a_i-a)\geq0$. Subtract these nonnegative terms from the sum of the two work inequalities to obtain
+
+$$
+(a_0-a)^2+(a_1-a)^2+k(c_0+c_1)^2\leq0.
+$$
+
+All three terms vanish. Conversely the stated pairs give velocities $(a-t,0,0)$ and satisfy the work inequality. An interval of impulses remains for $|t|<1$. At and beyond either threshold the solution is unique. For $|t|>1$ it slides, with impulse opposite to the slip.
+
+**Lean.** Guided.lean · [assembly](../../ContactJacobian/Guided.lean#L95-L103). TiedPads.lean · [admissible](../../ContactJacobian/TiedPads.lean#L16-L26), [kernel](../../ContactJacobian/TiedPads.lean#L54-L62), [tied_all_drives](../../ContactJacobian/TiedPads.lean#L92-L128), [tied_saturated](../../ContactJacobian/TiedPads.lean#L130-L154), [cancels_free](../../ContactJacobian/TiedPads.lean#L171-L181).
+
+## 15. Uniqueness without linear error control
+
+Use the assembly of Section 14 at $t=1$. At the unique root $x_*$ both triples equal $(1,0,1)$. The normal step is one and the tangent step is $d=2/(1+k)$. Both shifted triples are on the rim. Under arbitrary raw increments the shifted normal change is zero and the shifted first tangent changes by $(1-d)\Delta a_i$.
+
+**Theorem C16.** The residual is differentiable there exactly at total pad mass $m=2$. At that mass no constant $B\geq0$ bounds the impulse error by $B$ times the residual norm throughout any neighborhood of the root.
+
+By Lemma C12 the first shifted tangent change must vanish for all increments. This requires and suffices for $d=1$, equivalently $m=2$ under the prescribed rule. Holding $d=1$ independently of mass would preserve the roots and remove this mass restriction. When $m=2$, only second-tangent increments reach the disks. Their restricted derivative is the identity. Thus $DF(x_*)=R$ has a nonzero kernel.
+
+### Why the certificate fails
+
+For any differentiable residual at a zero, a nonzero kernel direction $h$ gives $F(x_*+sh)=o(|s|)$. The hypothesized bound would give $|s|\lVert h\rVert\leq B\lVert F(x_*+sh)\rVert$, a contradiction as $s$ tends to zero through positive values. This rules out the estimate for arbitrary nearby trials in either norm.
+
+Here take $(1,c,1)$ and $(1,-c,1)$ as the raw impulses. The corrected velocities vanish but the tangent lengths exceed one for $c\ne0$. By direct projection,
+
+$$
+\lVert x-x_*\rVert_2=\sqrt{2}|c|,\qquad
+\lVert F(x)\rVert_2=\sqrt{2}(\sqrt{1+c^2}-1).
+$$
+
+This does not contradict Proposition C11. The same response at zero drive has many roots, excluding strict contraction. The calculation leaves open what can be certified by other error estimates.
+
+**Lean.** ResidualCertificate.lean · [injective_of_error_bound](../../ContactJacobian/ResidualCertificate.lean#L201-L227). TiedPads.lean · [rim_differentiable](../../ContactJacobian/TiedPads.lean#L211-L237), [rim_singular](../../ContactJacobian/TiedPads.lean#L239-L258), [tied_no_linear_certificate](../../ContactJacobian/TiedPads.lean#L262-L270), [tied_no_euclidean_certificate](../../ContactJacobian/TiedPads.lean#L272-L288).
+
+## 16. Comparison and formal evidence
+
+The guided example assumes ideal constraints. Physical validation and continuation under changes of response remain open. We make no priority claim.
+
+**Related manuscripts.** This paper develops Sections 19–26, 34–39 and 43–44 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
 
 **Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted Lean input manifest, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 60 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`
+`eabe02d5649f2deb21693a0ade0322a7b4ea17478383030fec9cc09da6ed6bb5`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 

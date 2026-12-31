@@ -1,5 +1,22 @@
 # Release notes
 
+## Unreleased
+
+- Extended [Theorem 34](paper/contact-jacobian.md#41-a-residual-safeguard-for-every-strict-contraction) to every $0<\eta<1$ under strict contraction. The same test gives a residual factor $\max(q,\eta)$ and eventual full steps.
+- Classified tied-pad impulses for [every signed drive](paper/contact-jacobian.md#43-what-changes-when-the-pads-are-tied). At the unique singular rim [Theorem 37](paper/contact-jacobian.md#44-when-a-unique-root-has-no-linear-error-bound) excludes a local linear error bound in both norms.
+- Preserved the original interval and safeguard statements. The [expanded papers](paper/README.md) now cover all 37 results, with 536 public theorem reports in the working verification.
+
+- Derived the [two-contact rim response](ContactJacobian/Guided.lean) from guided point motions and virtual work. Classified [solutions with tied pads](ContactJacobian/TiedPads.lean) and proved a mass criterion for a singular derivative at a unique root. See [Theorems 35–36](paper/contact-jacobian.md#42-two-shoes-on-guided-pads).
+
+- Proved global convergence of [exact full Newton steps](ContactJacobian/GlobalNewton.lean) for $q<1/3$ and of [residual safeguarding](ContactJacobian/Safeguard.lean) for $q<1$. Both give an eventual quadratic bound. [Theorems 33–34](paper/contact-jacobian.md#40-when-do-full-newton-steps-converge-globally) include [checks of equality, fallback and an exact step beyond the sufficient threshold](ContactJacobian/SafeguardExample.lean).
+
+- Extended the [switch test](ContactJacobian/ShiftTransfer.lean) to differentiable shifts. Characterized [solution derivatives](ContactJacobian/Sensitivity.lean) for fixed contact data under strict contraction. Proved [right derivatives](ContactJacobian/Directional.lean) at switches and checked a [load kink and tangent paths](ContactJacobian/LoadExample.lean). See [Theorems 30–32](paper/contact-jacobian.md#37-differentiable-shifts-on-a-control-space).
+
+- Proved [uniform invertibility and Euclidean conditioning](ContactJacobian/UniformInverse.lean) for the actual selection under strict contraction. [Theorem 29](paper/contact-jacobian.md#36-uniform-inverses-at-every-trial-impulse) gives local quadratic convergence for every fixed load, including nonsmooth roots.
+
+- Added [two-sided residual bounds](ContactJacobian/ResidualCertificate.lean) and an exact stopping test under strict contraction. [Theorem 28](paper/contact-jacobian.md#35-how-far-is-a-trial-impulse-from-the-solution) covers every trial impulse and transfers the full residual vector to Euclidean coordinates.
+- Proved the [discrete Coulomb law](ContactJacobian/DiscreteLaw.lean) for the unweighted residual. Positive sitewise steps preserve the complete solution set when the two tangents share a step. An exact positive shifted rim at a root forces zero corrected velocity there. See [Theorem 27](paper/contact-jacobian.md#34-which-impulses-satisfy-the-discrete-contact-law) and the [working checks](verification/README.md#working-manuscript).
+
 ## 0.7.0 · Conditioning, solution sets and Newton convergence
 
 This version combines the two research milestones since [v0.5.0](https://github.com/JacekRzewuski/coulomb-contact-jacobian/compare/v0.5.0...v0.7.0). There is no separate v0.6.0 release.

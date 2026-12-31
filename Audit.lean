@@ -690,6 +690,282 @@ import Lean.Util.CollectAxioms
 #print axioms Photon.Contact.Frozen.SlidingInterval.no_local_newton
 #print axioms Photon.Contact.PressureFamily.endpoint_no_local_newton
 
+/- Discrete Coulomb law and invariance of the solution set. -/
+#check Photon.Contact.Frozen.normal_fixed_iff
+#check Photon.Contact.Impulse.minimizes_at_rest
+#check Photon.Contact.Impulse.minimizes_of_speed
+#check Photon.Contact.Impulse.tangent_fixed_iff
+#check Photon.Contact.Impulse.disk_shift_iff_law
+#check Photon.Contact.Frozen.residualWithSteps_zero_iff
+#check Photon.Contact.Frozen.residual_zero_iff_law
+#check Photon.Contact.Frozen.positive_steps_same_roots
+#check Photon.Contact.Frozen.velocity_zero_of_rim
+#check Photon.Contact.Frozen.NoSolution.no_contact_law
+
+#print axioms Photon.Contact.Frozen.normal_fixed_iff
+#print axioms Photon.Contact.Impulse.minimizes_at_rest
+#print axioms Photon.Contact.Impulse.minimizes_of_speed
+#print axioms Photon.Contact.Impulse.tangent_fixed_iff
+#print axioms Photon.Contact.Impulse.disk_shift_iff_law
+#print axioms Photon.Contact.Frozen.residualWithSteps_zero_iff
+#print axioms Photon.Contact.Frozen.residual_zero_iff_law
+#print axioms Photon.Contact.Frozen.positive_steps_same_roots
+#print axioms Photon.Contact.Frozen.velocity_zero_of_rim
+#print axioms Photon.Contact.Frozen.NoSolution.no_contact_law
+
+/- Residual estimates and exact stopping under strict contraction. -/
+#check Photon.Contact.ResidualEstimate.sub_bounds
+#check Photon.Contact.ResidualEstimate.difference
+#check Photon.Contact.ResidualEstimate.error_bounds
+#check Photon.Contact.ResidualEstimate.stopping
+#check Photon.Contact.ResidualEstimate.sharp
+#check Photon.Contact.ResidualEstimate.injective_of_error_bound
+#check Photon.Contact.DiskProduct.residual_bounds
+#check Photon.Contact.DiskProduct.error_bounds
+#check Photon.Contact.DiskProduct.stopping
+#check Photon.Contact.Frozen.argument_euclidean
+#check Photon.Contact.Frozen.residual_euclidean
+#check Photon.Contact.Frozen.residual_bounds
+#check Photon.Contact.Frozen.error_bounds
+#check Photon.Contact.Frozen.stopping
+#check Photon.Contact.Frozen.certify
+#check Photon.Contact.Frozen.OpposingNormals.error_bounds
+
+#print axioms Photon.Contact.ResidualEstimate.sub_bounds
+#print axioms Photon.Contact.ResidualEstimate.difference
+#print axioms Photon.Contact.ResidualEstimate.error_bounds
+#print axioms Photon.Contact.ResidualEstimate.stopping
+#print axioms Photon.Contact.ResidualEstimate.sharp
+#print axioms Photon.Contact.ResidualEstimate.injective_of_error_bound
+#print axioms Photon.Contact.DiskProduct.residual_bounds
+#print axioms Photon.Contact.DiskProduct.error_bounds
+#print axioms Photon.Contact.DiskProduct.stopping
+#print axioms Photon.Contact.Frozen.argument_euclidean
+#print axioms Photon.Contact.Frozen.residual_euclidean
+#print axioms Photon.Contact.Frozen.residual_bounds
+#print axioms Photon.Contact.Frozen.error_bounds
+#print axioms Photon.Contact.Frozen.stopping
+#print axioms Photon.Contact.Frozen.certify
+#print axioms Photon.Contact.Frozen.OpposingNormals.error_bounds
+
+/- Uniform selected inverses and all-load local convergence. -/
+#check Photon.Contact.Impulse.selectedD_sq
+#check Photon.Contact.DiskProduct.selected_apply
+#check Photon.Contact.DiskProduct.selected_norm
+#check Photon.Contact.DiskProduct.feedback_norm
+#check Photon.Contact.DiskProduct.jacobian_bounds
+#check Photon.Contact.DiskProduct.jacobian_inverse
+#check Photon.Contact.DiskProduct.jacobian_condition
+#check Photon.Contact.DiskProduct.newton_quadratic
+#check Photon.Contact.DiskProduct.contraction_newton
+#check Photon.Contact.Frozen.jacobian_euclidean
+#check Photon.Contact.Frozen.newtonMatrix_euclidean
+#check Photon.Contact.Frozen.uniform_inverse
+#check Photon.Contact.Frozen.contraction_newton
+#check Photon.Contact.Frozen.OneSite.sample_outside_contraction
+
+#print axioms Photon.Contact.Impulse.selectedD_sq
+#print axioms Photon.Contact.DiskProduct.selected_apply
+#print axioms Photon.Contact.DiskProduct.selected_norm
+#print axioms Photon.Contact.DiskProduct.feedback_norm
+#print axioms Photon.Contact.DiskProduct.jacobian_bounds
+#print axioms Photon.Contact.DiskProduct.jacobian_inverse
+#print axioms Photon.Contact.DiskProduct.jacobian_condition
+#print axioms Photon.Contact.DiskProduct.newton_quadratic
+#print axioms Photon.Contact.DiskProduct.contraction_newton
+#print axioms Photon.Contact.Frozen.jacobian_euclidean
+#print axioms Photon.Contact.Frozen.newtonMatrix_euclidean
+#print axioms Photon.Contact.Frozen.uniform_inverse
+#print axioms Photon.Contact.Frozen.contraction_newton
+#print axioms Photon.Contact.Frozen.OneSite.sample_outside_contraction
+
+/- Nonlinear shift transfer, solution sensitivity and right limits. -/
+#check Photon.Contact.Impulse.diskMap_bound
+#check Photon.Contact.Impulse.disk_affine_error
+#check Photon.Contact.Impulse.disk_hasFDerivAt_iff_affine
+#check Photon.Contact.Impulse.nonlinearDisk_differentiable_iff
+#check Photon.Contact.Impulse.nonlinearDisk_hasFDerivAt
+#check Photon.Contact.DiskProduct.project_hasFDerivAt
+#check Photon.Contact.DiskProduct.project_differentiable_iff
+#check Photon.Contact.DiskProduct.compatible_iff_regular
+#check Photon.Contact.DiskProduct.Strict.fixed
+#check Photon.Contact.DiskProduct.Strict.candidate_eq_iff
+#check Photon.Contact.DiskProduct.Strict.selected_effective
+#check Photon.Contact.DiskProduct.Strict.necessary
+#check Photon.Contact.DiskProduct.Strict.sufficient
+#check Photon.Contact.DiskProduct.Strict.solution_differentiable_iff
+#check Photon.Contact.DiskProduct.Strict.solution_fderiv
+#check Photon.Contact.DiskProduct.Strict.reversed_bijective
+#check Photon.Contact.DiskProduct.Strict.effective_full
+#check Photon.Contact.DiskProduct.Strict.effective_bijective
+#check Photon.Contact.DiskProduct.Strict.full_load_iff
+#check Photon.Contact.Frozen.stepOp_bijective
+#check Photon.Contact.Frozen.strict_disk
+#check Photon.Contact.Frozen.solve_eq_iff
+#check Photon.Contact.Frozen.load_differentiable_iff
+#check Photon.Contact.Impulse.disk_right
+#check Photon.Contact.DiskProduct.project_right
+#check Photon.Contact.DiskProduct.direction_bound
+#check Photon.Contact.DiskProduct.Strict.dir_contracting
+#check Photon.Contact.DiskProduct.Strict.response_iff
+#check Photon.Contact.DiskProduct.Strict.solution_right
+#check Photon.Contact.DiskProduct.Strict.solution_right_path
+#check Photon.Contact.DiskProduct.Strict.control_right
+#check Photon.Contact.DiskProduct.LoadExample.strict
+#check Photon.Contact.DiskProduct.LoadExample.identity_and_kink
+#check Photon.Contact.DiskProduct.LoadExample.first_tangent
+#check Photon.Contact.DiskProduct.LoadExample.normal_directions
+#check Photon.Contact.DiskProduct.LoadExample.tangent_paths
+#check Photon.Contact.DiskProduct.LoadExample.singular_load
+
+#print axioms Photon.Contact.Impulse.diskMap_bound
+#print axioms Photon.Contact.Impulse.disk_affine_error
+#print axioms Photon.Contact.Impulse.disk_hasFDerivAt_iff_affine
+#print axioms Photon.Contact.Impulse.nonlinearDisk_differentiable_iff
+#print axioms Photon.Contact.Impulse.nonlinearDisk_hasFDerivAt
+#print axioms Photon.Contact.DiskProduct.project_hasFDerivAt
+#print axioms Photon.Contact.DiskProduct.project_differentiable_iff
+#print axioms Photon.Contact.DiskProduct.compatible_iff_regular
+#print axioms Photon.Contact.DiskProduct.Strict.fixed
+#print axioms Photon.Contact.DiskProduct.Strict.candidate_eq_iff
+#print axioms Photon.Contact.DiskProduct.Strict.selected_effective
+#print axioms Photon.Contact.DiskProduct.Strict.necessary
+#print axioms Photon.Contact.DiskProduct.Strict.sufficient
+#print axioms Photon.Contact.DiskProduct.Strict.solution_differentiable_iff
+#print axioms Photon.Contact.DiskProduct.Strict.solution_fderiv
+#print axioms Photon.Contact.DiskProduct.Strict.reversed_bijective
+#print axioms Photon.Contact.DiskProduct.Strict.effective_full
+#print axioms Photon.Contact.DiskProduct.Strict.effective_bijective
+#print axioms Photon.Contact.DiskProduct.Strict.full_load_iff
+#print axioms Photon.Contact.Frozen.stepOp_bijective
+#print axioms Photon.Contact.Frozen.strict_disk
+#print axioms Photon.Contact.Frozen.solve_eq_iff
+#print axioms Photon.Contact.Frozen.load_differentiable_iff
+#print axioms Photon.Contact.Impulse.disk_right
+#print axioms Photon.Contact.DiskProduct.project_right
+#print axioms Photon.Contact.DiskProduct.direction_bound
+#print axioms Photon.Contact.DiskProduct.Strict.dir_contracting
+#print axioms Photon.Contact.DiskProduct.Strict.response_iff
+#print axioms Photon.Contact.DiskProduct.Strict.solution_right
+#print axioms Photon.Contact.DiskProduct.Strict.solution_right_path
+#print axioms Photon.Contact.DiskProduct.Strict.control_right
+#print axioms Photon.Contact.DiskProduct.LoadExample.strict
+#print axioms Photon.Contact.DiskProduct.LoadExample.identity_and_kink
+#print axioms Photon.Contact.DiskProduct.LoadExample.first_tangent
+#print axioms Photon.Contact.DiskProduct.LoadExample.normal_directions
+#print axioms Photon.Contact.DiskProduct.LoadExample.tangent_paths
+#print axioms Photon.Contact.DiskProduct.LoadExample.singular_load
+
+/- Exact full steps and residual safeguarding for the Euclidean contact update. -/
+#check Photon.Contact.DiskProduct.Strict.fullStep_eq_iff
+#check Photon.Contact.DiskProduct.Strict.fullStep_fixed
+#check Photon.Contact.DiskProduct.Strict.full_orbit
+#check Photon.Contact.DiskProduct.Strict.full_error
+#check Photon.Contact.DiskProduct.Strict.full_quadratic
+#check Photon.Contact.DiskProduct.Strict.full_convergence
+#check Photon.Contact.DiskProduct.Strict.safeOrbit_zero
+#check Photon.Contact.DiskProduct.Strict.safeOrbit_succ
+#check Photon.Contact.DiskProduct.Strict.accept
+#check Photon.Contact.DiskProduct.Strict.reject
+#check Photon.Contact.DiskProduct.Strict.safe_stationary
+#check Photon.Contact.DiskProduct.Strict.fallback_bound
+#check Photon.Contact.DiskProduct.Strict.safe_decrease
+#check Photon.Contact.DiskProduct.Strict.safe_convergence
+#check Photon.Contact.DiskProduct.Strict.accept_near
+#check Photon.Contact.DiskProduct.Strict.safe_eventually_full
+#check Photon.Contact.DiskProduct.Strict.relaxed_guard
+#check Photon.Contact.DiskProduct.Strict.relaxed_quadratic
+#check Photon.Contact.DiskProduct.SafeguardExample.factor
+#check Photon.Contact.DiskProduct.SafeguardExample.strict
+#check Photon.Contact.DiskProduct.SafeguardExample.normal_line
+#check Photon.Contact.DiskProduct.SafeguardExample.rejected
+#check Photon.Contact.DiskProduct.SafeguardExample.accepted_equal
+#check Photon.Contact.DiskProduct.SafeguardExample.inactive_tie
+#check Photon.Contact.Frozen.OpposingNormals.full_step_half
+
+#print axioms Photon.Contact.DiskProduct.Strict.fullStep_eq_iff
+#print axioms Photon.Contact.DiskProduct.Strict.fullStep_fixed
+#print axioms Photon.Contact.DiskProduct.Strict.full_orbit
+#print axioms Photon.Contact.DiskProduct.Strict.full_error
+#print axioms Photon.Contact.DiskProduct.Strict.full_quadratic
+#print axioms Photon.Contact.DiskProduct.Strict.full_convergence
+#print axioms Photon.Contact.DiskProduct.Strict.safeOrbit_zero
+#print axioms Photon.Contact.DiskProduct.Strict.safeOrbit_succ
+#print axioms Photon.Contact.DiskProduct.Strict.accept
+#print axioms Photon.Contact.DiskProduct.Strict.reject
+#print axioms Photon.Contact.DiskProduct.Strict.safe_stationary
+#print axioms Photon.Contact.DiskProduct.Strict.fallback_bound
+#print axioms Photon.Contact.DiskProduct.Strict.safe_decrease
+#print axioms Photon.Contact.DiskProduct.Strict.safe_convergence
+#print axioms Photon.Contact.DiskProduct.Strict.accept_near
+#print axioms Photon.Contact.DiskProduct.Strict.safe_eventually_full
+#print axioms Photon.Contact.DiskProduct.Strict.relaxed_guard
+#print axioms Photon.Contact.DiskProduct.Strict.relaxed_quadratic
+#print axioms Photon.Contact.DiskProduct.SafeguardExample.factor
+#print axioms Photon.Contact.DiskProduct.SafeguardExample.strict
+#print axioms Photon.Contact.DiskProduct.SafeguardExample.normal_line
+#print axioms Photon.Contact.DiskProduct.SafeguardExample.rejected
+#print axioms Photon.Contact.DiskProduct.SafeguardExample.accepted_equal
+#print axioms Photon.Contact.DiskProduct.SafeguardExample.inactive_tie
+#print axioms Photon.Contact.Frozen.OpposingNormals.full_step_half
+
+/- Guided two-contact kinematics, response, redundant solutions and rim criterion. -/
+#check Photon.Contact.Frozen.Guided.kinematics
+#check Photon.Contact.Frozen.Guided.virtual_work
+#check Photon.Contact.Frozen.Guided.mass_inverse
+#check Photon.Contact.Frozen.Guided.mass_form
+#check Photon.Contact.Frozen.Guided.assembly
+#check Photon.Contact.Frozen.Guided.steps
+#check Photon.Contact.Frozen.Guided.independent
+#check Photon.Contact.Frozen.Guided.two_rims
+#check Photon.Contact.Frozen.Guided.admissible
+#check Photon.Contact.Frozen.Guided.tied_velocity
+#check Photon.Contact.Frozen.Guided.tied_form
+#check Photon.Contact.Frozen.Guided.semidefinite
+#check Photon.Contact.Frozen.Guided.kernel
+#check Photon.Contact.Frozen.Guided.load_eval
+#check Photon.Contact.Frozen.Guided.roots
+#check Photon.Contact.Frozen.Guided.velocity_unique
+#check Photon.Contact.Frozen.Guided.cancels_free
+#check Photon.Contact.Frozen.Guided.diameter
+#check Photon.Contact.Frozen.Guided.rim_unique
+#check Photon.Contact.Frozen.Guided.tied_steps
+#check Photon.Contact.Frozen.Guided.rim_argument
+#check Photon.Contact.Frozen.Guided.rim_differentiable
+#check Photon.Contact.Frozen.Guided.rim_singular
+#check Photon.Contact.Frozen.Guided.tied_all_drives
+#check Photon.Contact.Frozen.Guided.tied_saturated
+#check Photon.Contact.Frozen.Guided.tied_no_linear_certificate
+#check Photon.Contact.Frozen.Guided.tied_no_euclidean_certificate
+
+#print axioms Photon.Contact.Frozen.Guided.kinematics
+#print axioms Photon.Contact.Frozen.Guided.virtual_work
+#print axioms Photon.Contact.Frozen.Guided.mass_inverse
+#print axioms Photon.Contact.Frozen.Guided.mass_form
+#print axioms Photon.Contact.Frozen.Guided.assembly
+#print axioms Photon.Contact.Frozen.Guided.steps
+#print axioms Photon.Contact.Frozen.Guided.independent
+#print axioms Photon.Contact.Frozen.Guided.two_rims
+#print axioms Photon.Contact.Frozen.Guided.admissible
+#print axioms Photon.Contact.Frozen.Guided.tied_velocity
+#print axioms Photon.Contact.Frozen.Guided.tied_form
+#print axioms Photon.Contact.Frozen.Guided.semidefinite
+#print axioms Photon.Contact.Frozen.Guided.kernel
+#print axioms Photon.Contact.Frozen.Guided.load_eval
+#print axioms Photon.Contact.Frozen.Guided.roots
+#print axioms Photon.Contact.Frozen.Guided.velocity_unique
+#print axioms Photon.Contact.Frozen.Guided.cancels_free
+#print axioms Photon.Contact.Frozen.Guided.diameter
+#print axioms Photon.Contact.Frozen.Guided.rim_unique
+#print axioms Photon.Contact.Frozen.Guided.tied_steps
+#print axioms Photon.Contact.Frozen.Guided.rim_argument
+#print axioms Photon.Contact.Frozen.Guided.rim_differentiable
+#print axioms Photon.Contact.Frozen.Guided.rim_singular
+#print axioms Photon.Contact.Frozen.Guided.tied_all_drives
+#print axioms Photon.Contact.Frozen.Guided.tied_saturated
+#print axioms Photon.Contact.Frozen.Guided.tied_no_linear_certificate
+#print axioms Photon.Contact.Frozen.Guided.tied_no_euclidean_certificate
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -704,8 +980,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 46 do
-    throwError m!"Expected the library root and forty-five source modules, found {modules}"
+  unless modules == 58 do
+    throwError m!"Expected the library root and fifty-seven source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

@@ -20,3 +20,9 @@ import ContactJacobian.NewtonRemainder
 import ContactJacobian.ClarkeDistance
 import ContactJacobian.NewtonContact
 import ContactJacobian.NewtonObstructions
+import ContactJacobian.DiscreteLaw
+import ContactJacobian.ResidualCertificate
+import ContactJacobian.UniformInverse
+import ContactJacobian.LoadExample
+import ContactJacobian.SafeguardExample
+import ContactJacobian.TiedPads
