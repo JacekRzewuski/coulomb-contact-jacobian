@@ -4,6 +4,8 @@
 
 **Wersja 0.5.0, 31 grudnia 2026 r.** Punkt 7 omawia [kontrprzykład z twierdzenia 8](../paper/contact-jacobian.md#14-a-two-contact-obstruction-to-clarke-membership). Dowód kompiluje się bez `sorryAx`. Wyznacza pochodną nieważonej funkcji resztowej względem wektora impulsów przed rzutowaniem. [Hipoteza jakobianowa w geometrii algebraicznej](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) dotyczy istnienia odwrotności wielomianowych. Pozostaje poza zakresem tej pracy.
 
+**Dowody w wersji roboczej.** Bieżący [audyt](../Audit.lean) obejmuje także [odwrotność jakobianu dla różnych rozkładów ciśnienia](../ContactJacobian/MixedInverse.lean), [widmo przy wszystkich kontaktach na brzegach dysków](../ContactJacobian/Spectrum.lean) i [uwarunkowanie w normie euklidesowej](../ContactJacobian/Conditioning.lean). [Ogólne kryteria odwracalności](../ContactJacobian/Invertibility.lean) korzystają z pierwotnej normy produktowej. Trzy przykłady pokazują [przedział rozwiązań w poślizgu](../ContactJacobian/SlidingInterval.lean), [osobliwość przy granicznej wartości sprzężenia](../ContactJacobian/PressureEndpoint.lean) oraz [sprzeczne warunki na prędkości normalne](../ContactJacobian/NoSolution.lean). Zapis audytu dotyczy wersji 0.5.0. Artykuł zawiera także wyniki z wersji roboczej.
+
 ## 1. Czy HasFDerivAt dowodzi istnienia i postaci pochodnej Frécheta?
 
 **Tak.** [`residual_hasFDerivAt`](../ContactJacobian/Jacobian.lean#L95-L105) wskazuje konkretne ciągłe odwzorowanie liniowe. Ustalamy skorygowaną prędkość swobodną $g$, macierz odpowiedzi $R$, macierz kroków $D$ i współczynnik tarcia $\mu$. Niech $z=x-D(g+Rx)$ oraz $F_g(x)=x-P_\mu(z)$, gdzie $P_\mu$ działa osobno na każdą przesuniętą trójkę współrzędnych. Gdy wszystkie $z_i$ są regularne, twierdzenie oznacza, że
@@ -16,7 +18,7 @@ Blokami $S$ są odwzorowania `selectedD`. [Dowód lokalny](../ContactJacobian/Di
 
 ## 2. Czy w dowodzie występują sorry lub sorryAx?
 
-**Nie wykryto luk.** [`Audit.lean`](../Audit.lean) wypisuje aksjomaty dla 234 publicznych twierdzeń. Osobno sprawdza zależności wszystkich 737 bezpiecznych deklaracji w dziewiętnastu modułach projektu, w tym prywatnych lematów. W żadnym z tych sprawdzeń nie pojawia się `sorryAx`. Kod źródłowy w repozytorium kompiluje się bez tego aksjomatu.
+**Nie wykryto luk.** W wersji 0.5.0 plik [`Audit.lean`](../Audit.lean) wypisuje aksjomaty dla 234 publicznych twierdzeń. Osobno sprawdza zależności wszystkich 737 bezpiecznych deklaracji w dziewiętnastu modułach projektu, w tym prywatnych lematów. Wersja robocza obejmuje 269 publicznych twierdzeń i 877 bezpiecznych deklaracji w 26 modułach. W żadnym z audytów nie pojawia się `sorryAx`. Kod źródłowy w repozytorium kompiluje się bez tego aksjomatu.
 
 Po wykonaniu `lake build` poniższe polecenia w pliku Lean pozwalają sprawdzić dwanaście twierdzeń.
 
@@ -88,5 +90,13 @@ Niech $u$ oznacza pierwszą składową styczną impulsu w kontakcie 0. Przesuni�
 ## 8. Co pozostaje niezmienne przy dodatnim skalowaniu?
 
 Mnożymy **wszystkie współrzędne obu wektorów** $g$ i $x$ przez ten sam czynnik $s>0$. Parametry układu oraz przyrost, na którym porównujemy odwzorowania, pozostają ustalone. [Argument i wartość funkcji resztowej](../ContactJacobian/Equation.lean#L130-L144) mnożą się przez $s$. [Wybór lokalny](../ContactJacobian/DiskDerivative.lean#L62-L71) oraz [pełne odwzorowanie liniowe](../ContactJacobian/Jacobian.lean#L107-L110) spełniają $S(sz)=S(z)$ i $J(sg,sx)=J(g,x)$ także na obu granicach. Twierdzenie nie obejmuje zerowego lub ujemnego mnożnika, różnych mnożników ani skalowania wyłącznie impulsu.
+
+## 9. Co odwracalność mówi o rozwiązaniach?
+
+Dla wskazanych rozwiązań pierwotnej rodziny, w których każde ciśnienie wynosi 0 lub 1, twierdzenia `solve_jac` i `jac_solve` sprawdzają oba porządki składania odwzorowań. Rząd jakobianu wynosi $3N$ dla każdego takiego układu ciśnień. Gdy wszystkie ciśnienia wynoszą 1, wskaźnik uwarunkowania w normie euklidesowej wynosi $N+1$ dla $2\le N\le64$. Dla jednego kontaktu obie wartości ciśnienia dają wskaźnik 1. W rodzinie z rzutem na płaszczyznę waga $1/(N+1)$ w każdym bloku poza przekątną daje wskaźnik 2 dla wszystkich $N\ge2$. Zmianę normy opisuje `euclidean_sq`, a normy operatorowe definiujące wskaźnik można sprawdzić w `Condition₂`. Oba ogólne warunki wystarczające korzystają z normy produktowej.
+
+Na [przedziale poślizgu](../ContactJacobian/SlidingInterval.lean#L62-L117) rozwiązania nie są izolowane, a ich jakobiany są osobliwe mimo dodatnio określonej macierzy odpowiedzi. Przy [jednostkowym sprzężeniu](../ContactJacobian/PressureEndpoint.lean#L35-L96) można przenosić ciśnienie między kontaktami bez zmiany prędkości. W [przykładzie bez tarcia](../ContactJacobian/NoSolution.lean#L14-L66) suma prędkości normalnych wyklucza istnienie rozwiązania. [Porównanie z literaturą](../paper/prior-art.md#inverses-conditioning-and-solution-sets) omawia wcześniejsze przykłady ciągłych rodzin rozwiązań i warunek kinematyczny.
+
+Te wyniki przedstawiono w [rozdziałach 17–20 artykułu](../paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask). Aby sprawdzić wersję roboczą, należy ponownie uruchomić audyt i wygenerować wykaz twierdzeń. Zapis audytu dla wersji 0.5.0 nie obejmuje 35 nowych twierdzeń.
 
 [Autorstwo i zależności](../paper/credits.md) rozróżniają dowody projektu w Lean, wcześniejsze wyniki matematyczne i twierdzenia z bibliotek.

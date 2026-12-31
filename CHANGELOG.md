@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased
+
+- Proved a two-sided inverse and rank $3N$ for every binary pressure profile in the original coupled family. Computed the all-rim eigenspaces and the exact Euclidean condition numbers for the original and scaled families.
+- Characterized singularity by a nonzero fixed direction and proved two sufficient norm tests. Verified a regular sliding interval, pressure redistribution at unit coupling and a frictionless system with no solution.
+- Added [Theorems 9–13](paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask) and a [comparison with prior work](paper/prior-art.md#inverses-conditioning-and-solution-sets). The working audit covers 269 public theorem reports and 877 safe declarations in 26 modules.
+
 ## 0.5.0 · A selected matrix outside the Clarke generalized Jacobian
 
 - [Two opposing shifted normals](ContactJacobian/OpposingNormals.lean#L34-L106) force every classical Jacobian to satisfy a common row equality. The system has unit steps, unit friction, zero load, a symmetric positive definite response and an exact zero solution.

@@ -5,3 +5,9 @@ import ContactJacobian.CoupledFamily
 import ContactJacobian.CriterionExamples
 import ContactJacobian.ResponsePerturbation
 import ContactJacobian.ClarkeCounterexample
+import ContactJacobian.Conditioning
+import ContactJacobian.Spectrum
+import ContactJacobian.Invertibility
+import ContactJacobian.SlidingInterval
+import ContactJacobian.PressureEndpoint
+import ContactJacobian.NoSolution

@@ -382,6 +382,63 @@ import Lean.Util.CollectAxioms
 #print axioms Photon.Contact.Frozen.OpposingNormals.selection_not_clarke
 #print axioms Photon.Contact.Frozen.OpposingNormals.counterexample
 
+-- Binary pressure masks and Euclidean conditioning
+#check Photon.Contact.Frozen.CoupledFamily.jac_apply
+#check Photon.Contact.Frozen.CoupledFamily.solve_jac
+#check Photon.Contact.Frozen.CoupledFamily.jac_solve
+#check Photon.Contact.Frozen.CoupledFamily.jac_rank
+#check Photon.Contact.Frozen.CoupledFamily.one_mask
+#check Photon.Contact.Frozen.CoupledFamily.all_rims_spectrum
+#check Photon.Contact.PressureFamily.released_condition
+#check Photon.Contact.PressureFamily.scaled_condition
+#print axioms Photon.Contact.Frozen.CoupledFamily.jac_apply
+#print axioms Photon.Contact.Frozen.CoupledFamily.solve_jac
+#print axioms Photon.Contact.Frozen.CoupledFamily.jac_solve
+#print axioms Photon.Contact.Frozen.CoupledFamily.jac_bijective
+#print axioms Photon.Contact.Frozen.CoupledFamily.jac_rank
+#print axioms Photon.Contact.Frozen.CoupledFamily.zero_mask
+#print axioms Photon.Contact.Frozen.CoupledFamily.all_rims_solve
+#print axioms Photon.Contact.Frozen.CoupledFamily.one_mask
+#print axioms Photon.Contact.Frozen.CoupledFamily.all_rims_spectrum
+#print axioms Photon.Contact.PressureFamily.euclidean_sq
+#print axioms Photon.Contact.PressureFamily.response_condition
+#print axioms Photon.Contact.PressureFamily.released_condition
+#print axioms Photon.Contact.PressureFamily.one_condition
+#print axioms Photon.Contact.PressureFamily.scaled_condition
+
+-- Invertibility, non-isolation and nonexistence
+#check Photon.Contact.Frozen.singular_iff_fixed
+#check Photon.Contact.Frozen.bijective_of_feedback_lt
+#check Photon.Contact.Frozen.bijective_of_row_bounds
+#check Photon.Contact.Frozen.SlidingInterval.nonisolated
+#check Photon.Contact.Frozen.SlidingInterval.singular
+#check Photon.Contact.PressureFamily.endpoint_solution
+#check Photon.Contact.PressureFamily.endpoint_singular
+#check Photon.Contact.PressureFamily.endpoint_interval
+#check Photon.Contact.Frozen.normal_nonneg_of_zero
+#check Photon.Contact.Frozen.NoSolution.no_solution
+#print axioms Photon.Contact.Frozen.singular_iff_fixed
+#print axioms Photon.Contact.Frozen.bijective_of_feedback_lt
+#print axioms Photon.Contact.Frozen.bijective_of_row_bounds
+#print axioms Photon.Contact.Frozen.SlidingInterval.symmetric
+#print axioms Photon.Contact.Frozen.SlidingInterval.positive
+#print axioms Photon.Contact.Frozen.SlidingInterval.path_injective
+#print axioms Photon.Contact.Frozen.SlidingInterval.shifted
+#print axioms Photon.Contact.Frozen.SlidingInterval.sliding
+#print axioms Photon.Contact.Frozen.SlidingInterval.solution
+#print axioms Photon.Contact.Frozen.SlidingInterval.nonisolated
+#print axioms Photon.Contact.Frozen.SlidingInterval.singular
+#print axioms Photon.Contact.PressureFamily.endpoint_response
+#print axioms Photon.Contact.PressureFamily.endpoint_load
+#print axioms Photon.Contact.PressureFamily.endpoint_solution
+#print axioms Photon.Contact.PressureFamily.endpoint_singular
+#print axioms Photon.Contact.PressureFamily.endpoint_interval
+#print axioms Photon.Contact.Frozen.normal_nonneg_of_zero
+#print axioms Photon.Contact.Frozen.NoSolution.symmetric
+#print axioms Photon.Contact.Frozen.NoSolution.semidefinite
+#print axioms Photon.Contact.Frozen.NoSolution.normal_sum
+#print axioms Photon.Contact.Frozen.NoSolution.no_solution
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -396,8 +453,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 19 do
-    throwError m!"Expected the library root and eighteen source modules, found {modules}"
+  unless modules == 26 do
+    throwError m!"Expected the library root and twenty-five source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

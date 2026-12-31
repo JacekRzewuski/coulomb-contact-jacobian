@@ -1,10 +1,10 @@
-# Differentiability and sharp rank bounds for coupled Coulomb contact residuals in Lean 4
+# Differentiability, rank and conditioning of coupled Coulomb contact residuals in Lean 4
 
 **Jacek Rzewuski and GPT-Astra 6.3 (AI assistant)**
 
-*31 December 2026. Lean 4 formalization, version 0.5.0.*
+*31 December 2026. Working manuscript following the v0.5.0 release.*
 
-**Abstract.** When can coupled Coulomb contacts hide local corners? For an affine shift of $N$ raw impulses, we characterize classical differentiability by a test on accessible increments. With $k$ irregular sites the shift has rank at most $3N-k$. A positive definite family attains $2N$ at simultaneous rims for $N\ge2$ and has a full-rank residual derivative for $2\le N\le64$. At a different two-contact solution the selected identity violates a row constraint shared by every member of the Clarke generalized Jacobian. We prove both the positive results and the counterexample in Lean 4.
+**Abstract.** When can coupled Coulomb contacts hide local corners? We characterize differentiability by the accessible increments of an affine shift. With $k$ irregular sites its rank is at most $3N-k$. A pressure-dependent family attains $2N$ at simultaneous rims with Euclidean condition number 2 for the residual derivative. We also give an explicit inverse for mixed pressure profiles. A positive definite one-site system has an interval of regular sliding solutions with singular derivatives. At a different root the selected identity lies outside the Clarke generalized Jacobian. Lean 4 checks the proofs.
 
 ## Contents
 
@@ -26,9 +26,13 @@
 | [14. A two-contact obstruction to Clarke membership](#14-a-two-contact-obstruction-to-clarke-membership) | [15](contact-jacobian.pdf#page=15) |
 | [15. Why the constraint survives convexification](#15-why-the-constraint-survives-convexification) | [16](contact-jacobian.pdf#page=16) |
 | [16. What the counterexample establishes](#16-what-the-counterexample-establishes) | [17](contact-jacobian.pdf#page=17) |
-| [17. Correspondence with the Lean formalization](#17-correspondence-with-the-lean-formalization) | [18](contact-jacobian.pdf#page=18) |
+| [17. An explicit inverse for every pressure mask](#17-an-explicit-inverse-for-every-pressure-mask) | [18](contact-jacobian.pdf#page=18) |
+| [18. Spectrum and Euclidean conditioning](#18-spectrum-and-euclidean-conditioning) | [19](contact-jacobian.pdf#page=19) |
+| [19. A regular sliding interval with singular derivative](#19-a-regular-sliding-interval-with-singular-derivative) | [20](contact-jacobian.pdf#page=20) |
+| [20. Pressure redistribution and failure of existence](#20-pressure-redistribution-and-failure-of-existence) | [21](contact-jacobian.pdf#page=21) |
+| [21. Correspondence with the Lean formalization](#21-correspondence-with-the-lean-formalization) | [22](contact-jacobian.pdf#page=22) |
 
-**Reading guide.** Sections 1–5 prove the criterion. Sections 6–13 develop the examples and sharp rank bound. Sections 14–16 explain the counterexample and its precedents. Section 17 maps the results to Lean.
+**Reading guide.** Sections 1–5 prove the criterion. Sections 6–13 develop the rank examples and Sections 14–16 the Clarke obstruction. Sections 17–20 examine linear solves and solution sets. Section 21 links the proofs to Lean.
 
 ## 1. The exact test for an affine residual
 
@@ -540,7 +544,125 @@ Implicit differentiation asks how a solution moves with the data. Bolte and coau
 
 The contribution is the realization of a known obstruction within this particular shifted Coulomb law and its verification in Lean. The response is specified algebraically. Deriving it from contact geometry, masses and inertias requires a separate argument. The literature comparison gives no basis for a claim of historical priority.
 
-## 17. Correspondence with the Lean formalization
+## 17. An explicit inverse for every pressure mask
+
+**Theorem 9.** Keep the response, friction and steps of Section 6, with $1\le N\le64$. At site $i$ choose $p_i\in\{0,1\}$, set $g_i=(-1,0,-p_i)$ and take $x_i^*=(p_i,0,p_i)$. At this solution the classical residual derivative $J$ is bijective and has rank $3N$.
+
+### The receiving site determines the row
+
+Write $y_i$ for the second tangent of the unknown increment and $b_i$ for the same coordinate of its image. The shifted triple is $(1,0,p_i)$ at the solution. Under an increment only its second tangent changes, by $(y_i-\sum_j y_j)/2$. At zero pressure the disk vanishes on this line. At pressure one its derivative along the line is the identity. Subtracting gives the complete row
+
+$$
+b_i=(1-p_i/2)y_i+(p_i/2)\sum_j y_j.
+$$
+
+The first tangent and the normal pass through unchanged. The coefficient of $y_i$ is one for either pressure because the sum includes $i$. With $p=(0,1)$ the two equations read $b_1=y_1$ and $b_2=y_2+y_1/2$. This matrix is nonsymmetric even though the response is symmetric.
+
+### Recover one scalar, then every coordinate
+
+Put $s=\sum_j y_j$ and $r=\sum_i p_i$. Multiplying row $i$ by $1+p_i$ gives $(1+p_i)b_i=y_i+p_i s$ since $p_i^2=p_i$. Summation determines $s$ uniquely. Thus
+
+$$
+s=\frac{\sum_i(1+p_i)b_i}{1+r},\qquad y_i=(1+p_i)b_i-p_i s.
+$$
+
+The denominator is positive. Summing the reconstructed coordinates returns $s$, and substitution returns each $b_i$. Conversely, starting with an increment recovers its original sum and hence every coordinate. With no active sites the map is the identity. At one site either pressure gives the identity.
+
+This is the diagonal plus rank-one case of the Sherman–Morrison formula.[^12] The direct proof also identifies the rows of the actual residual derivative, including the two equality conventions.
+
+**Lean reference.** [MixedInverse.lean](../ContactJacobian/MixedInverse.lean#L12-L116) defines `jac` and `solve` and proves `jac_apply`, `solve_jac`, `jac_solve`, `jac_rank` and `one_mask`.
+
+## 18. Spectrum and Euclidean conditioning
+
+**Theorem 10.** For the all-rim solution of Section 6 and $2\le N\le64$, the Euclidean condition number is $N+1$. In the family of Section 11, setting every off-site plane weight to $1/(N+1)$ gives condition number 2 for every finite $N\ge2$.
+
+### The original family
+
+For $p_i=1$ the second tangents form a symmetric block. With $\mathbf{1}$ the constant vector, Theorem 9 gives
+
+$$
+B=\frac{I+\mathbf{1}\mathbf{1}^\top}{2},\qquad B^{-1}=2I-\frac{2}{N+1}\mathbf{1}\mathbf{1}^\top.
+$$
+
+On zero-sum second tangents $B$ multiplies by $1/2$. On constants it multiplies by $(N+1)/2$. The remaining coordinates are fixed. These three eigenspaces have dimensions $N-1$, $1$ and $2N$ respectively. Together they exhaust the $3N$ coordinates. For $N=1$ the zero-sum space disappears, so the condition number is 1.
+
+### Why the norm matters
+
+The calculus uses the product norm. For conditioning we transfer $J$ to a Euclidean space with squared norm $\sum_i(u_i^2+v_i^2+w_i^2)$ and use $\kappa_2(J)=\lVert J\rVert_2\lVert J^{-1}\rVert_2$. In Section 11 each site splits into its plane component and the perpendicular remainder. The latter is fixed. Each plane coordinate has the same scalar action
+
+$$
+(T_c y)_i=(1-c)y_i+c\sum_j y_j,\qquad 0<c<1.
+$$
+
+Decompose $y$ into its constant and zero-sum parts. They are orthogonal and the two factors are $1-c+cN$ and $1-c$. A constant second tangent attains the upper bound. Opposite second tangents at two sites attain the lower bound. The fixed directions lie between them. The same calculation works in Section 6 with just one coupled coordinate and $c=1/2$.
+
+$$
+\kappa_2(J)=\frac{1-c+cN}{1-c}.
+$$
+
+At 64 sites the original value is 65. In the plane family $c=1/(N+1)$ keeps the ratio at 2 by reducing each pairwise coupling as the number of sites grows.
+
+**Lean reference.** [Spectrum.lean](../ContactJacobian/Spectrum.lean#L134-L153) computes the eigenspaces. [Conditioning.lean](../ContactJacobian/Conditioning.lean#L19-L115) defines the norm change and proves sharp bounds using [sums of squares](../ContactJacobian/Conditioning.lean#L117-L256).
+
+## 19. A regular sliding interval with singular derivative
+
+### A test at any differentiable point
+
+Write $A_i$ for the shift row at site $i$ and $S_i$ for its selected disk map. Stack the compositions $S_i A_i$ into $SA$. At a differentiable point Theorem 1 gives $J=I-SA$. The derivative is singular exactly when some $h\ne0$ satisfies $SAh=h$. Indeed this is the kernel equation, and the domain and codomain have the same finite dimension.
+
+Either $\lVert SA\rVert<1$ or $\lVert S_i\rVert\lVert A_i\rVert<1$ at every site rules out such an $h$. For the second test, the product norm is the maximum over sites. Each output then has norm strictly below $\lVert h\rVert$ for nonzero $h$. Neither sufficient condition requires a solution.
+
+### Positive definiteness can coexist with a whole interval of roots
+
+**Theorem 11.** At one site choose $\mu=1$ and the fixed data
+
+$$
+R=\begin{pmatrix}2&0&-1\\0&1&0\\-1&0&1\end{pmatrix},\qquad g=(-5/2,0,0).
+$$
+
+The quadratic form is $u^2+v^2+(u-w)^2$, so $R$ is positive definite. The prescribed steps are $2/3$ for both tangents and 1 for the normal. Along $x(s)=(s,0,s)$ we obtain
+
+$$
+g+Rx(s)=(s-5/2,0,0),\qquad z(s)=(s/3+5/3,0,s).
+$$
+
+For $0<s<5/2$ the shifted normal is positive and the tangent length strictly exceeds $s$. The sliding projection returns $(s,0,s)$. Each point is regular. Every neighborhood contains a different root for the same load. Differentiating $F_g(x(s))=0$ gives $J(g,x(s))(1,0,1)=0$ throughout the open interval.
+
+Earlier discrete friction problems already admit continuous solution branches.[^13] Hild and Renard give a particularly close example in Table 2, case b6. Here the entire open segment lies on the smooth sliding branch of the three-coordinate residual with its prescribed steps.
+
+**Lean reference.** [Invertibility.lean](../ContactJacobian/Invertibility.lean#L14-L68) gives both tests. [SlidingInterval.lean](../ContactJacobian/SlidingInterval.lean#L24-L117) proves positivity, strict sliding, non-isolation and the kernel direction.
+
+## 20. Pressure redistribution and failure of existence
+
+### A fixed load with many pressure distributions
+
+**Theorem 12.** At $\lambda=1$ in Section 11, let $N\ge2$ and $v=(1,0,1)$. The response is positive semidefinite and singular. With $g_i=-Nv$, every profile
+
+$$
+x_i=p_i v,\qquad p_i\ge0,\qquad \sum_i p_i=N
+$$
+
+solves the same problem. At the positive all-rim root the derivative still exists and equals the singular response.
+
+Indeed the quadratic form in Section 11 reduces to the sum of the squared perpendicular remainders plus the squared norm of the sum of the plane components. Since $Hv=v$, each site sees $(Rx)_i=(\sum_j p_j)v$. Hence $g+Rx=0$ and the shifted argument equals $x$. The disk fixes every triple, including the origin when $p_i=0$.
+
+Start with every pressure equal to one. Add $t$ at one site and subtract $t$ at another, with $-1\le t\le1$. This continuous injective path leaves the total unchanged. Its nonzero direction belongs to the kernel of $R$. At the central root the accessible increments still satisfy the rim test. No differentiability claim at a zero-pressure endpoint is needed.
+
+### Two incompatible normal velocities
+
+**Theorem 13.** There is a frictionless two-site system with a symmetric positive semidefinite response, positive self-diagonals and no residual zero.
+
+Use identity tangent blocks, no tangent-normal coupling, and normal block
+
+$$
+R_n=\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\qquad g_n=(-1,-1).
+$$
+
+The normal quadratic form is $(p_1-p_2)^2$. At any solution the normal equation $p_i=\max(0,p_i-d_i u_{i,n})$ with $d_i>0$ forces $u_{i,n}\ge0$. Yet the two normal velocities always sum to $-2$. This violates the normal feasibility condition discussed by Acary and Cadoux.[^14] Both examples use exact algebraic data. A mechanical realization requires separate evidence.
+
+**Lean reference.** [PressureEndpoint.lean](../ContactJacobian/PressureEndpoint.lean#L16-L96) proves the profile and path results. [NoSolution.lean](../ContactJacobian/NoSolution.lean#L14-L66) derives the necessary inequality and the contradiction.
+
+## 21. Correspondence with the Lean formalization
 
 All declarations below use the `Photon.Contact` namespace in [ContactJacobian/](../ContactJacobian/).
 
@@ -554,11 +676,13 @@ All declarations below use the `Photon.Contact` namespace in [ContactJacobian/](
 
 **Theorem 8.** [`row_identity` and `derivative_row`](../ContactJacobian/OpposingNormals.lean#L88-L106) fix the normal-row difference. [`locallyLipschitz`](../ContactJacobian/OpposingNormals.lean#L191-L215) covers all six coordinates. [`Frozen.OpposingNormals.counterexample`](../ContactJacobian/ClarkeCounterexample.lean#L149-L160) uses the positive ray for nonemptiness. [`opposite_ray_limit` and `normal_column_endpoints`](../ContactJacobian/ClarkeCounterexample.lean#L108-L139) verify the other ray and all three rows of the comparison in Section 15.
 
+**Theorems 9–13.** Sections 17–20 link each proof to its file. The inverse and spectrum concern the original coupled family. The scaled bound and singular endpoint use the plane family. The two remaining examples use fixed data in `Frozen`.
+
 ### Evidence and limits
 
-Lean 4.19.0 and Mathlib c44e0c8e checked 234 public theorem reports and all 737 safe declarations in 19 modules. Only propositional extensionality, classical choice and quotient soundness were used.[^12]
+The working proofs use Lean 4.19.0 and Mathlib c44e0c8e. The audit reports 269 public theorems and checks all 877 safe declarations in 26 modules. Only propositional extensionality, classical choice and quotient soundness appear.[^15]
 
-Windows and Debian agreed on all 304 project rows. With distinct dependency caches, 18 generated Mathlib rows differed. Shared compiled dependencies gave identical audits and all 21,091 inventory rows on both platforms. Independent reproduction and human review remain open.
+Windows and Debian agreed on all 400 project rows. With shared dependencies the full audit and all 22,703 inventory rows matched byte for byte. Separate caches differed on 18 generated Mathlib rows. Independent reproduction and human review remain open.
 
 *See [`paper/credits.md`](credits.md) for attribution and [`paper/prior-art.md`](prior-art.md) for the comparison and its limits.*
 
@@ -582,6 +706,12 @@ Windows and Debian agreed on all 304 project rows. With distinct dependency cach
 
 [^10]: J. Bolte, T. Le, E. Pauwels and A. Silveti-Falls, “[Nonsmooth Implicit Differentiation for Machine Learning and Optimization](https://arxiv.org/pdf/2106.04350v2#page=18)”, NeurIPS (2021), preprint version 2, example 1, pp. 18–19.
 
-[^11]: P. Hild and Y. Renard, “[Local Uniqueness and Continuation of Solutions for the Discrete Coulomb Friction Problem in Elastostatics](https://www.math.univ-toulouse.fr/~phild/Publications/Q_Appl_Math1.pdf#page=14)”, Quarterly of Applied Mathematics (2005), theorem 1.
+[^11]: P. Hild and Y. Renard, “[Local Uniqueness and Continuation of Solutions for the Discrete Coulomb Friction Problem in Elastostatics](https://www.math.univ-toulouse.fr/~phild/Publications/Q_Appl_Math1.pdf#page=14)”, Quarterly of Applied Mathematics (2005), theorem 1 and table 2, case b6.
 
-[^12]: Lean contributors, “[Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)”, The Lean Language Reference, discussion of `#print axioms` and `sorryAx`. See also [`Audit.lean`](../Audit.lean) and [`verification/audit.txt`](../verification/audit.txt) in this repository.
+[^12]: N. J. Higham, “[What Is the Sherman–Morrison–Woodbury Formula?](https://nhigham.com/2020/09/29/what-is-the-sherman-morrison-woodbury-formula/)”, 29 September 2020, rank-one case.
+
+[^13]: R. Hassani, P. Hild, I. Ionescu and N.-D. Sakki, “[A Mixed Finite Element Method and Solution Multiplicity for Coulomb Frictional Contact](https://www.math.univ-toulouse.fr/~phild/Publications/CMAME3.pdf#page=9)”, Computer Methods in Applied Mechanics and Engineering (2003), theorem 3.3.
+
+[^14]: V. Acary and F. Cadoux, “[Applications of an Existence Result for the Coulomb Friction Problem](https://tripop.inrialpes.fr/people/acary/publications/Acary.Cadoux_LNACM2013.pdf#page=5)”, chapter 4 (2013), condition (A′) and figure 4.2.
+
+[^15]: Lean contributors, “[Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)”, The Lean Language Reference, discussion of `#print axioms` and `sorryAx`. See [Audit.lean](../Audit.lean) for the current checks.

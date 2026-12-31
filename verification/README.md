@@ -4,9 +4,25 @@
 
 **Result.** With the same compiled dependency set, Windows and Linux produced byte-identical input manifests, axiom reports and theorem inventories. The [recorded inventory](theorems.tsv) is the complete 21,091-row output of both runs. No generated names were removed, renamed or paired up to obtain the match. The [comparison below](#linux-comparison) explains why an earlier Windows cache gave a different inventory.
 
+**Working tree.** The saved hashes and transcripts in this directory belong to the [v0.5.0 tag](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.5.0). The [unreleased proofs](../README.md#unreleased-proofs) extend the library, audit and inventory. Use the three Lean commands below for those sources and save fresh outputs separately. Use the tagged sources for an exact comparison with the stored files.
+
+## Working manuscript
+
+For the [unreleased manuscript](../paper/contact-jacobian.md#21-correspondence-with-the-lean-formalization), the audit covers 877 safe declarations across 26 modules, including private helpers. All 269 public theorem names have a single report. The 234 earlier axiom lists are unchanged. Each of the 35 additions uses only `propext`, `Classical.choice` and `Quot.sound`. In a separate disposable copy, the audit of a deliberately invalid twenty-seventh module rejected both a private placeholder and a custom axiom.
+
+The 114 inventory roots now reach 400 project entries. Using the same compiled dependencies, the local Windows and offline Debian checks agreed byte for byte on the 31 input hashes, audit and 22,703 inventory rows. The alternate Windows cache gave 22,709 rows. The same 18 generated Mathlib entries differed as in the [earlier comparison](#what-differed-with-the-earlier-cache). These are local results. Independent reproduction remains open.
+
+To reconstruct the working manifest, sort the 26 library source paths, `Audit.lean`, `verification/Inventory.lean`, `lakefile.toml`, `lake-manifest.json` and `lean-toolchain` together by repository-relative path using forward slashes. For each file write its lowercase SHA-256, two spaces, the path and LF. Hash the resulting UTF-8 bytes. The digests below identify the development outputs. The stored files in this directory remain the earlier published evidence.
+
+| Working output | SHA-256 |
+|---|---|
+| Input manifest | `be40ce0a7f6fb0ad9bf8a856049421cae6ef440b8c82a74bf8100c2e6619d070` |
+| Axiom report | `5a17890a7576e1ab4794a528b70d56812e8430035a7644e5b0dd04ab975a1ff3` |
+| Shared-cache inventory | `c494bfc68f757481d14a48e9195fc698c7e97ad1695bbf634206e8127ed09b8e` |
+
 ## Procedure
 
-From the repository root, use the [toolchain](../lean-toolchain) and all nine [locked revisions](../lake-manifest.json). Check the 24 input hashes with `sha256sum -c verification/inputs.sha256` on systems with GNU coreutils. Build the project in a clean checkout and run
+From a checkout of the v0.5.0 tag, use the [toolchain](../lean-toolchain) and all nine [locked revisions](../lake-manifest.json). Check the 24 input hashes with `sha256sum -c verification/inputs.sha256` on systems with GNU coreutils. Build the project in a clean checkout and run
 
 ```sh
 lake build ContactJacobian

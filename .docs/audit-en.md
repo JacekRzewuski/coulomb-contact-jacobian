@@ -4,6 +4,8 @@
 
 **Version 0.5.0, 31 December 2026.** Section 7 explains the [counterexample in Theorem 8](../paper/contact-jacobian.md#14-a-two-contact-obstruction-to-clarke-membership). The proof builds without `sorryAx`. It identifies the derivative of a real, unweighted contact residual with respect to the raw impulse. The [algebraic Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) asks about polynomial inverses. This work makes no claim about that problem.
 
+**Unreleased proofs.** The current [audit](../Audit.lean) also checks the [mixed inverse](../ContactJacobian/MixedInverse.lean), [all-rim spectrum](../ContactJacobian/Spectrum.lean) and [Euclidean conditioning](../ContactJacobian/Conditioning.lean). The [general invertibility tests](../ContactJacobian/Invertibility.lean) use the original product norm. Compare the [regular sliding interval](../ContactJacobian/SlidingInterval.lean), [singular pressure endpoint](../ContactJacobian/PressureEndpoint.lean) and [incompatible normal velocities](../ContactJacobian/NoSolution.lean). The transcript covers v0.5.0. The article includes the working results.
+
 ## 1. Does HasFDerivAt prove existence and the formula?
 
 **Yes.** [`residual_hasFDerivAt`](../ContactJacobian/Jacobian.lean#L95-L105) gives a specific continuous linear map. With the adjusted free velocity $g$, response $R$, steps $D$ and friction $\mu$ fixed, set $z=x-D(g+Rx)$ and $F_g(x)=x-P_\mu(z)$, applying the disk map separately to each shifted triple. If all $z_i$ are regular, the statement is
@@ -16,7 +18,7 @@ $S$ acts blockwise by `selectedD`. The [local proof](../ContactJacobian/DiskDeri
 
 ## 2. Are there holes, including indirect uses of sorryAx?
 
-**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints the axioms of 234 public theorems and separately traverses all 737 safe declarations of the nineteen imported project modules, including private helpers. No `sorryAx` appeared. The checked sources compile without a replacement axiom.
+**The transitive check found no proof placeholders.** In v0.5.0, [`Audit.lean`](../Audit.lean) prints the axioms of 234 public theorems and separately traverses all 737 safe declarations of the nineteen imported project modules, including private helpers. The working audit covers 269 public theorems and 877 safe declarations in 26 modules. Neither audit found `sorryAx`. The checked sources compile without a replacement axiom.
 
 To check twelve statements in a file after `lake build`, use
 
@@ -88,5 +90,13 @@ For the first tangent $u$ of site 0, the shifted normals are $u/4$ and $-u/4$. T
 ## 8. What stays invariant under positive scaling?
 
 For **one common** $s>0$ scale every component of $g$ and $x$ together. Keep the system and the perturbation used to test the map fixed. The [argument and residual](../ContactJacobian/Equation.lean#L130-L144) scale by $s$. The [local selection](../ContactJacobian/DiskDerivative.lean#L62-L71) and the [whole linear map](../ContactJacobian/Jacobian.lean#L107-L110) obey $S(sz)=S(z)$ and $J(sg,sx)=J(g,x)$ even at both switches. This asserts neither invariance of the residual value nor a result for zero, negative, independent or impulse-only scaling.
+
+## 9. What does invertibility tell us about the solutions?
+
+At the specified binary-pressure roots of the original family, `solve_jac` and `jac_solve` verify both orders of composition. The rank is $3N$ for every supported mask. With all pressures one, the Euclidean condition number is $N+1$ for $2\le N\le64$. With one contact either mask gives 1. In the plane family, weighting every cross block by $1/(N+1)$ gives 2 for all $N\ge2$. Check the change of norm in `euclidean_sq` and the induced operator norms in `Condition₂`. The two general sufficient tests use the product norm.
+
+The [sliding interval](../ContactJacobian/SlidingInterval.lean#L62-L117) consists of non-isolated solutions with singular derivatives under a positive definite response. At [unit plane coupling](../ContactJacobian/PressureEndpoint.lean#L35-L96), pressure can move between sites without changing velocity. In [the frictionless example](../ContactJacobian/NoSolution.lean#L14-L66) the sum of the normal velocities rules out any solution. The [comparison](../paper/prior-art.md#inverses-conditioning-and-solution-sets) identifies earlier slip continua and the kinematic feasibility test.
+
+The [working manuscript](../paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask) treats these cases in Sections 17–20. To review the working proofs run the audit and inventory again with the current checkout. The stored v0.5.0 transcript predates the 35 additions.
 
 [Attribution and proof dependencies](../paper/credits.md) distinguish the project's Lean proofs from the earlier mathematical results and imported libraries.

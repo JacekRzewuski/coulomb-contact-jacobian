@@ -1,4 +1,4 @@
-# Differentiability and sharp rank bounds for coupled Coulomb contact residuals in Lean 4
+# Differentiability, rank and conditioning of coupled Coulomb contact residuals in Lean 4
 
 **Jacek Rzewuski and GPT-Astra 6.3 (AI assistant)**
 
@@ -86,6 +86,18 @@ At five contacts, a unit perturbation in the second tangent at one contact gives
 
 The `Frozen` model covers 1 to 64 sites with positive diagonal coefficients in each self-block. The examples establish existence in this model. Physical realization, convergence and implementation accuracy remain separate questions. The mathematical problem is differentiation of a contact law. The [Jacobian Conjecture](https://encyclopediaofmath.org/wiki/Jacobian_conjecture) concerns polynomial inverses.
 
+## Unreleased proofs
+
+For the original coupled family with 1 to 64 sites, every binary pressure profile gives an invertible **classical residual derivative** at its specified solution. The [full row formula and two-sided inverse](ContactJacobian/MixedInverse.lean) include the effect of each site's own increment. With all pressures one and $N\ge2$, the [eigenspace dimensions](ContactJacobian/Spectrum.lean) for $1/2,1,(N+1)/2$ are $N-1,2N,1$. The [Euclidean condition number](ContactJacobian/Conditioning.lean) is $N+1$, hence 65 at 64 sites. At one site it is 1. In the pressure-dependent family, the choice $\lambda=1/(N+1)$ gives condition number 2 for every finite $N\ge2$, with decreasing pairwise coupling.
+
+For general frozen systems, [a nonzero fixed direction of the projected increment](ContactJacobian/Invertibility.lean) characterizes singularity wherever the residual is differentiable. Two sufficient norm tests use the product norm. Three examples delimit what one can conclude about solutions.
+
+- [Regular sliding](ContactJacobian/SlidingInterval.lean) gives an interval of non-isolated roots for a fixed positive definite response and load. The derivative maps the direction of the interval to zero.
+- [Unit pressure coupling](ContactJacobian/PressureEndpoint.lean) lets pressure move between sites while preserving the same load. The derivative at the positive all-rim root is singular.
+- In [a frictionless two-site example](ContactJacobian/NoSolution.lean), no solution exists. Both normal velocities would have to be nonnegative and their sum is always $-2$.
+
+[Sections 17–20 of the working article](paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask) present the proofs. The archived reports cover v0.5.0. The [verification guide](verification/README.md#working-manuscript) gives the checks for the current sources.
+
 ## Reproduce the proof
 
 Install [Lean and Lake](https://lean-lang.org/install/) with Elan and Git. From the repository root run
@@ -115,4 +127,6 @@ W wersji 0.4.0 [oszacowanie rzędu](ContactJacobian/SwitchRank.lean#L87-L103) do
 
 W wersji 0.5.0 w [kontrprzykładzie z dwoma kontaktami](ContactJacobian/ClarkeCounterexample.lean#L151-L160) wybrana macierz jednostkowa przy zerowym rozwiązaniu nie należy ani do zbioru granic klasycznych jakobianów, ani do uogólnionego jakobianu Clarke’a. Dla jednostkowego przyrostu pierwszej składowej stycznej w kontakcie 0 różnica wierszy normalnych wynosi w obu zbiorach $-1/4$, a dla macierzy jednostkowej wynosi zero. [Obliczenie w Lean](ContactJacobian/ClarkeCounterexample.lean#L123-L139) daje pary $(-1/4,0)$ i $(0,1/4)$ dla przeciwnych kierunków oraz $(0,0)$ dla wybranej macierzy.
 
-Po instalacji Lean przez Elan oraz programu Git należy uruchomić powyższe polecenia w katalogu repozytorium. [Polski audyt](.docs/audit-pl.md) omawia osiem pytań, w tym zupełność dowodu, założenia, obie granice oraz dodatnie skalowanie. [Artykuł angielski](paper/contact-jacobian.md) zawiera wyprowadzenie wzorów i odnośniki do kodu Lean.
+[Rozdziały 17–20 wersji roboczej](paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask) opisują odwracalność i uwarunkowanie jakobianu. Dodatnio określona macierz odpowiedzi dopuszcza cały przedział rozwiązań w poślizgu. Osobny przykład bez tarcia nie ma rozwiązania.
+
+Po instalacji Lean przez Elan oraz programu Git należy uruchomić powyższe polecenia w katalogu repozytorium. [Polski audyt](.docs/audit-pl.md) omawia dziewięć pytań, w tym zupełność dowodu, założenia, obie granice oraz dodatnie skalowanie. [Artykuł angielski](paper/contact-jacobian.md) zawiera wyprowadzenie wzorów i odnośniki do kodu Lean.
