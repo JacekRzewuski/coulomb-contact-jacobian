@@ -4,7 +4,7 @@
 
 *1 January 2027. Working manuscript following the v0.7.0 tag.*
 
-**Abstract.** We characterize derivatives at coupled Coulomb switches and prove sharp rank bounds. For two tied pads we find the optimal maximum-norm coefficient at every mass and prove global convergence of a safeguarded Newton method. Full steps can cycle.
+**Abstract.** We prove differentiability tests and sharp rank bounds for coupled Coulomb contacts. For tied pads we solve an optimal error bound, prove a Galois obstruction and show why a convergent Newton safeguard can require arbitrarily many inner steps.
 
 ## Contents
 
@@ -72,9 +72,12 @@
 | [60. The scalar bound and a radical evaluation](#60-the-scalar-bound-and-a-radical-evaluation) | [61](contact-jacobian.pdf#page=61) |
 | [61. The exact Euclidean coefficient for light pads](#61-the-exact-euclidean-coefficient-for-light-pads) | [62](contact-jacobian.pdf#page=62) |
 | [62. A limit on radical formulas](#62-a-limit-on-radical-formulas) | [63](contact-jacobian.pdf#page=63) |
-| [63. Two singular choices and a smooth Newton cycle](#63-two-singular-choices-and-a-smooth-newton-cycle) | [64](contact-jacobian.pdf#page=64) |
-| [64. A convergent safeguard for every tied mass](#64-a-convergent-safeguard-for-every-tied-mass) | [65](contact-jacobian.pdf#page=65) |
-| [65. Correspondence with the Lean formalization](#65-correspondence-with-the-lean-formalization) | [66](contact-jacobian.pdf#page=66) |
+| [63. How to specify an irrational coefficient](#63-how-to-specify-an-irrational-coefficient) | [64](contact-jacobian.pdf#page=64) |
+| [64. Two singular choices and a smooth Newton cycle](#64-two-singular-choices-and-a-smooth-newton-cycle) | [65](contact-jacobian.pdf#page=65) |
+| [65. A convergent safeguard for every tied mass](#65-a-convergent-safeguard-for-every-tied-mass) | [66](contact-jacobian.pdf#page=66) |
+| [66. Why no finite fallback budget suffices](#66-why-no-finite-fallback-budget-suffices) | [67](contact-jacobian.pdf#page=67) |
+| [67. What changes for negative masses](#67-what-changes-for-negative-masses) | [68](contact-jacobian.pdf#page=68) |
+| [68. Correspondence with the Lean formalization](#68-correspondence-with-the-lean-formalization) | [69](contact-jacobian.pdf#page=69) |
 
 ## 1. The exact test for an affine residual
 
@@ -1976,7 +1979,7 @@ A polynomial combination of these left sides equals $16P(w)$. Lean verifies the 
 
 **Lean reference.** [TiedSextic.lean](../ContactJacobian/TiedSextic.lean).
 
-### Algebraic consequence outside Lean
+### A Galois obstruction verified in Lean
 
 The squarefree factorizations of $P$ modulo 3, 11 and 41 have degrees $(6)$, $(1,5)$ and $(1,1,1,1,2)$. The nonlinear factors, in the same order, are
 
@@ -1988,9 +1991,51 @@ $$
 X^2-10X+6.
 $$
 
-The linear roots are $-5$ modulo 11 and $-4,-14,15,7$ modulo 41. Trial division by every monic polynomial up to half each degree verifies irreducibility. Thus $P$ is irreducible over the rationals. Dedekind’s theorem gives a five-cycle and a transposition.[^24] The stabilizer of the fixed point of the five-cycle is transitive on the remaining points. Double transitivity now supplies every transposition by conjugation. The group is the nonsolvable symmetric group on six letters. By Galois’ criterion no root lies in a radical extension.[^25] Any radical expression for $B_2$ would also express its square. This excludes a formula in rational arithmetic and radicals valid for every mass. Simpler algebraic descriptions at other masses remain open.
+The linear roots are $-5$ modulo 11 and $-4,-14,15,7$ modulo 41. Over the fields of orders 3 and 11, Lean excludes factors of degree at most half the degree of each nonlinear factor by testing the corresponding finite extensions. Modulo 41 the quadratic reduces to $(X-5)^2=19$ and $19^{20}=-1$.
 
-## 63. Two singular choices and a smooth Newton cycle
+Irreducibility modulo 3 gives transitivity over the rationals. At 11 and 41 the derivative excludes collisions of reduced roots. Lifting Frobenius produces a five-cycle and a transposition, as in Dedekind’s cycle theorem.[^24] Conjugate the transposition to involve the fixed point of the five-cycle. Powers of that cycle then supply swaps with every other point. These generate $S_6$, a nonsolvable group.
+
+Thus no root belongs to a radical extension by Galois’ criterion.[^25] A radical formula for the optimum would also give one for its square. The proof allows complex intermediate values.
+
+**Lean reference.** [TiedGalois.lean](../ContactJacobian/TiedGalois.lean).
+
+## 63. How to specify an irrational coefficient
+
+The restriction concerns the operations available to a formula. Adjoining $\sqrt{2}$, or any field of constants obtainable by radicals over the rationals, still leaves the 2 kg optimum inaccessible. A real algebraic root operation gives a different answer. For the polynomial of the preceding section,
+
+$$
+B_2(2)=\sqrt{w},\qquad P(w)=0,\quad w\ge1.
+$$
+
+These conditions select one number. For $0\le t\le3$,
+
+$$
+P(1+t)=t^5(t-8)+t^2(576t^2+960t-9792)-23552t-1024<0.
+$$
+
+In $P(4+t)$ every nonconstant coefficient is positive. Hence $P$ increases strictly from 4 onwards. The coefficient test gives $B_2(2)\ge1$. Exact rational signs give the certified enclosure
+
+$$
+2.327665939787<B_2(2)<2.327665939789.
+$$
+
+### An algebraic description at every positive mass
+
+Let $U$ and $V$ denote squared tangential error and residual on the four-coordinate box. Write $E(m,b)$ for $b\ge1$ and the following test at every point with $V\le1$,
+
+$$
+U^3\le b^6 V,\qquad U+1-V\le b^2.
+$$
+
+Lean proves that $b=B_2(m)$ exactly when $E(m,b)$ holds and every $c$ satisfying $E(m,c)$ obeys $b\le c$.
+
+The following consequence uses real algebra outside Lean. Introduce nonnegative variables for lengths, split each maximum into cases and clear positive denominators. Real quantifier elimination[^26] then describes the graph by finitely many polynomial sign tests over the rationals. At a fixed mass discard identically zero polynomials after recording their signs. At least one remaining polynomial must vanish at the answer, since otherwise all signs persist on an interval, contradicting uniqueness.
+
+Thus the optimum is algebraic over the field generated by the mass. For algebraic input one can isolate the real roots and select the one satisfying the signs. The elimination polynomials for the full mass range have yet to be computed.
+
+**Lean reference.** [TiedAlgebraic.lean](../ContactJacobian/TiedAlgebraic.lean).
+
+## 64. Two singular choices and a smooth Newton cycle
 
 **Theorem 51.** For the tied system at unit drive, let $x_i=(a_i,c_i,p_i)$ and solve $J_m(x)(x-y)=F_m(x)$ with the inside selection at equality. When neither site slides, write $Y(h)$ for the solution with impulses $(1,h,1)$ and $(1,-h,1)$. Put $h_0=(c_0-c_1)/2$. Then
 
@@ -2018,7 +2063,7 @@ Reflection gives the reverse equation. Both Jacobians are classical and invertib
 
 **Lean reference.** [TiedChoice.lean](../ContactJacobian/TiedChoice.lean), [TiedCycle.lean](../ContactJacobian/TiedCycle.lean).
 
-## 64. A convergent safeguard for every tied mass
+## 65. A convergent safeguard for every tied mass
 
 **Theorem 52.** For every $m>0$ keep the same tied assembly and unit drive. Let $R_m(x)=\lVert F_m(x)\rVert_\infty$ and fix $0<\eta<1$. The following iteration converges to $x^*$ from every raw trial.
 
@@ -2042,11 +2087,73 @@ $$
 R_m(x_n)\le\eta^n R_m(x_0).
 $$
 
-The global estimate $\lVert x_n-x^*\rVert_\infty\le R_m(x_n)+(A R_m(x_n))^{1/3}$ with $A=16(|d-1|+1+2dk)/d$ now forces convergence. The two points of the preceding cycle have equal residual norms, so the safeguard rejects each cycling proposal. The estimate counts accepted outer updates. It gives no uniform bound on inner work and assumes exact arithmetic.
+The global estimate $\lVert x_n-x^*\rVert_\infty\le R_m(x_n)+(A R_m(x_n))^{1/3}$ with $A=16(|d-1|+1+2dk)/d$ now forces convergence. The two points of the preceding cycle have equal residual norms, so the safeguard rejects each cycling proposal. This estimate counts accepted outer updates in exact arithmetic. The next result shows why counting the internal steps gives a different answer.
 
 **Lean reference.** [TiedSafeguard.lean](../ContactJacobian/TiedSafeguard.lean).
 
-## 65. Correspondence with the Lean formalization
+## 66. Why no finite fallback budget suffices
+
+**Theorem 53.** Fix the mass at 2 kg, the drive at one and $0<\eta<1$. Given any integer budget $N\ge0$ and radius $\varepsilon>0$, there is a feasible trial $x$ with $0<\lVert x-x^*\rVert_\infty<\varepsilon$ for which the first passing reference index exceeds $N$.
+
+### A cubic target and a quadratic residual
+
+Take $0<h<1$ and use the feasible boundary pair
+
+$$
+x(h)_i=(\sqrt{1-h^2},(-1)^i h,1).
+$$
+
+Both tangent lengths are one. The initial residual satisfies $0<R_2(x(h))\le2h^3$. For each fixed $n\ge0$, however, the first tangential component at site zero obeys
+
+$$
+\lim_{h\downarrow0}\frac{[F_2(N_2^{n+1}(x(h)))]_{0,X}}{h^2}=\frac{(4/9)^n}{18}>0.
+$$
+
+To see the source of the mismatch, let $u$ be the incoming opposing amplitude, $r(u)=1/\sqrt{1+u^2}$ and $v$ the next amplitude. The new first coordinate equals the tangent approximation $r(u)+u r(u)^3(u-v)$. Its residual subtracts $r(v)$. Rationalizing the difference gives $u^2$ times a continuous factor with value $1/18$ at zero. Each amplitude update multiplies $u$ by a continuous factor with value $2/3$ there. Iterating this identity gives the displayed limit.
+
+### The order of the quantifiers matters
+
+Each fixed positive index fails for small enough $h$. Choose one $h$ for all indices through $N$. Index zero fails since $\eta<1$. Every individual search still ends.
+
+### How fast the delay grows
+
+A further deduction outside Lean gives the first passing index $j(h)$ for fixed $\eta$ up to a bounded error. Let $u_0=h$ and let $u_i$ be the amplitude after $i$ steps. The exact ratio is at most $2/3$ and equals $(2/3)(1+O(u_i^2))$. Thus $\sum_i u_i^2\le9h^2/5$. Summing logarithms gives $u_i=h(2/3)^i(1+O(h^2))$ uniformly in $i$.
+
+The initial norm is asymptotic to $h^3/2$ from the second tangent. After $i+1$ steps both first components are asymptotic to $u_i^2/18$ uniformly, since $u_i\le h$ and the factor above is continuous. The other tangential residuals are $O(u_i^3)$ and the normal residuals vanish. Comparing the first passing test and the preceding failure gives
+
+$$
+j(h)=\frac{\log(1/h)}{2\log(3/2)}+O(1).
+$$
+
+**Lean reference.** [TiedDelay.lean](../ContactJacobian/TiedDelay.lean).
+
+## 67. What changes for negative masses
+
+**Theorem 54.** Continue the unit-drive equations algebraically by keeping the shifted normal equal to one and using
+
+$$
+k=\frac{1}{2}+\frac{1}{m},\qquad d=\frac{4m}{3m+2}.
+$$
+
+Exclude $m=0$ and $m=-2/3$ where one of the formulas is undefined. For $m>0$ the residual and safeguarded step agree exactly with the preceding construction. For $m<0$ the safeguard converges to $x^*$ for every proposal and raw start if and only if $m\le-2$.
+
+### Why the threshold is sharp
+
+For $m\le-2$ we have $d>0$ and $k\ge0$. The projection estimate uses nonnegativity of the common-mode term $k(c_0+c_1)^2$. Retaining the other terms gives, also at $k=0$,
+
+$$
+\lVert x-x^*\rVert_\infty\le R_m(x)+\left(\frac{16(|d-1|+1+2dk)}{d}R_m(x)\right)^{1/3}.
+$$
+
+This proves uniqueness. For any fixed finite $d,k$ the residual is continuous and vanishes at the common root. The fallback search therefore still ends and the outer residual decays geometrically. The estimate converts this decay into convergence to $x^*$.
+
+For $-2<m<-2/3$ we have $d>0$ and $k<0$. Put $a=-m/2$ and give both sites the impulse $(a,\sqrt{1-a^2},1)$. The shifted tangent is the original tangent multiplied by $1-2dk>1$, so disk projection returns the same impulse. For $-2/3<m<0$ we have $d<0$. Both impulses $(-1,0,1)$ are fixed since the shifted tangent is $(-1+2d,0)$. Either additional zero stops the iteration immediately.
+
+The generalized mass quadratic form takes a negative value for every negative mass. These algebraic continuations lie outside the positive mechanical model.
+
+**Lean reference.** [TiedSigned.lean](../ContactJacobian/TiedSigned.lean).
+
+## 68. Correspondence with the Lean formalization
 
 All declarations below use the `Photon.Contact` namespace in [ContactJacobian/](../ContactJacobian/).
 
@@ -2068,9 +2175,9 @@ All declarations below use the `Photon.Contact` namespace in [ContactJacobian/](
 
 **Theorems 30–32.** [`ShiftTransfer`](../ContactJacobian/ShiftTransfer.lean) and [`Sensitivity`](../ContactJacobian/Sensitivity.lean) give the tests. [`Directional`](../ContactJacobian/Directional.lean) and [`LoadExample`](../ContactJacobian/LoadExample.lean) cover the limits and the load kink.
 
-**Theorems 33–52.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. Sections 45–64 give the error and iteration proofs.
+**Theorems 33–54.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. Sections 45–67 give the error, algebra and iteration proofs.
 
-Lean 4.19.0 and Mathlib c44e0c8e give 685 public reports. The audit of all safe declarations in 88 modules found only propositional extensionality, classical choice and quotient soundness.[^26]
+Lean 4.19.0 and Mathlib c44e0c8e give 748 public reports. The audit of all safe declarations in 95 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
 
 See the [working checks](../verification/README.md#working-manuscript) and [companion studies](README.md). Independent reproduction and human review remain open.
 
@@ -2126,4 +2233,6 @@ See the [working checks](../verification/README.md#working-manuscript) and [comp
 
 [^25]: Leo Goldmakher, “[Galois Theory, Lecture 22](https://web.williams.edu/Mathematics/lg5/394/LS22.pdf)”, pp. 1–3, Galois’ solvability criterion.
 
-[^26]: Lean contributors, “[Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)”, The Lean Language Reference, discussion of `#print axioms` and `sorryAx`. See [Audit.lean](../Audit.lean) for the current checks.
+[^26]: Stanford EE464, “[Tarski-Seidenberg and Quantifier Elimination](https://lall.stanford.edu/ee464/lectures/positivstellensatz.pdf#page=5)”, Positivstellensatz, slide 5.
+
+[^27]: Lean contributors, “[Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)”, The Lean Language Reference, discussion of `#print axioms` and `sorryAx`. See [Audit.lean](../Audit.lean) for the current checks.

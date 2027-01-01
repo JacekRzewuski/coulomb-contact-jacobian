@@ -2,9 +2,13 @@
 
 ## Unreleased
 
-- Added 49 public Lean theorems after 6d07a0c. [Theorems 48–50](paper/contact-jacobian.md#58-three-mass-ranges-for-the-maximum-norm) evaluate the maximum-norm coefficient at all positive masses and the Euclidean coefficient for light pads. The squared Euclidean optimum at 2 kg satisfies a sextic. The article separates the radical evaluation and Galois argument from the Lean proofs.
+- Added 63 public Lean theorems after f8332e7. [Paper C](paper/paper-c/existence-multiplicity-stability.md#30-a-limit-on-radical-formulas) now proves the full Galois obstruction in Lean, isolates the real root for the 2 kg optimum and gives a rational enclosure. The all-mass graph is formal. The real quantifier-elimination consequence is a separate mathematical argument.
+- [Paper B](paper/paper-b/generalized-differentiation.md#18-why-no-finite-fallback-budget-suffices) proves unbounded reference search on arbitrarily close feasible starts and classifies convergence to the original root for the algebraic continuation to negative masses. The positive mechanical model is unchanged.
+- The four working manuscripts now cover 54 numbered results, with 97 Lean sources and 748 public theorem reports in the shared library.
+
+- Added 49 public Lean theorems after 6d07a0c. [Theorems 48–50](paper/contact-jacobian.md#58-three-mass-ranges-for-the-maximum-norm) evaluate the maximum-norm coefficient at all positive masses and the Euclidean coefficient for light pads. The squared Euclidean optimum at 2 kg satisfies a sextic. At that checkpoint the radical evaluation and Galois argument were outside Lean.
 - Distinguished [two singular selections](ContactJacobian/TiedChoice.lean), proved an [invertible Newton two-cycle](ContactJacobian/TiedCycle.lean) at 2/11 kg and established [global convergence with an actual-residual test](ContactJacobian/TiedSafeguard.lean) at every positive mass. These results concern tied pads at unit drive.
-- Updated the working article, all three companions, source index, credits, bilingual audit guides and verification notes. The draft uses 90 Lean files and 685 public reports. The tagged verification files remain unchanged.
+- Updated the working article, all three companions, source index, credits, bilingual audit guides and verification notes. The f8332e7 snapshot used 90 Lean files and 685 public reports. The tagged verification files remain unchanged.
 
 - Added 70 audited theorems after f528519. [Paper B](paper/paper-b/generalized-differentiation.md#13-a-singular-root-with-exact-newton-steps) proves global Newton convergence at the 2 kg tied root with zero redistribution on singular starts, the sharp opposing factor $2/3$ and the [all-mass singularity test](ContactJacobian/TiedBranch.lean).
 - [Paper C](paper/paper-c/existence-multiplicity-stability.md#22-the-best-maximum-norm-coefficient-at-two-kilograms) gives the optimal coefficients on the full region at 2 kg, approximately 1.883204 and 2.327666. [Bounded four-variable formulas](ContactJacobian/TiedFormula.lean) characterize both coefficients for every positive mass. These results concern raw impulses.

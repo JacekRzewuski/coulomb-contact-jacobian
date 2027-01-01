@@ -1276,6 +1276,135 @@ import Lean.Util.CollectAxioms
 #print axioms Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.safe_stops
 #print axioms Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.safe_global
 
+/- Galois obstruction, unbounded search delay and signed algebraic continuation. -/
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.poly_spec
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.poly_eval
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.val_map
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.irreducible
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.fifth_power
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.six
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.action_trans
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.reduction
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.swap_of_counts
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.full_action
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.five_cycle
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.transposition
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.symmetric
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.nonsolvable
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.no_radical_root
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.euclidean_no_radicals
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.radical_constants
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.irrational
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.coefficient_graph
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.root_selector
+#check Photon.Contact.Frozen.Guided.TiedBest.Obstruction.enclosure
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.tangent_error
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.curvature_continuous
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.curvature_zero
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.advance_scaled
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.scale_continuous
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.scale_zero
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.coefficient_continuous
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.coefficient_zero
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.orbit_first
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.normalized_first_limit
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.trial_nonzero
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.initial_cubic
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.reject_positive_index
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.reject_finite
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.unbounded_near
+#check Photon.Contact.Frozen.Guided.TiedNewton.Delay.no_uniform_bound
+#check Photon.Contact.Frozen.Guided.TiedSigned.stepSize_rational
+#check Photon.Contact.Frozen.Guided.TiedSigned.agrees
+#check Photon.Contact.Frozen.Guided.TiedSigned.root_zero
+#check Photon.Contact.Frozen.Guided.TiedSigned.negative_step_root
+#check Photon.Contact.Frozen.Guided.TiedSigned.negative_weight_root
+#check Photon.Contact.Frozen.Guided.TiedSigned.constant_ne_root
+#check Photon.Contact.Frozen.Guided.TiedSigned.upper_negative
+#check Photon.Contact.Frozen.Guided.TiedSigned.middle_negative
+#check Photon.Contact.Frozen.Guided.TiedSigned.unique_root
+#check Photon.Contact.Frozen.Guided.TiedSigned.lower_negative_signs
+#check Photon.Contact.Frozen.Guided.TiedSigned.lower_negative_unique
+#check Photon.Contact.Frozen.Guided.TiedSigned.projected_rows
+#check Photon.Contact.Frozen.Guided.TiedSigned.projected_cubic
+#check Photon.Contact.Frozen.Guided.TiedSigned.mixed_product
+#check Photon.Contact.Frozen.Guided.TiedSigned.residual_continuous
+#check Photon.Contact.Frozen.Guided.TiedSigned.fallback_exists
+#check Photon.Contact.Frozen.Guided.TiedSigned.fallback_accepts
+#check Photon.Contact.Frozen.Guided.TiedSigned.safe_decrease
+#check Photon.Contact.Frozen.Guided.TiedSigned.safe_stops
+#check Photon.Contact.Frozen.Guided.TiedSigned.safe_geometric
+#check Photon.Contact.Frozen.Guided.TiedSigned.safe_global
+#check Photon.Contact.Frozen.Guided.TiedSigned.zero_orbit
+#check Photon.Contact.Frozen.Guided.TiedSigned.wrong_root_prevents_convergence
+#check Photon.Contact.Frozen.Guided.TiedSigned.negative_safe_iff
+#check Photon.Contact.Frozen.Guided.TiedSigned.negative_mass_form
+#check Photon.Contact.Frozen.Guided.TiedSigned.positive_safe_agrees
+
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.poly_spec
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.poly_eval
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.val_map
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.irreducible
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.fifth_power
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.six
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.action_trans
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.reduction
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.swap_of_counts
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.full_action
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.five_cycle
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.transposition
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.symmetric
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.nonsolvable
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.no_radical_root
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.euclidean_no_radicals
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.radical_constants
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.irrational
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.coefficient_graph
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.root_selector
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Obstruction.enclosure
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.tangent_error
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.curvature_continuous
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.curvature_zero
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.advance_scaled
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.scale_continuous
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.scale_zero
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.coefficient_continuous
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.coefficient_zero
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.orbit_first
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.normalized_first_limit
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.trial_nonzero
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.initial_cubic
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.reject_positive_index
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.reject_finite
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.unbounded_near
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Delay.no_uniform_bound
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.stepSize_rational
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.agrees
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.root_zero
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.negative_step_root
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.negative_weight_root
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.constant_ne_root
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.upper_negative
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.middle_negative
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.unique_root
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.lower_negative_signs
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.lower_negative_unique
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.projected_rows
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.projected_cubic
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.mixed_product
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.residual_continuous
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.fallback_exists
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.fallback_accepts
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.safe_decrease
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.safe_stops
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.safe_geometric
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.safe_global
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.zero_orbit
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.wrong_root_prevents_convergence
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.negative_safe_iff
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.negative_mass_form
+#print axioms Photon.Contact.Frozen.Guided.TiedSigned.positive_safe_agrees
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -1290,8 +1419,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 88 do
-    throwError m!"Expected the library root and eighty-seven source modules, found {modules}"
+  unless modules == 95 do
+    throwError m!"Expected the library root and ninety-four source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

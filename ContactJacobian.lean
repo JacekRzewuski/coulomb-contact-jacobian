@@ -39,3 +39,6 @@ import ContactJacobian.TiedSextic
 import ContactJacobian.TiedChoice
 import ContactJacobian.TiedCycle
 import ContactJacobian.TiedSafeguard
+import ContactJacobian.TiedAlgebraic
+import ContactJacobian.TiedDelay
+import ContactJacobian.TiedSigned

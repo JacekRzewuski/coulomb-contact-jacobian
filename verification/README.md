@@ -20,9 +20,44 @@ Rational interval bounds on the square roots checked the rounded values separate
 
 **Additional algebra checks.** Outside Lean, the radical evaluation agreed with bisection of the maximum-norm quartic to within $10^{-35}$ at 465 positive masses. For the [Galois argument](../paper/contact-jacobian.md#62-a-limit-on-radical-formulas), exact integer arithmetic checked that the stated distinct monic factors multiply to the sextic modulo each prime. To reproduce the irreducibility check, divide each nonlinear factor of degree $n$ by every monic polynomial of degrees 1 through $\lfloor n/2\rfloor$ over that field. There are 39, 132 and 41 such divisors modulo 3, 11 and 41 respectively. None gives zero remainder. The group-theoretic deduction uses the two classical results cited in the article. The arithmetic checks are separate from the public Lean reports.
 
-The working audit checked 685 public results and 2,056 safe declarations across 88 modules, including private helpers. Only `propext`, `Classical.choice` and `Quot.sound` appeared. A deliberately invalid module in a separate copy reached the axiom gate and was rejected for both an extra axiom and `sorryAx`.
+**Galois group and search cost.** After f8332e7 the [Galois proof](../ContactJacobian/TiedGalois.lean) and [real-root selector](../ContactJacobian/TiedAlgebraic.lean) complete Theorem 50. The [delay](../ContactJacobian/TiedDelay.lean) and [negative-parameter classification](../ContactJacobian/TiedSigned.lean) give Theorems 53–54. The 63 new theorem reports retain all 685 earlier public types and axiom lists. See the [complete list](../paper/README.md#supporting-results-for-theorems-50-53-and-54). Lean checks the all-mass coefficient graph and unbounded inner cost. The quantifier-elimination argument and logarithmic delay estimate in the article are separate analytical deductions.
 
-Use the three [Lean commands](#procedure) with the pinned dependencies. For this snapshot, hash the 90 Lean sources listed by the [paper index](../paper/README.md#shared-source-and-reproducibility) and the same three configuration files as below. The 93-input manifest has SHA-256 `202938333d1006b01e943147f03812c84c97a6906cbc75ffa9c87342a4d2c965`. The complete Windows and offline Debian audits agree at `dfc20beef4bd2fd9bd089acb1fd6375fac69647e6f9d4f460e8a197359457779`. The inventory starts at 530 claims and reaches 1,203 project rows. With aligned compiled dependencies both platforms produced 25,767 rows with SHA-256 `ce748a866f47a281db4951c44cb57d65c21535b1c529880e752e34d1aefa9c01`. The alternate Windows cache gave 25,775 rows with the same [22 upstream differences](#what-differed-with-the-earlier-cache). These were local runs on one host.
+**Reproduce the group order.** The library proves that every permutation of the six roots occurs and uses this surjection to rule out radicals. For an explicit isomorphism, two automorphisms agreeing on the roots agree on the splitting field. We compiled the following supplementary check with the same pins. It is separate from the 748 public reports.
+
+```lean
+import ContactJacobian.TiedGalois
+
+open Polynomial Photon.Contact.Frozen.Guided.TiedBest.Obstruction
+
+theorem six_bijective : Function.Bijective action := by
+  refine ⟨?_, symmetric⟩
+  rw [injective_iff_map_eq_one]
+  intro g h
+  ext (x hx)
+  exact Subtype.ext_iff.mp (Equiv.Perm.ext_iff.mp h ⟨x,hx⟩)
+
+noncomputable def full_equivalence : P.Gal ≃* Equiv.Perm (Fin 6) :=
+  (MulEquiv.ofBijective action six_bijective).trans
+    { toEquiv := (Fintype.equivFinOfCardEq six).permCongr
+      map_mul' := fun a b => ((Fintype.equivFinOfCardEq six).permCongr_trans b a).symm }
+
+theorem cardinal : Fintype.card P.Gal = 720 := by
+  rw [Fintype.card_congr full_equivalence.toEquiv, Fintype.card_perm, Fintype.card_fin]
+  decide
+
+#print axioms six_bijective
+#print axioms cardinal
+```
+
+**All positive masses.** The [supplementary polynomial test](#supplementary-polynomial-test) proves an equivalent graph specification with six real trial variables, addition, multiplication and order. The subsequent elimination argument remains analytical.
+
+**Independent arithmetic controls.** Exact integer signs of $P(b^2)$ put the 2 kg Euclidean coefficient between $2.327665939787$ and $2.327665939788$. The public Lean enclosure has upper endpoint $2.327665939789$. A separate Lean check also verified the tighter endpoint, the concrete complex extension and the signed examples at $-2,-1,-1/2$. For the feasible delay path, interval arithmetic with outward rounding checked each rejection and the first passing test for 17 cases. For $\eta=1/2$ and $h=10^{-6},10^{-12},10^{-24}$ the first accepted indices were 17, 34 and 68. These checks supplement the formal proofs. This counterexample also reaches the fallback with the 2 kg reference step as the proposal. Take a rejected prefix of length at least one. Its first positive index is the proposal itself, so the search is actually entered. The [signed-parameter discussion](../paper/prior-art.md#mass-dependence-and-algebraic-limits) separately shows why residual decay alone can even permit two accumulation points for arbitrary proposals.
+
+The working audit checked 748 public results and 2,228 safe declarations across 95 modules, including private helpers. Only `propext`, `Classical.choice` and `Quot.sound` appeared. A deliberately invalid module in a separate copy reached the axiom gate and was rejected for both an extra axiom and `sorryAx`.
+
+Use the three [Lean commands](#procedure) with the pinned dependencies. For this snapshot, hash the 97 Lean sources listed by the [paper index](../paper/README.md#shared-source-and-reproducibility) and the three configuration files below. The 100-input manifest has SHA-256 `501734fbbeefb65bc439d43e228cec8102cf925231a47f372d8562e67ee2409b`. The complete native Windows and offline Debian audits agree at `d5d9fba4e8fb00063a9206434264d0e3f788be5a03489732c8346b682a21dc53`. The inventory starts at 593 named claims and reaches 1,333 project rows. Windows and Debian produced the same 33,890 theorem rows, SHA-256 `db7a168634064047fda720f8bda5b14a680984c235157fb590d2aaa33dfb5c0b`. All 25,767 rows in the aligned f8332e7 inventory remain. The 15 names absent relative to its alternate Windows cache are exactly the earlier [Windows-only Mathlib helpers](#what-differed-with-the-earlier-cache). No project row was lost.
+
+The first name check identified two extra compiler-generated names from local primality instances. Moving those facts into their four proof sites removed the exports. Windows Lake rebuilt the five affected modules after checking the other 90 against the initial build. Offline Debian built all 95 project modules from source. Both builds used the pinned dependency revisions. The final index and audit agree on all 748 public theorem names. These were local runs on one host.
 
 The stored transcripts, hashes and counts below describe **v0.7.0**. Use that tag for the recorded comparison. For the working proof, generate a fresh manifest and save new reports separately.
 
@@ -125,3 +160,136 @@ The [v0.7.0 theorem index](https://github.com/JacekRzewuski/coulomb-contact-jaco
 [Audit.lean](../Audit.lean) covers every safe project declaration under the imported root. It follows transitive dependencies through [Lean’s recursive collector](https://github.com/leanprover/lean4/blob/v4.19.0/src/Lean/Util/CollectAxioms.lean) and rejects unexpected axioms, an incorrect module count or empty roots. Generated unsafe implementations are excluded as roots. This procedure relies on the Lean kernel, toolchain and imported artifacts. See the [Lean reference](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) and [source attribution](../paper/credits.md).
 
 These are local cross-platform checks. Independent reproduction and human review of the definitions and hypotheses remain open.
+
+## Supplementary polynomial test
+
+For $m>0$ the condition below uniquely specifies the optimal Euclidean coefficient under the original unit guards. It is a check of the [graph theorem](../ContactJacobian/TiedAlgebraic.lean) against a formulation suitable for real quantifier elimination. The six trial variables are the four tangential coordinates and one scalar per site. The proposed coefficient and its competitors are separate variables. All indices range over two sites. Expanding `sq` and `fromRoot` leaves only polynomial equalities and inequalities.
+
+Let $D=3m+2$ and let $A_i$ be $D$ times the shifted tangent. The nonnegative scalar $s_i$ satisfies $Ds_i\le1$ and $\|s_i A_i\|_2^2\le1$, with at least one equality. Thus $s_i A_i$ is the disk projection, including the case of equality at the rim. The argument does not require the sites to use the same branch.
+
+After `lake build ContactJacobian`, copy the complete block to a separate file named `PolynomialTest.lean` and run `lake env lean PolynomialTest.lean` in that package. We checked the block separately under the project pins. Its final axiom list is `propext`, `Classical.choice` and `Quot.sound`. This supplementary example is outside the 97-source manifest and 748 library reports. It does not execute quantifier elimination.
+
+```lean
+import ContactJacobian.TiedAlgebraic
+import ContactJacobian.TiedRows
+
+/-! Supplementary denominator-free coefficient test for positive masses. -/
+
+noncomputable section
+namespace Photon.Contact.Frozen.Guided.TiedBest.PolynomialTest
+open Impulse
+
+def den (m : ℝ) := 3*m+2
+
+def raw (m : ℝ) (p : Plane) (i : Fin 2) : ℝ × ℝ :=
+  ((2-m)*(p i).1+4*m, den m*(p i).2-(2*m+4)*((p 0).2+(p 1).2))
+
+def Scale (d x y s : ℝ) :=
+  0 ≤ s ∧ s*d ≤ 1 ∧ (s*x)^2+(s*y)^2 ≤ 1 ∧ (s*d = 1 ∨ (s*x)^2+(s*y)^2 = 1)
+
+def Scales (m : ℝ) (p : Plane) (s : Fin 2 → ℝ) :=
+  ∀ i, Scale (den m) (raw m p i).1 (raw m p i).2 (s i)
+
+def candidate (m : ℝ) (p : Plane) (s : Fin 2 → ℝ) : Plane :=
+  fun i => ((p i).1-s i*(raw m p i).1,(p i).2-s i*(raw m p i).2)
+
+def test (m b : ℝ) :=
+  1 ≤ b ∧ ∀ (p : Plane) (s : Fin 2 → ℝ),
+    (∀ i, -2 ≤ (p i).1 ∧ (p i).1 ≤ 2 ∧ -2 ≤ (p i).2 ∧ (p i).2 ≤ 2) →
+    Scales m p s → sq (candidate m p s) ≤ 1 →
+    sq (fromRoot p)^3 ≤ (b^2)^3 * sq (candidate m p s) ∧
+    sq (fromRoot p) + (1-sq (candidate m p s)) ≤ b^2
+
+private theorem scale_disk {d : ℝ} (hd : 0 < d) (z : Impulse) (h : z.normal = 1) :
+    let x := d*z.x
+    let y := d*z.y
+    (∃ s, Scale d x y s) ∧ ∀ s, Scale d x y s →
+      s*x = (disk 1 z).x ∧ s*y = (disk 1 z).y := by
+  intro x y
+  have b (s : ℝ) : (s*x)^2+(s*y)^2 = (s*d*z.radius)^2 := by
+    rw [mul_pow (s*d), radius_sq]
+    unfold x y
+    ring
+  by_cases a : z.radius ≤ 1
+  · have eq : disk 1 z = z := disk_fixed (by rw [feasible,h]; norm_num; exact a)
+    have h1 : d⁻¹*d = 1 := inv_mul_cancel₀ hd.ne'
+    refine ⟨⟨d⁻¹,by positivity,h1.le,?_,Or.inl h1⟩,?_⟩
+    · rw [b,h1,one_mul]
+      nlinarith [radius_nonneg z]
+    rintro s ⟨hs,hu,_,ha⟩
+    have e : s*d = 1 := by
+      rcases ha with e|e
+      · exact e
+      rw [b] at e
+      have ha := mul_le_mul_of_nonneg_left a (mul_nonneg hs hd.le)
+      have hp := mul_nonneg (mul_nonneg hs hd.le) (radius_nonneg z)
+      nlinarith
+    rw [eq]
+    unfold x y
+    rw [← mul_assoc,← mul_assoc,e,one_mul,one_mul]
+    exact ⟨rfl,rfl⟩
+  have hp := lt_of_not_ge a
+  have hr := zero_lt_one.trans hp
+  have br : diskBranch 1 z = .sliding := by norm_num [diskBranch,h,a]
+  have h1 : (d*z.radius)⁻¹*d*z.radius = 1 := by field_simp
+  have h2 : (d*z.radius)⁻¹*d ≤ 1 := by
+    apply le_of_mul_le_mul_right _ hr
+    rw [h1,one_mul]
+    exact hp.le
+  have h3 : ((d*z.radius)⁻¹*x)^2+((d*z.radius)⁻¹*y)^2 = 1 := by rw [b,h1,one_pow]
+  refine ⟨⟨_,by positivity,h2,h3.le,Or.inr h3⟩,?_⟩
+  rintro s ⟨hs,_,hu,ha⟩
+  have e : s*d*z.radius = 1 := by
+    rw [b] at hu
+    rcases ha with e|e
+    · rw [e,one_mul] at hu; nlinarith
+    rw [b] at e
+    nlinarith [mul_nonneg (mul_nonneg hs hd.le) hr.le]
+  have u : s*d = z.radius⁻¹ := by apply eq_inv_of_mul_eq_one_left e
+  simp only [x,y,← mul_assoc s d,u,disk,br,rim,scale,h,one_div,one_mul]
+  constructor <;> ring_nf
+
+private theorem scales {m : ℝ} (hm : 0 < m) (p : Plane) :
+    (∃ s, Scales m p s) ∧ ∀ s, Scales m p s → candidate m p s = planar m p := by
+  have hd : 0 < den m := by unfold den; positivity
+  have e (i : Fin 2) : raw m p i = (den m*(argumentAt m p i).x,den m*(argumentAt m p i).y) := by
+    obtain ⟨_,_,a,b⟩ := tiedStep_spec hm
+    change _ = (den m*((p i).1-tiedStep m*(-1+(p i).1)),
+      den m*((p i).2-tiedStep m*(weight m*((p 0).2+(p 1).2))))
+    rw [← mul_assoc (tiedStep m), a,b]
+    unfold raw den
+    have hx : 0 < 3*m+2 := by positivity
+    ext <;> field_simp <;> ring_nf
+  choose s hs using fun i => (scale_disk hd (argumentAt m p i) rfl).1
+  refine ⟨⟨s,fun i => by rw [e]; exact hs i⟩,?_⟩
+  intro t ht
+  funext i
+  have h := ht i
+  rw [e] at h
+  obtain ⟨u,v⟩ := (scale_disk hd (argumentAt m p i) rfl).2 _ h
+  simp only [candidate,planar,e,u,v]
+
+theorem test_iff {m : ℝ} (hm : 0 < m) (b : ℝ) :
+    test m b ↔ EuclidTest m b := by
+  have box (p : Plane) : ‖p‖ ≤ 2 ↔ ∀ i, -2 ≤ (p i).1 ∧ (p i).1 ≤ 2 ∧
+      -2 ≤ (p i).2 ∧ (p i).2 ≤ 2 := by
+    rw [pi_norm_le_iff_of_nonneg (by norm_num : (0:ℝ) ≤ 2)]
+    simp only [Prod.norm_def,Real.norm_eq_abs,max_le_iff,abs_le,and_assoc]
+  constructor
+  · rintro ⟨h,f⟩
+    refine ⟨h,fun p hp => ?_⟩
+    obtain ⟨s,hs⟩ := (scales hm p).1
+    have e := f p s ((box p).mp hp) hs
+    rwa [(scales hm p).2 _ hs] at e
+  · rintro ⟨h,f⟩
+    refine ⟨h,fun p s hp hs => ?_⟩
+    rw [(scales hm p).2 _ hs]
+    exact f p ((box p).mpr hp)
+
+theorem graph {m : ℝ} (hm : 0 < m) (b : ℝ) :
+    b = bestEuclid m ↔ test m b ∧ ∀ c, test m c → b ≤ c := by
+  simp only [test_iff hm, Obstruction.coefficient_graph hm]
+
+#print axioms graph
+end Photon.Contact.Frozen.Guided.TiedBest.PolynomialTest
+```

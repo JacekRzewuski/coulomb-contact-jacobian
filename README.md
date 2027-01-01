@@ -4,7 +4,7 @@
 
 [Comprehensive article](paper/contact-jacobian.md) / [Article in PDF](paper/contact-jacobian.pdf) / [Editable article](paper/contact-jacobian.docx) / [English audit](.docs/audit-en.md) / [Audyt po polsku](.docs/audit-pl.md)
 
-**Working draft after [v0.7.0](CHANGELOG.md).** At a coupled switch, an exact Newton step can reach the root using a matrix outside the Clarke set. Under strict contraction any fixed acceptance threshold between zero and one gives global safeguarded convergence. For two tied pads at unit drive the best local error exponent is one third at every positive total mass. The [working verification](verification/README.md#working-manuscript) covers 685 public reports. The tagged version retains its original 407 reports.
+**Working draft after [v0.7.0](CHANGELOG.md).** At a coupled switch, an exact Newton step can reach the root using a matrix outside the Clarke set. Under strict contraction any fixed acceptance threshold between zero and one gives global safeguarded convergence. For two tied pads at unit drive the best local error exponent is one third at every positive total mass. The [working verification](verification/README.md#working-manuscript) covers 748 public reports. The tagged version retains its original 407 reports.
 
 **Which impulses solve the contact law?** [Theorem 27](paper/contact-jacobian.md#34-which-impulses-satisfy-the-discrete-contact-law) proves that a raw impulse solves the unweighted equation exactly when every site satisfies normal complementarity and minimizes tangential work. The [Lean proof](ContactJacobian/DiscreteLaw.lean) covers positive sitewise normal and tangent steps, including zero friction, zero pressure and stick–slip ties. See the [working checks](verification/README.md#working-manuscript).
 
@@ -80,7 +80,9 @@ At every positive mass the [selected matrix](ContactJacobian/TiedBranch.lean) is
 
 **Choosing a step.** When both shifted tangents are inside or on the rim, the [least Euclidean correction](ContactJacobian/TiedChoice.lean) preserves the difference of the incoming second tangents. The smallest next iterate reaches the solution. Neither rule prevents the [smooth two-cycle](ContactJacobian/TiedCycle.lean) at $m=2/11$ kg. Both impulses alternate together between $(-5/4,\sqrt3/4,1)$ and $(-5/4,-\sqrt3/4,1)$. Both Jacobians are invertible.
 
-**A safeguard for all masses.** [Theorem 52](paper/contact-jacobian.md#64-a-convergent-safeguard-for-every-tied-mass) stops at zero and accepts a proposal if the actual maximum residual falls by a factor at most $\eta$, for any fixed $0<\eta<1$. Otherwise take successive reference Newton steps at 2 kg from the current point until the same test passes. The models share their unit-drive root. [Lean proves](ContactJacobian/TiedSafeguard.lean) finite search and global convergence from every raw trial, with residual at most $\eta^n$ times its starting value after $n$ outer steps. The number of reference steps can vary.
+**A safeguard for positive masses.** [Theorem 52](paper/contact-jacobian.md#65-a-convergent-safeguard-for-every-tied-mass) stops at zero and accepts a proposal if the actual maximum residual falls by a factor at most $\eta$, for any fixed $0<\eta<1$. Otherwise take successive reference Newton steps at 2 kg from the current point until the same test passes. The models share their unit-drive root. [Lean proves](ContactJacobian/TiedSafeguard.lean) finite search and global convergence from every raw trial, with residual at most $\eta^n$ times its starting value after $n$ outer steps. [Theorem 53](ContactJacobian/TiedDelay.lean) rules out any fixed budget for the inner search. Even at 2 kg, feasible starts arbitrarily near the root can fail the test for any prescribed number of steps.
+
+**Signed parameters.** The [algebraic continuation](paper/contact-jacobian.md#67-what-changes-for-negative-masses) keeps the shifted normal at one. Among $m<0$ with $m\ne-2/3$, convergence to the original root from every start for every proposal holds exactly for $m\le-2$. In the other two intervals explicit additional zeros stop the iteration. [Lean also checks](ContactJacobian/TiedSigned.lean) that a negative mass violates positivity of the generalized mass form. This continuation is outside the mechanical assumptions.
 
 ## Optimal coefficients on the full region
 
@@ -105,13 +107,13 @@ For the tied unit-drive model set $d=4m/(3m+2)$ and $b=d-|1-d|$. [Theorem 48](pa
 
 The [real-radical evaluation](paper/contact-jacobian.md#60-the-scalar-bound-and-a-radical-evaluation) is an algebraic consequence of the Lean quartic. Solving the monotone circle equation on $[0,1]$ is another way to evaluate it.
 
-In the Euclidean norm [Theorem 49](ContactJacobian/TiedLight.lean) gives $B_2^3=2(3m+2)^3/(m(2-m)^2)$ for $0<m\le2/(1+8\sqrt2)$. At 2 kg, Lean proves that $B_2^2$ satisfies a [sextic equation](ContactJacobian/TiedSextic.lean). A [separate Galois argument](paper/contact-jacobian.md#62-a-limit-on-radical-formulas) rules out a single formula in rational arithmetic and radicals valid for all masses. For other masses outside the light range, the four-variable Euclidean formula remains available.
+In the Euclidean norm [Theorem 49](ContactJacobian/TiedLight.lean) gives $B_2^3=2(3m+2)^3/(m(2-m)^2)$ for $0<m\le2/(1+8\sqrt2)$. At 2 kg, Lean proves that $B_2^2$ is the unique root at least one of a [sextic](ContactJacobian/TiedSextic.lean). The [Galois group is the full symmetric group](ContactJacobian/TiedGalois.lean) on the six roots. Even with complex intermediate values and precomputed radical constants, no radical formula over the rationals can give this coefficient. The [real-root characterization](ContactJacobian/TiedAlgebraic.lean) gives $2.327665939787 < B_2(2) < 2.327665939789$. [Section 63](paper/contact-jacobian.md#63-how-to-specify-an-irrational-coefficient) explains the separate quantifier-elimination argument for all positive masses. The [runnable Lean supplement](verification/README.md#supplementary-polynomial-test) reduces its input to polynomial constraints on six real trial variables.
 
 **A simple sufficient Euclidean bound.** For any mass, $B_2\le2B_\infty$. To see this, write $U,V$ for the squared tangent error and residual in [Theorem 47](paper/contact-jacobian.md#57-exact-coefficient-formulas-for-every-positive-mass). The four tangent coordinates give $U\le4B_\infty^2 V^{1/3}$ when $V\le1$. With $t=V^{1/3}$ the unused normal budget satisfies $1-V=(1-t)(1+t+t^2)\le3(1-t)$. Thus $U+1-V\le4B_\infty^2$ since $B_\infty\ge1$. Both endpoints pass. This estimate can be conservative and is separate from the numbered results.
 
 ## Three research papers
 
-The [paper index](paper/README.md) connects all 52 numbered results to the expanded manuscripts and the common Lean source snapshot. The [earlier editions](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/paper) cover Theorems 1–26.
+The [paper index](paper/README.md) connects all 54 numbered results to the expanded manuscripts and the common Lean source snapshot. The [earlier editions](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/paper) cover Theorems 1–26.
 
 | Paper | Research question | Read |
 |---|---|---|
@@ -279,7 +281,7 @@ The [verification record](verification/README.md) includes the build, axiom repo
 
 ## Opis i instrukcja
 
-[Trzy artykuły](paper/README.md) omawiają kolejno różniczkowalność i rząd, wybór macierzy w metodzie Newtona oraz istnienie, liczbę i stabilność rozwiązań. Tabela wiąże 52 wyniki z artykułu zbiorczego z odpowiednimi fragmentami trzech prac i dowodami w Lean.
+[Trzy artykuły](paper/README.md) omawiają kolejno różniczkowalność i rząd, wybór macierzy w metodzie Newtona oraz istnienie, liczbę i stabilność rozwiązań. Tabela wiąże 54 wyniki z artykułu zbiorczego z odpowiednimi fragmentami trzech prac i dowodami w Lean.
 
 Biblioteka formalizuje pochodną Frécheta funkcji resztowej dla sprzężonych kontaktów z tarciem Coulomba. Wykazuje, jak zmiana impulsu w jednym kontakcie wpływa na promień dysku tarcia w innym. Rozróżnia pochodną w punktach regularnych i wybór macierzy na granicach przełączania.
 
@@ -315,8 +317,10 @@ Przy $t=1$ i zadanej regule doboru kroków pochodna reszty istnieje dokładnie d
 
 Na całym obszarze z twierdzenia 38 optymalne stałe przy masie 2 kg wynoszą w przybliżeniu 1,883204 dla normy maksimum i 2,327666 dla normy euklidesowej. [Twierdzenie 47](paper/contact-jacobian.md#57-exact-coefficient-formulas-for-every-positive-mass) sprowadza wyznaczenie obu stałych dla każdej dodatniej masy do kresów górnych funkcji czterech zmiennych na ograniczonym obszarze.
 
-[Twierdzenie 48](paper/contact-jacobian.md#58-three-mass-ranges-for-the-maximum-norm) podaje dokładną stałą dla normy maksimum w trzech zakresach masy. Wartości graniczne dla $2/9$ i $2/5$ kg wynoszą odpowiednio 3 i 2. Dla $m\le2/(1+8\sqrt2)$ kg znamy też [wzór euklidesowy](ContactJacobian/TiedLight.lean). Dla 2 kg Lean potwierdza [równanie szóstego stopnia](ContactJacobian/TiedSextic.lean). Osobne rozumowanie z teorii Galois wyklucza uniwersalny wzór euklidesowy oparty na działaniach wymiernych i pierwiastkach.
+[Twierdzenie 48](paper/contact-jacobian.md#58-three-mass-ranges-for-the-maximum-norm) podaje dokładną stałą dla normy maksimum w trzech zakresach masy. Wartości graniczne dla $2/9$ i $2/5$ kg wynoszą odpowiednio 3 i 2. Dla $m\le2/(1+8\sqrt2)$ kg znamy też [wzór euklidesowy](ContactJacobian/TiedLight.lean). Dla 2 kg Lean potwierdza [równanie szóstego stopnia](ContactJacobian/TiedSextic.lean). [Formalny dowód](ContactJacobian/TiedGalois.lean) wyznacza grupę Galois $S_6$ i wyklucza wzór zbudowany z liczb wymiernych i pierwiastków, nawet przy zespolonych wynikach pośrednich. [Jedyny pierwiastek równania nie mniejszy od jedności](ContactJacobian/TiedAlgebraic.lean) jest kwadratem szukanej stałej. Dla 2 kg sama stała leży między 2,327665939787 a 2,327665939789.
 
-Dla $2/11$ kg [pełne kroki Newtona](ContactJacobian/TiedCycle.lean) tworzą cykl długości dwa przy odwracalnych jakobianach. [Metoda z kontrolą reszty](ContactJacobian/TiedSafeguard.lean) zbiega dla każdej dodatniej masy. Próby pomocnicze korzystają z modelu o masie 2 kg, a warunek akceptacji sprawdzamy dla rzeczywistej masy.
+Dla $2/11$ kg [pełne kroki Newtona](ContactJacobian/TiedCycle.lean) tworzą cykl długości dwa przy odwracalnych jakobianach. [Metoda z kontrolą reszty](ContactJacobian/TiedSafeguard.lean) zbiega dla każdej dodatniej masy. Próby pomocnicze korzystają z modelu o masie 2 kg, a warunek akceptacji sprawdzamy dla rzeczywistej masy. [Twierdzenie 53](ContactJacobian/TiedDelay.lean) wyklucza jednolity limit liczby kroków pomocniczych nawet dla dopuszczalnych punktów dowolnie blisko rozwiązania przy masie 2 kg.
+
+[Twierdzenie 54](ContactJacobian/TiedSigned.lean) dotyczy algebraicznego przedłużenia wzorów poza model mechaniczny. Dla $m<0$ i $m\ne-2/3$ zbieżność do pierwotnego rozwiązania z każdego punktu i przy każdej propozycji kroku zachodzi dokładnie dla $m\le-2$. W pozostałych przedziałach występują dodatkowe zera.
 
 Po instalacji Lean przez Elan oraz programu Git należy uruchomić powyższe polecenia w katalogu repozytorium. [Polski audyt](.docs/audit-pl.md) omawia dziewięć pytań, w tym zupełność dowodu, założenia, obie granice oraz dodatnie skalowanie. [Artykuł angielski](paper/contact-jacobian.md) zawiera wyprowadzenie wzorów i odnośniki do kodu Lean.

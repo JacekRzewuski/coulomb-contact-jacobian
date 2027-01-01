@@ -4,7 +4,7 @@
 
 *1 January 2027 · Research manuscript C · Lean 4 formalization*
 
-**Abstract.** We classify one-contact Coulomb equilibria, relate isolation to invertibility and derive load sensitivities. For tied pads we find the best maximum-norm coefficient at every mass. The Euclidean coefficient has a simple light-mass formula. At 2 kg its square satisfies a sextic with Galois group $S_6$.
+**Abstract.** We classify one-contact Coulomb equilibria, relate isolation to invertibility and derive load sensitivities. For tied pads we find the best maximum-norm coefficient at every mass. The Euclidean coefficient has a simple light-mass formula. At 2 kg its square is the unique root above one of a sextic with Galois group $S_6$.
 
 **Keywords.** Coulomb friction, multiplicity, critical friction, load stability, fixed points.
 
@@ -20,7 +20,7 @@ Although $R$ is positive definite, the residual defined in Section 2 has three z
 
 We retain all zeros of the specified discrete law [1]. No additional rule chooses sticking, separation or sliding when states coexist. Earlier planar and spatial examples already exhibit multiplicity [2–4]. We ask which thresholds split a continuum into isolated states, how the derivative detects that split, and which quantitative condition instead ensures one solution at every load. These questions require different hypotheses.
 
-**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Mass ranges](#26-three-mass-ranges-for-the-maximum-norm)  ·  [Coordinates](#27-why-unequal-contacts-cannot-raise-the-maximum)  ·  [Radicals](#28-the-scalar-bound-and-a-radical-evaluation)  ·  [Light](#29-the-exact-euclidean-coefficient-for-light-pads)  ·  [Sextic](#30-a-limit-on-radical-formulas)  ·  [Sources](#31-comparison-and-formal-evidence)
+**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Mass](#26-three-mass-ranges-for-the-maximum-norm)  ·  [Sites](#27-why-unequal-contacts-cannot-raise-the-maximum)  ·  [Radicals](#28-the-scalar-bound-and-a-radical-evaluation)  ·  [Light](#29-the-exact-euclidean-coefficient-for-light-pads)  ·  [Sextic](#30-a-limit-on-radical-formulas)  ·  [Roots](#31-how-to-specify-an-irrational-coefficient)  ·  [Sources](#32-comparison-and-formal-evidence)
 
 ## 2. One contact reduces to one scalar
 
@@ -879,7 +879,7 @@ A polynomial combination of these left sides equals $16P(w)$. Lean verifies the 
 
 **Lean.** TiedSextic.lean · [euclidean_sextic](../../ContactJacobian/TiedSextic.lean#L75-L84).
 
-### Algebraic consequence outside Lean
+### A Galois obstruction verified in Lean
 
 The squarefree factorizations of $P$ modulo 3, 11 and 41 have degrees $(6)$, $(1,5)$ and $(1,1,1,1,2)$. The nonlinear factors, in the same order, are
 
@@ -891,19 +891,61 @@ $$
 X^2-10X+6.
 $$
 
-The linear roots are $-5$ modulo 11 and $-4,-14,15,7$ modulo 41. Trial division by every monic polynomial up to half each degree verifies irreducibility. Thus $P$ is irreducible over the rationals. [Dedekind’s theorem](https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf) gives a five-cycle and a transposition. The stabilizer of the fixed point of the five-cycle is transitive on the remaining points. Double transitivity now supplies every transposition by conjugation. The group is the nonsolvable symmetric group on six letters. By [Galois’ criterion](https://web.williams.edu/Mathematics/lg5/394/LS22.pdf) no root lies in a radical extension. Any radical expression for $B_2$ would also express its square. This excludes a formula in rational arithmetic and radicals valid for every mass. Simpler algebraic descriptions at other masses remain open.
+The linear roots are $-5$ modulo 11 and $-4,-14,15,7$ modulo 41. Over the fields of orders 3 and 11, Lean excludes factors of degree at most half the degree of each nonlinear factor by testing the corresponding finite extensions. Modulo 41 the quadratic reduces to $(X-5)^2=19$ and $19^{20}=-1$.
 
-## 31. Comparison and formal evidence
+Irreducibility modulo 3 gives transitivity over the rationals. At 11 and 41 the derivative excludes collisions of reduced roots. Lifting Frobenius produces a five-cycle and a transposition, as in [Dedekind’s cycle theorem](https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf). Conjugate the transposition to involve the fixed point of the five-cycle. Powers of that cycle then supply swaps with every other point. These generate $S_6$, a nonsolvable group.
+
+Thus no root belongs to a radical extension by [Galois’ criterion](https://web.williams.edu/Mathematics/lg5/394/LS22.pdf). A radical formula for the optimum would also give one for its square. The proof allows complex intermediate values.
+
+**Lean.** TiedGalois.lean · [symmetric](../../ContactJacobian/TiedGalois.lean#L141-L143), [euclidean_no_radicals](../../ContactJacobian/TiedGalois.lean#L157-L166).
+
+## 31. How to specify an irrational coefficient
+
+The restriction concerns the operations available to a formula. Adjoining $\sqrt{2}$, or any field of constants obtainable by radicals over the rationals, still leaves the 2 kg optimum inaccessible. A real algebraic root operation gives a different answer. For the polynomial of the preceding section,
+
+$$
+B_2(2)=\sqrt{w},\qquad P(w)=0,\quad w\ge1.
+$$
+
+These conditions select one number. For $0\le t\le3$,
+
+$$
+P(1+t)=t^5(t-8)+t^2(576t^2+960t-9792)-23552t-1024<0.
+$$
+
+In $P(4+t)$ every nonconstant coefficient is positive. Hence $P$ increases strictly from 4 onwards. The coefficient test gives $B_2(2)\ge1$. Exact rational signs give the certified enclosure
+
+$$
+2.327665939787<B_2(2)<2.327665939789.
+$$
+
+### An algebraic description at every positive mass
+
+Let $U$ and $V$ denote squared tangential error and residual on the four-coordinate box. Write $E(m,b)$ for $b\ge1$ and the following test at every point with $V\le1$,
+
+$$
+U^3\le b^6 V,\qquad U+1-V\le b^2.
+$$
+
+Lean proves that $b=B_2(m)$ exactly when $E(m,b)$ holds and every $c$ satisfying $E(m,c)$ obeys $b\le c$.
+
+The following consequence uses real algebra outside Lean. Introduce nonnegative variables for lengths, split each maximum into cases and clear positive denominators. [Real quantifier elimination](https://lall.stanford.edu/ee464/lectures/positivstellensatz.pdf#page=5) then describes the graph by finitely many polynomial sign tests over the rationals. At a fixed mass discard identically zero polynomials after recording their signs. At least one remaining polynomial must vanish at the answer, since otherwise all signs persist on an interval, contradicting uniqueness.
+
+Thus the optimum is algebraic over the field generated by the mass. For algebraic input one can isolate the real roots and select the one satisfying the signs. The elimination polynomials for the full mass range have yet to be computed.
+
+**Lean.** TiedAlgebraic.lean · [radical_constants](../../ContactJacobian/TiedAlgebraic.lean#L10-L24), [root_selector](../../ContactJacobian/TiedAlgebraic.lean#L68-L79), [enclosure](../../ContactJacobian/TiedAlgebraic.lean#L81-L97), [coefficient_graph](../../ContactJacobian/TiedAlgebraic.lean#L32-L40).
+
+## 32. Comparison and formal evidence
 
 The guided example assumes ideal constraints. Physical validation and continuation under changes of response remain open. We make no priority claim.
 
-**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50 and 54–62 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
+**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50 and 54–63 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
 
 **Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 90 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 97 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`97158b5044eb98d145aea5ac937be9b830770aed3fb2138e4df43b5cd5183586`
+`32cafd61b68b9db8bee3f8fbd3489b4ba0290da3b4cd069d8758505086b3d91e`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 

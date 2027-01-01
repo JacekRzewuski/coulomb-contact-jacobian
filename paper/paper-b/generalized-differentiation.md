@@ -4,7 +4,7 @@
 
 *1 January 2027 · Research manuscript B · Lean 4 formalization*
 
-**Abstract.** A selection outside the Clarke generalized Jacobian can solve a coupled Coulomb problem in one step. We derive a quadratic remainder and prove safeguarded convergence. For tied pads, full steps converge globally at 2 kg and can cycle at 2/11 kg. A residual safeguard converges at every positive mass.
+**Abstract.** A selection outside the Clarke generalized Jacobian can solve a coupled Coulomb problem in one step. We derive a quadratic remainder and prove safeguarded convergence. For tied pads, full steps converge globally at 2 kg and can cycle at 2/11 kg. The safeguard converges for every positive mass but can take arbitrarily many inner steps.
 
 **Keywords.** Newton differentiability, Clarke generalized Jacobian, Coulomb contact, Lean 4.
 
@@ -20,7 +20,7 @@ $$
 
 The radial identity identifies the correction. Bijectivity makes it unique. A change of load can destroy the radial relation. For that reason the second part of the paper returns to general affine shifts and estimates the approximation error directly.
 
-**Guide.** [Selection](#2-a-prescribed-selection-and-its-radial-action)  ·  [Constraint](#3-opposite-normal-changes-force-a-joint-constraint)  ·  [Step](#4-every-initial-impulse-gives-the-same-next-point)  ·  [Limits](#5-four-limiting-matrices-and-a-tetrahedron)  ·  [Distance](#6-the-operator-distance-to-the-selection)  ·  [Estimate](#7-a-quadratic-estimate-beyond-zero-load)  ·  [Iteration](#8-from-approximation-to-exact-iteration)  ·  [Inverses](#9-checking-the-inverse-hypothesis-at-one-point)  ·  [Bounds](#10-uniform-inverses-under-strict-contraction)  ·  [Full steps](#11-full-newton-steps-from-arbitrary-starts)  ·  [Safeguard](#12-a-safeguard-with-any-positive-threshold-below-one)  ·  [Tied pads](#13-a-singular-root-with-exact-newton-steps)  ·  [Rate](#14-global-newton-convergence-and-its-sharp-factor)  ·  [Singular starts](#15-when-does-the-newton-matrix-lose-rank)  ·  [Cycle](#16-two-singular-choices-and-a-smooth-newton-cycle)  ·  [Tied safeguard](#17-a-convergent-safeguard-for-every-tied-mass)  ·  [Sources](#18-what-the-example-establishes)
+**Guide.** [Selection](#2-a-prescribed-selection-and-its-radial-action)  ·  [Constraint](#3-opposite-normal-changes-force-a-joint-constraint)  ·  [Step](#4-every-initial-impulse-gives-the-same-next-point)  ·  [Limits](#5-four-limiting-matrices-and-a-tetrahedron)  ·  [Distance](#6-the-operator-distance-to-the-selection)  ·  [Estimate](#7-a-quadratic-estimate-beyond-zero-load)  ·  [Iteration](#8-from-approximation-to-exact-iteration)  ·  [Inverses](#9-checking-the-inverse-hypothesis-at-one-point)  ·  [Bounds](#10-uniform-inverses-under-strict-contraction)  ·  [Full steps](#11-full-newton-steps-from-arbitrary-starts)  ·  [Safeguard](#12-a-safeguard-with-any-positive-threshold-below-one)  ·  [Tied pads](#13-a-singular-root-with-exact-newton-steps)  ·  [Rate](#14-global-newton-convergence-and-its-sharp-factor)  ·  [Singular starts](#15-when-does-the-newton-matrix-lose-rank)  ·  [Cycle](#16-two-singular-choices-and-a-smooth-newton-cycle)  ·  [Test](#17-a-convergent-safeguard-for-every-tied-mass)  ·  [Delay](#18-why-no-finite-fallback-budget-suffices)  ·  [Signs](#19-what-changes-for-negative-masses)  ·  [Sources](#20-what-the-example-establishes)
 
 ## 2. A prescribed selection and its radial action
 
@@ -499,23 +499,85 @@ $$
 R_m(x_n)\le\eta^n R_m(x_0).
 $$
 
-The global estimate $\lVert x_n-x^*\rVert_\infty\le R_m(x_n)+(A R_m(x_n))^{1/3}$ with $A=16(|d-1|+1+2dk)/d$ now forces convergence. The two points of the preceding cycle have equal residual norms, so the safeguard rejects each cycling proposal. The estimate counts accepted outer updates. It gives no uniform bound on inner work and assumes exact arithmetic.
+The global estimate $\lVert x_n-x^*\rVert_\infty\le R_m(x_n)+(A R_m(x_n))^{1/3}$ with $A=16(|d-1|+1+2dk)/d$ now forces convergence. The two points of the preceding cycle have equal residual norms, so the safeguard rejects each cycling proposal. This estimate counts accepted outer updates in exact arithmetic. The next result shows why counting the internal steps gives a different answer.
 
 **Lean.** TiedSafeguard.lean · [exact_proposal_exists](../../ContactJacobian/TiedSafeguard.lean#L62-L75), [fallback_exists](../../ContactJacobian/TiedSafeguard.lean#L87-L95), [safe_global](../../ContactJacobian/TiedSafeguard.lean#L123-L160).
 
-## 18. What the example establishes
+## 18. Why no finite fallback budget suffices
+
+**Theorem B17.** Fix the mass at 2 kg, the drive at one and $0<\eta<1$. Given any integer budget $N\ge0$ and radius $\varepsilon>0$, there is a feasible trial $x$ with $0<\lVert x-x^*\rVert_\infty<\varepsilon$ for which the first passing reference index exceeds $N$.
+
+### A cubic target and a quadratic residual
+
+Take $0<h<1$ and use the feasible boundary pair
+
+$$
+x(h)_i=(\sqrt{1-h^2},(-1)^i h,1).
+$$
+
+Both tangent lengths are one. The initial residual satisfies $0<R_2(x(h))\le2h^3$. For each fixed $n\ge0$, however, the first tangential component at site zero obeys
+
+$$
+\lim_{h\downarrow0}\frac{[F_2(N_2^{n+1}(x(h)))]_{0,X}}{h^2}=\frac{(4/9)^n}{18}>0.
+$$
+
+To see the source of the mismatch, let $u$ be the incoming opposing amplitude, $r(u)=1/\sqrt{1+u^2}$ and $v$ the next amplitude. The new first coordinate equals the tangent approximation $r(u)+u r(u)^3(u-v)$. Its residual subtracts $r(v)$. Rationalizing the difference gives $u^2$ times a continuous factor with value $1/18$ at zero. Each amplitude update multiplies $u$ by a continuous factor with value $2/3$ there. Iterating this identity gives the displayed limit.
+
+### The order of the quantifiers matters
+
+Each fixed positive index fails for small enough $h$. Choose one $h$ for all indices through $N$. Index zero fails since $\eta<1$. Every individual search still ends.
+
+### How fast the delay grows
+
+A further deduction outside Lean gives the first passing index $j(h)$ for fixed $\eta$ up to a bounded error. Let $u_0=h$ and let $u_i$ be the amplitude after $i$ steps. The exact ratio is at most $2/3$ and equals $(2/3)(1+O(u_i^2))$. Thus $\sum_i u_i^2\le9h^2/5$. Summing logarithms gives $u_i=h(2/3)^i(1+O(h^2))$ uniformly in $i$.
+
+The initial norm is asymptotic to $h^3/2$ from the second tangent. After $i+1$ steps both first components are asymptotic to $u_i^2/18$ uniformly, since $u_i\le h$ and the factor above is continuous. The other tangential residuals are $O(u_i^3)$ and the normal residuals vanish. Comparing the first passing test and the preceding failure gives
+
+$$
+j(h)=\frac{\log(1/h)}{2\log(3/2)}+O(1).
+$$
+
+**Lean.** TiedDelay.lean · [normalized_first_limit](../../ContactJacobian/TiedDelay.lean#L145-L153), [unbounded_near](../../ContactJacobian/TiedDelay.lean#L211-L226), [no_uniform_bound](../../ContactJacobian/TiedDelay.lean#L228-L236).
+
+## 19. What changes for negative masses
+
+**Theorem B18.** Continue the unit-drive equations algebraically by keeping the shifted normal equal to one and using
+
+$$
+k=\frac{1}{2}+\frac{1}{m},\qquad d=\frac{4m}{3m+2}.
+$$
+
+Exclude $m=0$ and $m=-2/3$ where one of the formulas is undefined. For $m>0$ the residual and safeguarded step agree exactly with the preceding construction. For $m<0$ the safeguard converges to $x^*$ for every proposal and raw start if and only if $m\le-2$.
+
+### Why the threshold is sharp
+
+For $m\le-2$ we have $d>0$ and $k\ge0$. The projection estimate uses nonnegativity of the common-mode term $k(c_0+c_1)^2$. Retaining the other terms gives, also at $k=0$,
+
+$$
+\lVert x-x^*\rVert_\infty\le R_m(x)+\left(\frac{16(|d-1|+1+2dk)}{d}R_m(x)\right)^{1/3}.
+$$
+
+This proves uniqueness. For any fixed finite $d,k$ the residual is continuous and vanishes at the common root. The fallback search therefore still ends and the outer residual decays geometrically. The estimate converts this decay into convergence to $x^*$.
+
+For $-2<m<-2/3$ we have $d>0$ and $k<0$. Put $a=-m/2$ and give both sites the impulse $(a,\sqrt{1-a^2},1)$. The shifted tangent is the original tangent multiplied by $1-2dk>1$, so disk projection returns the same impulse. For $-2/3<m<0$ we have $d<0$. Both impulses $(-1,0,1)$ are fixed since the shifted tangent is $(-1+2d,0)$. Either additional zero stops the iteration immediately.
+
+The generalized mass quadratic form takes a negative value for every negative mass. These algebraic continuations lie outside the positive mechanical model.
+
+**Lean.** TiedSigned.lean · [positive_safe_agrees](../../ContactJacobian/TiedSigned.lean#L474-L487), [negative_safe_iff](../../ContactJacobian/TiedSigned.lean#L450-L466), [negative_mass_form](../../ContactJacobian/TiedSigned.lean#L469-L472).
+
+## 20. What the example establishes
 
 A scalar precedent [2] illustrates cancellation. Joint limits also differ from products of local choices [3]. Here the normal rows see opposite signs of a single impulse coordinate. The strict regions determine the hull and the excluded identity solves every switching-plane start in one step.
 
 The tied example uses unit drive. Inexact solves and rounding remain open.
 
-**Related manuscripts.** See Sections 14–16, 28–33, 36, 40–41, 51–53 and 63–64 of the [comprehensive article](../contact-jacobian.md). Paper A supplies the switch criterion. Paper C proves the error estimate.
+**Related manuscripts.** See Sections 14–16, 28–33, 36, 40–41, 51–53 and 64–67 of the [comprehensive article](../contact-jacobian.md). Paper A supplies the switch criterion. Paper C proves the error estimate.
 
 **Formalization.** The shared library [6] uses Lean 4.19.0 and Mathlib c44e0c8e. In the Photon.Contact namespace, check the cited declarations with `lake build ContactJacobian`, `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. Mechanical interpretation needs separate review.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 90 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 97 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`97158b5044eb98d145aea5ac937be9b830770aed3fb2138e4df43b5cd5183586`
+`32cafd61b68b9db8bee3f8fbd3489b4ba0290da3b4cd069d8758505086b3d91e`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 
