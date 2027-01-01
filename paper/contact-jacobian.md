@@ -88,7 +88,8 @@
 | [76. How to follow the asymmetric stationary pair](#76-how-to-follow-the-asymmetric-stationary-pair) | [77](contact-jacobian.pdf#page=77) |
 | [77. Where the two sliding directions meet](#77-where-the-two-sliding-directions-meet) | [78](contact-jacobian.pdf#page=78) |
 | [78. A bound that uses only the two directions](#78-a-bound-that-uses-only-the-two-directions) | [79](contact-jacobian.pdf#page=79) |
-| [79. Correspondence with the Lean formalization](#79-correspondence-with-the-lean-formalization) | [80](contact-jacobian.pdf#page=80) |
+| [79. Sharpness through two ninths of a kilogram](#79-sharpness-through-two-ninths-of-a-kilogram) | [80](contact-jacobian.pdf#page=80) |
+| [80. Correspondence with the Lean formalization](#80-correspondence-with-the-lean-formalization) | [81](contact-jacobian.pdf#page=81) |
 
 ## 1. The exact test for an affine residual
 
@@ -2284,7 +2285,7 @@ Thus $B_2(m)$ is algebraic over $\mathbb Q(m)$. Lean defines the polynomial and 
 
 ## 72. Four mass ranges for the Euclidean coefficient
 
-Which trial forces the bound? The computer-assisted calculation gives four ranges for raw trials at unit drive with either unit guard. Lean proves optimality up to $m_L$ and from $18/13$ kg onward. A separate interval program checks the remaining competitors.
+Which trial forces the bound? The computer-assisted calculation gives four ranges for raw trials at unit drive with either unit guard. Lean proves optimality through $2/9$ kg and from $18/13$ kg onward. A separate interval program checks the remaining competitors.
 
 Write $r=(2-m)/(2+3m)$ and $d=1-r$. In increasing order of mass, the changes occur at
 
@@ -2354,7 +2355,7 @@ Below unit budget, stationarity gives $hU=3V$. At a rim, the two one-sided deriv
 
 At the mixed-to-symmetric tie the symmetric score equation has a double root in the radius. Comparing the resulting quartic with the mixed score settles every symmetric double slide and both extensions of the mixed cells.
 
-**Verification.** Lean proves the [unit maximum](../ContactJacobian/CompactUnitMaximum.lean). Below $18/13$ kg the [external search](../verification/coefficients/Compact.md) handles the remaining competitors. The following two sections explain the role of asymmetry.
+**Verification.** Lean proves the [unit maximum](../ContactJacobian/CompactUnitMaximum.lean). On $2/9<m<18/13$ kg the [external search](../verification/coefficients/Compact.md) handles the remaining competitors. The following two sections explain the role of asymmetry.
 
 ## 74. Two different sliding directions
 
@@ -2418,7 +2419,7 @@ $$
 \lVert O\rVert^2+(\lVert P-O\rVert+\sqrt{1-D})^2.
 $$
 
-The [remaining test](../ContactJacobian/CompactPairComparison.lean) compares this value for two distinct admissible axial cosines and checks slide–rim roots outside the cells. The next three sections exclude further double slides for $m_L<m<18/13$ kg.
+The [remaining test](../ContactJacobian/CompactPairComparison.lean) compares this value for two distinct admissible axial cosines and checks slide–rim roots outside the cells. The next three sections exclude further double slides. A common estimate then handles both families through $2/9$ kg.
 
 ## 76. How to follow the asymmetric stationary pair
 
@@ -2516,7 +2517,35 @@ The symmetric and mixed proposal checks give $K(Z)\ge71$ throughout the interval
 
 The [remaining comparison](../ContactJacobian/CompactDirectionBox.lean) retains double slides outside both exclusions and slide–rim trials outside the certified tubes. In particular, proving the bound for this rectangle leaves other angles at the very same masses to check.
 
-## 79. Correspondence with the Lean formalization
+## 79. Sharpness through two ninths of a kilogram
+
+**Theorem 65.** The four-range rule gives the sharp Euclidean coefficient for $0<m\le2/9$ kg. In particular, for $m_L\le m\le2/9$ kg its square is $(1+r+2\sqrt2 r)/(1-r)$. The upper endpoint is sufficient. The proposed disk and mixed scores meet at a larger mass.
+
+**Proof.** Beyond the light range we have $2/3\le r\le3/4$. An improving maximum would spend the unit budget on two slides or a slide and a rim. Write their unit directions as $(c,n)$ and $(z,-b)$, with $n,b\ge0$. Label a forward site first, so $c>-r(1-r)$. Let $x,y\ge0$ denote the excesses of the radii over one. A rim has zero excess.
+
+The support bound with $h=1/3$ and zero plane multipliers gives $U\le9-3(c+z)$. If $c+z\ge-11/20$, this is at most $213/20$, below the disk score.
+
+Otherwise put $d=1-r$, $u=n-b$, $e=xn$, $f=yb$ and $q=(1+r)(u+e-f)/(1+2r)$. Write $A,D$ for the axial residuals and $S=(e-q)^2+(f+q)^2$. Set $K=c(1+A)+dn^2$ and define $J$ at the other site. Expanding the unit budget gives
+
+$$
+dU=1+r+2r(A+D)+2(xK+yJ)-2rS-2dqu.
+$$
+
+The circle identities give $u\ge11(11/20+2c)/40$ and $n\ge7/8$. The axial row gives $rK=rd+c-(1-r^2+x)c^2$. Thus $K+xc^2\le5u/2$ and $J\le-ub$. The [transverse estimate](../ContactJacobian/CompactTailCore.lean) gives
+
+$$
+2(xK+yJ)\le13e^2/10+5u^2/2+8eu/5-2fu\le9S/4+2dqu.
+$$
+
+Finally $A^2+D^2=1-S$ gives $2(A+D)\le\sqrt2(2-S)$. Since $(2+\sqrt2)r\ge9/4$, substitution proves the [disk bound](../ContactJacobian/CompactClosedPair.lean).
+
+### Widely separated directions
+
+For $m_L\le m<18/13$ kg, $z-c\ge22/15$ forces $c<0$ and $d(1-c)=rA+xc\le r$. The disk score is at least $1+(2+2\sqrt2)(1-c)$. This exceeds $9-3(c+z)$ by more than $1/20$. Interchanging sites gives the same [exclusion](../ContactJacobian/CompactWide.lean) in the other orientation.
+
+For two slides, $S$ now denotes the mean transverse component as in the angular reduction. Since $S^2>p^2R$ and $(S^2+p^2)(1+R)=1$, we obtain $R/(1+R)<|ST|=|c-z|/2$. This excludes every $R\ge11/4$. The two remaining comparisons require $2/9<m<18/13$ kg and $Z<9-3(c+z)$.
+
+## 80. Correspondence with the Lean formalization
 
 The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `ContactElim` for elimination.
 
@@ -2538,9 +2567,9 @@ The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `Cont
 
 **Theorems 30–32.** [`ShiftTransfer`](../ContactJacobian/ShiftTransfer.lean) and [`Sensitivity`](../ContactJacobian/Sensitivity.lean) give the tests. [`Directional`](../ContactJacobian/Directional.lean) and [`LoadExample`](../ContactJacobian/LoadExample.lean) cover the limits and the load kink.
 
-**Theorems 33–64.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactDirectionBox](../ContactJacobian/CompactDirectionBox.lean) gives the test.
+**Theorems 33–65.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactWide](../ContactJacobian/CompactWide.lean) gives the test.
 
-Lean 4.19.0 and Mathlib c44e0c8e give 1,633 public reports. The audit of all safe declarations in 279 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
+Lean 4.19.0 and Mathlib c44e0c8e give 1,648 public reports. The audit of all safe declarations in 283 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
 
 *See [checks](../verification/README.md#working-manuscript), [studies](README.md), [credits](credits.md) and [prior art](prior-art.md). Independent review remains open.*
 

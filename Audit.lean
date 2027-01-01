@@ -2668,6 +2668,29 @@ import Lean.Util.CollectAxioms
 #print axioms ContactElim.Compact.Pair.Branch.inner_window
 #print axioms ContactElim.Compact.Pair.Branch.window_outer
 
+-- CompactTailCore
+#print axioms ContactElim.Compact.Tail.absorb
+
+-- CompactTail
+#print axioms ContactElim.Compact.Tail.Frame.swap
+#print axioms ContactElim.Compact.Tail.Frame.upper
+#print axioms ContactElim.Compact.Tail.sqrt_lower
+#print axioms ContactElim.Compact.Tail.Frame.bound
+
+-- CompactClosedPair
+#print axioms ContactElim.Compact.Tail.projected
+#print axioms ContactElim.Compact.Tail.active_projected
+#print axioms ContactElim.Compact.Tail.active_disk
+#print axioms ContactElim.Compact.Tail.small_exact
+#print axioms ContactElim.Compact.Tail.disk_exact
+
+-- CompactWide
+#print axioms ContactElim.Compact.Tail.wide_loss
+#print axioms ContactElim.Compact.Tail.compact_angle
+#print axioms ContactElim.Compact.Tail.angle_loss
+#print axioms ContactElim.Compact.Tail.possible
+#print axioms ContactElim.Compact.Tail.global_iff
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -2682,8 +2705,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 279 do
-    throwError m!"Expected the library root and 278 source modules, found {modules}"
+  unless modules == 283 do
+    throwError m!"Expected the library root and 282 source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

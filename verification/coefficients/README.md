@@ -18,6 +18,26 @@ The optional [search](tied_search.py) runs SciPy SLSQP on all four raw coordinat
 
 The [subdivision trace](Compact.md#subdivision-trace) records the numerical decisions behind the search. Use `python -B verification/coefficients/check_cover_trace.py` to check its structure.
 
+## Two-direction diagnostic
+
+[DirectionCut.md](DirectionCut.md) derives the candidate on each radial face. The [point checker](direction_cut.py) uses only Python 3.11+ standard-library fractions. Supply the parameter `r` with `1/10 < r < 2/3`, two positive tangents of the individual half angles, then a rational **squared** threshold. It accepts fractions or finite decimals.
+
+~~~sh
+python -B verification/coefficients/direction_cut.py --check
+python -B verification/coefficients/direction_cut.py 3/5 .826706053440282 1.306153886722964 8.8186474648811221384473250278
+python -B verification/coefficients/direction_cut.py --mode slide 14/25 .8089571950702256 1.0022903631301254 8.045
+~~~
+
+The last two commands return a strict greater-than and less-than comparison, respectively. A missing candidate means that the radial stationarity and strict radius tests leave no point for that pair on that face. Other unit points can exist. Bad arguments, a singular matrix or a failed reconstruction stop the check. The tool does not verify angular stationarity, select the optimal threshold, cover an interval or contribute an axiom to Lean.
+
+The [cell check](direction_cells.py) reads the tracked 74 cells at their $10^{10}$ scale and tests the [second radial sign](DirectionCut.md#excluding-two-slides-near-the-mixed-directions) over their direction images. The default uses depth 12. It exits unsuccessfully on an unproved cell, a malformed input, a nonpositive denominator or a cosine enclosure meeting a pole. The depth-zero control should leave cells 0–4 open. The last command widens all four input intervals and is an inconclusive control, not a counterexample.
+
+~~~sh
+python -B verification/coefficients/direction_cells.py
+python -B verification/coefficients/direction_cells.py --depth 0
+python -B verification/coefficients/direction_cells.py --width 2 --depth 8
+~~~
+
 ## Angular certificates and support bounds
 
 The [reduced equations](../CompactLean.md#a-signed-angular-reduction) use the signed tangent of the half difference and six unknowns at fixed parameter. The following generators use Python 3.11+, NumPy, SciPy, SymPy 1.14 and mpmath 1.3, with assertions enabled. Use a single BLAS thread for reproducibility.

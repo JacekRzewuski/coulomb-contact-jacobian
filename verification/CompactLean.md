@@ -2,7 +2,7 @@
 
 The [article, Theorem 59](../paper/contact-jacobian.md#73-how-the-interval-calculation-excludes-other-trials) and [Paper C, C31](../paper/paper-c/existence-multiplicity-stability.md#37-how-the-interval-calculation-excludes-other-trials) give an exact test for the four proposed formulas. All statements concern two tied pads, positive total mass, the prescribed projection steps, unit friction and drive, and the Euclidean norm. The trials may be infeasible. Either unit guard suffices.
 
-**Current scope.** The [recursive selector](Elimination.md) already gives the optimal coefficient for every positive mass in Lean. The faster [four-range calculation](coefficients/Compact.md) has a separate formal verification problem. Lean checks the candidate equations, all three local root certificates, attainment, the small-residual cutoff, unique four-range selection and dominance over the closed disks. Lean settles the symmetric comparison and proves that the true squared coefficient is attained at unit residual for every mass from the light threshold onward. The [large-mass proof](#sharpness-from-1813-kg-onward) establishes optimality for every mass at least $18/13$ kg. In the bounded interval below this cutoff Lean now excludes a continuous family of [asymmetric stationary pairs](#a-unique-meeting-point-within-the-window) and a separate [rectangle of directions](#a-comparison-using-directions-alone). Two full-budget families still require comparison elsewhere. The global numerical search remains outside Lean. No arithmetic output from C++ or Python is assumed as an axiom.
+**Current scope.** The [recursive selector](Elimination.md) already gives the optimal coefficient for every positive mass in Lean. The faster [four-range calculation](coefficients/Compact.md) has a separate formal verification problem. Lean checks the candidate equations, all three local root certificates, attainment, the small-residual cutoff, unique four-range selection and dominance over the closed disks. Lean settles the symmetric comparison and proves that the true squared coefficient is attained at unit residual for every mass from the light threshold onward. The [large-mass proof](#sharpness-from-1813-kg-onward) establishes optimality for every mass at least $18/13$ kg. The [disk comparison](#the-disk-optimum-through-two-ninths-of-a-kilogram) proves optimality through $2/9$ kg. Between the cutoffs Lean excludes a continuous family of [asymmetric stationary pairs](#a-unique-meeting-point-within-the-window) and a separate [rectangle of directions](#a-comparison-using-directions-alone). The [wide separation bound](#a-uniform-loss-for-wide-separation) applies to both remaining families. The global numerical search remains outside Lean. No arithmetic output from C++ or Python is assumed as an axiom.
 
 ## Exact conclusions
 
@@ -460,12 +460,54 @@ $$
 
 Use $h=27/125$, $B=183/100$ and $A=133r/100-147R/50-22487/100000$. These multipliers are choices in an inequality and need not equal any stationary multipliers. Eliminate $q=1/(1+R)-p^2$. Apply the affine level to the upper bound for $U$ and clear $(1-h)h(1+R)^2$. On the closed box $0.55\le r\le0.58$, $0.09\le p\le0.112$, $0\le R\le0.018$ the resulting polynomial for the adjusted gap to $71-1/50$ is positive. Its degrees in $r,p,R$ are at most $7,4,5$. [The kernel certificate](../ContactJacobian/CompactSupportSigns.lean) verifies 240 positive Bernstein coefficients. This gives $K(U)+1/50<71$ and therefore $U+1/500<Z$ for every regular double slide with the required signed orientation and unit budget. The polynomial box includes $R=0$. The oriented trial theorem requires distinct directions.
 
+## The disk optimum through two ninths of a kilogram
+
+[Theorem 65](../paper/contact-jacobian.md#79-sharpness-through-two-ninths-of-a-kilogram) and [C37](../paper/paper-c/existence-multiplicity-stability.md#43-sharpness-through-two-ninths-of-a-kilogram) extend the proved interval to $0<m\le2/9$ kg. The new comparison covers $m_L\le m\le2/9$, where $2/3\le r\le3/4$. The main step uses both transverse residuals. It also covers one slide and a rim, without a separate root search.
+
+For a hypothetical improving maximum, [active_maximum](../ContactJacobian/CompactUnitMaximum.lean) gives unit residual. At least one projected axial cosine is greater than $-r(1-r)$. [Exchange the sites](../ContactJacobian/CompactTail.lean) if necessary and call that cosine $c$. Here the radii are $1+x,1+y$, where $x,y\ge0$. Use normalized directions $(c,n),(z,-b)$ with $n,b\ge0$. Put $d=1-r$, $u=n-b$, $e=xn$, $f=yb$, $a=(1+r)/(1+2r)$ and $q=a(u+e-f)$. With axial residuals $A,D$ the [common frame](../ContactJacobian/CompactClosedPair.lean) satisfies
+
+$$
+d(1-c)=rA+xc,\qquad d(1-z)=rD+yz,\qquad A^2+D^2+S=1,\quad S=(e-q)^2+(f+q)^2.
+$$
+
+Exchanging sites negates $q$. On the rim the corresponding excess vanishes exactly. The elementary bound $U\le9-3(c+z)$ follows from the support inequality with $h=1/3$ and zero plane multipliers, or by completing four squares directly. If $c+z\ge-11/20$, then $U\le213/20<(1+r+2\sqrt2 r)/d$.
+
+For $c+z\le-11/20$, the forward bound gives $-2/9<c\le9/20$ and $z\le-59/180$. Hence $n\ge7/8$ and $2u\ge n^2-b^2=z^2-c^2\ge(11/20)(11/20+2c)>0$. Define $K=c(1+A)+dn^2$ and $J=z(1+D)+db^2$. The [site estimate](../ContactJacobian/CompactTailCore.lean) uses $rK=rd+c-(1-r^2+x)c^2$ and its counterpart at $z$. In particular $K+xc^2\le5u/2$. For positive $c$, retaining $c^2/2$ in $d+c/r\le5u/2+c^2/2$ is useful near the right endpoint. At the second site $ub\le z^2\le-z$ gives $J\le-ub$.
+
+Expanding $9S/4+2dqu$, the coefficient of $e^2$ is at least $13/10$ and that of $u^2$ is at least $5/2$. The coefficient of $(e-f)u$ lies between $8/5$ and $2$, since $7/10\le a\le5/7$. The other two terms in $ef$ and $f^2$ are nonnegative. Thus
+
+$$
+2(xK+yJ)\le \tfrac{13}{10}e^2+\tfrac52u^2+\tfrac85eu-2fu\le\tfrac94 S+2dqu.
+$$
+
+For the first inequality apply the two site estimates and $n\ge7/8$. The remaining nonnegative terms are $7(xc)^2/10+((13x-18u)^2+u^2)/130$. The exact energy identity now gives
+
+$$
+dU=1+r+2r(A+D)+2(xK+yJ)-2rS-2dqu\le1+r+2r(A+D)+(9/4-2r)S.
+$$
+
+Use $2(A+D)\le\sqrt2(2-S)$ and $(2+\sqrt2)r\ge9/4$. This proves [active_disk](../ContactJacobian/CompactClosedPair.lean) and excludes an improving maximum. The disk trial attains equality. The earlier light result covers all smaller masses. At $2/9$ kg the exact squared coefficient is $5+4\sqrt2$. This cutoff lies strictly below the isolated disk–mixed tie.
+
+## A uniform loss for wide separation
+
+For $m\ge m_L$ and $r\ge0$, [wide_loss](../ContactJacobian/CompactWide.lean) needs only the common unit frame. Suppose $z-c\ge22/15$. Then $c<0$ and $A\le1$ imply $d(1-c)\le r$. The disk score is at least $1+(1207/250)(1-c)$ by $\sqrt2\ge707/500$. Subtracting $9-3(c+z)$ leaves at least $7/125>1/20$, using $c\ge-1$. Exchanging the sites gives the same strict loss for either sign of the difference, including on a rim.
+
+In the signed notation with $R=T^2>0$, the transverse signs give $S^2>p^2R$ and the circles give $(S^2+p^2)(1+R)=1$. Together they imply
+
+$$
+|p|<1/(1+R),\qquad R/(1+R)<|ST|=|c-z|/2.
+$$
+
+Thus every oriented regular double slide at unit budget with $R\ge11/4$ loses more than $1/20$ in squared score. This includes the boundary $R=11/4$ and requires no stationary multiplier. No numerical existence assumption enters the proof.
+
 ## What remains to prove
 
-[Support.global_iff](../ContactJacobian/CompactDirectionBox.lean) reduces equality with the recursive optimum to two tests at $m_L<m<18/13$ kg. Write $Z$ for the squared proposal. Both [active families](../ContactJacobian/CompactActive.lean) have $w>0>v$, $V=1$ and $hU<3$. A zero multiplier is still allowed.
+[Tail.global_iff](../ContactJacobian/CompactWide.lean) reduces equality with the recursive optimum to two tests at $2/9<m<18/13$ kg. Both tests retain only $|c-z|<22/15$ and $Z<9-3(c+z)$, with $c,z$ the normalized axial cosines. Write $Z$ for the squared proposal. Both [active families](../ContactJacobian/CompactActive.lean) have $w>0>v$, $V=1$ and $hU<3$. A zero multiplier is still allowed.
 
 - For one slide and a rim, prove $U\le Z$ outside the applicable certified tubes. Both normal bounds apply. If $r\ge1/3$, the first normalized axial coordinate exceeds $-r(1-r)$.
 - For two slides, compare the reconstructed score with $Z$ for each valid pair of distinct axial cosines outside both the [stationary window](../ContactJacobian/CompactOutside.lean) and the [direction rectangle](../ContactJacobian/CompactDirectionBox.lean). The positive weighted sum and forward-site condition apply at $r\ge1/3$. Directions outside the rectangle can still occur at masses inside its parameter range. Neither exclusion resolves a whole new interval of masses by itself.
+
+A [two-direction research derivation](coefficients/DirectionCut.md) uses radial stationarity for both cases and exact point tests at rational directions. The new one-column calculation for a slide and a rim is outside Lean. A separate [rational check](coefficients/DirectionCut.md#excluding-two-slides-near-the-mixed-directions) excludes active double slides over the direction images of the 74 mixed cells. This check is outside Lean and leaves the uniform comparison open.
 
 The external [subdivision trace](coefficients/Compact.md#subdivision-trace) preserves the 37,466,269 original tree decisions. It does not certify the arithmetic for contractions, exclusions and uniqueness. Any use of that computation in Lean must justify those steps or replace them with analytical arguments. The numerical 132-box mixed selector and the 74-cell formal selector have separate proofs of their local properties.
 

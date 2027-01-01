@@ -20,7 +20,7 @@ Although $R$ is positive definite, the residual defined in Section 2 has three z
 
 We retain all zeros of the specified discrete law [1]. No additional rule chooses sticking, separation or sliding when states coexist. Earlier planar and spatial examples already exhibit multiplicity [2–4]. We ask which thresholds split a continuum into isolated states, how the derivative detects that split, and which quantitative condition instead ensures one solution at every load. These questions require different hypotheses.
 
-**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Mass](#26-three-mass-ranges-for-the-maximum-norm)  ·  [Sites](#27-why-unequal-contacts-cannot-raise-the-maximum)  ·  [Radicals](#28-the-scalar-bound-and-a-radical-evaluation)  ·  [Light](#29-the-exact-euclidean-coefficient-for-light-pads)  ·  [Sextic](#30-a-limit-on-radical-formulas)  ·  [Roots](#31-how-to-specify-an-irrational-coefficient)  ·  [Disks](#32-the-exact-cost-inside-the-shifted-disks)  ·  [Rays](#33-a-cubic-test-on-every-sliding-ray)  ·  [Elimination](#34-eliminating-the-six-trial-coordinates)  ·  [Selection](#35-one-polynomial-for-every-positive-mass)  ·  [Ranges](#36-four-mass-ranges-for-the-euclidean-coefficient)  ·  [Checks](#37-how-the-interval-calculation-excludes-other-trials)  ·  [Asymmetry](#38-two-different-sliding-directions)  ·  [Sharpness](#39-sharpness-throughout-the-large-mass-range)  ·  [Family](#40-how-to-follow-the-asymmetric-stationary-pair)  ·  [Meeting](#41-where-the-two-sliding-directions-meet)  ·  [Bound](#42-a-bound-that-uses-only-the-two-directions)  ·  [Sources](#43-comparison-and-formal-evidence)
+**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Mass](#26-three-mass-ranges-for-the-maximum-norm)  ·  [Sites](#27-why-unequal-contacts-cannot-raise-the-maximum)  ·  [Radicals](#28-the-scalar-bound-and-a-radical-evaluation)  ·  [Light](#29-the-exact-euclidean-coefficient-for-light-pads)  ·  [Sextic](#30-a-limit-on-radical-formulas)  ·  [Roots](#31-how-to-specify-an-irrational-coefficient)  ·  [Disks](#32-the-exact-cost-inside-the-shifted-disks)  ·  [Rays](#33-a-cubic-test-on-every-sliding-ray)  ·  [Elimination](#34-eliminating-the-six-trial-coordinates)  ·  [Selection](#35-one-polynomial-for-every-positive-mass)  ·  [Ranges](#36-four-mass-ranges-for-the-euclidean-coefficient)  ·  [Checks](#37-how-the-interval-calculation-excludes-other-trials)  ·  [Asymmetry](#38-two-different-sliding-directions)  ·  [Sharpness](#39-sharpness-throughout-the-large-mass-range)  ·  [Family](#40-how-to-follow-the-asymmetric-stationary-pair)  ·  [Meeting](#41-where-the-two-sliding-directions-meet)  ·  [Bound](#42-a-bound-that-uses-only-the-two-directions)  ·  [Disk bound](#43-sharpness-through-two-ninths-of-a-kilogram)  ·  [Sources](#44-comparison-and-formal-evidence)
 
 ## 2. One contact reduces to one scalar
 
@@ -1055,7 +1055,7 @@ Thus $B_2(m)$ is algebraic over $\mathbb Q(m)$. Lean defines the polynomial and 
 
 ## 36. Four mass ranges for the Euclidean coefficient
 
-Which trial forces the bound? The computer-assisted calculation gives four ranges for raw trials at unit drive with either unit guard. Lean proves optimality up to $m_L$ and from $18/13$ kg onward. A separate interval program checks the remaining competitors.
+Which trial forces the bound? The computer-assisted calculation gives four ranges for raw trials at unit drive with either unit guard. Lean proves optimality through $2/9$ kg and from $18/13$ kg onward. A separate interval program checks the remaining competitors.
 
 Write $r=(2-m)/(2+3m)$ and $d=1-r$. In increasing order of mass, the changes occur at
 
@@ -1125,7 +1125,7 @@ Below unit budget, stationarity gives $hU=3V$. At a rim, the two one-sided deriv
 
 At the mixed-to-symmetric tie the symmetric score equation has a double root in the radius. Comparing the resulting quartic with the mixed score settles every symmetric double slide and both extensions of the mixed cells.
 
-**Verification.** Lean proves the [unit maximum](../../ContactJacobian/CompactUnitMaximum.lean). Below $18/13$ kg the [external search](../../verification/coefficients/Compact.md) handles the remaining competitors. The following two sections explain the role of asymmetry.
+**Verification.** Lean proves the [unit maximum](../../ContactJacobian/CompactUnitMaximum.lean). On $2/9<m<18/13$ kg the [external search](../../verification/coefficients/Compact.md) handles the remaining competitors. The following two sections explain the role of asymmetry.
 
 ## 38. Two different sliding directions
 
@@ -1189,7 +1189,7 @@ $$
 \lVert O\rVert^2+(\lVert P-O\rVert+\sqrt{1-D})^2.
 $$
 
-The [remaining test](../../ContactJacobian/CompactPairComparison.lean) compares this value for two distinct admissible axial cosines and checks slide–rim roots outside the cells. The next three sections exclude further double slides for $m_L<m<18/13$ kg.
+The [remaining test](../../ContactJacobian/CompactPairComparison.lean) compares this value for two distinct admissible axial cosines and checks slide–rim roots outside the cells. The next three sections exclude further double slides. A common estimate then handles both families through $2/9$ kg.
 
 ## 40. How to follow the asymmetric stationary pair
 
@@ -1287,17 +1287,45 @@ The symmetric and mixed proposal checks give $K(Z)\ge71$ throughout the interval
 
 The [remaining comparison](../../ContactJacobian/CompactDirectionBox.lean) retains double slides outside both exclusions and slide–rim trials outside the certified tubes. In particular, proving the bound for this rectangle leaves other angles at the very same masses to check.
 
-## 43. Comparison and formal evidence
+## 43. Sharpness through two ninths of a kilogram
+
+**Theorem C37.** The four-range rule gives the sharp Euclidean coefficient for $0<m\le2/9$ kg. In particular, for $m_L\le m\le2/9$ kg its square is $(1+r+2\sqrt2 r)/(1-r)$. The upper endpoint is sufficient. The proposed disk and mixed scores meet at a larger mass.
+
+**Proof.** Beyond the light range we have $2/3\le r\le3/4$. An improving maximum would spend the unit budget on two slides or a slide and a rim. Write their unit directions as $(c,n)$ and $(z,-b)$, with $n,b\ge0$. Label a forward site first, so $c>-r(1-r)$. Let $x,y\ge0$ denote the excesses of the radii over one. A rim has zero excess.
+
+The support bound with $h=1/3$ and zero plane multipliers gives $U\le9-3(c+z)$. If $c+z\ge-11/20$, this is at most $213/20$, below the disk score.
+
+Otherwise put $d=1-r$, $u=n-b$, $e=xn$, $f=yb$ and $q=(1+r)(u+e-f)/(1+2r)$. Write $A,D$ for the axial residuals and $S=(e-q)^2+(f+q)^2$. Set $K=c(1+A)+dn^2$ and define $J$ at the other site. Expanding the unit budget gives
+
+$$
+dU=1+r+2r(A+D)+2(xK+yJ)-2rS-2dqu.
+$$
+
+The circle identities give $u\ge11(11/20+2c)/40$ and $n\ge7/8$. The axial row gives $rK=rd+c-(1-r^2+x)c^2$. Thus $K+xc^2\le5u/2$ and $J\le-ub$. The [transverse estimate](../../ContactJacobian/CompactTailCore.lean) gives
+
+$$
+2(xK+yJ)\le13e^2/10+5u^2/2+8eu/5-2fu\le9S/4+2dqu.
+$$
+
+Finally $A^2+D^2=1-S$ gives $2(A+D)\le\sqrt2(2-S)$. Since $(2+\sqrt2)r\ge9/4$, substitution proves the [disk bound](../../ContactJacobian/CompactClosedPair.lean).
+
+### Widely separated directions
+
+For $m_L\le m<18/13$ kg, $z-c\ge22/15$ forces $c<0$ and $d(1-c)=rA+xc\le r$. The disk score is at least $1+(2+2\sqrt2)(1-c)$. This exceeds $9-3(c+z)$ by more than $1/20$. Interchanging sites gives the same [exclusion](../../ContactJacobian/CompactWide.lean) in the other orientation.
+
+For two slides, $S$ now denotes the mean transverse component as in the angular reduction. Since $S^2>p^2R$ and $(S^2+p^2)(1+R)=1$, we obtain $R/(1+R)<|ST|=|c-z|/2$. This excludes every $R\ge11/4$. The two remaining comparisons require $2/9<m<18/13$ kg and $Z<9-3(c+z)$.
+
+## 44. Comparison and formal evidence
 
 The guided example assumes ideal constraints. Physical validation and continuation under changes of response remain open. We make no priority claim.
 
-**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50, 54–63 and 68–78 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
+**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50, 54–63 and 68–79 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
 
 **Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. The model uses Photon.Contact. The algebraic selector uses ContactElim. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 281 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 285 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`c7a29a39f643fbb4872098bf602d8acb593fe833b4dfc0d47ef0ed86e2d84279`
+`25ed7b87edc08b1370d9b1cbd8d82c3112265c6f6ad6832d2d27aaeaa5816cf2`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 
