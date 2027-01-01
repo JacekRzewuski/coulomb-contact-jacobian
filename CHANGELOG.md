@@ -2,9 +2,10 @@
 
 ## Unreleased
 
+- Settled the [closed-disk comparison](ContactJacobian/CompactDominance.lean) across the entire nonlight mass range. Added 41 public results covering exact mixed secants, symmetric competitors, sign reflection and one-sided rim conditions. The [global comparison](ContactJacobian/CompactRivals.lean) still requires bounds for the surviving opposite-sign trials.
 - Proved [unique four-range selection](ContactJacobian/CompactSelector.lean) for all positive masses. The 42 new reports cover 74 closed mixed cells, 73 shared roots, agreement at the ties, exclusion of a strictly interior partner and [the outstanding comparisons](ContactJacobian/CompactOutstanding.lean). Global optimality outside the light range and 2 kg still relies on the separate numerical argument.
 - Added 177 theorem reports in 23 Lean modules. [Theorem 59 and C31](verification/CompactLean.md) characterize when each proposal attains the original optimum. Lean verifies the local roots and score ties, the 40-place mixed lower bound at $2/7$ kg, the physical septic selector, exact reduction at 2 kg and the 54-cell residual exclusion. The global search still supplies the remaining comparisons outside Lean.
-- Updated the working audit to 1,101 public theorems in 137 modules. The 139 Lean inputs identify all four manuscript editions. All earlier signatures and axiom lists were retained.
+- Updated the working audit to 1,142 public theorems in 154 modules. The 156 Lean inputs identify all four manuscript editions. All earlier signatures and axiom lists were retained.
 
 - Added a [four-range Euclidean coefficient formula](verification/coefficients/Compact.md), three mass thresholds, a [5,759-term integer polynomial with auxiliary variables](verification/coefficients/polynomial.tsv) and a [rational-mass calculator](verification/coefficients/tied_compact.py). The mixed optimum at $2/7$ kg is approximately 2.969620761121. Two complete runs of the interval verifier agreed. The numerical search and its 132 mixed boxes are separate from the 74-cell Lean proof.
 - Updated the Markdown, Word and PDF editions of [the article](paper/contact-jacobian.md#72-four-mass-ranges-for-the-euclidean-coefficient) and [Paper C](paper/paper-c/existence-multiplicity-stability.md#36-four-mass-ranges-for-the-euclidean-coefficient). The 882 public theorem reports are unchanged.

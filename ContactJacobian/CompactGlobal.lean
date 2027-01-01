@@ -140,5 +140,27 @@ theorem stationary_cut {m : ℝ} (hm : 0 < m) (large : lightEnd ≤ m)
     exact (show Odd 3 by decide).strictMono_pow.le_iff_le.mp
       (le_of_mul_le_mul_right cut positive)
 
+/-- Retain the maximizing witness for strengthened necessary conditions,
+including tests that need one-sided paths across a switching surface. -/
+theorem maximizing_candidate {m : ℝ} (hm : 0 < m) (large : lightEnd ≤ m)
+    (nz : param m ≠ 0) :
+    coefficient m^2 = closedScore m ∨
+    ∃ mode p h, Candidate (param m) mode p h ∧
+      U (param m) p^3 = (coefficient m^2)^3 * rawV (param m) p ∧
+      ∀ a : E, rawV (param m) a ≤ 1 →
+        U (param m) a^3 * rawV (param m) p ≤ U (param m) p^3 * rawV (param m) a := by
+  rcases at_maximum hm large nz with e|⟨mode,p,h,cand,eq⟩
+  · exact Or.inl e
+  right
+  refine ⟨mode,p,h,cand,eq,?_⟩
+  intro a ha
+  obtain ⟨u,v⟩ := Coordinates.scores hm (r:=param m) rfl a
+  have test := (Selection.cut hm (coefficient m^2)).mp (by rw [complete hm]) _ (v.trans_le ha)
+  rw [u,v] at test
+  have vp : 0 ≤ rawV (param m) p :=
+    (by norm_num : (0:ℝ) ≤ 19/100).trans cand.2.2.2.2.2.1.le
+  rw [eq,mul_right_comm _ (rawV (param m) p)]
+  exact mul_le_mul_of_nonneg_right test vp
+
 end ContactElim.Compact
 end

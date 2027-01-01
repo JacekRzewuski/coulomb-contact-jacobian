@@ -1055,7 +1055,7 @@ Thus $B_2(m)$ is algebraic over $\mathbb Q(m)$. Lean defines the polynomial and 
 
 ## 36. Four mass ranges for the Euclidean coefficient
 
-Which trial forces the bound? The computer-assisted calculation gives four ranges for raw trials at unit drive with either unit guard. Lean selects a unique proposal at every mass and proves optimality in the first range and at 2 kg. The other global comparisons use a separate interval program.
+Which trial forces the bound? The computer-assisted calculation gives four ranges for raw trials at unit drive with either unit guard. Lean selects a unique proposal at every mass and proves optimality in the first range and at 2 kg. A separate interval program checks the remaining competitors.
 
 Write $r=(2-m)/(2+3m)$ and $d=1-r$. In increasing order of mass, the changes occur at
 
@@ -1079,7 +1079,15 @@ $$
 
 Lean isolates the two score ties in separate 11-variable systems. The kernel checks integer bounds for the center corrections and the polynomial difference slopes. A contraction gives a unique zero inside each specified box. The two masses above are enclosed to 40 decimal places. The mixed selection below passes through both ties.
 
-A third system at $2/7$ kg proves the lower inequality above in Lean. The upper inequality still uses the global search. At 2 kg the symmetric score equals the exact sextic optimum. No radical formula is required.
+A third system at $2/7$ kg proves the lower inequality above in Lean. The upper inequality still uses the global search. At 2 kg the symmetric score equals the exact sextic optimum.
+
+**Where the disk loses.** Let $Z$ be the proposed squared coefficient. Throughout the mixed interval Lean proves that
+
+$$
+(1+2r)^2[5(1-r)Z-5-19r]
+$$
+
+decreases strictly with $r$. The corresponding disk expression increases with $r$. They agree at $m_D$. Since $r$ decreases with mass, the mixed score is strictly larger for $m_D<m\le m_S$. The symmetric score also beats the disk throughout its range.
 
 ## 37. How the interval calculation excludes other trials
 
@@ -1109,11 +1117,13 @@ The expansion has 5,759 terms and total degree 24. Each square must vanish. Only
 
 ### Checking the competitors
 
-**Theorem C31.** The guarded formulas select one nonnegative $B$ for each mass, with agreement at all three ties. For $m>m_L$ and $m\ne2$ it is optimal exactly when $B^2$ dominates the closed-disk score and every remaining stationary trial satisfies $U^3\le B^6 V$.
+**Theorem C31.** The formulas select one nonnegative $B$ at each mass. For $m>m_L$ and $m\ne2$, optimality is equivalent to $U^3\le B^6 V$ on the remaining stationary trials described below.
 
-**Proof.** Each proposal gives a lower bound. An energy estimate on 54 cells excludes $0<V\le0.19$. A maximum exists on the remaining compact set. If one argument slides and the other lies strictly inside, stationarity forces $h=d^2$. After reflection take $w\ge0$. Eliminating the common shift from the angular equation forces $v<-1$, contradicting the second disk. This leaves two slides or one slide and one rim, each at full or slack budget. Necessity follows from the original inequality.
+**Proof.** Each proposal gives a lower bound. An energy estimate excludes $0<V\le0.19$. A maximum exists on the remaining compact set. The angular equation excludes a strictly interior partner. Axial trials cannot improve the score. For equal nonzero transverse signs, flipping one sign improves the ratio at a purported winner. Thus take $w>0>v$.
 
-**Verification.** [Selection](../../ContactJacobian/CompactSelector.lean) and [the comparison test](../../ContactJacobian/CompactOutstanding.lean) are formal. The [global search](../../verification/coefficients/Compact.md) uses its own 132 mixed boxes. The remaining dominance proof is open in Lean.
+At a rim the two one-sided derivatives require $(1-ry)d y+aWv\le0$. Symmetric double slides require $V=1$ by a polynomial sign test. In the last mass range they satisfy the bound at every radius. Necessity follows by testing the original inequality.
+
+**Verification.** Lean proves the [disk comparison](../../ContactJacobian/CompactDominance.lean) and [reduction](../../ContactJacobian/CompactRivals.lean). The [global search](../../verification/coefficients/Compact.md) still supplies the outstanding slide–rim and double-slide comparisons.
 
 ## 38. Comparison and formal evidence
 
@@ -1123,9 +1133,9 @@ The guided example assumes ideal constraints. Physical validation and continuati
 
 **Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. The model uses Photon.Contact. The algebraic selector uses ContactElim. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 139 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 156 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`02598d7fe63b016dab0f6de6774b9b3e40f4f933631b794c06a3a025c8ddc01d`
+`cefe891922ed0d42543320865901902edf359c59be52eab37b2f071c0b6c0c3e`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 

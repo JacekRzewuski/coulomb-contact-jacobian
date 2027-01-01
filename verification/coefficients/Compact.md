@@ -1,6 +1,6 @@
 # A practical algebraic formula for the two-pad coefficient
 
-This is a computer-assisted derivation for the same quantity as [Theorem 58](../../paper/contact-jacobian.md#71-one-polynomial-for-every-positive-mass). The proof of the recursive selector is in Lean. The faster formula below uses analytical reductions, exact polynomial and rational checks, and an exhaustive binary64 interval calculation. The [formal checks](../CompactLean.md) now include the local roots, scale guards, score ties, small-residual cutoff through 0.19, a unique four-range proposal and reduction to four stationary comparisons. The global subdivision remains outside Lean. Reproducing the result requires the full calculation in [Verification](#verification).
+This is a computer-assisted derivation for the same quantity as [Theorem 58](../../paper/contact-jacobian.md#71-one-polynomial-for-every-positive-mass). The proof of the recursive selector is in Lean. The faster formula below uses analytical reductions, exact polynomial and rational checks, and an exhaustive binary64 interval calculation. The [formal checks](../CompactLean.md) now include the local roots, scale guards, score ties, small-residual cutoff through 0.19, a unique four-range proposal, the full closed-disk comparison and [analytic restrictions on the remaining trials](../CompactLean.md#what-remains-to-prove). The global subdivision remains outside Lean. Reproducing the result requires the full calculation in [Verification](#verification).
 
 ## Formula
 
@@ -175,4 +175,4 @@ Use a fresh output file. Append `--save NEW.xz` to the last command to compress 
 | `r` | The centered interval refinement rejects the box. |
 | `u` or `v` | Uniqueness identifies the candidate before or after refinement respectively. |
 
-The old six-case search is retained for comparison. The last tree, for an interior second argument at inactive budget, can be omitted from future formal work by [inner_active](../../ContactJacobian/CompactInterior.lean).
+The old six-case search is retained for comparison. Both strict-interior trees can be omitted from future formal work by [no_inner_candidate](../../ContactJacobian/CompactExclusion.lean). The [new sign and symmetry restrictions](../../ContactJacobian/CompactRivals.lean) apply to possible counterexamples. The recorded trees predate those restrictions.

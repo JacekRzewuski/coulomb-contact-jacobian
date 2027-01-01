@@ -30,12 +30,17 @@ python -B verification/coefficients/lean_disk_gap.py
 python -B verification/coefficients/lean_mixed.py
 python -B verification/coefficients/lean_tube.py --check
 python -B verification/coefficients/lean_tube.py --check --joins
+python -B verification/coefficients/lean_gap.py --details
+python -B verification/coefficients/lean_low.py --check
+python -B verification/coefficients/lean_slack.py --check
 python -B verification/coefficients/lean_controls.py
 ~~~
 
 The [cell generator](lean_cells.py) compares the 54 rational cells with the marked Lean theorem. The [crossing generator](lean_crossing.py) compares three proposed decimal centers and preconditioners with the actual arrays. The [symmetric calculation](lean_symmetric.py) and [disk comparison](lean_disk_gap.py) supply exact polynomial identities. The [mixed witness](lean_mixed.py) prints a separate 20-place rational lower-bound proof. [Controls](lean_controls.py) verifies the polynomial division at 2 kg and invokes the built Lean package to reject a displaced center and a singular preconditioner. Use `--division-only` for arithmetic alone.
 
 The [mixed generator](lean_tube.py) uses the existing mixed solver and NumPy for floating proposals. The tested environment used NumPy 2.3.5, mpmath 1.4.1 and SymPy 1.14.0. Use `--output NEW.lean` to write a new file or `--check` to compare with the committed source. Add `--joins` for the endpoint data. Different floating libraries may propose other rounded integers. The [kernel tests](../CompactLean.md#one-mixed-root-throughout-the-interval) check the actual committed inputs. They require neither Python nor the C++ cover. The controls also check that zero width, a missing join and a moved join are rejected.
+
+The [secant check](lean_gap.py) reads the committed 74 cells and repeats the weighted slope calculation using rational numbers. The option `--details` reports individual results and a direct interval test near the disk tie. Setting all weights to zero must fail to certify at least one cell. The [low-radius check](lean_low.py) reconstructs the four Bernstein certificates from the symmetric polynomial derivation. Add `--explore` to print numerical roots and their transverse squares. Its `--output NEW.lean` writes only the certificate section. The [slack calculation](lean_slack.py) generates seven elimination identities and a strictly positive polynomial expansion. Its `--output NEW.lean` writes the full module. Both generators refuse to overwrite a file. The Lean kernel checks the identities independently of the tools. See the [mathematical explanation](../CompactLean.md#comparing-the-mixed-and-disk-scores).
 
 The optional `--write` flag on the cell and disk generators replaces the marked portion of their Lean source. The optional `--append-certificates` mode of the symmetric helper is intended for preparing its initial generated section and refuses to replace an existing section. Review every source change and rebuild the package. Generating data alone cannot certify a theorem.
 

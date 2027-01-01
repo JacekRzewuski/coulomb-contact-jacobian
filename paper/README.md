@@ -10,7 +10,7 @@ The working [comprehensive article](contact-jacobian.md) ([Word](contact-jacobia
 
 ## Scope and overlap
 
-Paper A develops the impulse derivative, sharp rank, first-order transfer to nonlinear inputs and the guided two-site realization. Paper B uses the switch test and binary inverse before proving global convergence under contraction and a separate sharp Newton rate at a singular tied root. It shows a smooth two-cycle and proves convergence with a reference iteration for every positive tied mass. Its inner cost has no uniform bound. An algebraic extension classifies negative parameters. Paper C analyzes the solution map under controlled load changes and proves local and global error bounds, sharp limiting constants and the exact rate of a simultaneous fixed-point iteration for tied pads. It gives the sharp maximum and Euclidean coefficients at all positive masses. Lean proves the Galois obstruction and constructs a finite algebraic selection rule. The explicit quartic radical evaluation remains a separate mathematical deduction. A separate [interval calculation](../verification/coefficients/Compact.md) in [Sections 72–73](contact-jacobian.md#72-four-mass-ranges-for-the-euclidean-coefficient) and [Paper C, Sections 36–37](paper-c/existence-multiplicity-stability.md#36-four-mass-ranges-for-the-euclidean-coefficient) gives four Euclidean mass ranges and numerical transitions. Theorem 59 gives the precise comparison still required for global optimality. Lean proves uniqueness of the four-range proposal, including the mixed branch and all three ties. A slide with a strictly interior second argument is excluded. Four stationary cases remain for comparison. The papers share one formalization. Their common examples and lemmas count once.
+Paper A develops the impulse derivative, sharp rank, first-order transfer to nonlinear inputs and the guided two-site realization. Paper B uses the switch test and binary inverse before proving global convergence under contraction and a separate sharp Newton rate at a singular tied root. It shows a smooth two-cycle and proves convergence with a reference iteration for every positive tied mass. Its inner cost has no uniform bound. An algebraic extension classifies negative parameters. Paper C analyzes the solution map under controlled load changes and proves local and global error bounds, sharp limiting constants and the exact rate of a simultaneous fixed-point iteration for tied pads. It gives the sharp maximum and Euclidean coefficients at all positive masses. Lean proves the Galois obstruction and constructs a finite algebraic selection rule. The explicit quartic radical evaluation remains a separate mathematical deduction. A separate [interval calculation](../verification/coefficients/Compact.md) in [Sections 72–73](contact-jacobian.md#72-four-mass-ranges-for-the-euclidean-coefficient) and [Paper C, Sections 36–37](paper-c/existence-multiplicity-stability.md#36-four-mass-ranges-for-the-euclidean-coefficient) gives four Euclidean mass ranges and numerical transitions. Theorem 59 gives the precise comparison still required for global optimality. Lean proves uniqueness of the four-range proposal, including the mixed branch and all three ties. Lean also settles the disk comparison, excludes symmetric slack trials with nonzero transverse coordinates and handles the whole symmetric family on the final range. The remaining comparisons concern opposite-sign stationary trials. The papers share one formalization. Their common examples and lemmas count once.
 
 Paper C compares its one-contact classification with [earlier planar and spatial examples](prior-art.md#two-exact-reductions-for-the-original-interval). Its tied-pad classification covers every signed drive in the specified mechanism. Fixed-load continuation under response changes, moving geometry, general compatibility of selections and independent mechanical validation remain open.
 
@@ -78,7 +78,7 @@ The 59 rows link each comprehensive result to its primary treatment in a compani
 | [56](contact-jacobian.md#69-a-cubic-test-on-every-sliding-ray) | A cubic test on every sliding ray | [C · C28](paper-c/existence-multiplicity-stability.md#33-a-cubic-test-on-every-sliding-ray) | [critical_cut](../ContactJacobian/TiedSelection.lean#L555-L598), [sliding_gap](../ContactJacobian/TiedSelection.lean#L294-L312), [asymmetric_check](../ContactJacobian/Elimination.lean#L309-L327) |
 | [57](contact-jacobian.md#70-eliminating-the-six-trial-coordinates) | Eliminating the six trial coordinates | [C · C29](paper-c/existence-multiplicity-stability.md#34-eliminating-the-six-trial-coordinates) | [input_cut](../ContactJacobian/EliminationInput.lean#L300-L338), [project_correct](../ContactJacobian/EliminationProjection.lean#L804-L806), [finite_cut](../ContactJacobian/EliminationTable.lean#L64-L70) |
 | [58](contact-jacobian.md#71-one-polynomial-for-every-positive-mass) | One polynomial for every positive mass | [C · C30](paper-c/existence-multiplicity-stability.md#35-one-polynomial-for-every-positive-mass) | [winning_rule](../ContactJacobian/Elimination.lean#L238-L240), [exactly_one](../ContactJacobian/Elimination.lean#L256-L260), [complete](../ContactJacobian/Elimination.lean#L265-L266), [optimal](../ContactJacobian/Elimination.lean#L268-L271) |
-| [59](contact-jacobian.md#73-how-the-interval-calculation-excludes-other-trials) | Exact test for optimality of the four proposals | [C · C31](paper-c/existence-multiplicity-stability.md#37-how-the-interval-calculation-excludes-other-trials) | [nonmaximum](../ContactJacobian/CompactCells.lean#L118-L566), [inner_active](../ContactJacobian/CompactInterior.lean#L12-L72), [stationary_cut](../ContactJacobian/CompactGlobal.lean#L118-L141), [verification_iff](../ContactJacobian/CompactCriterion.lean#L137-L161), [guarded_optimal](../ContactJacobian/CompactCriterion.lean#L163-L170) |
+| [59](contact-jacobian.md#73-how-the-interval-calculation-excludes-other-trials) | Unique selection and comparison with opposite-sign trials | [C · C31](paper-c/existence-multiplicity-stability.md#37-how-the-interval-calculation-excludes-other-trials) | [four_unique](../ContactJacobian/CompactSelector.lean#L88-L101), [selected_disk_comparison](../ContactJacobian/CompactDominance.lean#L62-L75), [symmetric_comparison](../ContactJacobian/CompactRivals.lean#L23-L33), [global_rivals](../ContactJacobian/CompactRivals.lean#L116-L129) |
 
 ### Supporting results for Theorems 42–47
 
@@ -151,7 +151,7 @@ The 134 additional reports include the [decimal midpoint](contact-jacobian.md#63
 
 ### Supporting results for Theorem 59
 
-The [formal verification guide](../verification/CompactLean.md) distinguishes local interval roots from the remaining global comparisons. The 177 initial proofs and 42 further public results are listed below. The input arrays in [CompactProposals](../ContactJacobian/CompactProposals.lean) contain definitions only.
+The [formal verification guide](../verification/CompactLean.md) distinguishes local interval roots from the remaining global comparisons. The 260 public results on compact selection and comparison are listed below. The input arrays in [CompactProposals](../ContactJacobian/CompactProposals.lean) contain definitions only.
 
 - **CompactInterval** [exact_point](../ContactJacobian/CompactInterval.lean#L31-L31), [lift](../ContactJacobian/CompactInterval.lean#L33-L42), [plus](../ContactJacobian/CompactInterval.lean#L44-L52), [times](../ContactJacobian/CompactInterval.lean#L54-L68), [bound](../ContactJacobian/CompactInterval.lean#L73-L88), [encloses](../ContactJacobian/CompactInterval.lean#L136-L142), [varies](../ContactJacobian/CompactInterval.lean#L144-L151), [difference](../ContactJacobian/CompactInterval.lean#L153-L168).
 
@@ -189,7 +189,7 @@ The [formal verification guide](../verification/CompactLean.md) distinguishes lo
 
 - **CompactInterior** [inner_active](../ContactJacobian/CompactInterior.lean#L12-L72).
 
-- **CompactGlobal** [score_large](../ContactJacobian/CompactGlobal.lean#L18-L26), [stationary_cut](../ContactJacobian/CompactGlobal.lean#L118-L141).
+- **CompactGlobal** [score_large](../ContactJacobian/CompactGlobal.lean#L18-L26), [stationary_cut](../ContactJacobian/CompactGlobal.lean#L118-L141), [maximizing_candidate](../ContactJacobian/CompactGlobal.lean#L143-L163).
 
 - **CompactPolynomial** [squareSum_nonneg](../ContactJacobian/CompactPolynomial.lean#L34-L37), [squareSum_zero](../ContactJacobian/CompactPolynomial.lean#L39-L47), [weight_off](../ContactJacobian/CompactPolynomial.lean#L49-L50), [weight_nonzero](../ContactJacobian/CompactPolynomial.lean#L52-L53), [specialize](../ContactJacobian/CompactPolynomial.lean#L55-L66), [tagged_iff](../ContactJacobian/CompactPolynomial.lean#L68-L86), [tag_zero](../ContactJacobian/CompactPolynomial.lean#L88-L98), [zero_iff](../ContactJacobian/CompactPolynomial.lean#L100-L119), [mass_iff](../ContactJacobian/CompactPolynomial.lean#L121-L126), [mixed_zero_lower](../ContactJacobian/CompactPolynomial.lean#L128-L132), [symmetric_zero_lower](../ContactJacobian/CompactPolynomial.lean#L134-L152), [light_construction](../ContactJacobian/CompactPolynomial.lean#L161-L175), [light_zero_value](../ContactJacobian/CompactPolynomial.lean#L177-L191), [disk_construction](../ContactJacobian/CompactPolynomial.lean#L193-L207), [disk_zero_lower](../ContactJacobian/CompactPolynomial.lean#L209-L229), [mixed_construction](../ContactJacobian/CompactPolynomial.lean#L231-L242), [symmetric_construction](../ContactJacobian/CompactPolynomial.lean#L244-L254).
 
@@ -201,9 +201,9 @@ The [formal verification guide](../verification/CompactLean.md) distinguishes lo
 
 - **CompactRim** [rim_core_of_stationary](../ContactJacobian/CompactRim.lean#L34-L48), [rim_core](../ContactJacobian/CompactRim.lean#L50-L56), [rim_mixedScore](../ContactJacobian/CompactRim.lean#L58-L64), [core_rim](../ContactJacobian/CompactRim.lean#L66-L84).
 
-- **CompactDouble** [symmetric_candidate_score](../ContactJacobian/CompactDouble.lean#L38-L109), [symmetric_candidate_comparison](../ContactJacobian/CompactDouble.lean#L111-L120), [closed_at_least_one](../ContactJacobian/CompactDouble.lean#L122-L129), [symmetric_axial_score](../ContactJacobian/CompactDouble.lean#L131-L168), [symmetric_axial_comparison](../ContactJacobian/CompactDouble.lean#L170-L177), [symmetric_candidate_comparison_without_transverse_guard](../ContactJacobian/CompactDouble.lean#L179-L188).
+- **CompactDouble** [symmetric_candidate_equations](../ContactJacobian/CompactDouble.lean#L38-L97), [symmetric_candidate_score](../ContactJacobian/CompactDouble.lean#L99-L132), [symmetric_candidate_comparison](../ContactJacobian/CompactDouble.lean#L134-L143), [closed_at_least_one](../ContactJacobian/CompactDouble.lean#L145-L152), [symmetric_axial_score](../ContactJacobian/CompactDouble.lean#L154-L191), [symmetric_axial_comparison](../ContactJacobian/CompactDouble.lean#L193-L200), [symmetric_candidate_comparison_without_transverse_guard](../ContactJacobian/CompactDouble.lean#L202-L211).
 
-- **CompactTube** [isolate](../ContactJacobian/CompactTube.lean#L277-L315).
+- **CompactTube** [isolate](../ContactJacobian/CompactTube.lean#L277-L315), [positive_width](../ContactJacobian/CompactTube.lean#L317-L319), [coordinate_speed](../ContactJacobian/CompactTube.lean#L321-L370).
 
 - **CompactChart** [isolate_raw](../ContactJacobian/CompactChart.lean#L121-L126), [isolate](../ContactJacobian/CompactChart.lean#L128-L141), [mixed](../ContactJacobian/CompactChart.lean#L143-L149).
 
@@ -211,7 +211,7 @@ The [formal verification guide](../verification/CompactLean.md) distinguishes lo
 
 - **CompactJoins** [joins_good](../ContactJacobian/CompactJoins.lean#L962-L1037).
 
-- **CompactGlue** [agree](../ContactJacobian/CompactGlue.lean#L142-L150).
+- **CompactGlue** [agree](../ContactJacobian/CompactGlue.lean#L142-L150), [glued_split](../ContactJacobian/CompactGlue.lean#L158-L160), [inside_contains](../ContactJacobian/CompactGlue.lean#L162-L163), [glued_lower](../ContactJacobian/CompactGlue.lean#L165-L166), [glued_same](../ContactJacobian/CompactGlue.lean#L168-L174).
 
 - **CompactCoverage** [covered](../ContactJacobian/CompactCoverage.lean#L33-L46), [mixed_exists](../ContactJacobian/CompactCoverage.lean#L50-L55), [mixed_nonnegative](../ContactJacobian/CompactCoverage.lean#L57-L60), [all_proposals](../ContactJacobian/CompactCoverage.lean#L62-L69), [auxiliary_exists](../ContactJacobian/CompactCoverage.lean#L71-L77).
 
@@ -220,6 +220,40 @@ The [formal verification guide](../verification/CompactLean.md) distinguishes lo
 - **CompactSelector** [connected_cells](../ContactJacobian/CompactSelector.lean#L15-L15), [selected_unique](../ContactJacobian/CompactSelector.lean#L17-L23), [four_proposal](../ContactJacobian/CompactSelector.lean#L36-L47), [four_unique](../ContactJacobian/CompactSelector.lean#L88-L101), [selected_spec](../ContactJacobian/CompactSelector.lean#L105-L107), [selected_polynomial](../ContactJacobian/CompactSelector.lean#L109-L113).
 
 - **CompactOutstanding** [selected_ties](../ContactJacobian/CompactOutstanding.lean#L14-L25), [selected_pad_interval](../ContactJacobian/CompactOutstanding.lean#L27-L38), [accounted_bound](../ContactJacobian/CompactOutstanding.lean#L46-L57), [selected_test](../ContactJacobian/CompactOutstanding.lean#L67-L90), [global_iff](../ContactJacobian/CompactOutstanding.lean#L92-L106).
+
+- **CompactSlope** [chord_negative](../ContactJacobian/CompactSlope.lean#L63-L88).
+
+- **CompactSlopes** [decreasing_cells](../ContactJacobian/CompactSlopes.lean#L10-L14).
+
+- **CompactOrder** [falling_chain](../ContactJacobian/CompactOrder.lean#L108-L115).
+
+- **CompactSpeed** [positive_width](../ContactJacobian/CompactSpeed.lean#L14-L16), [parameter_coord](../ContactJacobian/CompactSpeed.lean#L18-L20), [speed](../ContactJacobian/CompactSpeed.lean#L43-L56).
+
+- **CompactGap** [gap_value](../ContactJacobian/CompactGap.lean#L13-L36), [disk_order](../ContactJacobian/CompactGap.lean#L47-L56), [param_decreasing](../ContactJacobian/CompactGap.lean#L58-L62), [above_disk](../ContactJacobian/CompactGap.lean#L64-L71).
+
+- **CompactDominance** [falling_gap](../ContactJacobian/CompactDominance.lean#L15-L31), [strict_gain](../ContactJacobian/CompactDominance.lean#L33-L45), [mixed_dominates_disk](../ContactJacobian/CompactDominance.lean#L49-L60), [selected_disk_comparison](../ContactJacobian/CompactDominance.lean#L62-L75).
+
+- **CompactAxial** [axial_comparison](../ContactJacobian/CompactAxial.lean#L94-L134).
+
+- **CompactRadius** [radius_factor](../ContactJacobian/CompactRadius.lean#L9-L15), [common_radius](../ContactJacobian/CompactRadius.lean#L78-L107).
+
+- **CompactReflection** [reflection_improves](../ContactJacobian/CompactReflection.lean#L54-L70), [winning_scale](../ContactJacobian/CompactReflection.lean#L72-L83).
+
+- **CompactZero** [zero_pair](../ContactJacobian/CompactZero.lean#L42-L67).
+
+- **CompactSigns** [opposite_signs](../ContactJacobian/CompactSigns.lean#L25-L51).
+
+- **CompactTangent** [rim_tangent](../ContactJacobian/CompactTangent.lean#L22-L55).
+
+- **CompactKink** [kink_sign](../ContactJacobian/CompactKink.lean#L128-L157).
+
+- **CompactLow** [symmetric_low_excluded](../ContactJacobian/CompactLow.lean#L227-L252), [symmetric_candidate_radius](../ContactJacobian/CompactLow.lean#L254-L268), [symmetric_full_comparison](../ContactJacobian/CompactLow.lean#L270-L280).
+
+- **CompactSlack** [slack_equations](../ContactJacobian/CompactSlack.lean#L16-L83).
+
+- **CompactSlackSign** [slack_impossible](../ContactJacobian/CompactSlackSign.lean#L171-L178).
+
+- **CompactRivals** [symmetric_active](../ContactJacobian/CompactRivals.lean#L15-L21), [symmetric_comparison](../ContactJacobian/CompactRivals.lean#L23-L33), [rival_of_failure](../ContactJacobian/CompactRivals.lean#L50-L87), [rival_test](../ContactJacobian/CompactRivals.lean#L89-L114), [global_rivals](../ContactJacobian/CompactRivals.lean#L116-L129).
 
 ## Shared source and reproducibility
 
@@ -233,7 +267,7 @@ lake env lean verification/Inventory.lean
 
 The [verification record](../verification/README.md) explains the whole-library audit, the narrower theorem inventory and the influence of compiled dependencies. The [credits](credits.md) distinguish source attribution and AI assistance from the human manuscript byline. No journal acceptance, independent review or historical priority is implied.
 
-The three manuscripts identify the same 139 Lean sources, including the root, audit and inventory. From the working tree run the following Python 3 code.
+The three manuscripts identify the same 156 Lean sources, including the root, audit and inventory. From the working tree run the following Python 3 code.
 
 ```python
 from hashlib import sha256
@@ -248,4 +282,4 @@ lines = [
 print(len(lines), sha256("".join(lines).encode("utf-8")).hexdigest())
 ```
 
-Expected output for the expanded papers is `139 02598d7fe63b016dab0f6de6774b9b3e40f4f933631b794c06a3a025c8ddc01d`. The v0.7.0 editions used `48 73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`. The [working verification record](../verification/README.md#working-manuscript) also covers the toolchain and Lake files. The [stored manifest](../verification/inputs.sha256) belongs to v0.7.0.
+Expected output for the expanded papers is `156 cefe891922ed0d42543320865901902edf359c59be52eab37b2f071c0b6c0c3e`. The v0.7.0 editions used `48 73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`. The [working verification record](../verification/README.md#working-manuscript) also covers the toolchain and Lake files. The [stored manifest](../verification/inputs.sha256) belongs to v0.7.0.

@@ -1840,6 +1840,89 @@ import Lean.Util.CollectAxioms
 -- CompactTube
 #print axioms ContactElim.Compact.Check.Tube.isolate
 
+-- CompactAxial
+#print axioms ContactElim.Compact.axial_comparison
+
+-- CompactDominance
+#print axioms ContactElim.Compact.Chart.falling_gap
+#print axioms ContactElim.Compact.Chart.strict_gain
+#print axioms ContactElim.Compact.mixed_dominates_disk
+#print axioms ContactElim.Compact.selected_disk_comparison
+
+-- CompactDouble
+#print axioms ContactElim.Compact.symmetric_candidate_equations
+
+-- CompactGap
+#print axioms ContactElim.Compact.Chart.gap_value
+#print axioms ContactElim.Compact.Chart.disk_order
+#print axioms ContactElim.Compact.Chart.param_decreasing
+#print axioms ContactElim.Compact.Chart.above_disk
+
+-- CompactGlobal
+#print axioms ContactElim.Compact.maximizing_candidate
+
+-- CompactGlue
+#print axioms ContactElim.Compact.Chart.glued_split
+#print axioms ContactElim.Compact.Chart.inside_contains
+#print axioms ContactElim.Compact.Chart.glued_lower
+#print axioms ContactElim.Compact.Chart.glued_same
+
+-- CompactKink
+#print axioms ContactElim.Compact.Directions.kink_sign
+
+-- CompactLow
+#print axioms ContactElim.Compact.symmetric_low_excluded
+#print axioms ContactElim.Compact.symmetric_candidate_radius
+#print axioms ContactElim.Compact.symmetric_full_comparison
+
+-- CompactOrder
+#print axioms ContactElim.Compact.Chart.falling_chain
+
+-- CompactRadius
+#print axioms ContactElim.Compact.radius_factor
+#print axioms ContactElim.Compact.common_radius
+
+-- CompactReflection
+#print axioms ContactElim.Compact.reflection_improves
+#print axioms ContactElim.Compact.winning_scale
+
+-- CompactRivals
+#print axioms ContactElim.Compact.symmetric_active
+#print axioms ContactElim.Compact.symmetric_comparison
+#print axioms ContactElim.Compact.rival_of_failure
+#print axioms ContactElim.Compact.rival_test
+#print axioms ContactElim.Compact.global_rivals
+
+-- CompactSigns
+#print axioms ContactElim.Compact.opposite_signs
+
+-- CompactSlack
+#print axioms ContactElim.Compact.slack_equations
+
+-- CompactSlackSign
+#print axioms ContactElim.Compact.slack_impossible
+
+-- CompactSlope
+#print axioms ContactElim.Compact.Chart.chord_negative
+
+-- CompactSlopes
+#print axioms ContactElim.Compact.Chart.decreasing_cells
+
+-- CompactSpeed
+#print axioms ContactElim.Compact.Chart.positive_width
+#print axioms ContactElim.Compact.Chart.parameter_coord
+#print axioms ContactElim.Compact.Chart.speed
+
+-- CompactTangent
+#print axioms ContactElim.Compact.Directions.rim_tangent
+
+-- CompactTube
+#print axioms ContactElim.Compact.Check.Tube.positive_width
+#print axioms ContactElim.Compact.Check.Tube.coordinate_speed
+
+-- CompactZero
+#print axioms ContactElim.Compact.zero_pair
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -1854,8 +1937,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 137 do
-    throwError m!"Expected the library root and 136 source modules, found {modules}"
+  unless modules == 154 do
+    throwError m!"Expected the library root and 153 source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

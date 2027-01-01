@@ -35,16 +35,17 @@ private theorem double_eliminate {r t x w h : ℝ}
     mul_pos (sub_pos.mpr rh) (pow_pos (Symmetric.A_positive rl rh ht) 2)
   exact ⟨(mul_eq_zero.mp product.symm).resolve_left positive.ne',linear⟩
 
-/-- A symmetric active candidate with the stated radius guard is the septic
-score already selected in the symmetric mass range. -/
-theorem symmetric_candidate_score {m r h : ℝ} {p : E} (hm : 0 < m)
+/-- Every nonaxial symmetric active candidate satisfies the two elimination
+equations. This reverse bridge does not assume the selected-radius guard. -/
+theorem symmetric_candidate_equations {m r h : ℝ} {p : E} (hm : 0 < m)
     (large : mixedEnd ≤ m) (hr : r = param m) (candidate : Candidate r .slide p h)
     (same : p 0 = p 2) (opposite : p 1 = -p 3) (active : rawV r p = 1)
-    (big : 13/10 < Real.sqrt (first r p^2+p 1^2)) (nonzero : p 1 ≠ 0) :
-    SymmetricScore m (U r p) := by
+    (nonzero : p 1 ≠ 0) :
+    Symmetric.Q r (Real.sqrt (first r p^2+p 1^2)) = 0 ∧
+      Symmetric.alpha r (Real.sqrt (first r p^2+p 1^2))*p 0+
+        Symmetric.beta r (Real.sqrt (first r p^2+p 1^2)) = 0 := by
   let t := Real.sqrt (first r p^2+p 1^2)
-  have ht : 13/10 < t := big
-  have slide : 1 < t := by linarith
+  have slide : 1 < t := candidate.1.1
   have tn : t ≠ 0 := by linarith
   have opposite' : p 3 = -p 1 := by linarith
   have rad : p 1^2=t^2-(1-r*p 0)^2 := by
@@ -93,6 +94,28 @@ theorem symmetric_candidate_score {m r h : ℝ} {p : E} (hm : 0 < m)
   rw [← hr] at rl rh
   have rone : r < 1 := by linarith
   obtain ⟨hq,hx⟩ := double_eliminate (by linarith) rone slide nonzero rad budget.symm fp gp
+  exact ⟨hq,hx⟩
+
+/-- A symmetric active candidate with the stated radius guard is the septic
+score already selected in the symmetric mass range. -/
+theorem symmetric_candidate_score {m r h : ℝ} {p : E} (hm : 0 < m)
+    (large : mixedEnd ≤ m) (hr : r = param m) (candidate : Candidate r .slide p h)
+    (same : p 0 = p 2) (opposite : p 1 = -p 3) (active : rawV r p = 1)
+    (big : 13/10 < Real.sqrt (first r p^2+p 1^2)) (nonzero : p 1 ≠ 0) :
+    SymmetricScore m (U r p) := by
+  let t := Real.sqrt (first r p^2+p 1^2)
+  have ht : 13/10 < t := big
+  obtain ⟨hq,hx⟩ := symmetric_candidate_equations hm large hr candidate same opposite active nonzero
+  change Symmetric.Q r t = 0 at hq
+  change Symmetric.alpha r t*p 0+Symmetric.beta r t = 0 at hx
+  obtain ⟨rl,rh⟩ := symmetric_domain hm large
+  rw [← hr] at rl rh
+  have opposite' : p 3 = -p 1 := by linarith
+  have rad : p 1^2=t^2-(1-r*p 0)^2 := by
+    have eq := Real.sq_sqrt (show 0 ≤ first r p^2+p 1^2 by positivity)
+    change t^2=first r p^2+p 1^2 at eq
+    unfold first at eq
+    linarith
   obtain ⟨_,ha,_⟩ := Symmetric.selected_guards rl rh ht hq
   have axial : p 0 = Symmetric.axial r t := by
     unfold Symmetric.axial

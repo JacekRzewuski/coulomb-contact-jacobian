@@ -151,3 +151,26 @@ theorem agree {xs js : List Cell} (glue : glued xs js = true)
 
 end
 end ContactElim.Compact.Chart
+
+namespace ContactElim.Compact.Chart
+open Check
+
+theorem glued_split {a b j : Cell} {xs js : List Cell}
+    (h : glued (a::b::xs) (j::js) = true) : adjacent a b j ∧ glued (b::xs) js = true :=
+  unpack h
+
+theorem inside_contains {a b : Cell} (h : inside a b) {x : Vec 7}
+    (hx : a.test.Contains x) : b.test.Contains x := box_subset h hx
+
+theorem glued_lower {a : Cell} {xs js : List Cell} (h : glued (a::xs) js = true) :
+    ∀ q ∈ a::xs, a.mid-a.rad ≤ q.mid-q.rad := head_lower h
+
+theorem glued_same {xs js : List Cell} (glue : glued xs js = true)
+    (cert : ∀ q ∈ xs, q.good = true) (ends : ∀ q ∈ js, q.good = true)
+    {r : ℝ} {q t : Cell} (hq : q ∈ xs) (ht : t ∈ xs)
+    (cq : q.Covers r) (ct : t.Covers r) {x y : Vec 7}
+    (hx : q.test.Contains x) (ex : q.test.eval x = target r)
+    (hy : t.test.Contains y) (ey : t.test.eval y = target r) : x = y :=
+  chain_agree glue cert ends r q hq t ht cq ct x y hx ex hy ey
+
+end ContactElim.Compact.Chart

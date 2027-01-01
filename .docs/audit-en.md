@@ -52,9 +52,9 @@ For [Theorem 41](../paper/contact-jacobian.md#49-sharp-limiting-error-constants)
 
 **All-mass selector.** Check [the exact rounding and energy tests](../ContactJacobian/TiedMidpoint.lean), [the sliding branches](../ContactJacobian/TiedSelection.lean) and [the polynomial construction](../verification/Elimination.md). Inspect `finite_cut`, `never_zero`, `winning_rule`, `complete` and `sharp_test` in `ContactElim`. Require coefficient tests after specialization, including vanishing leading terms. The separate generator check in Audit rejects any dependency on Photon.Contact. The recursive proof does not time the algorithm or enumerate the numerical breakpoints.
 
-**Compact selection.** Check [four_unique](../ContactJacobian/CompactSelector.lean) and [global_iff](../ContactJacobian/CompactOutstanding.lean). The first theorem gives one choice across four inclusive ranges, including 74 certified mixed cells and 73 joins. The second isolates the comparisons still needed for global sharpness. See the [verification guide](../verification/CompactLean.md).
+**Compact selection.** Inspect [four_unique](../ContactJacobian/CompactSelector.lean), [selected_disk_comparison](../ContactJacobian/CompactDominance.lean) and [global_rivals](../ContactJacobian/CompactRivals.lean). The 74 mixed cells and 73 joins give one proposal throughout the interval. The disk comparison now holds in Lean. Check the surviving opposite-sign trials separately. See the [verification guide](../verification/CompactLean.md).
 
-**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints 1,101 public axiom reports in the working tree and separately checks all 5,039 safe declarations across 137 project modules, including private helpers. It found no `sorryAx` or other unreviewed axiom.
+**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints 1,142 public axiom reports in the working tree and separately checks all 5,664 safe declarations across 154 project modules, including private helpers. It found no `sorryAx` or other unreviewed axiom.
 
 To check twelve statements in a file after `lake build`, use
 

@@ -314,6 +314,61 @@ theorem isolate {b : Vec n} (ok : s.valid = true) (hb : s.Target b) :
   have eq : t = z := sub_eq_zero.mp (norm_eq_zero.mp (by linarith [norm_nonneg (t-z)]))
   exact back.symm.trans (congrArg s.point eq)
 
+/-- A successful tube test gives strictly positive integer coordinate widths. -/
+theorem positive_width (ok : s.valid = true) (i : Fin n) : (0:ℝ) < s.width i :=
+  (div_pos_iff_of_pos_right (by positivity)).mp (s.width_pos ok i)
+
+/-- If the preconditioned equation difference vanishes off one coordinate,
+the normalized displacement attains its maximum at that coordinate. -/
+theorem coordinate_speed {b x y : Vec n} (ok : s.valid = true) (hb : s.Target b)
+    (hx : s.Contains x) (hy : s.Contains y) (j : Fin n)
+    (zero : ∀ i, i ≠ j → mat s.a (s.eval x-s.eval y) i = 0) (k : Fin n) :
+    |x k-y k| * (s.width j:ℝ) ≤ (s.width k:ℝ)*|x j-y j| := by
+  let z := s.normed (x-y)
+  have back : s.scale z = x-y := by
+    ext i
+    exact mul_div_cancel₀ _ (s.width_pos ok i).ne'
+  have difference : mat (s.D x y) (s.scale z) = s.eval x-s.eval y := by
+    rw [back]
+    ext i
+    exact ((s.eqs i).difference x y).symm
+  have small (i : Fin n) (hi : i ≠ j) : |z i| ≤ 99/100*‖z‖ := by
+    have bound := s.linear_bound ok hb hx hy z i
+    rw [difference] at bound
+    have value : s.normed (mat s.a (s.eval x-s.eval y)) i = 0 := by
+      simp only [normed,zero i hi,zero_div]
+    rw [value,sub_zero] at bound
+    exact bound.trans (mul_le_mul_of_nonneg_right
+      (sub_le_self _ (abs_nonneg _)) (norm_nonneg _))
+  have all : ‖z‖ ≤ max (99/100*‖z‖) |z j| := by
+    apply (pi_norm_le_iff_of_nonneg (by positivity)).mpr
+    intro i
+    rw [Real.norm_eq_abs]
+    by_cases hi : i = j
+    · subst i
+      exact le_max_right _ _
+    · exact (small i hi).trans (le_max_left _ _)
+  have norm_bound : ‖z‖ ≤ |z j| := by
+    by_contra! h
+    have pos : 0 < ‖z‖ := (abs_nonneg _).trans_lt h
+    have strict : 99/100*‖z‖ < ‖z‖ := by linarith
+    exact (not_lt_of_ge all) (max_lt strict h)
+  have coord : |z k| ≤ ‖z‖ := by simpa only [Real.norm_eq_abs] using norm_le_pi_norm z k
+  have component : |z k| ≤ |z j| := coord.trans norm_bound
+  have ratios : |x k-y k|/s.w k ≤ |x j-y j|/s.w j := by
+    simpa only [z,normed,Pi.sub_apply,abs_div,abs_of_pos (s.width_pos ok k),
+      abs_of_pos (s.width_pos ok j)] using component
+  have cross := (div_le_div_iff₀ (s.width_pos ok k) (s.width_pos ok j)).mp ratios
+  have cleared := mul_le_mul_of_nonneg_right cross (show 0 ≤ (10:ℝ)^s.prec by positivity)
+  have left : |x k-y k| * s.w j*(10:ℝ)^s.prec = |x k-y k| * (s.width j:ℝ) := by
+    unfold w
+    field_simp
+  have right : |x j-y j| * s.w k*(10:ℝ)^s.prec = (s.width k:ℝ)*|x j-y j| := by
+    unfold w
+    field_simp
+    ring
+  rwa [left,right] at cleared
+
 end
 end Tube
 end ContactElim.Compact.Check

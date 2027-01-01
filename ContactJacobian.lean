@@ -47,3 +47,4 @@ import ContactJacobian.TiedSelection
 import ContactJacobian.Elimination
 import ContactJacobian.CompactDecision
 import ContactJacobian.CompactOutstanding
+import ContactJacobian.CompactRivals

@@ -2,7 +2,7 @@
 
 The [article, Theorem 59](../paper/contact-jacobian.md#73-how-the-interval-calculation-excludes-other-trials) and [Paper C, C31](../paper/paper-c/existence-multiplicity-stability.md#37-how-the-interval-calculation-excludes-other-trials) give an exact test for the four proposed formulas. All statements concern two tied pads, positive total mass, the prescribed projection steps, unit friction and drive, and the Euclidean norm. The trials may be infeasible. Either unit guard suffices.
 
-**Current scope.** The [recursive selector](Elimination.md) already gives the optimal coefficient for every positive mass in Lean. The faster [four-range calculation](coefficients/Compact.md) has a separate formal verification problem. Lean now checks the candidate equations, all three local root certificates, attainment, the small-residual cutoff, uniqueness of the four-range proposal and the reduction to four stationary cases. The global numerical search remains outside Lean. No arithmetic output from C++ or Python is assumed as an axiom.
+**Current scope.** The [recursive selector](Elimination.md) already gives the optimal coefficient for every positive mass in Lean. The faster [four-range calculation](coefficients/Compact.md) has a separate formal verification problem. Lean checks the candidate equations, all three local root certificates, attainment, the small-residual cutoff, unique four-range selection and dominance over the closed disks. It also checks symmetric alternatives and the necessary sign restrictions on any remaining competitor. The global numerical search remains outside Lean. No arithmetic output from C++ or Python is assumed as an axiom.
 
 ## Exact conclusions
 
@@ -83,15 +83,56 @@ $$
 
 Thus $0<iu\le1/2$ and $-v\ge(1+d^2)iw$. If $r<1/6$, then $iw>3/4$ and $1+d^2\ge4/3$. Otherwise $2rd\ge1/12$ and $3(1-s)s\le2s+2rd$, giving $iu\le1/3$. Hence $iw>16/17$ and $1+d^2\ge17/16$. In both ranges $v<-1$, contradicting the second disk.
 
+## Comparing the mixed and disk scores
+
+Write $L=1+2r$ and define $P(r,Z)=L^2[5(1-r)Z-5-19r]$. On the mixed branch $Z=U$, and $L^2$ clears the denominator in $U$. On the closed disks we have
+
+$$
+P(r,Z_{\rm disk})=(10\sqrt{2}-14)\,rL^2.
+$$
+
+This is increasing for $r>0$. The coefficient is positive because $\sqrt{2}>7/5$. The [polynomial comparison](../ContactJacobian/CompactGap.lean) keeps the irrational term in the disk value throughout. Only the choice of a polynomial for the slope test uses the rational number $7/5$.
+
+**Why simple interval substitution is insufficient.** The gap vanishes at the exact disk tie. Root enclosures that are adequate for computing the coefficient may overlap the disk score there. Instead consider two roots $X,Y$ of the same six stationary rows at parameters $r<s$ in one cell. Write $b_k$ for its seven positive coordinate widths, including $b_6$ for the parameter. In normalized coordinates the [contraction estimate](../ContactJacobian/CompactTube.lean) bounds the difference in each of the first six coordinates by $0.99$ times the maximum difference. This works because only the seventh target changes, and its preconditioner column vanishes in the first six rows. The normalized maximum is therefore attained at the parameter. [CompactSpeed](../ContactJacobian/CompactSpeed.lean) gives
+
+$$
+|Y_k-X_k|b_6\le b_k(s-r).
+$$
+
+**Removing terms that vanish at the roots.** Write $F_j$ for the first six rows. The [weighted slope test](../ContactJacobian/CompactSlope.lean) uses integer multipliers $c_j$ computed from the midpoint slope and the stored approximate inverse. Form $G=10^6 P-\sum_{j=0}^5 c_jF_j$. The added terms cancel in the difference between roots. No accuracy assumption on the multipliers is needed. The polynomial difference identity expresses
+
+$$
+\frac{b_6}{s-r}(G(Y)-G(X))=\sum_{k=0}^6 D_kG(Y,X)\,\frac{b_6(Y_k-X_k)}{s-r}.
+$$
+
+The last factor on the right is between $-b_k$ and $b_k$, and equals $b_6$ for the parameter. The kernel checks that the [upper endpoint is negative in all 74 cells](../ContactJacobian/CompactSlopes.lean). [CompactOrder](../ContactJacobian/CompactOrder.lean) propagates the strict inequalities across certified joins, including comparisons that start or end at a join. An independent [rational calculation](coefficients/lean_gap.py) agrees on every sign. Replacing all multipliers by zero fails to certify any of the cells.
+
+Since $r$ decreases with mass, the scaled mixed score increases strictly with mass and the scaled disk score decreases. They coincide at the disk tie. The scale of $Z$ is positive. Consequently [CompactDominance](../ContactJacobian/CompactDominance.lean) proves strict mixed dominance at every larger mass in the mixed interval, including the symmetric tie. Together with the earlier symmetric comparison, this proves that the proposal equals the disk value exactly on $[m_L,m_D]$ within the nonlight domain. A competing trial could still exceed the proposal.
+
+## Removing stationary alternatives
+
+**Symmetric double slides.** Suppose $x=y$ and $w=-v\ne0$, and put $t^2=(1-rx)^2+w^2$. At slack budget $hU=3V$. The two [cleared equations](../ContactJacobian/CompactSlack.lean) $R=S=0$ would imply an identity with right-hand side $-t^2(t-1)^4 Q_s(r,t)$. The [seven coefficient identities](../ContactJacobian/CompactSlackSign.lean) verify the elimination without dividing by any mass factor. Write $a_0=(12r+4)/13$, $b_0=(9-12r)/13$. The polynomial $Q_s$ is a sum of 48 positive multiples of monomials in $a_0,b_0,t-1$. The term containing $a_0^5$ alone is strictly positive on $-1/3<r\le3/4$. Thus $t>1$ is impossible at slack budget.
+
+At full budget [CompactDouble](../ContactJacobian/CompactDouble.lean) gives the original septic and its linear reconstruction equation before any lower radius guard. On the final mass range, [four Bernstein certificates](../ContactJacobian/CompactLow.lean) exclude $1<t\le1.3$. The septic is negative above 1.08 through 1.3 and below or at 1.08 when $r\le1/5$. On the remaining rectangle, $(1-rx)^2\le t^2$ forces $x\ge-2/5$. The linear equation has strictly negative left-hand side at both $-2/5$ and $3$, so it has no admissible zero. The earlier unique septic root covers larger radii. These sign tests concern symmetric configurations only.
+
+**Transverse signs.** Let $i,j$ be the two inverse radii, $g=2a(1-a)$ and suppose $wv>0$. Flipping $v$ gives differences
+
+$$
+V-V'=4wv[a(i+j)-g],\qquad U'-U=4gwv.
+$$
+
+The [radius estimate](../ContactJacobian/CompactRadius.lean) gives $i+j>3/5$ and $a\ge7/10$, so $V'<V$ and $U'-U>V'-V$. At a possible maximum $U\ge3V$. The [reflection inequality](../ContactJacobian/CompactReflection.lean) yields $(U')^3V>U^3V'$ even if the error decreases. If one transverse coordinate vanishes the [stationary equations](../ContactJacobian/CompactZero.lean) force both to vanish, and the [axial comparison](../ContactJacobian/CompactAxial.lean) applies. Thus a normalized counterexample must have [strictly opposite signs](../ContactJacobian/CompactSigns.lean).
+
+**A one-sided rim guard.** For a slide and a rim, a [nonflat tangent](../ContactJacobian/CompactTangent.lean) lets us choose an outward direction with zero error derivative. Its opposite points inward. A negative residual derivative on either side would produce a feasible improvement on that side. The [sum of the one-sided derivatives](../ContactJacobian/CompactKink.lean) therefore requires $(1-ry)d y+a(w+v)v\le0$, where $d=1-r$. This argument includes a vanishing budget gradient.
+
 ## What remains to prove
 
-[CompactOutstanding](../ContactJacobian/CompactOutstanding.lean) proves an equivalence with global sharpness. The remaining goal is to prove `Remaining m` whenever $m>m_L$ and $m\ne2$.
+[CompactRivals](../ContactJacobian/CompactRivals.lean) proves that global optimality is equivalent to `RivalsBounded m` for every $m>m_L$ other than the reference mass 2 kg. The earlier disk obligation in [CompactOutstanding](../ContactJacobian/CompactOutstanding.lean) is discharged. The remaining inequalities are $U^3\le B^6 V$ for the following stationary competitors under the explicit guards in `Rival`.
 
-- On the open mixed interval, prove that the selected squared score dominates the closed-disk value. The endpoints and the symmetric range already have the required comparisons.
-- Check every remaining stationary trial with two slides or one slide and one rim. Both full and slack budgets matter. At full budget [CompactRim](../ContactJacobian/CompactRim.lean) translates the rim equations in both directions. The selected mixed score is already covered. The translation alone cannot exclude a different stationary root.
-- [CompactDouble](../ContactJacobian/CompactDouble.lean) proves the symmetric full-budget comparison on the symmetric mass range when the first sliding radius exceeds 1.3 or the transverse coordinate vanishes. The axial score is one. The nonaxial case at smaller radii and asymmetric competitors still require bounds.
+- For one slide and one rim, check both budgets with $w>0>v$ and the one-sided guard. At full budget [CompactRim](../ContactJacobian/CompactRim.lean) identifies the mixed equations. On the mixed mass interval, the selected score itself is already covered. Other stationary roots still require a comparison.
+- For two slides, check asymmetric trials at both budgets. Symmetric nonaxial competitors remain only at full budget and below the symmetric threshold. Equality at the threshold is covered.
 
-The [subdivision trace](coefficients/Compact.md#subdivision-trace) preserves all 37,466,269 external tree decisions. The arithmetic for contractions, exclusions and uniqueness still requires proof or an analytical replacement. The last two trees, involving the strict interior, are unnecessary for this Lean comparison.
+The external [subdivision trace](coefficients/Compact.md#subdivision-trace) preserves the 37,466,269 original tree decisions. It does not certify the arithmetic for contractions, exclusions and uniqueness. Any use of that computation in Lean must justify those steps or replace them with analytical arguments. The numerical 132-box mixed selector and the 74-cell formal selector have separate proofs of their local properties.
 
 ## Verification
 

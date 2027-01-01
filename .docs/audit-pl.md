@@ -52,9 +52,9 @@ W [twierdzeniu 41](../paper/contact-jacobian.md#49-sharp-limiting-error-constant
 
 **Wybór pierwiastka dla każdej dodatniej masy.** Sprawdź [zaokrąglenie i energię](../ContactJacobian/TiedMidpoint.lean), [przypadki poślizgu](../ContactJacobian/TiedSelection.lean) oraz [konstrukcję wielomianu](../verification/Elimination.md). W przestrzeni `ContactElim` odszukaj `finite_cut`, `never_zero`, `winning_rule`, `complete` i `sharp_test`. Sprawdź też zanik współczynników wiodących po ustaleniu masy. Audyt osobno wyklucza zależność generatorów od definicji w Photon.Contact. Dowód rekurencyjny nie podaje kosztu wykonania ani pełnej liczbowej listy granic przedziałów.
 
-**Wzór przedziałowy.** Sprawdź [four_unique](../ContactJacobian/CompactSelector.lean) i [global_iff](../ContactJacobian/CompactOutstanding.lean). Pierwsze twierdzenie wyznacza jednego kandydata dla każdej dodatniej masy. Dowód obejmuje 74 przedziały i 73 wspólne końce. Drugie twierdzenie wskazuje porównania potrzebne do wykazania globalnej optymalności. Zobacz [opis weryfikacji](../verification/CompactLean.md).
+**Wzór przedziałowy.** Sprawdź [four_unique](../ContactJacobian/CompactSelector.lean), [selected_disk_comparison](../ContactJacobian/CompactDominance.lean) i [global_rivals](../ContactJacobian/CompactRivals.lean). Dowód jednoznacznego wyboru kandydata obejmuje 74 przedziały i 73 wspólne końce. Lean potwierdza już porównanie z wartością dla dwóch kół. Nadal trzeba sprawdzić pozostałe próby o przeciwnych znakach drugich składowych stycznych. Zobacz [opis weryfikacji](../verification/CompactLean.md).
 
-**Nie wykryto luk.** Plik [`Audit.lean`](../Audit.lean) wypisuje aksjomaty dla 1101 publicznych twierdzeń w wersji roboczej. Osobno sprawdza zależności wszystkich 5039 bezpiecznych deklaracji w 137 modułach, w tym prywatnych lematów. Audyt nie wykrył `sorryAx` ani innych niezatwierdzonych aksjomatów.
+**Nie wykryto luk.** Plik [`Audit.lean`](../Audit.lean) wypisuje aksjomaty dla 1142 publicznych twierdzeń w wersji roboczej. Osobno sprawdza zależności wszystkich 5664 bezpiecznych deklaracji w 154 modułach, w tym prywatnych lematów. Audyt nie wykrył `sorryAx` ani innych niezatwierdzonych aksjomatów.
 
 Po wykonaniu `lake build` poniższe polecenia w pliku Lean pozwalają sprawdzić dwanaście twierdzeń.
 
