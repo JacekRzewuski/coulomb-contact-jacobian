@@ -4,7 +4,7 @@
 
 *1 January 2027. Working manuscript following the v0.7.0 tag.*
 
-**Abstract.** We prove sharp contact rank bounds and an algebraic rule for the best Euclidean error coefficient. A separate calculation gives four mass ranges.
+**Abstract.** We prove sharp rank bounds and select optimal error coefficients for tied pads.
 
 ## Contents
 
@@ -83,7 +83,9 @@
 | [71. One polynomial for every positive mass](#71-one-polynomial-for-every-positive-mass) | [72](contact-jacobian.pdf#page=72) |
 | [72. Four mass ranges for the Euclidean coefficient](#72-four-mass-ranges-for-the-euclidean-coefficient) | [73](contact-jacobian.pdf#page=73) |
 | [73. How the interval calculation excludes other trials](#73-how-the-interval-calculation-excludes-other-trials) | [74](contact-jacobian.pdf#page=74) |
-| [74. Correspondence with the Lean formalization](#74-correspondence-with-the-lean-formalization) | [75](contact-jacobian.pdf#page=75) |
+| [74. Two different sliding directions](#74-two-different-sliding-directions) | [75](contact-jacobian.pdf#page=75) |
+| [75. Sharpness throughout the large-mass range](#75-sharpness-throughout-the-large-mass-range) | [76](contact-jacobian.pdf#page=76) |
+| [76. Correspondence with the Lean formalization](#76-correspondence-with-the-lean-formalization) | [77](contact-jacobian.pdf#page=77) |
 
 ## 1. The exact test for an affine residual
 
@@ -2279,7 +2281,7 @@ Thus $B_2(m)$ is algebraic over $\mathbb Q(m)$. Lean defines the polynomial and 
 
 ## 72. Four mass ranges for the Euclidean coefficient
 
-Which trial forces the bound? The computer-assisted calculation gives four ranges for raw trials at unit drive with either unit guard. Lean selects a unique proposal at every mass and proves optimality in the first range and at 2 kg. A separate interval program checks the remaining competitors.
+Which trial forces the bound? The computer-assisted calculation gives four ranges for raw trials at unit drive with either unit guard. Lean proves optimality up to $m_L$ and from $18/13$ kg onward. A separate interval program checks the remaining competitors.
 
 Write $r=(2-m)/(2+3m)$ and $d=1-r$. In increasing order of mass, the changes occur at
 
@@ -2349,9 +2351,73 @@ Below unit budget, stationarity gives $hU=3V$. At a rim, the two one-sided deriv
 
 At the mixed-to-symmetric tie the symmetric score equation has a double root in the radius. Comparing the resulting quartic with the mixed score settles every symmetric double slide and both extensions of the mixed cells.
 
-**Verification.** Lean proves the [unit maximum](../ContactJacobian/CompactUnitMaximum.lean). The [external search](../verification/coefficients/Compact.md) still handles asymmetric double slides. For a slide and a rim, only roots outside the certified cells below $18/13$ kg remain.
+**Verification.** Lean proves the [unit maximum](../ContactJacobian/CompactUnitMaximum.lean). Below $18/13$ kg the [external search](../verification/coefficients/Compact.md) handles the remaining competitors. The following two sections explain the role of asymmetry.
 
-## 74. Correspondence with the Lean formalization
+## 74. Two different sliding directions
+
+**Theorem 60.** An asymmetric stationary pair of slides exists at unit budget. Its signed difference matrix is singular, yet the pair falls strictly below the proposed maximum.
+
+Write $b=-v>0$, $u=1-rx$, $z=1-ry$ and let $i,j$ be the reciprocal lengths of $(u,w)$ and $(z,b)$. Denote the four partial derivatives of $(V-hU)/2$ in $x,w,y,v$ by $F,G,K,J$. The radius equations give
+
+$$
+i-j=\frac{i^2j^2}{i+j}\left[r(u+z)(x-y)-(w+b)(w-b)\right].
+$$
+
+**Proof.** Subtract the axial rows and add the transverse rows. Expanding each product difference by the average of each factor times the difference of the other gives the [signed secant matrix](../ContactJacobian/CompactDeterminant.lean) $M$ with
+
+$$
+(F-K,G+J)^\top=M(x-y,w-b)^\top.
+$$
+
+At stationarity the left side vanishes. Asymmetry gives a nonzero vector on the right, so $\det M=0$. One coordinate difference suffices. This determinant tests the difference of the two stationary rows. It gives no singularity conclusion for the contact residual Jacobian.
+
+At $r=14/25$, or $m=22/67$ kg, a [certified root](../ContactJacobian/CompactPairWitness.lean) of eight polynomial equations gives $x<y$ and $0.649<i<0.650$, $0.922<j<0.924$. It satisfies all four original rows, $V=1$ and $hU<3$. The [symmetric score](../ContactJacobian/CompactPairBenchmark.lean) gives the strict comparison
+
+$$
+8.04458<U<8.04459<8.045<B^2.
+$$
+
+Thus stationarity and singularity alone cannot identify a maximum. Even on symmetric stationary trials the determinant takes [both signs](../ContactJacobian/CompactPairExamples.lean). It lies in $(0.004,0.005)$ at $r=0.57$ and $(-0.010,-0.006)$ at $r=0.58$. The asymmetric example has its own existence proof.
+
+### Rows for the comparison
+
+Put $k=1-h$, $L=1+2r$ and use the following functions of a single site, with $u$ and $i$ evaluated there.
+
+$$
+A(x,w)=kx-1+ui-rdxw^2i^3,\qquad T(x,w)=kw/L^2+wi/L-dxwui^3.
+$$
+
+Write $\Delta$ for the value at $(x,w)$ minus the value at $(y,b)$. With $e=ra(wui^3+bzj^3)$ the differences become
+
+$$
+F-K=\Delta A+eW,\qquad G+J=\Delta T+aW(u^2i^3+z^2j^3).
+$$
+
+## 75. Sharpness throughout the large-mass range
+
+**Theorem 61.** For every $m\ge18/13$ kg the symmetric degree-seven rule gives the sharp Euclidean coefficient, including equality at the cutoff.
+
+**Proof.** Here $-1/3<r\le1/10$. The rim estimate excludes a maximizing slide with a rim. If the proposed score were too low, an asymmetric pair of slides would realize the true maximum. Take equal first errors $x$ and opposite second tangents $\pm w$. The choices $(x,w)=(1/2,29/20)$ and $(2/3,3/2)$ give
+
+$$
+k\ge9/25,\qquad k\ge11/25\ \text{if }r\ge0.
+$$
+
+The first trial is feasible throughout this range and the second for $r\ge0$. Use their scores $941/200$ and $97/18$ in $hU<3$. Both sites lie in the convex region $-1\le x\le2$, $w\ge0$, $x\le1+w/2$ after reversing the second tangent at site two.
+
+Hold $e$ fixed between $0$ and $ra$ in either order. The [derivative](../ContactJacobian/CompactPairPath.lean) of $(A+ew,T)$ has positive definite symmetric part along the segment between sites. Lean checks 2,362 boxes in $1+r$, $1+x$ and squared transverse direction. The mean value theorem gives a strictly positive pairing with the site difference. But the [stationary equations](../ContactJacobian/CompactPairEndpoints.lean) give that same pairing as $-aW^2(u^2i^3+z^2j^3)\le0$.
+
+### What remains at smaller masses
+
+Fix $(c,n)=(ui,wi)$ and $(s,N)=(zj,bj)$. The raw errors $(x,w-aW,y,b+aW)$ lie in the affine plane defined by $rnx+cw=n$ and $rNy+sb=N$. Project zero and $(1-c,n,1-s,N)$ onto this plane, obtaining $O$ and $P$. If $D$ is the squared distance from the second point to the plane, the unit budget gives a circle of radius $\sqrt{1-D}$. Stationarity gives $k$ times the displacement from $O$ equal to $P-O$. Since $0<k\le1$, the squared error is
+
+$$
+\lVert O\rVert^2+(\lVert P-O\rVert+\sqrt{1-D})^2.
+$$
+
+The [remaining test](../ContactJacobian/CompactPairComparison.lean) compares this value for two distinct admissible axial cosines and checks slide–rim roots outside the cells. Both comparisons remain open in Lean for $m_L<m<18/13$ kg.
+
+## 76. Correspondence with the Lean formalization
 
 The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `ContactElim` for elimination.
 
@@ -2373,9 +2439,9 @@ The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `Cont
 
 **Theorems 30–32.** [`ShiftTransfer`](../ContactJacobian/ShiftTransfer.lean) and [`Sensitivity`](../ContactJacobian/Sensitivity.lean) give the tests. [`Directional`](../ContactJacobian/Directional.lean) and [`LoadExample`](../ContactJacobian/LoadExample.lean) cover the limits and the load kink.
 
-**Theorems 33–59.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactUnitMaximum](../ContactJacobian/CompactUnitMaximum.lean) gives the test.
+**Theorems 33–61.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactPairComparison](../ContactJacobian/CompactPairComparison.lean) gives the test.
 
-Lean 4.19.0 and Mathlib c44e0c8e give 1,291 public reports. The audit of all safe declarations in 208 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
+Lean 4.19.0 and Mathlib c44e0c8e give 1,370 public reports. The audit of all safe declarations in 229 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
 
 *See [checks](../verification/README.md#working-manuscript), [studies](README.md), [credits](credits.md) and [prior art](prior-art.md). Independent review remains open.*
 

@@ -18,6 +18,24 @@ The optional [search](tied_search.py) runs SciPy SLSQP on all four raw coordinat
 
 The [subdivision trace](Compact.md#subdivision-trace) records the numerical decisions behind the search. Use `python -B verification/coefficients/check_cover_trace.py` to check its structure.
 
+## Asymmetric double slides
+
+Run with Python 3.11 or later and the math dependencies above. The scan also requires SciPy and NumPy.
+
+~~~sh
+python -B -X utf8 verification/coefficients/pair_difference.py
+python -B -X utf8 verification/coefficients/lean_examples.py --check
+python -B -X utf8 verification/coefficients/lean_pair_witness.py --check
+python -B -X utf8 verification/coefficients/lean_path.py
+python -B -X utf8 verification/coefficients/pair_angles.py --count 100 --params .56 .57 .67 .70
+~~~
+
+[lean_examples.py](lean_examples.py) uses [the original difference matrix](pair_difference.py) and the symmetric polynomial derivation. It reproduces the full Lean certificate module for the two determinant signs. The optional `--write` creates that file only if absent. [lean_pair_witness.py](lean_pair_witness.py) checks the decimal center and approximate inverse in the separate asymmetric system or prints a proposal without `--check`. The [Lean test](../../ContactJacobian/CompactPairWitnessData.lean) verifies the proposal and proves a real root exists.
+
+[lean_path.py](lean_path.py) uses only the standard library and the nonnegative interval operations in lean_rim.py. It replays 1,000 and 1,362 leaves of the [derivative proof](../CompactLean.md#sharpness-from-1813-kg-onward) at depths 15 and 26. The control `--depth 25` must exit with status 1 and an unresolved box. Negative limits are invalid. The two Lean reductions check every leaf without loading Python data.
+
+[pair_angles.py](pair_angles.py) probes the [reduced equations](Compact.md#reduced-equations-for-exploring-the-remaining-pairs) with a fixed seed and positive numbers of random starts. Supply parameters $0.1<r<0.75$, not masses. With no parameters it scans a fixed grid. The extra range above the light cutoff is exploratory. The initial check uses the known asymmetric root at $r=0.56$. Each reported numerical solution is checked against the original coordinates. An empty result gives no exclusion guarantee.
+
 ## Unit-residual maximum
 
 Run these checks at the repository root with the usual math dependencies and assertions enabled.

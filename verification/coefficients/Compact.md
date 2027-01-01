@@ -1,6 +1,6 @@
 # A practical algebraic formula for the two-pad coefficient
 
-This is a computer-assisted derivation for the same quantity as [Theorem 58](../../paper/contact-jacobian.md#71-one-polynomial-for-every-positive-mass). The proof of the recursive selector is in Lean. The faster formula below uses analytical reductions, exact polynomial and rational checks, and an exhaustive binary64 interval calculation. The [formal checks](../CompactLean.md) now include the local roots, scale guards, score ties, small-residual cutoff through 0.19, a unique four-range proposal, the full closed-disk comparison and [the exact unit-residual maximum on the nonlight range](../CompactLean.md#an-exact-maximum-on-the-unit-surface). The global subdivision remains outside Lean. Reproducing the result requires the full calculation in [Verification](#verification).
+This is a computer-assisted derivation for the same quantity as [Theorem 58](../../paper/contact-jacobian.md#71-one-polynomial-for-every-positive-mass). The proof of the recursive selector is in Lean. The faster formula below uses analytical reductions, exact polynomial and rational checks, and an exhaustive binary64 interval calculation. The [formal checks](../CompactLean.md) now include the local roots, scale guards, score ties, small-residual cutoff through 0.19, a unique four-range proposal, the full closed-disk comparison and [the exact unit-residual maximum on the nonlight range](../CompactLean.md#an-exact-maximum-on-the-unit-surface). Lean proves the sharp symmetric rule for every mass at least $18/13$ kg. The global subdivision remains outside Lean. Reproducing the result requires the full calculation in [Verification](#verification).
 
 ## Formula
 
@@ -130,7 +130,7 @@ Two clean builds produced [the same output](cover.txt) and identical mixed-box f
 
 ## A test for asymmetric double slides
 
-The following calculation is supplementary computer algebra outside Lean. It does not enter the proof of the unit maximum. Run `python -B -X utf8 verification/coefficients/pair_difference.py` with SymPy 1.14 and mpmath 1.3. The [script](pair_difference.py) checks an identity for all double slides and isolates two symmetric stationary examples.
+The [signed differences](../../ContactJacobian/CompactDeterminant.lean) and [both sign examples](../../ContactJacobian/CompactPairExamples.lean) have Lean proofs. The following independent computer algebra calculation is a reproducibility check. Run `python -B -X utf8 verification/coefficients/pair_difference.py` with SymPy 1.14 and mpmath 1.3. The [script](pair_difference.py) checks an identity for all double slides and isolates two symmetric stationary examples.
 
 Take $w>0$ and write $v=-b$, so $b>0$. Put $u=1-rx$, $z=1-ry$, $i=1/\sqrt{u^2+w^2}$ and $j=1/\sqrt{z^2+b^2}$. The exact secant identity
 
@@ -153,7 +153,17 @@ To check the limits of this method, use the larger-radius symmetric stationary c
 | $57/100$ | $86/271$ | $(1/250,1/200)$ |
 | $29/50$ | $42/137$ | $(-1/100,-3/500)$ |
 
-The signs preclude a uniform positive lower bound covering both examples. These examples are symmetric. The two signs alone establish neither a connected branch between them nor an asymmetric stationary solution. A future formal exclusion can combine a local determinant test with a direct score bound where the sign is inconclusive.
+The signs preclude a uniform positive lower bound covering both examples. These examples are symmetric. The two signs alone establish neither a connected branch between them nor an asymmetric stationary solution. The [asymmetric example](../../ContactJacobian/CompactAsymmetric.lean) at $r=14/25$ instead uses a separate eight-variable contractive system. Its determinant vanishes and it loses to the symmetric trial. The [large-mass comparison](../CompactLean.md#sharpness-from-1813-kg-onward) excludes improving asymmetric trials over an entire unbounded mass range.
+
+### Reduced equations for exploring the remaining pairs
+
+The [numerical probe](pair_angles.py) uses the average axial cosine $p$, the squared tangent $R$ of half the angle difference and the multiplier $h$. Set $q=1/(1+R)-p^2$, $S=\sqrt q$ and $T=\sqrt R$. Up to a site exchange the two unit directions are
+
+$$
+(c,n)=(p-ST,S+pT),\qquad (s,N)=(p+ST,S-pT).
+$$
+
+For strictly positive transverse components one needs $q>Rp^2$. The [two Gram equations](../../ContactJacobian/CompactPairRadialSystem.lean) determine radial multipliers $SA+TB$ and $SA-TB$. Adding and subtracting equations cancels the shared factors $S,T$. This gives the expressions in the probe, which solves two angular equations and the unit budget. The reduction assumes $T\ne0$. At each reported root the script checks the original four rows, the difference determinant, both directions, budget and [projection formula](../../ContactJacobian/CompactPairProjection.lean). The symmetric limit requires a separate argument. Root finding with floating point does not establish uniform exclusion, continuity or the number of roots.
 
 ## Verification
 

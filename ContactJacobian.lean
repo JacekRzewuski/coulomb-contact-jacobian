@@ -51,3 +51,6 @@ import ContactJacobian.CompactRivals
 import ContactJacobian.CompactContenders
 import ContactJacobian.CompactPairBudget
 import ContactJacobian.CompactUnitMaximum
+import ContactJacobian.CompactPairExamples
+import ContactJacobian.CompactAsymmetric
+import ContactJacobian.CompactPairComparison

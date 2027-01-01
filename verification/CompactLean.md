@@ -2,7 +2,7 @@
 
 The [article, Theorem 59](../paper/contact-jacobian.md#73-how-the-interval-calculation-excludes-other-trials) and [Paper C, C31](../paper/paper-c/existence-multiplicity-stability.md#37-how-the-interval-calculation-excludes-other-trials) give an exact test for the four proposed formulas. All statements concern two tied pads, positive total mass, the prescribed projection steps, unit friction and drive, and the Euclidean norm. The trials may be infeasible. Either unit guard suffices.
 
-**Current scope.** The [recursive selector](Elimination.md) already gives the optimal coefficient for every positive mass in Lean. The faster [four-range calculation](coefficients/Compact.md) has a separate formal verification problem. Lean checks the candidate equations, all three local root certificates, attainment, the small-residual cutoff, unique four-range selection and dominance over the closed disks. Lean settles the symmetric comparison and proves that the true squared coefficient is attained at unit residual for every mass from the light threshold onward. The remaining tests concern two full-budget families. The global numerical search remains outside Lean. No arithmetic output from C++ or Python is assumed as an axiom.
+**Current scope.** The [recursive selector](Elimination.md) already gives the optimal coefficient for every positive mass in Lean. The faster [four-range calculation](coefficients/Compact.md) has a separate formal verification problem. Lean checks the candidate equations, all three local root certificates, attainment, the small-residual cutoff, unique four-range selection and dominance over the closed disks. Lean settles the symmetric comparison and proves that the true squared coefficient is attained at unit residual for every mass from the light threshold onward. The [large-mass proof](#sharpness-from-1813-kg-onward) establishes optimality for every mass at least $18/13$ kg. Only two full-budget families in the bounded interval below this cutoff remain. The global numerical search remains outside Lean. No arithmetic output from C++ or Python is assumed as an axiom.
 
 ## Exact conclusions
 
@@ -283,12 +283,73 @@ $$
 
 If the four-range proposal is correct, a [unit witness](../ContactJacobian/CompactUnitTrial.lean) from the selected branch attains this level. If it is too small, [the improving maximum](../ContactJacobian/CompactActive.lean) spends the entire budget by the exclusions above. In either case the maximum is attained. This is an existence result. It does not assert uniqueness of the maximizing configuration or require the four-range comparison to have been completed.
 
+## The asymmetric stationary test
+
+Theorem 60 and Paper C, C32 address the [signed secant determinant](../ContactJacobian/CompactDeterminant.lean). Write $b=-v$ and use the sites $(x,w)$ and $(y,b)$. Set $u=1-rx$, $z=1-ry$ and let $i,j$ be the reciprocal shifted radii. For every regular double slide, before using stationarity, the two differences $F-K,G+J$ are the product of a real two-by-two matrix $M$ with $(x-y,w-b)^\top$. See the [product identities](coefficients/Compact.md#a-test-for-asymmetric-double-slides). The derivation divides by $i+j>0$, never by a coordinate difference. Hence every asymmetric stationary pair has $\det M=0$, even if $h=0$. This is a matrix of signed differences of the stationary rows. It is separate from the impulse derivative of the contact residual.
+
+[Two symmetric stationary points](../ContactJacobian/CompactPairExamples.lean) satisfy $0.004<\det M<0.005$ at $r=0.57$ and $-0.010<\det M<-0.006$ at $r=0.58$. The proof uses the intermediate value theorem and exact polynomial signs. It requires no assertion that these points lie on one continuous branch.
+
+A [separate contraction certificate](../ContactJacobian/CompactPairWitnessData.lean) isolates a real zero in the variables $x,w,y,v,h,i,j,U$ at $r=14/25$, or $m=22/67$ kg. The kernel checks the integer center and approximate inverse at precision 22 and radius $10^{-9}$. The [original equations](../ContactJacobian/CompactPairWitness.lean) hold, with $x<y$, $0.649<i<0.650$, $0.922<j<0.924$, $V=1$ and $hU<3$. The [symmetric lower bound](../ContactJacobian/CompactPairBenchmark.lean) uses a septic root between 1.3789 and 1.3790. The [strict comparison](../ContactJacobian/CompactAsymmetric.lean) is
+
+$$
+8.04458<U<8.04459<8.045< B^2\le B_2(m)^2.
+$$
+
+Here $B$ is the four-range proposal. This proves that an active asymmetric pair really occurs and passes the singularity and direction tests, but still loses. Excluding all asymmetric stationary points by a nonsingularity argument would therefore be impossible.
+
+## Recovering a pair from two axial cosines
+
+Fix $r\ne0$, $w>0>v$ and $b=-v$. Write $(c,n)=(ui,wi)$ and $(s,N)=(zj,bj)$. Each axial cosine in $(-1,1)$ determines its positive transverse component by a square root. Put $W=w-b$. The [raw error and target](../ContactJacobian/CompactPairPlane.lean) are
+
+$$
+E=(x,w-aW,y,b+aW),\qquad T=(1-c,n,1-s,N).
+$$
+
+Thus $U=\|E\|^2$ and $V=\|E-T\|^2$. The constraints $rnx+cw=n$ and $rNy+sb=N$ define an affine plane in these coordinates. Its two normals are $(rn,-rc,0,(1+r)c)$ and $(0,(1+r)s,rN,-rs)$. The Gram determinant is
+
+$$
+r^4+r^2(1+r)^2(c^2+s^2)+(1+r)^2(1-r)(1+3r)c^2s^2>0.
+$$
+
+The [radial equations](../ContactJacobian/CompactPairRadialSystem.lean) imply that equal directions force symmetry. For distinct directions let $O$ and $P$ be the orthogonal projections of zero and $T$ onto the plane. Write $D=\|T-P\|^2$ and $K=\|P-O\|^2$. A unit budget requires $D\le1$ and gives $\|E-P\|^2=1-D$. The [projection bound](../ContactJacobian/CompactPairProjection.lean) is
+
+$$
+U\le\|O\|^2+\left(\sqrt K+\sqrt{1-D}\right)^2.
+$$
+
+At an active stationary pair $0\le h<1$. The row equations put $(1-h)E-T$ in the span of the two normals. Projecting onto the parallel linear space yields $(1-h)(E-O)=P-O$, so equality holds. If $K>0$, the point is $O+(1+\sqrt{(1-D)/K})(P-O)$. If $K=0$, stationarity forces $E=O=P$ and $D=1$. The Lean expression uses total division and handles this case separately in the proof. Recover $w=-rE_2+(1+r)E_4$ and $b=(1+r)E_2-rE_4$, numbering coordinates from one. The multiplier is the dot product of the shifted trial and the gradient of $V/2$, divided by $U>0$.
+
+[Pair.Valid](../ContactJacobian/CompactPairCut.lean) checks the computed point against the original directions, slide guards, determinant and active test. A pair of arbitrary cosines need not give a feasible point. The equivalence in `slide_cut` therefore retains these checks. This reduces the five unknowns at each fixed mass to two real inputs. The earlier theorem at 2 kg already covers $r=0$.
+
+## Sharpness from 18/13 kg onward
+
+[Theorem 61](../paper/contact-jacobian.md#75-sharpness-throughout-the-large-mass-range) and [C33](../paper/paper-c/existence-multiplicity-stability.md#39-sharpness-throughout-the-large-mass-range) prove the symmetric rule for $-1/3<r\le1/10$. Suppose the proposal were too small. The unit maximum would have to be an asymmetric double slide because the earlier rim comparison applies. Write $k=1-h$. At this maximum the [two feasible trials](../ContactJacobian/CompactPairFloor.lean) give $U\ge941/200$ throughout and $U\ge97/18$ if $r\ge0$. Since $hU<3$, it suffices to use $k\ge9/25$ and $k\ge11/25$, respectively.
+
+With $L=1+2r$ define two site functions
+
+$$
+A(x,w)=kx-1+ui-r(1-r)xw^2i^3,\qquad
+T(x,w)=kw/L^2+wi/L-(1-r)xwui^3.
+$$
+
+For the two endpoints take $e=ra(wui^3+bzj^3)$. Each summand in parentheses lies between zero and one half. With $\Delta$ denoting the first site minus the second, the [row identities](../ContactJacobian/CompactPairEndpoints.lean) give
+
+$$
+F-K=\Delta A+eW,\qquad G+J=\Delta T+aW(u^2i^3+z^2j^3).
+$$
+
+Fix $e$ between zero and $ra$, allowing either order. The segment between the two sites lies in the [convex domain](../ContactJacobian/CompactPairEndpointsCore.lean) $-1\le x\le2$, $w\ge0$, $x\le1+w/2$. Here $u>0$ even if part of the segment enters the disk. The site functions use the same smooth formulas throughout this segment. No switching law is differentiated across a rim.
+
+The [integer cover](../ContactJacobian/CompactPathGrid.lean) bisects $1+r$, $1+x$ and $(wi)^2$. It rejects boxes outside the last linear constraint or proves positive definiteness of the symmetric part of the derivative of $(A+ew,T)$. A lower bound on $k$ suffices since increasing it adds a nonnegative diagonal matrix. [Soundness](../ContactJacobian/CompactPathSound.lean) handles signed differences, outward rounding and positive denominators. [Kernel reduction](../ContactJacobian/CompactPathCover.lean) closes 1,000 leaves on the nonpositive side and 1,362 on the nonnegative side. These counts refer to the current derivative test alone.
+
+The [scalar mean value theorem](../ContactJacobian/CompactPairPath.lean) and [strict positivity](../ContactJacobian/CompactPathPositive.lean) force $(\Delta A+eW)(x-y)+\Delta T\,W>0$. Stationarity gives the same expression as $-aW^2(u^2i^3+z^2j^3)\le0$. This contradiction proves [large_exact](../ContactJacobian/CompactPairComparison.lean). The sufficient cutoff need not be the earliest mass for which the symmetric rule wins.
+
 ## What remains to prove
 
-[global_active](../ContactJacobian/CompactUnitMaximum.lean) reduces equality of the four-range proposal with the recursive optimum to $U\le B^2$ on the following two families of [active competitors](../ContactJacobian/CompactActive.lean), at masses above $m_L$ other than the reference point 2 kg. Here $B$ denotes the proposed coefficient. Both families have $w>0>v$, $V=1$ and $hU<3$. A zero multiplier is still allowed.
+[global_bounded](../ContactJacobian/CompactPairComparison.lean) reduces equality with the recursive optimum to two tests at $m_L<m<18/13$ kg. Write $B$ for the proposal. Both [active families](../ContactJacobian/CompactActive.lean) have $w>0>v$, $V=1$ and $hU<3$. A zero multiplier is still allowed.
 
-- For one slide and a rim, only masses below $18/13$ kg and points outside every applicable certified tube remain. Both normal bounds apply. If $r\ge1/3$, the first normalized axial coordinate exceeds $-r(1-r)$.
-- For two slides, only asymmetric configurations remain. For $r\ge1/3$ the positive weighted sum and forward-site condition apply. A difference in either axial error or transverse magnitude suffices for asymmetry. A [supplementary determinant test](coefficients/Compact.md#a-test-for-asymmetric-double-slides) suggests a local exclusion strategy outside Lean.
+- For one slide and a rim, prove $U\le B^2$ outside the applicable certified tubes. Both normal bounds apply. If $r\ge1/3$, the first normalized axial coordinate exceeds $-r(1-r)$.
+- For two slides, show the recovered upper score is at most $B^2$ for every [valid pair of distinct axial cosines](../ContactJacobian/CompactPairCut.lean). The positive weighted sum and forward-site condition apply at $r\ge1/3$. Singular examples must be compared, as the [exact asymmetric witness](../ContactJacobian/CompactAsymmetric.lean) illustrates.
 
 The external [subdivision trace](coefficients/Compact.md#subdivision-trace) preserves the 37,466,269 original tree decisions. It does not certify the arithmetic for contractions, exclusions and uniqueness. Any use of that computation in Lean must justify those steps or replace them with analytical arguments. The numerical 132-box mixed selector and the 74-cell formal selector have separate proofs of their local properties.
 

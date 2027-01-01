@@ -2184,6 +2184,127 @@ import Lean.Util.CollectAxioms
 -- CompactWitnessBound
 #print axioms ContactElim.Compact.rim_angle_bound
 
+-- CompactAsymmetric
+#print axioms ContactElim.Compact.Pair.asymmetric_loses
+#print axioms ContactElim.Compact.Pair.valid_example
+
+-- CompactDeterminant
+#print axioms ContactElim.Compact.Pair.inverse_secant
+#print axioms ContactElim.Compact.Pair.Block.zero_of_kernel
+#print axioms ContactElim.Compact.Pair.signed_rows
+#print axioms ContactElim.Compact.Pair.singular
+
+-- CompactPairBenchmark
+#print axioms ContactElim.Compact.Pair.benchmark
+#print axioms ContactElim.Compact.Pair.coefficient_benchmark
+
+-- CompactPairComparison
+#print axioms ContactElim.Compact.Pair.path_symmetry
+#print axioms ContactElim.Compact.Pair.not_maximum
+#print axioms ContactElim.Compact.Pair.large_exact
+#print axioms ContactElim.Compact.Pair.large_symmetric_score
+#print axioms ContactElim.Compact.Pair.large_slide_strict
+#print axioms ContactElim.Compact.Pair.global_bounded
+
+-- CompactPairCut
+#print axioms ContactElim.Compact.Pair.rate_eq
+#print axioms ContactElim.Compact.Pair.active_singular
+#print axioms ContactElim.Compact.Pair.active_recovery
+#print axioms ContactElim.Compact.Pair.valid_score
+#print axioms ContactElim.Compact.Pair.slide_cut
+#print axioms ContactElim.Compact.Pair.direction_cut
+#print axioms ContactElim.Compact.Pair.global_directions
+
+-- CompactPairEndpoints
+#print axioms ContactElim.Compact.Pair.endpoint_rows
+#print axioms ContactElim.Compact.Pair.candidate_endpoints
+#print axioms ContactElim.Compact.Pair.symmetric_of_path
+
+-- CompactPairEndpointsCore
+#print axioms ContactElim.Compact.Pair.endpoint_site
+#print axioms ContactElim.Compact.Pair.endpoint_residuals
+
+-- CompactPairExamples
+#print axioms ContactElim.Compact.Pair.positive_example
+#print axioms ContactElim.Compact.Pair.negative_example
+
+-- CompactPairExamplesCore
+#print axioms ContactElim.Compact.Pair.Examples.candidate
+
+-- CompactPairExamplesData
+#print axioms ContactElim.Compact.Pair.Examples.matrix57
+#print axioms ContactElim.Compact.Pair.Examples.root57
+#print axioms ContactElim.Compact.Pair.Examples.alpha57
+#print axioms ContactElim.Compact.Pair.Examples.left57
+#print axioms ContactElim.Compact.Pair.Examples.right57
+#print axioms ContactElim.Compact.Pair.Examples.lower57
+#print axioms ContactElim.Compact.Pair.Examples.upper57
+#print axioms ContactElim.Compact.Pair.Examples.box57
+#print axioms ContactElim.Compact.Pair.Examples.determinant57
+#print axioms ContactElim.Compact.Pair.Examples.matrix58
+#print axioms ContactElim.Compact.Pair.Examples.root58
+#print axioms ContactElim.Compact.Pair.Examples.alpha58
+#print axioms ContactElim.Compact.Pair.Examples.left58
+#print axioms ContactElim.Compact.Pair.Examples.right58
+#print axioms ContactElim.Compact.Pair.Examples.lower58
+#print axioms ContactElim.Compact.Pair.Examples.upper58
+#print axioms ContactElim.Compact.Pair.Examples.box58
+#print axioms ContactElim.Compact.Pair.Examples.determinant58
+
+-- CompactPairFloor
+#print axioms ContactElim.Compact.Pair.floorTrial_score
+#print axioms ContactElim.Compact.Pair.floorTrial_feasible
+#print axioms ContactElim.Compact.Pair.multiplier_floor
+
+-- CompactPairPath
+#print axioms ContactElim.Compact.Pair.path_strict
+
+-- CompactPairPlane
+#print axioms ContactElim.Compact.Pair.from_raw
+#print axioms ContactElim.Compact.Pair.raw_error
+#print axioms ContactElim.Compact.Pair.raw_budget
+#print axioms ContactElim.Compact.Pair.raw_on
+#print axioms ContactElim.Compact.Pair.plane_gram
+#print axioms ContactElim.Compact.Pair.plane_positive
+#print axioms ContactElim.Compact.Pair.radial_normal
+#print axioms ContactElim.Compact.Pair.slide_recovery
+
+-- CompactPairProjection
+#print axioms ContactElim.Compact.Pair.sq_nonnegative
+#print axioms ContactElim.Compact.Pair.sq_four
+#print axioms ContactElim.Compact.Pair.PlaneData.projected
+#print axioms ContactElim.Compact.Pair.PlaneData.score
+#print axioms ContactElim.Compact.Pair.PlaneData.budget
+#print axioms ContactElim.Compact.Pair.PlaneData.upper_bound
+#print axioms ContactElim.Compact.Pair.PlaneData.normal_shift
+#print axioms ContactElim.Compact.Pair.PlaneData.reconstruction
+
+-- CompactPairRadialSystem
+#print axioms ContactElim.Compact.Pair.radial_of_stationary
+#print axioms ContactElim.Compact.Pair.Radial.gram
+#print axioms ContactElim.Compact.Pair.Radial.equal_directions
+
+-- CompactPairWitness
+#print axioms ContactElim.Compact.Pair.Witness.cleared
+#print axioms ContactElim.Compact.Pair.Witness.exists_asymmetric
+
+-- CompactPairWitnessData
+#print axioms ContactElim.Compact.Pair.Witness.valid
+#print axioms ContactElim.Compact.Pair.Witness.isolate
+
+-- CompactPathCover
+#print axioms ContactElim.Compact.Pair.PathGrid.left_ok
+#print axioms ContactElim.Compact.Pair.PathGrid.right_ok
+
+-- CompactPathGrid
+#print axioms ContactElim.Compact.Pair.PathGrid.covered
+
+-- CompactPathPositive
+#print axioms ContactElim.Compact.Pair.path_strong
+
+-- CompactPathSound
+#print axioms ContactElim.Compact.Pair.PathGrid.sound
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -2198,8 +2319,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 208 do
-    throwError m!"Expected the library root and 207 source modules, found {modules}"
+  unless modules == 229 do
+    throwError m!"Expected the library root and 228 source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}
