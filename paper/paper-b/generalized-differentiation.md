@@ -561,9 +561,9 @@ This proves uniqueness. For any fixed finite $d,k$ the residual is continuous an
 
 For $-2<m<-2/3$ we have $d>0$ and $k<0$. Put $a=-m/2$ and give both sites the impulse $(a,\sqrt{1-a^2},1)$. The shifted tangent is the original tangent multiplied by $1-2dk>1$, so disk projection returns the same impulse. For $-2/3<m<0$ we have $d<0$. Both impulses $(-1,0,1)$ are fixed since the shifted tangent is $(-1+2d,0)$. Either additional zero stops the iteration immediately.
 
-The generalized mass quadratic form takes a negative value for every negative mass. These algebraic continuations lie outside the positive mechanical model.
+For every negative mass some velocity $v$ gives kinetic energy $\langle Mv,v\rangle/2<0$. These algebraic examples violate the positive-energy assumption of the mechanical model.
 
-**Lean.** TiedSigned.lean · [positive_safe_agrees](../../ContactJacobian/TiedSigned.lean#L474-L487), [negative_safe_iff](../../ContactJacobian/TiedSigned.lean#L450-L466), [negative_mass_form](../../ContactJacobian/TiedSigned.lean#L469-L472).
+**Lean.** TiedSigned.lean · [positive_safe_agrees](../../ContactJacobian/TiedSigned.lean#L474-L487), [negative_safe_iff](../../ContactJacobian/TiedSigned.lean#L450-L466), [negative_mass_form](../../ContactJacobian/TiedSigned.lean#L469-L472). [TiedMidpoint.lean](../../ContactJacobian/TiedMidpoint.lean) gives the energy test.
 
 ## 20. What the example establishes
 
@@ -575,9 +575,9 @@ The tied example uses unit drive. Inexact solves and rounding remain open.
 
 **Formalization.** The shared library [6] uses Lean 4.19.0 and Mathlib c44e0c8e. In the Photon.Contact namespace, check the cited declarations with `lake build ContactJacobian`, `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. Mechanical interpretation needs separate review.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 97 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 104 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`32cafd61b68b9db8bee3f8fbd3489b4ba0290da3b4cd069d8758505086b3d91e`
+`aa2f89467958960f3f8af70909af45740c7e8d1026a7dceaff0f1993862dfac4`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 

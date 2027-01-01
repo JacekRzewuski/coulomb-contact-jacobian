@@ -42,3 +42,6 @@ import ContactJacobian.TiedSafeguard
 import ContactJacobian.TiedAlgebraic
 import ContactJacobian.TiedDelay
 import ContactJacobian.TiedSigned
+import ContactJacobian.TiedMidpoint
+import ContactJacobian.TiedSelection
+import ContactJacobian.Elimination

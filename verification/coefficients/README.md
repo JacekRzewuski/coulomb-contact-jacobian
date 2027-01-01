@@ -1,0 +1,35 @@
+# Reproducing the coefficient calculations
+
+These Python checks accompany [the exact selection proof](../Elimination.md). Run from the repository root with Python 3.11 or later and assertions enabled. The first pair uses the standard library. The second pair requires SymPy 1.14.0. All four programs use the tied-pad conventions in the [article](../../paper/contact-jacobian.md#57-exact-coefficient-formulas-for-every-positive-mass).
+
+## Decimal and iteration checks
+
+```sh
+python verification/coefficients/tied_coefficients.py --check --enclose-two 35 1/10 2/9 2/5 1 2 4
+python verification/coefficients/tied_delay.py
+python verification/coefficients/tied_delay.py --eta 1/4 1 6 24 48
+python verification/coefficients/tied_delay.py --eta 3/4 1 6 24 48
+```
+
+[tied_coefficients.py](tied_coefficients.py) compares the maximum-norm formulas on a finite mass grid, evaluates the light Euclidean formula and brackets the 2 kg answer with integer signs. The precision argument accepts 0 through 120 places. The table covers the implemented elementary cases. The [Lean selector](../../ContactJacobian/Elimination.lean) treats every positive mass recursively.
+
+[tied_delay.py](tied_delay.py) uses outward-rounded intervals on the feasible curve $h=10^{-k}$ at 2 kg. Each positive integer $k$ must be at most 120 and $0<\eta<1$. If an acceptance comparison remains uncertain or the search limit is reached, the check stops. Only the diagnostic comparison with the leading logarithmic term uses floating point. See [the unbounded-cost proof](../../ContactJacobian/TiedDelay.lean).
+
+## Exact algebraic checks
+
+```sh
+python verification/coefficients/tied_ray.py --check -- 2/7 11/61 -60/61 -69/269 260/269
+python verification/coefficients/tied_ray.py --slide -- 1/2 4/5 3/5 4/5 -3/5
+python verification/coefficients/tied_projection.py
+python verification/coefficients/tied_projection.py --save new-scale-polynomials.json
+```
+
+[tied_ray.py](tied_ray.py) accepts the positive mass other than 2, the components of a unit direction and the two components of a second shifted argument. Use exact rationals. With `--slide` the second length must be rational and at least one. Otherwise it must be at most one. A rim permits either convention. The two-kilogram inverse is singular and has its [own solution](../../ContactJacobian/TiedAlgebraic.lean).
+
+The reported polynomial and isolating interval concern the sixth power of the optimum on **one ray**, with a floor of one. A ray with no violation above one returns one. The [cubic criterion](../../ContactJacobian/TiedSelection.lean) covers the rim, the unit residual boundary and the stationary radii. Hermite signatures count admissible real roots, including repeated-root cases. The program checks 96 decisions against a separate interval test. Both use SymPy. At $2/7$ the command above gives a sixth power between 685 and 686, a lower bound for the full optimization. The [stronger decimal lower bound](../../ContactJacobian/Elimination.lean) uses a separate rational trial.
+
+[tied_projection.py](tied_projection.py) expands the first scale projection with eight polynomial abbreviations. It then substitutes the remaining scale on each disk branch. The [reference JSON](scale-polynomials.json) gives all 110 rows. The save option requires a new file.
+
+Write $D=3m+2$ and let $A_i$ be the shifted tangent multiplied by $D$. In the JSON, `B` is the trial coefficient, `E` the squared tangent error and `W` the sum of squared lengths of the two raw tangents $p_i$. Set $K_i=\|A_i\|^2$ and $H_i=-2p_i\cdot A_i$. The symbols `K,H` refer to site 1. The symbols `K0,H0` refer to site 0. Write $S=s_0$, $Q_0=K_0S^2$, $J=W+H_0 S+Q_0$. The residual square is $J+H s_1+K s_1^2$.
+
+For $K_0\le D^2$, the inner column multiplies the value at $S=1/D$ by $D^4$. Otherwise the real and radical columns give $A,C$ such that the value at $S=1/\sqrt{K_0}$ times $K_0^2$ equals $A+C\sqrt{K_0}$. For opposite signs use the sign of $A$ times the sign of $A^2-K_0 C^2$. If a term vanishes use the other. The 352 distinct sign polynomials include constants and the guard. The six cases in the program give 660 exact comparisons. The full mass partition and sign table are specified separately by the [Lean construction](../../ContactJacobian/EliminationTable.lean).

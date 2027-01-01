@@ -1405,6 +1405,154 @@ import Lean.Util.CollectAxioms
 #print axioms Photon.Contact.Frozen.Guided.TiedSigned.negative_mass_form
 #print axioms Photon.Contact.Frozen.Guided.TiedSigned.positive_safe_agrees
 
+-- TiedMidpoint
+#print axioms Photon.Contact.Frozen.Guided.Midpoint.decimal_gap
+#print axioms Photon.Contact.Frozen.Guided.Midpoint.midpoint_is_nearest
+#print axioms Photon.Contact.Frozen.Guided.Midpoint.sufficient_not_optimal
+#print axioms Photon.Contact.Frozen.Guided.Midpoint.negative_kinetic_test
+
+-- TiedSelection
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Selection.witness
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Selection.cut
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Selection.inside_upper
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Selection.inside_witness
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Selection.inside_cut
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Selection.reduced_cut
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Selection.sliding_trial
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Selection.sliding_gap
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Selection.ray
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Selection.undo_shift
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Selection.covered
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Selection.critical_cut
+
+-- EliminationInput
+#print axioms ContactElim.condition_signs
+#print axioms ContactElim.input_signs
+#print axioms ContactElim.map_expressions
+#print axioms ContactElim.put_C
+#print axioms ContactElim.put_X
+#print axioms ContactElim.evaluated
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.PolynomialTest.test_iff
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.PolynomialTest.graph
+#print axioms ContactElim.real_condition
+#print axioms ContactElim.test_upper
+#print axioms ContactElim.scale_upper
+#print axioms ContactElim.scale_bounded
+#print axioms ContactElim.accepts_evaluation
+#print axioms ContactElim.input_cut
+#print axioms ContactElim.input_failure
+
+-- EliminationProjection
+#print axioms ContactElim.Same.refl
+#print axioms ContactElim.Same.symm
+#print axioms ContactElim.Same.trans
+#print axioms ContactElim.Same.neg_iff
+#print axioms ContactElim.poly_continuous
+#print axioms ContactElim.const_eval
+#print axioms ContactElim.pos_of_rootfree
+#print axioms ContactElim.same_of_rootfree
+#print axioms ContactElim.endpoints_nonneg
+#print axioms ContactElim.endpoints_nonpos
+#print axioms ContactElim.poly_strict
+#print axioms ContactElim.Same.nonneg_iff
+#print axioms ContactElim.Same.nonpos_iff
+#print axioms ContactElim.same_pos
+#print axioms ContactElim.same_neg
+#print axioms ContactElim.lower_der_zero
+#print axioms ContactElim.lower_transfer
+#print axioms ContactElim.lower_not_both_zero
+#print axioms ContactElim.nearest_bounds
+#print axioms ContactElim.interior_positive
+#print axioms ContactElim.interior_same
+#print axioms ContactElim.top_transfer
+#print axioms ContactElim.extend_cell
+#print axioms ContactElim.coeff_trunc
+#print axioms ContactElim.trunc_bound
+#print axioms ContactElim.reduceStep_bound
+#print axioms ContactElim.reduce_bound
+#print axioms ContactElim.rems_bound
+#print axioms ContactElim.trunc_map_eq
+#print axioms ContactElim.reduceStep_eval
+#print axioms ContactElim.reduce_sign
+#print axioms ContactElim.rems_transfer
+#print axioms ContactElim.Agree.symm
+#print axioms ContactElim.put_apply
+#print axioms ContactElim.bound_height
+#print axioms ContactElim.in_distinct
+#print axioms ContactElim.descend_correct
+#print axioms ContactElim.project_correct
+
+-- EliminationSamples
+#print axioms ContactElim.mem_breaks
+#print axioms ContactElim.sampleCuts_good
+#print axioms ContactElim.samples_good
+#print axioms ContactElim.same_between
+#print axioms ContactElim.sample_finite_gap
+#print axioms ContactElim.samples_complete
+#print axioms ContactElim.posBase_nonempty
+#print axioms ContactElim.posTop_pos
+#print axioms ContactElim.posRoot_lt_top
+#print axioms ContactElim.pos_good
+#print axioms ContactElim.pos_finite_gap
+#print axioms ContactElim.posCuts_nonneg
+#print axioms ContactElim.pos_complete
+#print axioms ContactElim.stable_left
+
+-- EliminationTable
+#print axioms ContactElim.Test.transfer
+#print axioms ContactElim.verify_iff
+#print axioms ContactElim.eliminate_iff
+#print axioms ContactElim.finite_cut
+#print axioms ContactElim.cut_signs
+#print axioms ContactElim.put_dilate
+#print axioms ContactElim.mark_iff
+#print axioms ContactElim.at_least_one
+#print axioms ContactElim.winner_iff
+#print axioms ContactElim.reversed_sign
+#print axioms ContactElim.compressed_lift
+#print axioms ContactElim.matching_winners
+#print axioms ContactElim.forced_root
+#print axioms ContactElim.polynomial_certificate
+#print axioms ContactElim.direct_exact
+#print axioms ContactElim.word_eq
+#print axioms ContactElim.covered_mass
+#print axioms ContactElim.interval_key
+#print axioms ContactElim.winner_key
+#print axioms ContactElim.table_iff
+#print axioms ContactElim.singleton
+#print axioms ContactElim.selector_exact
+#print axioms ContactElim.same_specialization
+#print axioms ContactElim.uniform_branch
+
+-- Elimination
+#print axioms ContactElim.algebraic_over_mass
+#print axioms ContactElim.algebraic_of_mass
+#print axioms ContactElim.normalized_zero
+#print axioms ContactElim.rationalized_specializes
+#print axioms ContactElim.primitive_map_nonzero
+#print axioms ContactElim.normalized_nonzero
+#print axioms ContactElim.normalized_preserves
+#print axioms ContactElim.product_nonzero
+#print axioms ContactElim.product_root
+#print axioms ContactElim.never_zero
+#print axioms ContactElim.vanishes
+#print axioms ContactElim.algebraic
+#print axioms ContactElim.algebraic_rational
+#print axioms ContactElim.one_root
+#print axioms ContactElim.branch_at
+#print axioms ContactElim.sample_valid
+#print axioms ContactElim.winning_rule
+#print axioms ContactElim.interval_rule
+#print axioms ContactElim.exactly_one
+#print axioms ContactElim.complete
+#print axioms ContactElim.optimal
+#print axioms ContactElim.light_check
+#print axioms ContactElim.two_check
+#print axioms ContactElim.two_irrational
+#print axioms ContactElim.sharp_test
+#print axioms ContactElim.two_enclosure
+#print axioms ContactElim.asymmetric_check
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -1419,8 +1567,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 95 do
-    throwError m!"Expected the library root and ninety-four source modules, found {modules}"
+  unless modules == 102 do
+    throwError m!"Expected the library root and 101 source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}
@@ -1429,3 +1577,11 @@ run_cmd do
   unless unexpected.isEmpty do
     throwError m!"Unreviewed axioms in ContactJacobian dependencies {unexpected}"
   logInfo m!"Checked {roots.size} safe declarations in {modules} ContactJacobian modules. Axioms {deps.axioms}"
+  -- The formula must be independent of the original contact definitions.
+  let generators := #[``ContactElim.universal, ``ContactElim.coefficient, ``ContactElim.table,
+    ``ContactElim.direct, ``ContactElim.partitionFamily, ``ContactElim.winningWord]
+  let (_, implementation) := ((generators.forM CollectAxioms.collect).run env).run {}
+  for name in implementation.visited do
+    if (`Photon.Contact).isPrefixOf name then
+      throwError m!"Generator refers to original contact definitions via {name}"
+  logInfo "Generator dependencies do not include any Photon.Contact declaration."

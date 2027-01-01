@@ -4,7 +4,7 @@
 
 *1 January 2027 · Research manuscript C · Lean 4 formalization*
 
-**Abstract.** We classify one-contact Coulomb equilibria, relate isolation to invertibility and derive load sensitivities. For tied pads we find the best maximum-norm coefficient at every mass. The Euclidean coefficient has a simple light-mass formula. At 2 kg its square is the unique root above one of a sextic with Galois group $S_6$.
+**Abstract.** We classify Coulomb equilibria, relate isolation to invertibility and derive load sensitivities. For tied pads we select the sharp Euclidean error coefficient by polynomial signs at every positive mass. At 2 kg a sextic with Galois group $S_6$ rules out a universal radical formula.
 
 **Keywords.** Coulomb friction, multiplicity, critical friction, load stability, fixed points.
 
@@ -20,7 +20,7 @@ Although $R$ is positive definite, the residual defined in Section 2 has three z
 
 We retain all zeros of the specified discrete law [1]. No additional rule chooses sticking, separation or sliding when states coexist. Earlier planar and spatial examples already exhibit multiplicity [2–4]. We ask which thresholds split a continuum into isolated states, how the derivative detects that split, and which quantitative condition instead ensures one solution at every load. These questions require different hypotheses.
 
-**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Mass](#26-three-mass-ranges-for-the-maximum-norm)  ·  [Sites](#27-why-unequal-contacts-cannot-raise-the-maximum)  ·  [Radicals](#28-the-scalar-bound-and-a-radical-evaluation)  ·  [Light](#29-the-exact-euclidean-coefficient-for-light-pads)  ·  [Sextic](#30-a-limit-on-radical-formulas)  ·  [Roots](#31-how-to-specify-an-irrational-coefficient)  ·  [Sources](#32-comparison-and-formal-evidence)
+**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Mass](#26-three-mass-ranges-for-the-maximum-norm)  ·  [Sites](#27-why-unequal-contacts-cannot-raise-the-maximum)  ·  [Radicals](#28-the-scalar-bound-and-a-radical-evaluation)  ·  [Light](#29-the-exact-euclidean-coefficient-for-light-pads)  ·  [Sextic](#30-a-limit-on-radical-formulas)  ·  [Roots](#31-how-to-specify-an-irrational-coefficient)  ·  [Disks](#32-the-exact-cost-inside-the-shifted-disks)  ·  [Rays](#33-a-cubic-test-on-every-sliding-ray)  ·  [Elimination](#34-eliminating-the-six-trial-coordinates)  ·  [Selection](#35-one-polynomial-for-every-positive-mass)  ·  [Sources](#36-comparison-and-formal-evidence)
 
 ## 2. One contact reduces to one scalar
 
@@ -929,23 +929,141 @@ $$
 
 Lean proves that $b=B_2(m)$ exactly when $E(m,b)$ holds and every $c$ satisfying $E(m,c)$ obeys $b\le c$.
 
-The following consequence uses real algebra outside Lean. Introduce nonnegative variables for lengths, split each maximum into cases and clear positive denominators. [Real quantifier elimination](https://lall.stanford.edu/ee464/lectures/positivstellensatz.pdf#page=5) then describes the graph by finitely many polynomial sign tests over the rationals. At a fixed mass discard identically zero polynomials after recording their signs. At least one remaining polynomial must vanish at the answer, since otherwise all signs persist on an interval, contradicting uniqueness.
+At 2 kg, let $M=2.327665939788$. Lean gives the strict bounds
 
-Thus the optimum is algebraic over the field generated by the mass. For algebraic input one can isolate the real roots and select the one satisfying the signs. The elimination polynomials for the full mass range have yet to be computed.
+$$
+43744190692092<10^{26}(M-B_2(2))<43744190692093.
+$$
 
-**Lean.** TiedAlgebraic.lean · [radical_constants](../../ContactJacobian/TiedAlgebraic.lean#L10-L24), [root_selector](../../ContactJacobian/TiedAlgebraic.lean#L68-L79), [enclosure](../../ContactJacobian/TiedAlgebraic.lean#L81-L97), [coefficient_graph](../../ContactJacobian/TiedAlgebraic.lean#L32-L40).
+Thus $M$ is the nearest multiple of $10^{-12}$ and is sufficient. The next smaller decimal fails. These are exact rational comparisons.
 
-## 32. Comparison and formal evidence
+[Real quantifier elimination](https://lall.stanford.edu/ee464/lectures/positivstellensatz.pdf#page=5) motivates the construction below. We prove the sign test and the selection of a unique root in Lean, including exceptional masses.
+
+**Lean.** TiedAlgebraic.lean · [radical_constants](../../ContactJacobian/TiedAlgebraic.lean#L10-L24), [root_selector](../../ContactJacobian/TiedAlgebraic.lean#L68-L79), [enclosure](../../ContactJacobian/TiedAlgebraic.lean#L81-L97), [coefficient_graph](../../ContactJacobian/TiedAlgebraic.lean#L32-L40). See also [TiedMidpoint.lean](../../ContactJacobian/TiedMidpoint.lean).
+
+## 32. The exact cost inside the shifted disks
+
+**Theorem C27.** Keep unit drive and both raw unit guards. Write $d=4m/(3m+2)$, $r=1-d$, $k=2-d$ and $S=c_0+c_1$. For tangents $p_i=(a_i,c_i)$ let $x_i=1-a_i$, $z_i=(1-rx_i,c_i-kS)$ and $q_i=z_i/\max(1,\|z_i\|_2)$. Put
+
+$$
+U=\sum_i(x_i^2+c_i^2),\qquad V=\sum_i\|p_i-q_i\|_2^2.
+$$
+
+At every positive mass, $B_2(m)^2\le w$ exactly when $U^3\le w^3 V$ whenever $V\le1$. Indeed the trial $(1,\pm4/3)$ gives $U=32/9$, $V=8/9$, forcing $w^3\ge4096/81>27$. For $h=1-V$,
+
+$$
+(w-h)^3-w^3V=h\{w^2(w-3)+h(3w-h)\}\ge0.
+$$
+
+Thus $U+h\le w$ follows as well. This recovers the normal budget, even at zero residual.
+
+### A sharp restricted value
+
+Suppose both shifted radii are at most one. Then $q_i=z_i$. Expansion gives $V=d^2\sum_i x_i^2+2k^2S^2$ and
+
+$$
+dU+2k(4-3d)S^2=kV+2rd(x_0+x_1)+d\sum_i(\|z_i\|_2^2-1).
+$$
+
+Since $0<d<4/3$ and $d|x_0+x_1|\le\sqrt{2V}$, the least squared coefficient on this branch, for $|r|\le2\sqrt2 d$, is
+
+$$
+w_{\rm in}=(2-d+2\sqrt2|r|)/d.
+$$
+
+The upper bound follows from $U\le w_{\rm in}\sqrt V$ and $V\le1$. For equality take $x_0=x_1=\sigma/(\sqrt2 d)$ with $\sigma=1$ for $r\ge0$ and $-1$ otherwise. Set $c_0=-c_1=\sqrt{1-(1-rx_0)^2}$. Both shifted radii and the residual norm equal one. The fit condition includes the endpoint of the light formula.
+
+**Lean.** [TiedSelection.lean](../../ContactJacobian/TiedSelection.lean) (inside_cut and reduced_cut).
+
+## 33. A cubic test on every sliding ray
+
+**Theorem C28.** Outside the light range, take $m\ne2$ and keep the preceding notation. Fix one unit direction $q$ and an arbitrary second argument $y$. Set $z_0=tq$, $z_1=y$, $t\ge1$. Allow the indices to be exchanged. These rays cover every trial with at least one sliding argument. The inverse shift is
+
+$$
+S=(z_{0,y}+z_{1,y})/(2d-3),\quad a_i=(z_{i,x}-d)/(1-d),\quad c_i=z_{i,y}+kS.
+$$
+
+The denominator $2d-3$ is negative. At 2 kg the first-coordinate inverse fails and the sextic already applies. On each ray the raw tangent is affine with nonzero slope. Both projections are constant, including at the rim. Thus
+
+$$
+U=At^2+bt+c,\qquad V=At^2+ft+g,\quad A>0.
+$$
+
+For $w\ge1$, if $U^3>w^3V$ anywhere on the guarded ray then it holds at a candidate satisfying $t\ge1$, $V\le1$ and one of
+
+$$
+t=1,\quad V=1,\quad 3(2At+b)V-U(2At+f)=0.
+$$
+
+A zero of $V$ forces a zero of $U$. These nonnegative quadratics then coincide, so no violation occurs. Otherwise maximize $U^3/V$ on the compact guarded ray when nonempty. Differentiation gives the last equation at a positive interior maximum. Its leading coefficient is $4A^2$. The three alternatives give at most six radii for each fixed pair $q,y$.
+
+### Why sliding matters
+
+At $m=2/7$, $w_{\rm in}=4+3\sqrt2$. Take $q=(11,-60)/61$, $y=(-69,260)/269$ and $t=14689/10000$. Exact arithmetic gives $V<1$ and $U^3>685V$, whereas $w_{\rm in}^3<685$. A closer rational trial on the same ray proves $B_2(2/7)>2.969465064795$. This excludes the entire two-inside branch at this mass. A single ray gives only a lower bound for the full optimization.
+
+**Lean.** [TiedSelection.lean](../../ContactJacobian/TiedSelection.lean), [Elimination.lean](../../ContactJacobian/Elimination.lean) (critical_cut and asymmetric_check).
+
+## 34. Eliminating the six trial coordinates
+
+**Theorem C29.** For every positive mass $m$ and trial coefficient $b$, a finite test of polynomial signs and real roots decides $B_2(m)\le b$. To keep the proof independent of the maximizing configuration, start from both inequalities of the original normal-budget test.
+
+Write $D=3m+2$ and $A_i=Dz_i$. Both components of $A_i$ are polynomial in $m$ and the raw tangents. Use one scale $s_i$ for each site. Require
+
+$$
+s_i\ge0,\quad Ds_i\le1,\quad s_i^2\|A_i\|_2^2\le1
+$$
+
+with equality in at least one of the last two constraints. This gives exactly $q_i=s_i A_i$ on either branch. Since $D>2$, both scales and the four raw tangent coordinates under the residual guard lie in $[-2,2]$. Including $b\ge1$, the scales, the guard and the two conclusions gives ten polynomial sign tests.
+
+### One elimination step
+
+View the last variable as $X$. To remove a polynomial $p$ of top degree, retain coefficient signs, boundary values, derivatives and remainders against the other polynomials and the derivative family. At a root of a divisor $q$ of specialized degree $j$, the cancellation of degree $i\ge j$ uses
+
+$$
+q_j^2p-q_jp_i X^{i-j}q.
+$$
+
+Its value has the sign of $p$ there, since $q_j\ne0$. Prepare every possible positive degree so that vanishing leading coefficients do not remove a case. Zero polynomials are detected separately.
+
+Between successive roots the derivative signs control monotonicity. Matching endpoint signs and the intermediate value theorem lift each realizable sign pattern. Recurse on the number of top-degree polynomials and then on degree. Sample both boundaries, the roots and pairwise midpoints. Six such steps remove the entire trial box.
+
+**Lean.** [EliminationInput.lean](../../ContactJacobian/EliminationInput.lean), [EliminationProjection.lean](../../ContactJacobian/EliminationProjection.lean), [EliminationSamples.lean](../../ContactJacobian/EliminationSamples.lean) (input_cut, project_correct and samples_complete).
+
+## 35. One polynomial for every positive mass
+
+**Theorem C30.** There is a polynomial $P\in\mathbb Q[M,X]$ with $P(m,\cdot)\ne0$ for every real $m$. For each $m>0$ a finite sign rule selects exactly one real root. That root equals the least valid Euclidean coefficient $B_2(m)$.
+
+The preceding test passes on a closed upper interval. At its left endpoint some nonzero specialized polynomial must vanish. Otherwise all signs persist immediately to the left. This also covers a supremum approached only in a limit.
+
+### A nonvanishing specialization
+
+Take each candidate polynomial over $\mathbb Q[M]$ and divide out the common factor of its coefficients in $X$. Replace a formal zero by one. A primitive factor cannot specialize to zero identically. Otherwise the generator of the specialization kernel in $\mathbb Q[M]$ divides all coefficients and must be a unit, which cannot lie in the kernel. A surviving root remains a root after normalization. Multiply these primitive factors to obtain $P$.
+
+### Choosing the root
+
+A passing $b$ is least exactly when all $ub$ with $0<u<1$ fail. Eliminate $u$ and record the signs marking this condition. Since the winner is at least one, its reciprocal lies in $(0,1]$. Reversing each polynomial at its formal degree preserves signs after positive scaling. Project once more to partition the mass axis.
+
+Let $A$ be the mass tests, $F$ the winner tests and $\sigma$ the vector of their signs. At a representative of every interval and every positive breakpoint record the mass signs and the signs at the least passing candidate. The resulting finite table $\mathcal T$ gives
+
+$$
+b=B_2(m)\ \Longleftrightarrow\ P(m,b)=0\ \land\ (\sigma_A(m),\sigma_F(m,b))\in\mathcal T.
+$$
+
+Thus $B_2(m)$ is algebraic over $\mathbb Q(m)$. The proof defines the polynomial and table recursively. Their full expansion, minimal degree and practical evaluation cost remain undetermined.
+
+**Lean.** [EliminationTable.lean](../../ContactJacobian/EliminationTable.lean), [Elimination.lean](../../ContactJacobian/Elimination.lean) (table_iff, never_zero, winning_rule and complete).
+
+## 36. Comparison and formal evidence
 
 The guided example assumes ideal constraints. Physical validation and continuation under changes of response remain open. We make no priority claim.
 
-**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50 and 54–63 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
+**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50, 54–63 and 68–71 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
 
-**Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
+**Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. The model uses Photon.Contact. The algebraic selector uses ContactElim. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 97 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 104 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`32cafd61b68b9db8bee3f8fbd3489b4ba0290da3b4cd069d8758505086b3d91e`
+`aa2f89467958960f3f8af70909af45740c7e8d1026a7dceaff0f1993862dfac4`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 
