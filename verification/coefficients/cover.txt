@@ -1,0 +1,23 @@
+mode 0 count 788 score [4.899448,8.16512046] slope [1.0427114,12.3651015]
+ [0.48067272787,1.49756206967] [1.35484426859,1.52466652334] [0.48067272787,1.49756206967] [-1.52466652334,-1.35484426859] [0.228196934531,0.364677975692]
+mode 1 count 132 score [8.0191864,9.73919548] slope [17.4941678,22.914386]
+ [1.11328727262,1.55079654729] [1.29068961981,1.52432675026] [1.87639594259,2.22312171664] [-0.999086694974,-0.90497688394] [0.178147642296,0.202822032197]
+r=0.56226791320000002 mixed minus symmetric [-1.1065814931044e-10,-6.4074967554006e-11]
+r=0.56226791323000003 mixed minus symmetric [8.1023188158724e-11,1.2760459355832e-10]
+r=0.64277531860000003 mixed minus disk [2.2494006657325e-10,2.5008795034864e-10]
+r=0.64277531863000004 mixed minus disk [-2.4327917458322e-10,-2.1813839623519e-10]
+2/7 coefficient [2.9696207611189815,2.9696207611231049]
+r=[-0.334,0.1] mode=0 boundary=1 nodes=1966371 refinements=51891 unique=162175 unresolved=0 depth=43
+r=[0.1,0.558] mode=0 boundary=1 nodes=11363165 refinements=1660992 unique=159427 unresolved=0 depth=61
+r=[0.558,0.563] mode=0 boundary=1 nodes=1993595 refinements=1073426 unique=13160 unresolved=0 depth=60
+r=[0.563,0.569] mode=0 boundary=1 nodes=3043373 refinements=1189113 unique=960 unresolved=0 depth=59
+r=[0.569,0.58] mode=0 boundary=1 nodes=1379247 refinements=361650 unique=0 unresolved=0 depth=46
+r=[0.58,0.6] mode=0 boundary=1 nodes=1407443 refinements=121565 unique=0 unresolved=0 depth=42
+r=[0.6,0.644] mode=0 boundary=1 nodes=2951411 refinements=308007 unique=0 unresolved=0 depth=47
+r=[0.644,0.739] mode=0 boundary=1 nodes=1594487 refinements=81879 unique=0 unresolved=0 depth=42
+r=[-0.334,0.739] mode=0 boundary=0 nodes=9254533 refinements=6390 unique=0 unresolved=0 depth=43
+r=[-0.334,0.739] mode=1 boundary=1 nodes=2024541 refinements=448725 unique=6978 unresolved=0 depth=71
+r=[-0.334,0.739] mode=1 boundary=0 nodes=432865 refinements=0 unique=0 unresolved=0 depth=41
+r=[-0.334,0.739] mode=2 boundary=1 nodes=36137 refinements=5 unique=0 unresolved=0 depth=37
+r=[-0.334,0.739] mode=2 boundary=0 nodes=19101 refinements=0 unique=0 unresolved=0 depth=28
+All six cases passed. Use with the separate small-residual certificate.

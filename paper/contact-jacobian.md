@@ -4,7 +4,7 @@
 
 *1 January 2027. Working manuscript following the v0.7.0 tag.*
 
-**Abstract.** We prove sharp rank bounds for Coulomb contacts and give an exact algebraic rule for the optimal Euclidean error coefficient at every positive tied mass.
+**Abstract.** We prove sharp contact rank bounds and an algebraic rule for the best Euclidean error coefficient. A separate calculation gives four mass ranges.
 
 ## Contents
 
@@ -81,7 +81,9 @@
 | [69. A cubic test on every sliding ray](#69-a-cubic-test-on-every-sliding-ray) | [70](contact-jacobian.pdf#page=70) |
 | [70. Eliminating the six trial coordinates](#70-eliminating-the-six-trial-coordinates) | [71](contact-jacobian.pdf#page=71) |
 | [71. One polynomial for every positive mass](#71-one-polynomial-for-every-positive-mass) | [72](contact-jacobian.pdf#page=72) |
-| [72. Correspondence with the Lean formalization](#72-correspondence-with-the-lean-formalization) | [73](contact-jacobian.pdf#page=73) |
+| [72. Four mass ranges for the Euclidean coefficient](#72-four-mass-ranges-for-the-euclidean-coefficient) | [73](contact-jacobian.pdf#page=73) |
+| [73. How the interval calculation excludes other trials](#73-how-the-interval-calculation-excludes-other-trials) | [74](contact-jacobian.pdf#page=74) |
+| [74. Correspondence with the Lean formalization](#74-correspondence-with-the-lean-formalization) | [75](contact-jacobian.pdf#page=75) |
 
 ## 1. The exact test for an affine residual
 
@@ -2271,11 +2273,69 @@ $$
 b=B_2(m)\ \Longleftrightarrow\ P(m,b)=0\ \land\ (\sigma_A(m),\sigma_F(m,b))\in\mathcal T.
 $$
 
-Thus $B_2(m)$ is algebraic over $\mathbb Q(m)$. The proof defines the polynomial and table recursively. Their full expansion, minimal degree and practical evaluation cost remain undetermined.
+Thus $B_2(m)$ is algebraic over $\mathbb Q(m)$. Lean defines the polynomial and table recursively. The next two sections give a smaller calculation using the geometry of this model.
 
 **Lean reference.** [EliminationTable.lean](../ContactJacobian/EliminationTable.lean), [Elimination.lean](../ContactJacobian/Elimination.lean) (table_iff, never_zero, winning_rule and complete).
 
-## 72. Correspondence with the Lean formalization
+## 72. Four mass ranges for the Euclidean coefficient
+
+The algebraic selector answers the existence question. Which trial actually forces the bound? A separate computer-assisted calculation gives four ranges. It uses the same raw trials, unit drive and either unit guard. The interval calculation lies outside the Lean audit.
+
+Write $r=(2-m)/(2+3m)$ and $d=1-r$. In increasing order of mass, the changes occur at
+
+$$
+m_L=\frac{2}{1+8\sqrt2},\qquad m_D\approx0.243978769284,\qquad m_S\approx0.325838527264.
+$$
+
+**Light pads.** Up to $m_L\approx0.162420606283$ kg, a maximizing pair of shifted arguments points along the negative first axis. The sharp value satisfies $B_2^3=8/(dr^2)$. The residual norm can be below one.
+
+**Both arguments on the rim.** From $m_L$ to $m_D$, opposing second tangents attain the closed-disk value $B_2^2=(1+r+2\sqrt2 r)/d$. The residual norm equals one here and in the two remaining ranges.
+
+**One sliding argument and one rim.** From $m_D$ to $m_S$, the two contacts play different roles. At $2/7$ kg the single ray above gives a strict lower bound. Optimizing over both contacts gives
+
+$$
+2.96962076112104289996<B_2(2/7)<2.96962076112104289997.
+$$
+
+**Symmetric sliding.** Above $m_S$ take equal first errors $x$ and opposite second tangents $\pm c$. Put $t^2=(1-rx)^2+c^2$. Eliminating $x$ from the unit budget and stationarity gives a degree-seven equation for $t$. Exactly one root lies between $1.3$ and $1.9$. It gives $B_2^2=2(x^2+c^2)$. At 2 kg the squared-value polynomial factors into the earlier sextic and a linear factor.
+
+At each transition the adjacent values agree. The last two masses are the unique crossings of the indicated branches in their comparison intervals. The calculator compares algebraic values near a crossing, so rounding the mass thresholds cannot decide the winner.
+
+## 73. How the interval calculation excludes other trials
+
+Use the shifted coordinates $(1-rx,w)$ and $(1-ry,v)$ and put
+
+$$
+W=w+v,\qquad a=\frac{1+r}{1+2r},\qquad U=x^2+y^2+w^2+v^2-2a(1-a)W^2.
+$$
+
+The raw second tangents are $w-aW$ and $v-aW$. On the mixed branch put $t^2=(1-rx)^2+w^2>1$ and $(1-ry)^2+v^2=1$. The squared residual becomes
+
+$$
+V=(x-1+(1-rx)/t)^2+(w-w/t-aW)^2+d^2 y^2+a^2 W^2.
+$$
+
+At $V=1$ impose stationarity of $V-hU$ along the two free coordinates and the tangent to the second rim. Clearing denominators and adding the score gives seven integer equations. The calculation isolates their physical root in 132 parameter intervals with shared endpoints. Substitution recovers the raw trial.
+
+### One equation with auxiliary variables
+
+Number the branches $j=0,1,2,3$ in increasing mass order. Let $P_i$ be the sum of squares of the cleared equations for branch $i$, including the score. Set unused variables to zero and put $L_i(j)=\prod_{k\ne i}(j-k)$ over the four indices. The combined equation is
+
+$$
+((1+3r)m+2r-2)^2+[j(j-1)(j-2)(j-3)]^2+\sum_{i=0}^3 L_i(j)^2 P_i=0.
+$$
+
+The expansion has 5,759 terms and total degree 24. Each square must vanish. Only the selected branch has nonzero weight. The mass ranges, signs and isolating boxes select the desired real solution.
+
+### Checking the competitors
+
+A weighted projection estimate and rational trials on 1,000 intervals exclude $0<V\le0.195112$. The remaining set is compact. When a shifted argument slides, the other can slide, lie on its rim or lie strictly inside. In each case test both $V=1$ and $V<1$. The first case permits $0\le h\le3V/U$. The second requires $h=3V/U$. Keeping zero in the first case includes a vanishing budget gradient.
+
+The verifier subdivides boxes in the four coordinates, the multiplier and the mass parameter. It excludes boxes by bounds on scores and derivatives or proves that a surviving stationary point coincides with an isolated branch. It allows unequal sliding contacts. The competing scores have separated derivatives near each crossing. Opposite endpoint signs then prove uniqueness.
+
+**Reproduction.** The [guide in verification/coefficients/Compact.md](../verification/coefficients/Compact.md) gives the equations, arithmetic assumptions, root boxes and exclusion checks. The full search uses outward binary64 intervals. Rational intervals independently enclose the reported values. The recursive Lean polynomial remains unexpanded.
+
+## 74. Correspondence with the Lean formalization
 
 The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `ContactElim` for elimination.
 

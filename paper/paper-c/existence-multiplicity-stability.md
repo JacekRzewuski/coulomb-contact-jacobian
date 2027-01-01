@@ -4,7 +4,7 @@
 
 *1 January 2027 · Research manuscript C · Lean 4 formalization*
 
-**Abstract.** We classify Coulomb equilibria, relate isolation to invertibility and derive load sensitivities. For tied pads we select the sharp Euclidean error coefficient by polynomial signs at every positive mass. At 2 kg a sextic with Galois group $S_6$ rules out a universal radical formula.
+**Abstract.** We classify Coulomb equilibria, relate isolation to invertibility and derive load sensitivities. For tied pads we select the sharp Euclidean error coefficient by polynomial signs. Interval checks give four mass ranges. At 2 kg a sextic with Galois group $S_6$ rules out a universal radical formula.
 
 **Keywords.** Coulomb friction, multiplicity, critical friction, load stability, fixed points.
 
@@ -20,7 +20,7 @@ Although $R$ is positive definite, the residual defined in Section 2 has three z
 
 We retain all zeros of the specified discrete law [1]. No additional rule chooses sticking, separation or sliding when states coexist. Earlier planar and spatial examples already exhibit multiplicity [2–4]. We ask which thresholds split a continuum into isolated states, how the derivative detects that split, and which quantitative condition instead ensures one solution at every load. These questions require different hypotheses.
 
-**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Mass](#26-three-mass-ranges-for-the-maximum-norm)  ·  [Sites](#27-why-unequal-contacts-cannot-raise-the-maximum)  ·  [Radicals](#28-the-scalar-bound-and-a-radical-evaluation)  ·  [Light](#29-the-exact-euclidean-coefficient-for-light-pads)  ·  [Sextic](#30-a-limit-on-radical-formulas)  ·  [Roots](#31-how-to-specify-an-irrational-coefficient)  ·  [Disks](#32-the-exact-cost-inside-the-shifted-disks)  ·  [Rays](#33-a-cubic-test-on-every-sliding-ray)  ·  [Elimination](#34-eliminating-the-six-trial-coordinates)  ·  [Selection](#35-one-polynomial-for-every-positive-mass)  ·  [Sources](#36-comparison-and-formal-evidence)
+**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Mass](#26-three-mass-ranges-for-the-maximum-norm)  ·  [Sites](#27-why-unequal-contacts-cannot-raise-the-maximum)  ·  [Radicals](#28-the-scalar-bound-and-a-radical-evaluation)  ·  [Light](#29-the-exact-euclidean-coefficient-for-light-pads)  ·  [Sextic](#30-a-limit-on-radical-formulas)  ·  [Roots](#31-how-to-specify-an-irrational-coefficient)  ·  [Disks](#32-the-exact-cost-inside-the-shifted-disks)  ·  [Rays](#33-a-cubic-test-on-every-sliding-ray)  ·  [Elimination](#34-eliminating-the-six-trial-coordinates)  ·  [Selection](#35-one-polynomial-for-every-positive-mass)  ·  [Ranges](#36-four-mass-ranges-for-the-euclidean-coefficient)  ·  [Checks](#37-how-the-interval-calculation-excludes-other-trials)  ·  [Sources](#38-comparison-and-formal-evidence)
 
 ## 2. One contact reduces to one scalar
 
@@ -1049,15 +1049,73 @@ $$
 b=B_2(m)\ \Longleftrightarrow\ P(m,b)=0\ \land\ (\sigma_A(m),\sigma_F(m,b))\in\mathcal T.
 $$
 
-Thus $B_2(m)$ is algebraic over $\mathbb Q(m)$. The proof defines the polynomial and table recursively. Their full expansion, minimal degree and practical evaluation cost remain undetermined.
+Thus $B_2(m)$ is algebraic over $\mathbb Q(m)$. Lean defines the polynomial and table recursively. The next two sections give a smaller calculation using the geometry of this model.
 
 **Lean.** [EliminationTable.lean](../../ContactJacobian/EliminationTable.lean), [Elimination.lean](../../ContactJacobian/Elimination.lean) (table_iff, never_zero, winning_rule and complete).
 
-## 36. Comparison and formal evidence
+## 36. Four mass ranges for the Euclidean coefficient
+
+The algebraic selector answers the existence question. Which trial actually forces the bound? A separate computer-assisted calculation gives four ranges. It uses the same raw trials, unit drive and either unit guard. The interval calculation lies outside the Lean audit.
+
+Write $r=(2-m)/(2+3m)$ and $d=1-r$. In increasing order of mass, the changes occur at
+
+$$
+m_L=\frac{2}{1+8\sqrt2},\qquad m_D\approx0.243978769284,\qquad m_S\approx0.325838527264.
+$$
+
+**Light pads.** Up to $m_L\approx0.162420606283$ kg, a maximizing pair of shifted arguments points along the negative first axis. The sharp value satisfies $B_2^3=8/(dr^2)$. The residual norm can be below one.
+
+**Both arguments on the rim.** From $m_L$ to $m_D$, opposing second tangents attain the closed-disk value $B_2^2=(1+r+2\sqrt2 r)/d$. The residual norm equals one here and in the two remaining ranges.
+
+**One sliding argument and one rim.** From $m_D$ to $m_S$, the two contacts play different roles. At $2/7$ kg the single ray above gives a strict lower bound. Optimizing over both contacts gives
+
+$$
+2.96962076112104289996<B_2(2/7)<2.96962076112104289997.
+$$
+
+**Symmetric sliding.** Above $m_S$ take equal first errors $x$ and opposite second tangents $\pm c$. Put $t^2=(1-rx)^2+c^2$. Eliminating $x$ from the unit budget and stationarity gives a degree-seven equation for $t$. Exactly one root lies between $1.3$ and $1.9$. It gives $B_2^2=2(x^2+c^2)$. At 2 kg the squared-value polynomial factors into the earlier sextic and a linear factor.
+
+At each transition the adjacent values agree. The last two masses are the unique crossings of the indicated branches in their comparison intervals. The calculator compares algebraic values near a crossing, so rounding the mass thresholds cannot decide the winner.
+
+## 37. How the interval calculation excludes other trials
+
+Use the shifted coordinates $(1-rx,w)$ and $(1-ry,v)$ and put
+
+$$
+W=w+v,\qquad a=\frac{1+r}{1+2r},\qquad U=x^2+y^2+w^2+v^2-2a(1-a)W^2.
+$$
+
+The raw second tangents are $w-aW$ and $v-aW$. On the mixed branch put $t^2=(1-rx)^2+w^2>1$ and $(1-ry)^2+v^2=1$. The squared residual becomes
+
+$$
+V=(x-1+(1-rx)/t)^2+(w-w/t-aW)^2+d^2 y^2+a^2 W^2.
+$$
+
+At $V=1$ impose stationarity of $V-hU$ along the two free coordinates and the tangent to the second rim. Clearing denominators and adding the score gives seven integer equations. The calculation isolates their physical root in 132 parameter intervals with shared endpoints. Substitution recovers the raw trial.
+
+### One equation with auxiliary variables
+
+Number the branches $j=0,1,2,3$ in increasing mass order. Let $P_i$ be the sum of squares of the cleared equations for branch $i$, including the score. Set unused variables to zero and put $L_i(j)=\prod_{k\ne i}(j-k)$ over the four indices. The combined equation is
+
+$$
+((1+3r)m+2r-2)^2+[j(j-1)(j-2)(j-3)]^2+\sum_{i=0}^3 L_i(j)^2 P_i=0.
+$$
+
+The expansion has 5,759 terms and total degree 24. Each square must vanish. Only the selected branch has nonzero weight. The mass ranges, signs and isolating boxes select the desired real solution.
+
+### Checking the competitors
+
+A weighted projection estimate and rational trials on 1,000 intervals exclude $0<V\le0.195112$. The remaining set is compact. When a shifted argument slides, the other can slide, lie on its rim or lie strictly inside. In each case test both $V=1$ and $V<1$. The first case permits $0\le h\le3V/U$. The second requires $h=3V/U$. Keeping zero in the first case includes a vanishing budget gradient.
+
+The verifier subdivides boxes in the four coordinates, the multiplier and the mass parameter. It excludes boxes by bounds on scores and derivatives or proves that a surviving stationary point coincides with an isolated branch. It allows unequal sliding contacts. The competing scores have separated derivatives near each crossing. Opposite endpoint signs then prove uniqueness.
+
+**Reproduction.** The [guide in verification/coefficients/Compact.md](../../verification/coefficients/Compact.md) gives the equations, arithmetic assumptions, root boxes and exclusion checks. The full search uses outward binary64 intervals. Rational intervals independently enclose the reported values. The recursive Lean polynomial remains unexpanded.
+
+## 38. Comparison and formal evidence
 
 The guided example assumes ideal constraints. Physical validation and continuation under changes of response remain open. We make no priority claim.
 
-**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50, 54–63 and 68–71 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
+**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50, 54–63 and 68–73 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
 
 **Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. The model uses Photon.Contact. The algebraic selector uses ContactElim. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added a [four-range Euclidean coefficient formula](verification/coefficients/Compact.md), three mass thresholds, a [5,759-term integer polynomial with auxiliary variables](verification/coefficients/polynomial.tsv) and a [rational-mass calculator](verification/coefficients/tied_compact.py). The mixed optimum at $2/7$ kg is approximately 2.969620761121. Two complete runs of the interval verifier agreed. The numerical partition and compact selection procedure are outside the Lean audit.
+- Updated the Markdown, Word and PDF editions of [the article](paper/contact-jacobian.md#72-four-mass-ranges-for-the-euclidean-coefficient) and [Paper C](paper/paper-c/existence-multiplicity-stability.md#36-four-mass-ranges-for-the-euclidean-coefficient). The 882 public theorem reports are unchanged.
+
 - Added 134 public theorem reports after `58861b4`. [Theorems 55–58](paper/contact-jacobian.md#68-the-exact-cost-inside-the-shifted-disks) and [Paper C, C27–C30](paper/paper-c/existence-multiplicity-stability.md#32-the-exact-cost-inside-the-shifted-disks) cover the two-inside branch, the sliding-ray test, finite elimination and the unique optimal root at every positive mass. The construction is recursive and covers the mass breakpoints.
 - Added exact [rounding and energy checks](ContactJacobian/TiedMidpoint.lean), an asymmetric lower bound at $2/7$ kg, a [selector guide](verification/Elimination.md) and [reproducible coefficient calculations](verification/coefficients/README.md). The audit also rejects generator dependencies on the original contact definitions.
 - Added 63 public Lean theorems after f8332e7. [Paper C](paper/paper-c/existence-multiplicity-stability.md#30-a-limit-on-radical-formulas) now proves the full Galois obstruction in Lean, isolates the real root for the 2 kg optimum and gives a rational enclosure. The all-mass graph is formal. At that checkpoint the real elimination argument was outside Lean.

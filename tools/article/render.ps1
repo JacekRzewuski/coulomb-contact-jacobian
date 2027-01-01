@@ -41,7 +41,8 @@ try {
  $toc.Font.Color=0
  $toc.ParagraphFormat.SpaceAfter=0
  $toc.ParagraphFormat.LineSpacingRule=4
- $toc.ParagraphFormat.LineSpacing=8.1
+ # Leave room for the section break after the 74th contents entry.
+ $toc.ParagraphFormat.LineSpacing=7.95
  $doc.Repaginate()
  $doc.TablesOfContents.Item(1).UpdatePageNumbers()
 

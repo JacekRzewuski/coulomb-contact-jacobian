@@ -1,6 +1,20 @@
 # Reproducing the coefficient calculations
 
-These Python checks accompany [the exact selection proof](../Elimination.md). Run from the repository root with Python 3.11 or later and assertions enabled. The first pair uses the standard library. The second pair requires SymPy 1.14.0. All four programs use the tied-pad conventions in the [article](../../paper/contact-jacobian.md#57-exact-coefficient-formulas-for-every-positive-mass).
+These Python checks accompany [the exact selection proof](../Elimination.md). Run from the repository root with Python 3.11 or later and assertions enabled. The first pair of historical controls uses the standard library. The second pair requires SymPy 1.14.0. These programs use the tied-pad conventions in the [article](../../paper/contact-jacobian.md#57-exact-coefficient-formulas-for-every-positive-mass).
+
+## Evaluate the sharp Euclidean coefficient
+
+The [four-range derivation](Compact.md) describes the domains, [expanded polynomial](polynomial.tsv), comparison at transitions, isolated roots and the full interval verification. This calculation supplements the recursive Lean theorem. It uses SymPy 1.14.0 and mpmath 1.3.0. The CLI accepts positive decimal or fractional **masses in kg**.
+
+~~~sh
+python -B verification/coefficients/tied_compact.py --digits 40 --breakpoints 1/10 1/5 2/7 2
+python -B verification/coefficients/tied_compact.py --check
+python -B verification/coefficients/tied_polynomial.py
+~~~
+
+The [calculator](tied_compact.py) encloses the winning value. It calls [the local rational verifier](tied_isolate.py) and reads the [mixed](mixed.json) and [symmetric](symmetric.json) coefficient files. See [the full checked examples](compact.json). To regenerate the coefficient table use the calculator with `--save NEW.json`. To regenerate the single polynomial use [the expansion script](tied_polynomial.py) with `--save NEW.tsv`. Each requires a new output file. The default polynomial check reads the committed table and compares all coefficients. The [verification commands](Compact.md#verification) also reproduce the small-residual proof, branch algebra and full exclusion, which the calculator does not rerun per query.
+
+The optional [search](tied_search.py) runs SciPy SLSQP on all four raw coordinates. For example, use `python -B verification/coefficients/tied_search.py --starts 8 1/4 2/7 1/3 2`. The output gives mass, parameter, candidate value, two axial errors, two raw second components, squared residual, two projection scales and solver success. Even failed solver points within the numerical feasibility tolerance may appear. This exploratory tool supplied leads only. Reproduce the certificates before relying on any value.
 
 ## Decimal and iteration checks
 
