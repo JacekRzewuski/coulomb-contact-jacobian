@@ -89,7 +89,8 @@
 | [77. Where the two sliding directions meet](#77-where-the-two-sliding-directions-meet) | [78](contact-jacobian.pdf#page=78) |
 | [78. A bound that uses only the two directions](#78-a-bound-that-uses-only-the-two-directions) | [79](contact-jacobian.pdf#page=79) |
 | [79. Sharpness through two ninths of a kilogram](#79-sharpness-through-two-ninths-of-a-kilogram) | [80](contact-jacobian.pdf#page=80) |
-| [80. Correspondence with the Lean formalization](#80-correspondence-with-the-lean-formalization) | [81](contact-jacobian.pdf#page=81) |
+| [80. Radial tests at fixed directions](#80-radial-tests-at-fixed-directions) | [81](contact-jacobian.pdf#page=81) |
+| [81. Correspondence with the Lean formalization](#81-correspondence-with-the-lean-formalization) | [82](contact-jacobian.pdf#page=82) |
 
 ## 1. The exact test for an affine residual
 
@@ -2545,7 +2546,35 @@ For $m_L\le m<18/13$ kg, $z-c\ge22/15$ forces $c<0$ and $d(1-c)=rA+xc\le r$. The
 
 For two slides, $S$ now denotes the mean transverse component as in the angular reduction. Since $S^2>p^2R$ and $(S^2+p^2)(1+R)=1$, we obtain $R/(1+R)<|ST|=|c-z|/2$. This excludes every $R\ge11/4$. The two remaining comparisons require $2/9<m<18/13$ kg and $Z<9-3(c+z)$.
 
-## 80. Correspondence with the Lean formalization
+## 80. Radial tests at fixed directions
+
+**Theorem 66.** Neither ordering of an active double slide can have directions in the images of the 74 mixed cells. On the slide–rim face, doubling all six unknown widths preserves uniqueness at each covered parameter. An active rim trial at $m\ge1$ kg loses more than $1/100$ against the true squared optimum.
+
+**Proof.** Fix the two directions of the preceding section. Write the reflected residual as $v+Mx+Ny$ and the error as this vector plus $P=(1-c,n,1-z,b)$. Here $a=(1+r)/(1+2r)$, $q_0=a(n-b)$ and $v=((1-r)(1-c)/r,-q_0,(1-r)(1-z)/r,q_0)$. The columns are
+
+$$
+M=(-c/r,(1-a)n,0,an),\qquad N=(0,ab,-z/r,(1-a)b).
+$$
+
+Their transverse determinant is $-nb/(1+2r)\ne0$. Put $A=M\cdot M$, $B=M\cdot N$, $L=M\cdot v$, $p=M\cdot P$, $d=A(N\cdot N)-B^2>0$ and
+
+$$
+k=A(N\cdot v)-BL,\qquad J=A(N\cdot P)-Bp,\qquad \Delta=L^2+A(1-v\cdot v).
+$$
+
+With $\lambda=h/(1-h)\ge0$ and $\tau=Ax+By+L$, combine the first two stationary rows with weights $-c/r,n$ and the last two with $-z/r,-b$. Eliminate $x$ and complete the square in the unit budget to obtain
+
+$$
+\tau=\lambda p,\qquad k+dy=\lambda J,\qquad \tau^2+2ky+dy^2=\Delta.
+$$
+
+For $y>0$ and $p,k>0$ this forces $J>0$ and $(pk)^2<J^2\Delta$. In each cell vary the parameter, both axial errors and the first radius independently to form the two directions. A [97-leaf cover](../ContactJacobian/CompactDirectionCover.lean) proves $p,k>0$ and the opposite strict bound with the positive parts of $J,\Delta$. The competing radii are free.
+
+At $y=0$ omit the second equation. Then $p\tau\ge0$ selects the root of $\tau^2=\Delta$, with $\Delta=0$ if $p=0$. The score is $W+2|p|\sqrt{\Delta}/A$, where $W=1+P\cdot P+2P\cdot v-2pL/A$. Check $Z\ge W$ before squaring. In the [doubled boxes](../ContactJacobian/CompactRimSecant.lean) every weighted secant row sum is below one, forcing equality with the original root.
+
+Finally an active rim with $m\ge1$ has $1/10<r\le1/5$. The second axial residual $D$ gives $4(1-z)\le D\le1$, hence $z\ge3/4$. For $z\le41/50$ the [coupled bounds](../ContactJacobian/CompactRimTail.lean) give $c>23/50$. For $z\ge41/50$ they give $c>39/100$. In either case $c+z>121/100$. Thus $U<537/100$, while the feasible symmetric trial with axial error $2/3$ and transverse magnitude $3/2$ gives at least $(58/25)^2$. The [remaining tests](../ContactJacobian/CompactRadialComparison.lean) concern rims below 1 kg and two slides below $18/13$ kg, both above $2/9$ kg.
+
+## 81. Correspondence with the Lean formalization
 
 The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `ContactElim` for elimination.
 
@@ -2567,9 +2596,9 @@ The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `Cont
 
 **Theorems 30–32.** [`ShiftTransfer`](../ContactJacobian/ShiftTransfer.lean) and [`Sensitivity`](../ContactJacobian/Sensitivity.lean) give the tests. [`Directional`](../ContactJacobian/Directional.lean) and [`LoadExample`](../ContactJacobian/LoadExample.lean) cover the limits and the load kink.
 
-**Theorems 33–65.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactWide](../ContactJacobian/CompactWide.lean) gives the test.
+**Theorems 33–66.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactRadialComparison](../ContactJacobian/CompactRadialComparison.lean) gives the test.
 
-Lean 4.19.0 and Mathlib c44e0c8e give 1,648 public reports. The audit of all safe declarations in 283 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
+Lean 4.19.0 and Mathlib c44e0c8e give 1,681 public reports. The audit of all safe declarations in 292 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
 
 *See [checks](../verification/README.md#working-manuscript), [studies](README.md), [credits](credits.md) and [prior art](prior-art.md). Independent review remains open.*
 

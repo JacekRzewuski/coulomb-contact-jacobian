@@ -57,3 +57,4 @@ import ContactJacobian.CompactPairComparison
 import ContactJacobian.CompactSeparation
 import ContactJacobian.CompactDirectionBox
 import ContactJacobian.CompactWide
+import ContactJacobian.CompactRadialComparison

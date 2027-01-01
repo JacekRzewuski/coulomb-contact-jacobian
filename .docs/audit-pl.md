@@ -58,7 +58,9 @@ W [twierdzeniu 41](../paper/contact-jacobian.md#49-sharp-limiting-error-constant
 
 **Optimum dla dwóch kół i odległe kierunki.** Sprawdź [oszacowanie składowych poprzecznych](../ContactJacobian/CompactTailCore.lean) przy promieniu równym jeden w dowolnym kontakcie, [zamianę kontaktów](../ContactJacobian/CompactTail.lean) i [disk_exact](../ContactJacobian/CompactClosedPair.lean) na obu końcach przedziału. W [Tail.global_iff](../ContactJacobian/CompactWide.lean) sprawdź ostre nierówności dla obu rodzin. Audyt nie obejmuje odrębnych obliczeń na liczbach wymiernych.
 
-**Nie wykryto luk.** Plik [`Audit.lean`](../Audit.lean) wypisuje aksjomaty dla 1648 publicznych twierdzeń w wersji roboczej. Osobno sprawdza zależności wszystkich 11076 bezpiecznych deklaracji w 283 modułach, w tym prywatnych lematów. Audyt nie wykrył `sorryAx` ani innych niezatwierdzonych aksjomatów.
+**Swobodne promienie i brzeg koła.** Sprawdź [pokrycie o 97 liściach](../ContactJacobian/CompactDirectionCover.lean) w obu kolejnościach, bez ograniczania promieni konkurenta do przedziałów komórki. W [teście pierwiastka](../ContactJacobian/CompactRimCut.lean) zachowaj warunek znaku przed podniesieniem do kwadratu i przypadek zerowego rzutu. Prześledź [podwojone szerokości](../ContactJacobian/CompactRimSecant.lean) i [stratę od 1 kg](../ContactJacobian/CompactRimTail.lean) względem rzeczywistego optimum. Dowód implikacji odwrotnej w [Ray.global_iff](../ContactJacobian/CompactRadialComparison.lean) korzysta z osiągania maksimum. Osobne porównanie o 291 liściach pozostaje poza Lean.
+
+**Nie wykryto luk.** Plik [`Audit.lean`](../Audit.lean) wypisuje aksjomaty dla 1681 publicznych twierdzeń w wersji roboczej. Osobno sprawdza zależności wszystkich 11340 bezpiecznych deklaracji w 292 modułach, w tym prywatnych lematów. Audyt nie wykrył `sorryAx` ani innych niezatwierdzonych aksjomatów.
 
 Po wykonaniu `lake build` poniższe polecenia w pliku Lean pozwalają sprawdzić dwanaście twierdzeń.
 

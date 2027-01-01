@@ -58,7 +58,9 @@ For [Theorem 41](../paper/contact-jacobian.md#49-sharp-limiting-error-constants)
 
 **Disk optimum and wide separation.** Inspect the [transverse estimate](../ContactJacobian/CompactTailCore.lean) with either excess zero, [site exchange](../ContactJacobian/CompactTail.lean) and [disk_exact](../ContactJacobian/CompactClosedPair.lean) at both endpoints. In [Tail.global_iff](../ContactJacobian/CompactWide.lean) check the strict direction tests for both families. The rational direction diagnostics are outside the audit.
 
-**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints 1,648 public axiom reports in the working tree and separately checks all 11,076 safe declarations across 283 project modules, including private helpers. It found no `sorryAx` or other unreviewed axiom.
+**Free radii and a rim.** Check [the 97-leaf cover](../ContactJacobian/CompactDirectionCover.lean) for both orders with unconstrained competing radii. In [the signed root test](../ContactJacobian/CompactRimCut.lean) retain the first sign before squaring and the zero-gain case. Inspect the [doubled widths](../ContactJacobian/CompactRimSecant.lean) and [loss from 1 kg](../ContactJacobian/CompactRimTail.lean). The latter compares with the true optimum. [Ray.global_iff](../ContactJacobian/CompactRadialComparison.lean) uses attainment in the reverse implication. The external 291-leaf comparison is separate.
+
+**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints 1,681 public axiom reports in the working tree and separately checks all 11,340 safe declarations across 292 project modules, including private helpers. It found no `sorryAx` or other unreviewed axiom.
 
 To check twelve statements in a file after `lake build`, use
 

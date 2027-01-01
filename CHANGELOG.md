@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Proved the [97-leaf direction exclusion](ContactJacobian/CompactDirectionCover.lean) in both orders, the [signed rim comparison](ContactJacobian/CompactRimCut.lean) and uniqueness on [74 doubled boxes](ContactJacobian/CompactRimSecant.lean). A [strict loss](ContactJacobian/CompactRimTail.lean) removes slide–rim maxima from 1 kg onward. The [remaining tests](ContactJacobian/CompactRadialComparison.lean) retain the full open double-slide range. Added 33 reports, Theorem 66 and C38.
+
 - Proved [sharpness through 2/9 kg](ContactJacobian/CompactClosedPair.lean) by a shared transverse estimate for two slides and a slide with a rim. [Wide separation](ContactJacobian/CompactWide.lean) costs more than 1/20 in squared score for both remaining families. Added 15 reports, Theorem 65 and C37.
 
 - Proved a [continuous family of asymmetric stationary trials](ContactJacobian/CompactFamily.lean) and [square-root separation](ContactJacobian/CompactSeparation.lean). The directions coincide at a unique mass in the specified window, enclosed within $2\times10^{-30}$ kg. The squared score stays strictly below the proposal by more than $1/400$.
@@ -18,7 +20,7 @@
 - Settled the [closed-disk comparison](ContactJacobian/CompactDominance.lean) across the entire nonlight mass range. Added 41 public results covering exact mixed secants, symmetric competitors, sign reflection and one-sided rim conditions. The [global comparison](ContactJacobian/CompactRivals.lean) still requires bounds for the surviving opposite-sign trials.
 - Proved [unique four-range selection](ContactJacobian/CompactSelector.lean) for all positive masses. The 42 new reports cover 74 closed mixed cells, 73 shared roots, agreement at the ties, exclusion of a strictly interior partner and [the outstanding comparisons](ContactJacobian/CompactOutstanding.lean). At this stage the large-mass interval was still pending.
 - Added 177 theorem reports in 23 Lean modules. [Theorem 59 and C31](verification/CompactLean.md) characterize when each proposal attains the original optimum. Lean verifies the local roots and score ties, the 40-place mixed lower bound at $2/7$ kg, the physical septic selector, exact reduction at 2 kg and the 54-cell residual exclusion. The global search still supplies the remaining comparisons outside Lean.
-- Updated the working audit to 1,648 public theorems in 283 modules. The 285 Lean inputs identify all four manuscript editions. All earlier signatures and axiom lists were retained.
+- Updated the working audit to 1,681 public theorems in 292 modules. The 294 Lean inputs identify all four manuscript editions. All earlier signatures and axiom lists were retained.
 
 - Added a [four-range Euclidean coefficient formula](verification/coefficients/Compact.md), three mass thresholds, a [5,759-term integer polynomial with auxiliary variables](verification/coefficients/polynomial.tsv) and a [rational-mass calculator](verification/coefficients/tied_compact.py). The mixed optimum at $2/7$ kg is approximately 2.969620761121. Two complete runs of the interval verifier agreed. The numerical search and its 132 mixed boxes are separate from the 74-cell Lean proof.
 - Updated the Markdown, Word and PDF editions of [the article](paper/contact-jacobian.md#72-four-mass-ranges-for-the-euclidean-coefficient) and [Paper C](paper/paper-c/existence-multiplicity-stability.md#36-four-mass-ranges-for-the-euclidean-coefficient). The 882 public theorem reports are unchanged.

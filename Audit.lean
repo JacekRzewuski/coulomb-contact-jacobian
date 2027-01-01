@@ -2691,6 +2691,57 @@ import Lean.Util.CollectAxioms
 #print axioms ContactElim.Compact.Tail.possible
 #print axioms ContactElim.Compact.Tail.global_iff
 
+-- CompactRadialCut
+#print axioms ContactElim.Compact.Ray.second_sign
+#print axioms ContactElim.Compact.Ray.diagonal
+#print axioms ContactElim.Compact.Ray.unit_square
+#print axioms ContactElim.Compact.Ray.no_second
+#print axioms ContactElim.Compact.Ray.Unit.swap
+
+-- CompactRadialRows
+#print axioms ContactElim.Compact.Ray.active_data
+
+-- CompactSignedBand
+#print axioms ContactElim.Compact.Ray.Band.one
+#print axioms ContactElim.Compact.Ray.Band.two
+#print axioms ContactElim.Compact.Ray.Band.Has.add
+#print axioms ContactElim.Compact.Ray.Band.Has.sub
+#print axioms ContactElim.Compact.Ray.Band.Has.mul
+#print axioms ContactElim.Compact.Ray.Band.Has.sq
+#print axioms ContactElim.Compact.Ray.Band.Has.div
+#print axioms ContactElim.Compact.Ray.Band.Has.pos
+#print axioms ContactElim.Compact.Ray.Band.Has.root
+#print axioms ContactElim.Compact.Ray.Band.Has.lt
+#print axioms ContactElim.Compact.Ray.Band.Has.positive
+
+-- CompactDirectionSigns
+#print axioms ContactElim.Compact.Ray.Box.sound
+
+-- CompactDirectionCover
+#print axioms ContactElim.Compact.Ray.certificate
+#print axioms ContactElim.Compact.Ray.image_excluded
+#print axioms ContactElim.Compact.Ray.active_outside
+
+-- CompactRimCut
+#print axioms ContactElim.Compact.Ray.Data.rim_root
+#print axioms ContactElim.Compact.Ray.Data.rim_score
+#print axioms ContactElim.Compact.Ray.Data.rim_iff
+#print axioms ContactElim.Compact.Ray.rim_comparison
+
+-- CompactRimSecant
+#print axioms ContactElim.Compact.Ray.secants
+#print axioms ContactElim.Compact.Ray.near_in_tube
+#print axioms ContactElim.Compact.Ray.near_score
+#print axioms ContactElim.Compact.Ray.rim_outside
+
+-- CompactRimTail
+#print axioms ContactElim.Compact.Ray.rim_angle
+#print axioms ContactElim.Compact.Ray.rim_loss
+
+-- CompactRadialComparison
+#print axioms ContactElim.Compact.Ray.chart_image
+#print axioms ContactElim.Compact.Ray.global_iff
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -2705,8 +2756,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 283 do
-    throwError m!"Expected the library root and 282 source modules, found {modules}"
+  unless modules == 292 do
+    throwError m!"Expected the library root and 291 source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

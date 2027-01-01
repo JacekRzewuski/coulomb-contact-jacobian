@@ -30,13 +30,22 @@ python -B verification/coefficients/direction_cut.py --mode slide 14/25 .8089571
 
 The last two commands return a strict greater-than and less-than comparison, respectively. A missing candidate means that the radial stationarity and strict radius tests leave no point for that pair on that face. Other unit points can exist. Bad arguments, a singular matrix or a failed reconstruction stop the check. The tool does not verify angular stationarity, select the optimal threshold, cover an interval or contribute an axiom to Lean.
 
-The [cell check](direction_cells.py) reads the tracked 74 cells at their $10^{10}$ scale and tests the [second radial sign](DirectionCut.md#excluding-two-slides-near-the-mixed-directions) over their direction images. The default uses depth 12. It exits unsuccessfully on an unproved cell, a malformed input, a nonpositive denominator or a cosine enclosure meeting a pole. The depth-zero control should leave cells 0–4 open. The last command widens all four input intervals and is an inconclusive control, not a counterexample.
+The [cell check](direction_cells.py) reads the tracked 74 cells at their $10^{10}$ scale and tests the [second radial sign](DirectionCut.md#excluding-two-slides-near-the-mixed-directions) over their direction images. The default uses depth 12. The independent [Lean replay](../../ContactJacobian/CompactDirectionCover.lean) proves the 97-leaf cover from the chart data, including both closed halves of every split. It exits unsuccessfully on an unproved cell, a malformed input, a nonpositive denominator or a cosine enclosure meeting a pole. The depth-zero control should leave cells 0–4 open. The last command widens all four input intervals and is an inconclusive control, not a counterexample.
 
 ~~~sh
 python -B verification/coefficients/direction_cells.py
 python -B verification/coefficients/direction_cells.py --depth 0
 python -B verification/coefficients/direction_cells.py --width 2 --depth 8
 ~~~
+
+The separate [rim support calculation](rim_support.py) uses Python 3.11+ and the local standard-library module [direction_cut.py](direction_cut.py). Its [derivation and scope](DirectionCut.md#a-uniform-rim-comparison-outside-the-mixed-parameter-interval) describe the rational trials, denominator signs and angular bounds. Run from the checkout.
+
+~~~sh
+python -B verification/coefficients/rim_support.py
+python -B verification/coefficients/rim_support.py --depth 10
+~~~
+
+The first run checks both parameter ranges with 291 leaves at maximum depth 11. The second exits 1 on an inconclusive strip. Depth must lie between 0 and 32. The script checks the exact Bernstein reconstruction, a strictly positive split control, a seam zero, a negative minimum and an infeasible witness. It stops on invalid guards, trial or coefficient mismatches and unresolved leaves. It prints results to the terminal. The test is outside Lean and does not settle the central parameter interval.
 
 ## Angular certificates and support bounds
 
