@@ -4,7 +4,7 @@
 
 [Comprehensive article](paper/contact-jacobian.md) / [Article in PDF](paper/contact-jacobian.pdf) / [Editable article](paper/contact-jacobian.docx) / [English audit](.docs/audit-en.md) / [Audyt po polsku](.docs/audit-pl.md)
 
-**Working draft after [v0.7.0](CHANGELOG.md).** At a coupled switch, an exact Newton step can reach the root using a matrix outside the Clarke set. Under strict contraction any fixed acceptance threshold between zero and one gives global safeguarded convergence. For two tied pads at unit drive the best local error exponent is one third at every positive total mass. The [working verification](verification/README.md#working-manuscript) covers 566 public reports. The tagged version retains its original 407 reports.
+**Working draft after [v0.7.0](CHANGELOG.md).** At a coupled switch, an exact Newton step can reach the root using a matrix outside the Clarke set. Under strict contraction any fixed acceptance threshold between zero and one gives global safeguarded convergence. For two tied pads at unit drive the best local error exponent is one third at every positive total mass. The [working verification](verification/README.md#working-manuscript) covers 636 public reports. The tagged version retains its original 407 reports.
 
 **Which impulses solve the contact law?** [Theorem 27](paper/contact-jacobian.md#34-which-impulses-satisfy-the-discrete-contact-law) proves that a raw impulse solves the unweighted equation exactly when every site satisfies normal complementarity and minimizes tangential work. The [Lean proof](ContactJacobian/DiscreteLaw.lean) covers positive sitewise normal and tangent steps, including zero friction, zero pressure and stick–slip ties. See the [working checks](verification/README.md#working-manuscript).
 
@@ -54,11 +54,44 @@ in the maximum coordinate and Euclidean norms when either the error or residual 
 
 **Iteration at 2 kg.** [Theorem 40](paper/contact-jacobian.md#48-an-exact-fixed-point-rate-at-two-kilograms) gives the [exact simultaneous update](ContactJacobian/TiedOrbit.lean). If $P$ is the largest initial squared second tangent, then $\lVert x^n-z\rVert_\infty^2=P/(1+nP)$ for $n\ge1$. With $P=0$ the first update solves exactly. Otherwise $\sqrt n$ times the maximum error tends to one. This statement concerns fixed-point iteration only.
 
-**Sharp constants.** [Theorem 41](paper/contact-jacobian.md#49-sharp-limiting-error-constants) gives $\limsup_{x\to z,\ x\ne z}\delta^3/R=2/d$ in the maximum norm and $4/d$ in the Euclidean norm. The [upper estimate](ContactJacobian/TiedEnergy.lean) applies in all directions. The [same limits](ContactJacobian/TiedLimits.lean) hold for feasible trials alone. The optimal coefficient on the entire region of Theorem 38 remains open.
+**Sharp constants.** [Theorem 41](paper/contact-jacobian.md#49-sharp-limiting-error-constants) gives $\limsup_{x\to z,\ x\ne z}\delta^3/R=2/d$ in the maximum norm and $4/d$ in the Euclidean norm. The [upper estimate](ContactJacobian/TiedEnergy.lean) applies in all directions. The [same limits](ContactJacobian/TiedLimits.lean) hold for feasible trials alone. The whole-region coefficients are treated below.
+
+## Newton iteration at the singular tied root
+
+At unit drive and 2 kg, the classical [Newton equations](ContactJacobian/TiedNewton.lean) have a unique next point unless both second tangents are zero. With both zero, the equations allow arbitrary opposing second tangents at the next point. Choose zero redistribution, which gives the exact solution. With this choice the [error bound](ContactJacobian/TiedRate.lean) holds for every raw start,
+
+$$
+\lVert x^n-z\rVert_\infty\le(2/3)^n\lVert x^0-z\rVert_\infty.
+$$
+
+On [opposing tangents](ContactJacobian/TiedMode.lean) the ratio of successive magnitudes tends to $2/3$. With initial amplitude one, the following values are rounded evaluations of the two exact recurrences. They measure a second tangent after the same number of updates. They give no execution-time comparison.
+
+| Updates | Simultaneous fixed point | Full Newton |
+|---:|---:|---:|
+| 0 | 1 | 1 |
+| 1 | 0.70710678 | 0.54691816 |
+| 2 | 0.57735027 | 0.34030842 |
+| 5 | 0.40824829 | 0.09636976 |
+| 10 | 0.30151134 | 0.01263888 |
+| 20 | 0.21821789 | 0.00021916 |
+| 30 | 0.17960530 | 0.00000380 |
+
+At every positive mass the [selected matrix](ContactJacobian/TiedBranch.lean) is invertible exactly when at least one shifted tangent lies strictly outside its disk. For each mass other than 2 kg, [smooth non-roots arbitrarily close to the solution](ContactJacobian/TiedSingular.lean) have singular matrices and an unbounded line of possible next points. Inversion alone cannot define a global algorithm in that setting. The opposite axial branch reaches the root in one step.
+
+## Optimal coefficients on the full region
+
+The region is $N(x-z)\le1$ or $N(F(x))\le1$. Trials may be infeasible. The least $B$ for $N(x-z)\le B N(F(x))^{1/3}$ at 2 kg differs from the limiting coefficient.
+
+| Norm | Limiting coefficient | Optimal coefficient on the full region |
+|---|---:|---:|
+| Maximum coordinate | 1.259921 | [1.883204](ContactJacobian/TiedMaximum.lean) |
+| Euclidean | 1.587401 | [2.327666](ContactJacobian/TiedEuclidean.lean) |
+
+[Theorem 45](paper/contact-jacobian.md#54-the-best-maximum-norm-coefficient-at-two-kilograms) gives the radical $(1+\sqrt2+\sqrt{2\sqrt2-1})/2$. [Theorem 46](paper/contact-jacobian.md#55-the-euclidean-optimizer-at-two-kilograms) gives the exact algebraic specification in the Euclidean case, with existence and a matching equality trial. The decimal values are approximations. [Theorem 47](paper/contact-jacobian.md#57-exact-coefficient-formulas-for-every-positive-mass) characterizes the two coefficients for [every positive mass](ContactJacobian/TiedFormula.lean) by suprema over four tangential coordinates in $[-2,2]$. [Equivalent tests](ContactJacobian/TiedOptimum.lean) avoid division at the root. A closed-form evaluation for general mass is open.
 
 ## Three research papers
 
-The [paper index](paper/README.md) connects all 41 numbered results to the expanded manuscripts and the common Lean source snapshot. The [earlier editions](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/paper) cover Theorems 1–26.
+The [paper index](paper/README.md) connects all 47 numbered results to the expanded manuscripts and the common Lean source snapshot. The [earlier editions](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/paper) cover Theorems 1–26.
 
 | Paper | Research question | Read |
 |---|---|---|
@@ -226,7 +259,7 @@ The [verification record](verification/README.md) includes the build, axiom repo
 
 ## Opis i instrukcja
 
-[Trzy artykuły](paper/README.md) omawiają kolejno różniczkowalność i rząd, wybór macierzy w metodzie Newtona oraz istnienie, liczbę i stabilność rozwiązań. Tabela wiąże 41 wyników z artykułu zbiorczego z odpowiednimi fragmentami trzech prac i dowodami w Lean.
+[Trzy artykuły](paper/README.md) omawiają kolejno różniczkowalność i rząd, wybór macierzy w metodzie Newtona oraz istnienie, liczbę i stabilność rozwiązań. Tabela wiąże 47 wyników z artykułu zbiorczego z odpowiednimi fragmentami trzech prac i dowodami w Lean.
 
 Biblioteka formalizuje pochodną Frécheta funkcji resztowej dla sprzężonych kontaktów z tarciem Coulomba. Wykazuje, jak zmiana impulsu w jednym kontakcie wpływa na promień dysku tarcia w innym. Rozróżnia pochodną w punktach regularnych i wybór macierzy na granicach przełączania.
 
@@ -257,5 +290,9 @@ Przy $t=1$ i zadanej regule doboru kroków pochodna reszty istnieje dokładnie d
 [Twierdzenie 38](paper/contact-jacobian.md#45-a-sharp-error-exponent-on-feasible-impulses) wyznacza optymalny wykładnik dla $t=1$ i każdej dodatniej masy połączonych podpór. Gdy norma błędu lub reszty nie przekracza jedności w jednostkach SI, błąd impulsu jest ograniczony przez stałą razy pierwiastek sześcienny z normy reszty. Każdy większy wykładnik zawodzi nawet na [dopuszczalnych impulsach](ContactJacobian/TiedEdge.lean). Wynik obejmuje normę maksimum i normę euklidesową. Stała może zależeć od masy.
 
 [Twierdzenie 39](paper/contact-jacobian.md#47-a-global-bound-and-its-necessary-linear-term) podaje [oszacowanie globalne](ContactJacobian/TiedGlobal.lean) z dodatkowym składnikiem liniowym. Sam pierwiastek sześcienny nie wystarcza dla dowolnie dużych reszt. [Twierdzenie 40](paper/contact-jacobian.md#48-an-exact-fixed-point-rate-at-two-kilograms) opisuje [iterację punktu stałego](ContactJacobian/TiedOrbit.lean) dla masy 2 kg. Jeśli choć jedna z początkowych drugich składowych stycznych jest niezerowa, iloczyn $\sqrt n$ i normy maksimum błędu dąży do jedności. W przeciwnym razie wystarcza jeden krok. [Twierdzenie 41](paper/contact-jacobian.md#49-sharp-limiting-error-constants) wyznacza [dokładną granicę górną](ContactJacobian/TiedLimits.lean) ilorazu sześcianu normy błędu przez normę reszty przy zbliżaniu się do rozwiązania. Wynosi ona $2/d$ dla normy maksimum i $4/d$ dla normy euklidesowej, również po ograniczeniu do dopuszczalnych impulsów.
+
+[Twierdzenie 43](paper/contact-jacobian.md#52-global-newton-convergence-and-its-sharp-factor) daje globalne oszacowanie błędu metody Newtona ze współczynnikiem $2/3$ dla masy 2 kg. Jeśli obie drugie składowe styczne są zerowe, wybieramy rozwiązanie układu liniowego bez redystrybucji. [Twierdzenie 44](paper/contact-jacobian.md#53-when-does-the-newton-matrix-lose-rank) podaje kryterium odwracalności dla każdej dodatniej masy. Przy pozostałych masach istnieją dowolnie blisko rozwiązania punkty niebędące zerami, w których klasyczny jakobian jest osobliwy.
+
+Na całym obszarze z twierdzenia 38 optymalne stałe przy masie 2 kg wynoszą w przybliżeniu 1,883204 dla normy maksimum i 2,327666 dla normy euklidesowej. [Twierdzenie 47](paper/contact-jacobian.md#57-exact-coefficient-formulas-for-every-positive-mass) sprowadza wyznaczenie obu stałych dla każdej dodatniej masy do kresów górnych funkcji czterech zmiennych na ograniczonym obszarze.
 
 Po instalacji Lean przez Elan oraz programu Git należy uruchomić powyższe polecenia w katalogu repozytorium. [Polski audyt](.docs/audit-pl.md) omawia dziewięć pytań, w tym zupełność dowodu, założenia, obie granice oraz dodatnie skalowanie. [Artykuł angielski](paper/contact-jacobian.md) zawiera wyprowadzenie wzorów i odnośniki do kodu Lean.

@@ -30,3 +30,6 @@ import ContactJacobian.TiedExponent
 import ContactJacobian.TiedGlobal
 import ContactJacobian.TiedOrbit
 import ContactJacobian.TiedLimits
+import ContactJacobian.TiedMode
+import ContactJacobian.TiedFormula
+import ContactJacobian.TiedSingular

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added 70 audited theorems after f528519. [Paper B](paper/paper-b/generalized-differentiation.md#13-a-singular-root-with-exact-newton-steps) proves global Newton convergence at the 2 kg tied root with zero redistribution on singular starts, the sharp opposing factor $2/3$ and the [all-mass singularity test](ContactJacobian/TiedBranch.lean).
+- [Paper C](paper/paper-c/existence-multiplicity-stability.md#22-the-best-maximum-norm-coefficient-at-two-kilograms) gives the optimal coefficients on the full region at 2 kg, approximately 1.883204 and 2.327666. [Bounded four-variable formulas](ContactJacobian/TiedFormula.lean) characterize both coefficients for every positive mass. These results concern raw impulses.
+- Added Theorems 42–47 to the comprehensive article. Synchronized the 79-source identifiers, the English and Polish guides and the working verification record.
+
 - Added [global error bounds and feasible counterexamples](ContactJacobian/TiedGlobal.lean) in both norms. The [sharp limiting ratios](ContactJacobian/TiedLimits.lean) are $2/d$ and $4/d$ at every fixed positive mass, even on feasible trials.
 - Proved the [exact simultaneous iteration and its rate](ContactJacobian/TiedOrbit.lean) at unit drive and total tied mass 2 kg. The full maximum error times $\sqrt n$ tends to one unless the first update solves exactly.
 - Added Theorems 39–41 to the comprehensive article and C18–C20 to Paper C. Updated the two audit guides, mechanics citations and [comparison with alternating projections](paper/prior-art.md#the-disk-and-its-tangent-line).
@@ -10,7 +14,7 @@
 
 - Extended [Theorem 34](paper/contact-jacobian.md#41-a-residual-safeguard-for-every-strict-contraction) to every $0<\eta<1$ under strict contraction. The same test gives a residual factor $\max(q,\eta)$ and eventual full steps.
 - Classified tied-pad impulses for [every signed drive](paper/contact-jacobian.md#43-what-changes-when-the-pads-are-tied). At the unique singular rim [Theorem 37](paper/contact-jacobian.md#44-when-a-unique-root-has-no-linear-error-bound) excludes a local linear error bound in both norms.
-- Preserved the original interval and safeguard statements. The [expanded papers](paper/README.md) now cover all 41 results, with 566 public theorem reports in the working verification.
+- Preserved the original interval and safeguard statements. The [expanded papers](paper/README.md) now cover all 47 results, with 636 public theorem reports in the working verification.
 
 - Derived the [two-contact rim response](ContactJacobian/Guided.lean) from guided point motions and virtual work. Classified [solutions with tied pads](ContactJacobian/TiedPads.lean) and proved a mass criterion for a singular derivative at a unique root. See [Theorems 35–36](paper/contact-jacobian.md#42-two-shoes-on-guided-pads).
 

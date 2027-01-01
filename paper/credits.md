@@ -4,7 +4,7 @@ The [software citation](../CITATION.cff) for the preceding tag is **Jacek Rzewus
 
 ## Manuscripts and shared proofs
 
-The [three research manuscripts](README.md) reorganize results from the comprehensive article. Jacek Rzewuski is the human author. GPT-Astra 6.3 assisted with formalization, checks, drafting and production of the article editions. This disclosure preserves the software attribution above. Each paper identifies shared results and uses the same Lean source snapshot. The table counts all 566 public theorems in the current draft once. The expanded papers cover the same 67 Lean files. The earlier editions remain available at v0.7.0. Independent review and any venue-specific authorship decisions remain open.
+The [three research manuscripts](README.md) reorganize results from the comprehensive article. Jacek Rzewuski is the human author. GPT-Astra 6.3 assisted with formalization, checks, drafting and production of the article editions. This disclosure preserves the software attribution above. Each paper identifies shared results and uses the same Lean source snapshot. The table counts all 636 public theorems in the current draft once. The expanded papers cover the same 79 Lean files. The earlier editions remain available at v0.7.0. Independent review and any venue-specific authorship decisions remain open.
 
 ## Project sources
 
@@ -76,10 +76,22 @@ Six modules come from the Photon Lean library at snapshot `03c887f3e890376c7abd4
 | [TiedOrbit](../ContactJacobian/TiedOrbit.lean) (7) | This repository, after de57c53 | Exact simultaneous disk update, arbitrary starts, full maximum norm error and limiting rate at 2 kg. |
 | [TiedEnergy](../ContactJacobian/TiedEnergy.lean) (3) | This repository, after de57c53 | Both norm comparisons, retained radial work and control of the auxiliary scale. |
 | [TiedLimits](../ContactJacobian/TiedLimits.lean) (4) | This repository, after de57c53 | Local upper envelope, feasible lower comparison and exact limiting ratios in both norms. |
+| [TiedNewton](../ContactJacobian/TiedNewton.lean) (13) | This repository, after f528519 | Classical derivative, exact Newton equations, singular line and uniqueness at 2 kg. |
+| [TiedRate](../ContactJacobian/TiedRate.lean) (5) | This repository, after f528519 | Global geometric bound on all six coordinates with the specified singular choice. |
+| [TiedMode](../ContactJacobian/TiedMode.lean) (6) | This repository, after f528519 | Opposing recurrence, limiting factor and uniqueness of nonsingular orbits. |
+| [TiedBranch](../ContactJacobian/TiedBranch.lean) (4) | This repository, after f528519 | All-mass kernel argument and exact sliding-site test for the selected matrix. |
+| [TiedSingular](../ContactJacobian/TiedSingular.lean) (3) | This repository, after f528519 | Redistribution line, smooth singular non-roots and one-step exterior axial solutions. |
+| [TiedMaximum](../ContactJacobian/TiedMaximum.lean) (13) | This repository, after f528519 | Full-region optimality predicate, scalar comparison, maximum-norm radical and equality trial. |
+| [TiedDual](../ContactJacobian/TiedDual.lean) (6) | This repository, after f528519 | Balanced Euclidean parameters and the common quadratic majorant. |
+| [TiedScale](../ContactJacobian/TiedScale.lean) (1) | This repository, after f528519 | Growth of the two scalar errors when a residual budget is enlarged to one. |
+| [TiedEuclidean](../ContactJacobian/TiedEuclidean.lean) (4) | This repository, after f528519 | Two-site comparison, equality trial and best Euclidean coefficient at 2 kg. |
+| [TiedSlice](../ContactJacobian/TiedSlice.lean) (10) | This repository, after f528519 | Elimination of the two normal coordinates and bounded tangent domain. |
+| [TiedOptimum](../ContactJacobian/TiedOptimum.lean) (3) | This repository, after f528519 | Equivalent coefficient tests and existence of least constants at every positive mass. |
+| [TiedFormula](../ContactJacobian/TiedFormula.lean) (2) | This repository, after f528519 | Supremum formulas for both whole-region coefficients in four variables. |
 
 The [guided assembly](prior-art.md#two-guided-contacts) uses the standard Delassus reduction. The path, work and mass identities, the identification with the two-site system and the tied-pad proofs were developed here. The interpretation of the ideal guides and mass distribution is a modeling assumption. It remains subject to independent review.
 
-The global estimates and the iteration extend eight checks originally written for the internal review of Theorem 38. The sharp upper limit and the full error rate were proved in this library. See the [literature comparison](prior-art.md#the-disk-and-its-tangent-line) for the scalar projection geometry. The limit proofs use the pinned Mathlib definitions of filters, limsup and conditional infima.
+The global estimates and the iteration extend eight checks originally written for the internal review of Theorem 38. The sharp upper limit and the full error rate were proved in this library. See the [literature comparison](prior-art.md#the-disk-and-its-tangent-line) for the scalar projection geometry. The [Newton and whole-region results](prior-art.md#newton-iteration-and-the-size-of-the-error-constant) were developed here using the existing tied equations and the pinned Mathlib tools for intermediate values, order bounds, iteration and limits. The limit proofs use the pinned Mathlib definitions of filters, limsup and conditional infima.
 
 The seven follow-up statements were first checked in a separate AI-assisted review of this library. They extend the safeguard convergence proof, derive injectivity from a local error bound, apply it in both norms and classify the tied solution at every signed drive. The earlier safeguard and sticking-interval statements are retained as corollaries. The algebraic comparisons in Section 44 illustrate the formal obstruction.
 
@@ -89,7 +101,7 @@ The [feasible perturbation](contact-jacobian.md#45-a-sharp-error-exponent-on-fea
 
 The two v0.2.0 additions reuse the existing disk classification, the radial derivative and the derivative of the affine argument. [Sections 6 and 7](contact-jacobian.md#6-a-differentiable-residual-at-coupled-switches) explain the construction and its limits. The earlier uniform-scaling and regular-branch theorems retain their original hypotheses. The [release notes](../CHANGELOG.md) distinguish the new witnesses from the original one-contact example.
 
-The [original article on the criterion](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.3.0/paper/contact-jacobian.md) used local extrema for necessity and the supporting plane of the rim for sufficiency. The [v0.4.0 article](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.4.0/paper/contact-jacobian.md) adds the rank argument, pressure construction and full-rank corollary. The software retains its original title. The [v0.5.0 discussion](prior-art.md#when-two-admissible-rows-cannot-occur-together) credits the scalar and vector precedents for the counterexample. [Section 51](contact-jacobian.md#51-correspondence-with-the-lean-formalization) identifies the corresponding Lean declarations and their hypotheses.
+The [original article on the criterion](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.3.0/paper/contact-jacobian.md) used local extrema for necessity and the supporting plane of the rim for sufficiency. The [v0.4.0 article](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.4.0/paper/contact-jacobian.md) adds the rank argument, pressure construction and full-rank corollary. The software retains its original title. The [v0.5.0 discussion](prior-art.md#when-two-admissible-rows-cannot-occur-together) credits the scalar and vector precedents for the counterexample. [Section 58](contact-jacobian.md#58-correspondence-with-the-lean-formalization) identifies the corresponding Lean declarations and their hypotheses.
 
 The [new comparison](prior-art.md#inverses-conditioning-and-solution-sets) identifies the rank-one inverse formula, earlier discrete slip continua and the normal-velocity feasibility condition. The proofs specialize these ideas to the stated fixed-data residual. The article distinguishes those applications from general results in matrix analysis or contact mechanics.
 

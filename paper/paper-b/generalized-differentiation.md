@@ -4,7 +4,7 @@
 
 *1 January 2027 · Research manuscript B · Lean 4 formalization*
 
-**Abstract.** In a symmetric positive definite two-contact system a prescribed matrix lies outside the Clarke generalized Jacobian on a whole switching plane. At the origin we identify the four limiting derivatives, their convex hull and the distance to the selection. One exact Newton step solves this example from every start. For finite affine shifts we prove a quadratic remainder at every point. Under strict contraction every selected matrix is invertible, and a residual safeguard gives global convergence with eventual quadratic error for any fixed threshold between zero and one. We formalize the results in Lean 4.
+**Abstract.** A prescribed matrix outside the Clarke generalized Jacobian can solve a coupled Coulomb problem in one Newton step. We derive a quadratic remainder and prove global safeguarded convergence under contraction. A second system has a singular derivative at its unique solution. There we prove an exact global linear factor for a specified Newton iteration. The proofs use Lean 4.
 
 **Keywords.** Newton differentiability, Clarke generalized Jacobian, Coulomb contact, Lean 4.
 
@@ -20,7 +20,7 @@ $$
 
 The radial identity identifies the correction. Bijectivity makes it unique. A change of load can destroy the radial relation. For that reason the second part of the paper returns to general affine shifts and estimates the approximation error directly.
 
-**Guide.** [Selection](#2-a-prescribed-selection-and-its-radial-action)  ·  [Constraint](#3-opposite-normal-changes-force-a-joint-constraint)  ·  [Step](#4-every-initial-impulse-gives-the-same-next-point)  ·  [Limits](#5-four-limiting-matrices-and-a-tetrahedron)  ·  [Distance](#6-the-operator-distance-to-the-selection)  ·  [Estimate](#7-a-quadratic-estimate-beyond-zero-load)  ·  [Iteration](#8-from-approximation-to-exact-iteration)  ·  [Inverses](#9-checking-the-inverse-hypothesis-at-one-point)  ·  [Bounds](#10-uniform-inverses-under-strict-contraction)  ·  [Full steps](#11-full-newton-steps-from-arbitrary-starts)  ·  [Safeguard](#12-a-safeguard-with-any-positive-threshold-below-one)  ·  [Sources](#13-what-the-example-establishes)
+**Guide.** [Selection](#2-a-prescribed-selection-and-its-radial-action)  ·  [Constraint](#3-opposite-normal-changes-force-a-joint-constraint)  ·  [Step](#4-every-initial-impulse-gives-the-same-next-point)  ·  [Limits](#5-four-limiting-matrices-and-a-tetrahedron)  ·  [Distance](#6-the-operator-distance-to-the-selection)  ·  [Estimate](#7-a-quadratic-estimate-beyond-zero-load)  ·  [Iteration](#8-from-approximation-to-exact-iteration)  ·  [Inverses](#9-checking-the-inverse-hypothesis-at-one-point)  ·  [Bounds](#10-uniform-inverses-under-strict-contraction)  ·  [Full steps](#11-full-newton-steps-from-arbitrary-starts)  ·  [Safeguard](#12-a-safeguard-with-any-positive-threshold-below-one)  ·  [Tied pads](#13-a-singular-root-with-exact-newton-steps)  ·  [Rate](#14-global-newton-convergence-and-its-sharp-factor)  ·  [Singular starts](#15-when-does-the-newton-matrix-lose-rank)  ·  [Sources](#16-what-the-example-establishes)
 
 ## 2. A prescribed selection and its radial action
 
@@ -355,19 +355,111 @@ On the frictionless normal line take $T(t)=\max(0,3t/4-3/4)$. With $\eta=7/8$, t
 
 **Lean.** Safeguard.lean · [safe_decrease](../../ContactJacobian/Safeguard.lean#L51-L57), [relaxed_guard](../../ContactJacobian/Safeguard.lean#L59-L88), [accept_near](../../ContactJacobian/Safeguard.lean#L98-L123), [relaxed_quadratic](../../ContactJacobian/Safeguard.lean#L125-L141). SafeguardExample.lean · [rejected](../../ContactJacobian/SafeguardExample.lean#L74-L88), [accepted_equal](../../ContactJacobian/SafeguardExample.lean#L90-L99), [inactive_tie](../../ContactJacobian/SafeguardExample.lean#L101-L106).
 
-## 13. What the example establishes
+## 13. A singular root with exact Newton steps
+
+Consider two tied pads at unit drive and total mass 2 kg. Each impulse $x_i=(a_i,c_i,p_i)$ has two tangents and one normal. Unit friction and the prescribed steps give shifted input $(1,-c_j,1)$ at site $i$, where $j$ is the other site. Write
+
+$$
+r(t)=(1+t^2)^{-1/2},\qquad q(t)=t r(t),\qquad D(t)=r(t)^3.
+$$
+
+The residual at $i$ is $(a_i-r(c_j),c_i+q(c_j),p_i-1)$. This expression is smooth even at $c_j=0$, since the shifted input then meets the disk tangentially. The unique solution $z$ has $(1,0,1)$ at each site.
+
+**Theorem B12.** The selected matrix $J$ is the classical derivative everywhere. A full Newton step solves $J(x)(x-y)=F(x)$. Write $v_i$ for the new second tangent at $i$. Then
+
+$$
+v_i+D(c_j)v_j=-q(c_j)^3,
+$$
+
+$$
+y_{i,X}=r(c_j)+c_jD(c_j)(c_j-v_j),\qquad y_{i,Z}=1.
+$$
+
+Indeed $q'=D$, $r'(t)=-tD(t)$ and $q(t)-tD(t)=q(t)^3$. Substitution gives the equations above. The reduced determinant $1-D(c_0)D(c_1)$ is positive unless both second tangents vanish. For a positive determinant the solution is
+
+$$
+v_i=\frac{D(c_j)q(c_i)^3-q(c_j)^3}{1-D(c_i)D(c_j)}.
+$$
+
+If $c_0=c_1=0$, the entire solution line consists of $(1,h,1)$ and $(1,-h,1)$ for arbitrary $h$. We choose $h=0$ at these singular starts, including the root. This convention is part of the iteration.
+
+**Lean.** TiedNewton.lean · [derivative](../../ContactJacobian/TiedNewton.lean#L47-L60), [jacobian_site](../../ContactJacobian/TiedNewton.lean#L77-L83), [step_iff](../../ContactJacobian/TiedNewton.lean#L85-L109), [step_solves](../../ContactJacobian/TiedNewton.lean#L159-L166), [injective_iff](../../ContactJacobian/TiedNewton.lean#L207-L217), [singular_steps](../../ContactJacobian/TiedNewton.lean#L186-L205).
+
+## 14. Global Newton convergence and its sharp factor
+
+**Theorem B13.** With the singular choice just specified, every raw start satisfies
+
+$$
+\lVert x^n-z\rVert_\infty\le(2/3)^n\lVert x^0-z\rVert_\infty.
+$$
+
+From a nonsingular start the equations alone determine the entire orbit. If both new second tangents vanish, both old ones vanish by the two scalar equations. Hence a nonsingular trajectory never encounters the exceptional case at a finite step.
+
+### Bounding the full error
+
+Put $M=\lVert x-z\rVert_\infty$. For $r=r(t)$, the identity $r^2(1+t^2)=1$ gives $|q(t)|^3\le(2/3)(1-D(t))|t|$ by $(1-r)^2(r+2)\ge0$. In the numerator for $v_i$, the weights $D(c_j)(1-D(c_i))$ and $1-D(c_j)$ sum to the determinant. Thus $|v_i|\le2M/3$.
+
+The first tangent needs its own bound. At $t=c_j$ its error is
+
+$$
+(1-r)(r^2+r-1)-t r^3 v_j.
+$$
+
+We have $|r^2+r-1|\le1$, $|t|r^3\le1/2$ and $1-r\le |t|/3$. The last inequality follows by squaring and using $9r^2(1-r)\le1+r$ on the unit interval. The error is at most $M/3+M/3$. The normal error vanishes. Iteration proves the estimate.
+
+### A direction that attains the limiting factor
+
+For $c_0=h=-c_1\ne0$, set $s=\sqrt{1+h^2}$. The pair stays opposite and the new amplitude is
+
+$$
+h'=\frac{h^3}{s^3-1}=h\frac{s+1}{s^2+s+1}.
+$$
+
+The multiplier is positive and tends to $2/3$ along every such orbit. Starting with first tangents and normals one gives initial maximum error $|h|$. The new error is at least $|h'|$, excluding any smaller uniform factor as $h$ tends to zero. The scalar residual $h-q(h)$ has a triple zero, consistent with classical multiple-root behavior. See [8].
+
+For initial amplitude one, after ten updates the second tangent is about 0.01264 with Newton and 0.30151 with simultaneous disk projection. These values illustrate the two recurrences in exact arithmetic.
+
+**Lean.** TiedRate.lean · [solve_bound](../../ContactJacobian/TiedRate.lean#L25-L39), [step_bound](../../ContactJacobian/TiedRate.lean#L81-L92), [global](../../ContactJacobian/TiedRate.lean#L94-L111). TiedMode.lean · [sharp_rate](../../ContactJacobian/TiedMode.lean#L71-L106), [opposing_iterates](../../ContactJacobian/TiedMode.lean#L49-L63), [advance_formula](../../ContactJacobian/TiedMode.lean#L40-L47), [orbit_unique](../../ContactJacobian/TiedMode.lean#L108-L118).
+
+## 15. When does the Newton matrix lose rank?
+
+**Theorem B14.** Keep the same tied assembly at unit drive, now with arbitrary total mass $m>0$. Put $k=1/2+1/m$ and $d=2/(1+k)$. The shifted normal is one and the shifted tangent at site $i$ is
+
+$$
+(a_i-d(a_i-1),c_i-dk(c_0+c_1)).
+$$
+
+The selected matrix is invertible exactly when at least one shifted tangent has length strictly greater than one. At equality the prescribed selection uses the inside branch.
+
+### Kernel test
+
+For a null increment let $(u_i,v_i)$ be its tangent components. The normal components vanish. Write $w_i=(u_i,v_i)$ and $b_i=(u_i-du_i,v_i-dk(v_0+v_1))$. The selected disk row sends $b_i$ to $w_i$. Inside, the two vectors agree. Outside, the tangent derivative projects onto the line perpendicular to the shifted tangent and divides by its length. Thus $w_i\cdot(b_i-w_i)\ge0$, with equality outside only for $w_i=0$. Yet
+
+$$
+\sum_i w_i\cdot(b_i-w_i)=-d(u_0^2+u_1^2+k(v_0+v_1)^2).
+$$
+
+Both first tangents and the sum of the second tangents vanish. One sliding site then kills the remaining direction. Otherwise the redistribution direction survives, and direct substitution gives exactly the solution line of Theorem B12.
+
+### Smooth singular starts
+
+Take $(a,0,1)$ at both sites. The shifted first coordinate is $b=1+(1-d)(a-1)$. For $m\ne2$, choose $a$ arbitrarily close to one with $0<b<1$. The Jacobian is classical and singular at this non-root. A free redistribution can send the next iterate arbitrarily far away. For $b>1$ the unique step reaches the root. Consequently ordinary inversion alone cannot define a method on a full punctured neighborhood for these masses.
+
+**Lean.** TiedBranch.lean · [matrix_test](../../ContactJacobian/TiedBranch.lean#L120-L135). TiedSingular.lean · [redistribution](../../ContactJacobian/TiedSingular.lean#L31-L58), [nearby_singular](../../ContactJacobian/TiedSingular.lean#L90-L134), [exterior_axial](../../ContactJacobian/TiedSingular.lean#L136-L161).
+
+## 16. What the example establishes
 
 The cancellation of two positive parts has a scalar precedent [2]. The distinction between joint limits and a product of component choices also occurs in generalized differentiation [3]. Here the two normal rows must respond to opposite signs of a single impulse coordinate. The strict regions determine the complete hull, and a rank-one difference realizes the operator distance. On the switching plane the excluded identity takes every nonzero start to the root in one step.
 
-One-step exactness uses zero load. The global safeguards require contraction. Inexact solves and floating-point errors remain open.
+The earlier example uses zero load. The tied system uses unit drive and a specified singular step. Inexact solves and rounding remain open.
 
-**Related manuscripts.** Sections 14–16, 28–33, 36 and 40–41 of the [comprehensive article](../contact-jacobian.md) give the shared results. Paper A supplies the switch criterion and binary inverse. Paper C treats the disk estimate, stability and non-isolated examples. No priority claim is made.
+**Related manuscripts.** Sections 14–16, 28–33, 36, 40–41 and 51–53 of the [comprehensive article](../contact-jacobian.md) give the shared results. Paper A supplies the switch criterion and binary inverse. Paper C treats the disk estimate, stability and non-isolated examples. No priority claim is made.
 
 **Formalization.** The shared library [6] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 67 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 79 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`4bd8d68951c0840f785466f0b2798ecbd82018f40e8f6554f6ab26a6dfecefd7`
+`17f47234eda75787379c2957d0012a291bdc7f946fd3fe35f21345deb7c98a3b`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 
@@ -386,3 +478,5 @@ One-step exactness uses zero load. The global safeguards require contraction. In
 [6] J. Rzewuski, with GPT-Astra 6.3 (AI assistant). [Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4](https://github.com/JacekRzewuski/coulomb-contact-jacobian). Software and accompanying comprehensive article, 1 January 2027. Working proof snapshot identified above.
 
 [7] A. Alphonse et al., “[A globalized inexact semismooth Newton method for nonsmooth fixed-point equations involving variational inequalities](https://link.springer.com/article/10.1007/s10589-025-00722-8)”, Computational Optimization and Applications 93 (2026), algorithm 2 and theorem 2.4.
+
+[8] NIST, “[Newton’s Rule](https://dlmf.nist.gov/3.8.ii)”, Digital Library of Mathematical Functions, §3.8(ii), equation 3.8.4 and discussion of multiple zeros.

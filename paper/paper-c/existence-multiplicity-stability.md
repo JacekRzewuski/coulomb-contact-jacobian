@@ -4,7 +4,7 @@
 
 *1 January 2027 · Research manuscript C · Lean 4 formalization*
 
-**Abstract.** We classify one-contact Coulomb equilibria, relate isolation to invertibility on strict slip and derive load sensitivities under contraction. At unit drive two tied pads have a unique impulse. We prove sharp cube-root error constants at every positive mass and an exact fixed-point rate at 2 kg in Lean 4.
+**Abstract.** We classify one-contact Coulomb equilibria, relate isolation to invertibility on strict slip and derive load sensitivities. For tied pads we characterize the best error coefficients for every positive mass. At 2 kg we solve both optimization problems and derive the exact fixed-point rate in Lean 4.
 
 **Keywords.** Coulomb friction, multiplicity, critical friction, load stability, fixed points.
 
@@ -20,7 +20,7 @@ Although $R$ is positive definite, the residual defined in Section 2 has three z
 
 We retain all zeros of the specified discrete law [1]. No additional rule chooses sticking, separation or sliding when states coexist. Earlier planar and spatial examples already exhibit multiplicity [2–4]. We ask which thresholds split a continuum into isolated states, how the derivative detects that split, and which quantitative condition instead ensures one solution at every load. These questions require different hypotheses.
 
-**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Sources](#22-comparison-and-formal-evidence)
+**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Sources](#26-comparison-and-formal-evidence)
 
 ## 2. One contact reduces to one scalar
 
@@ -565,7 +565,7 @@ $$
 \limsup_{x\to z,\ x\ne z}\frac{N(x-z)^3}{N(F(x))}=\frac{2s^2}{d}.
 $$
 
-The limiting cube-root coefficients at 2 kg are therefore $2^{1/3}$ and $4^{1/3}$, about 1.260 and 1.587. Any larger coefficient works sufficiently near the solution. Every smaller one fails even on feasible trials. This leaves open the smallest coefficient on the entire region of Theorem C17.
+The limiting cube-root coefficients at 2 kg are therefore $2^{1/3}$ and $4^{1/3}$, about 1.260 and 1.587. Any larger coefficient works sufficiently near the solution. Every smaller one fails even on feasible trials. The next estimates distinguish this limit from the best coefficient on the whole region of Theorem C17.
 
 ### Lower bound from the feasible curve
 
@@ -623,17 +623,143 @@ The right side tends to $2s^2/d$. Together with the feasible curve this proves T
 
 **Lean.** TiedEnergy.lean · [energy_bound](../../ContactJacobian/TiedEnergy.lean#L130-L183), [amplitude_le](../../ContactJacobian/TiedEnergy.lean#L185-L207). TiedLimits.lean · [eventual_upper](../../ContactJacobian/TiedLimits.lean#L36-L71), [product_limsup](../../ContactJacobian/TiedLimits.lean#L176-L182), [euclidean_limsup](../../ContactJacobian/TiedLimits.lean#L184-L190).
 
-## 22. Comparison and formal evidence
+## 22. The best maximum-norm coefficient at two kilograms
+
+For the tied system at unit drive and 2 kg, return to the whole region $\delta\le1$ or $R\le1$, where $\delta=N(x-z)$ and $R=N(F(x))$. We seek the smallest $B$ such that $\delta\le BR^{1/3}$ for all raw trials. Write
+
+$$
+r(t)=(1+t^2)^{-1/2},\qquad q(t)=t r(t),\qquad f(t)=t(1-r(t)).
+$$
+
+**Theorem C21.** In the maximum coordinate norm the best coefficient is
+
+$$
+H=\frac{1+\sqrt{2}+\sqrt{2\sqrt{2}-1}}{2}.
+$$
+
+Numerically $H$ is about 1.883204. It is the unique positive solution of $f(H)=1$. Indeed the radical gives $H>1$ and $H^2+1=(1+\sqrt{2})H$. Hence $(H-1)^2(1+H^2)=H^2$. Both sides of the unsquared relation $H-1=q(H)$ are positive.
+
+### Upper bound
+
+Let $t$ be the larger absolute second tangent. Each site reads its neighbour’s tangent. Since $q$ is increasing and $1-r(t)\le q(t)$ for nonnegative $t$, each coordinate error is at most $u=R+q(t)$. In particular $f(t)\le R$.
+
+For $R\le1$, monotonicity of $f$ gives $t\le H$. Then $t\le u\le H$ and $f(u)\le R$. Put $s=\sqrt{1+u^2}$. Rationalization gives $u^3=f(u)s(s+1)$. The factor $s(s+1)$ increases with $u$ and equals $H^3$ at $H$. Thus $\delta^3\le H^3 R$. If $R>1$ the error guard gives the claim directly.
+
+### Equality
+
+The raw impulses $(r(H),\pm H,1)$ give $R=1$ and $\delta\ge H$. They are outside the physical disks. This optimization concerns the full raw region.
+
+**Lean.** TiedMaximum.lean · [threshold_spec](../../ContactJacobian/TiedMaximum.lean#L77-L93), [cost_factor](../../ContactJacobian/TiedMaximum.lean#L69-L72), [witness_values](../../ContactJacobian/TiedMaximum.lean#L136-L140), [maximum_optimal](../../ContactJacobian/TiedMaximum.lean#L142-L195).
+
+## 23. The Euclidean optimizer at two kilograms
+
+Put $g(t)=1-r(t)$ and, for $t,a\ge0$, define squared error and residual contributions
+
+$$
+V(t,a)=t^2+(g(t)+a)^2,\qquad W(t,a)=f(t)^2+a^2.
+$$
+
+**Theorem C22.** Define the auxiliary functions
+
+$$
+b(t)=\frac{r(t)+\sqrt{r(t)^2+4g(t)r(t)^3}}{2},\qquad A(t)=\frac{(1-b(t))g(t)}{b(t)}.
+$$
+
+Choose any $T$ in $[4/3,2]$ satisfying $2W(T,A(T))=1$. The best Euclidean coefficient on the same region is
+
+$$
+B_2=\sqrt{2V(T,A(T))}.
+$$
+
+The defining function is continuous. At $4/3$ we have $r=3/5$, $b\ge r$ and $A\le4/15$, so the doubled budget is below one. At two, $f(2)\ge1$. Thus such a $T$ exists. Numerically $T$ is about 1.503880 and $B_2$ about 2.327666. The exact specification does not depend on the choice of a root.
+
+### Reducing arbitrary inputs
+
+At site $i$ take $t_i=|c_j|$ from the other site. Let $a_i$ now denote the Euclidean length of the first-tangent and normal components of the residual. Then
+
+$$
+\delta^2\le\sum_i V(t_i,a_i),\qquad \sum_i W(t_i,a_i)\le R^2.
+$$
+
+The first estimate is the triangle inequality in those two components. For the second, opposite signs minimize the crossed squared residuals. Writing $u=|c_0|$ and $v=|c_1|$, the remaining excess is $2(u-v)(q(u)-q(v))\ge0$. No symmetry restriction has been placed on the trial.
+
+At $(r(T)-A(T),\pm T,1)$ both estimates are equalities. It remains to show that no different allocation of the budget does better.
+
+**Lean.** TiedDual.lean · [balanced_exists](../../ContactJacobian/TiedDual.lean#L54-L85). TiedEuclidean.lean · [budget](../../ContactJacobian/TiedEuclidean.lean#L46-L65), [balanced_values](../../ContactJacobian/TiedEuclidean.lean#L69-L86), [euclidean_optimal](../../ContactJacobian/TiedEuclidean.lean#L99-L140).
+
+## 24. A common upper bound for both contacts
+
+Fix $b=b(T)$ and $z_0=r(T)$. Here $0<z_0\le b<1$ and $b^2=z_0 b+(1-z_0)z_0^3$. For one site, completing the square gives
+
+$$
+b((1-b)V-W)=D(t)-(ba-(1-b)g(t))^2,
+$$
+
+where $D(t)=b(1-b)t^2-b f(t)^2+(1-b)g(t)^2$. Write $r=r(t)$. Direct expansion gives
+
+$$
+r^2 z_0^2(D(T)-D(t))=(r-z_0)^2(b^2-r^2 z_0^2+2(1-z_0)r z_0^2).
+$$
+
+The right side is nonnegative. At $(T,A(T))$ the square in the first identity vanishes. Summing the resulting bounds on $(1-b)V-W$ proves $\sum_i V_i\le B_2^2$ whenever $\sum_i W_i\le1$.
+
+### Why a smaller residual cannot do worse
+
+For $0<R\le1$ let $w=R^{1/3}$. Increase each $t$ to a number $u\le2$ satisfying $f(t)=w^3 f(u)$. This is possible since $f(t)\le R$ and $f(2)\ge1$. The rationalization in Theorem C21 gives $t\le wu$. Also $g(t)\le w g(u)$. To see this, use
+
+$$
+g(t)^6=f(t)^2\frac{g(t)^3 r(t)^2}{1+r(t)}.
+$$
+
+The last factor increases with $t$ on $[0,2]$ since $r(t)\ge2/5$ and $y^3(1-y)^2$ increases for $0\le y\le3/5$. Hence replacing $(t,a)$ by $(u,a/R)$ divides $W$ by $R^2$ and increases $V$ by at least the factor $1/w^2$. The unit-budget result gives $\delta\le wB_2$. A zero residual is already a solution. For $R>1$ use $\delta\le1<B_2$.
+
+**Lean.** TiedDual.lean · [support](../../ContactJacobian/TiedDual.lean#L130-L141), [total_bound](../../ContactJacobian/TiedDual.lean#L143-L147). TiedScale.lean · [rescale](../../ContactJacobian/TiedScale.lean#L66-L103). TiedEuclidean.lean · [euclidean_optimal](../../ContactJacobian/TiedEuclidean.lean#L99-L140).
+
+## 25. Exact coefficient formulas for every positive mass
+
+**Theorem C23.** For any fixed $m>0$ the two best coefficients can be found from four bounded tangential coordinates. Keep unit drive. Let $p$ contain the two raw tangent pairs and set both normals to one. Use $d=2/(1+k)$ and $k=1/2+1/m$. For $p_i=(a_i,c_i)$ set
+
+$
+b_i=(a_i-d(a_i-1),c_i-dk(c_0+c_1)),\qquad v_i=p_i-\frac{b_i}{\max(1,\lVert b_i\rVert_2)}.
+$
+
+Write $u$ for the tangent error from $(1,0)$ at each site and $v$ for the tangent residual above. Restrict each entry of $p$ to $[-2,2]$.
+
+### Maximum norm
+
+Take the supremum over this box with $\lVert v\rVert_\infty\le1$. Include one among the possible values. Then
+
+$$
+B_\infty^3=\max\left(1,\sup_p\frac{\lVert u\rVert_\infty^3}{\lVert v\rVert_\infty}\right).
+$$
+
+In both formulas a zero denominator contributes zero. The normal errors equal the normal residuals. Their maximum below one cannot raise the required coefficient above one and the pure tangent test. A unit excess at just one normal requires a coefficient of at least one.
+
+### Euclidean norm
+
+Put $U=\lVert u\rVert_2^2$ and $V=\lVert v\rVert_2^2$. Take the supremum with $V\le1$. Then
+
+$$
+B_2^6=\max\left(1,\sup_p\,\max\left(\frac{U^3}{V},(U+1-V)^3\right)\right).
+$$
+
+Indeed the squared normal error $n$ ranges over $[0,1-V]$. The test $(U+n)^3\le B^6(V+n)$ holds on this interval if it holds at both endpoints, by convexity. Both endpoints are attainable.
+
+The disk bound and residual guard force the box constraint. Above that threshold the error guard suffices. Theorem C17 ensures finiteness. The formulas give the least valid coefficients, without requiring the supremum to occur at a nonzero trial. A closed form for general mass remains open.
+
+**Lean.** TiedOptimum.lean · [maximum_test](../../ContactJacobian/TiedOptimum.lean#L47-L77), [euclidean_test](../../ContactJacobian/TiedOptimum.lean#L79-L117), [all_masses](../../ContactJacobian/TiedOptimum.lean#L138-L144). TiedFormula.lean · [maximum_formula](../../ContactJacobian/TiedFormula.lean#L45-L63), [euclidean_formula](../../ContactJacobian/TiedFormula.lean#L65-L90).
+
+## 26. Comparison and formal evidence
 
 The guided example assumes ideal constraints. Physical validation and continuation under changes of response remain open. We make no priority claim.
 
-**Related manuscripts.** This paper develops Sections 19–26, 34–39 and 43–50 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
+**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50 and 54–57 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
 
 **Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 67 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 79 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`4bd8d68951c0840f785466f0b2798ecbd82018f40e8f6554f6ab26a6dfecefd7`
+`17f47234eda75787379c2957d0012a291bdc7f946fd3fe35f21345deb7c98a3b`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 

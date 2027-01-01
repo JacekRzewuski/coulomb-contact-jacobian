@@ -1032,6 +1032,149 @@ import Lean.Util.CollectAxioms
 #print axioms Photon.Contact.Frozen.Guided.TiedError.product_limsup
 #print axioms Photon.Contact.Frozen.Guided.TiedError.euclidean_limsup
 
+/- Tied Newton dynamics, singular branches and optimal coefficients on the full region. -/
+#check Photon.Contact.Frozen.Guided.TiedNewton.rad_spec
+#check Photon.Contact.Frozen.Guided.TiedNewton.residual_site
+#check Photon.Contact.Frozen.Guided.TiedNewton.derivative
+#check Photon.Contact.Frozen.Guided.TiedNewton.jacobian_site
+#check Photon.Contact.Frozen.Guided.TiedNewton.step_iff
+#check Photon.Contact.Frozen.Guided.TiedNewton.slope_bounds
+#check Photon.Contact.Frozen.Guided.TiedNewton.det_pos
+#check Photon.Contact.Frozen.Guided.TiedNewton.solve_eq
+#check Photon.Contact.Frozen.Guided.TiedNewton.solve_unique
+#check Photon.Contact.Frozen.Guided.TiedNewton.step_solves
+#check Photon.Contact.Frozen.Guided.TiedNewton.unique_step
+#check Photon.Contact.Frozen.Guided.TiedNewton.singular_steps
+#check Photon.Contact.Frozen.Guided.TiedNewton.injective_iff
+#check Photon.Contact.Frozen.Guided.TiedNewton.circle
+#check Photon.Contact.Frozen.Guided.TiedNewton.solve_bound
+#check Photon.Contact.Frozen.Guided.TiedNewton.step_bound
+#check Photon.Contact.Frozen.Guided.TiedNewton.global
+#check Photon.Contact.Frozen.Guided.TiedNewton.nonsingular_next
+#check Photon.Contact.Frozen.Guided.TiedNewton.opposing
+#check Photon.Contact.Frozen.Guided.TiedNewton.advance_formula
+#check Photon.Contact.Frozen.Guided.TiedNewton.opposing_iterates
+#check Photon.Contact.Frozen.Guided.TiedNewton.ratio_bounds
+#check Photon.Contact.Frozen.Guided.TiedNewton.sharp_rate
+#check Photon.Contact.Frozen.Guided.TiedNewton.orbit_unique
+#check Photon.Contact.Frozen.Guided.TiedBest.cube_eq
+#check Photon.Contact.Frozen.Guided.TiedBest.root_test
+#check Photon.Contact.Frozen.Guided.TiedBest.inv_anti
+#check Photon.Contact.Frozen.Guided.TiedBest.gap_nonneg
+#check Photon.Contact.Frozen.Guided.TiedBest.q_mono
+#check Photon.Contact.Frozen.Guided.TiedBest.gap_le
+#check Photon.Contact.Frozen.Guided.TiedBest.q_abs
+#check Photon.Contact.Frozen.Guided.TiedBest.cost_mono
+#check Photon.Contact.Frozen.Guided.TiedBest.cost_strict
+#check Photon.Contact.Frozen.Guided.TiedBest.cost_factor
+#check Photon.Contact.Frozen.Guided.TiedBest.threshold_spec
+#check Photon.Contact.Frozen.Guided.TiedBest.witness_values
+#check Photon.Contact.Frozen.Guided.TiedBest.maximum_optimal
+#check Photon.Contact.Frozen.Guided.TiedBest.price_spec
+#check Photon.Contact.Frozen.Guided.TiedBest.price_lt
+#check Photon.Contact.Frozen.Guided.TiedBest.cost_two
+#check Photon.Contact.Frozen.Guided.TiedBest.balanced_exists
+#check Photon.Contact.Frozen.Guided.TiedBest.support
+#check Photon.Contact.Frozen.Guided.TiedBest.total_bound
+#check Photon.Contact.Frozen.Guided.TiedBest.rescale
+#check Photon.Contact.Frozen.Guided.TiedBest.euclid_sq
+#check Photon.Contact.Frozen.Guided.TiedBest.budget
+#check Photon.Contact.Frozen.Guided.TiedBest.balanced_values
+#check Photon.Contact.Frozen.Guided.TiedBest.euclidean_optimal
+#check Photon.Contact.Frozen.Guided.TiedBest.split_input
+#check Photon.Contact.Frozen.Guided.TiedBest.split_error
+#check Photon.Contact.Frozen.Guided.TiedBest.max_extend
+#check Photon.Contact.Frozen.Guided.TiedBest.sq_nonnegative
+#check Photon.Contact.Frozen.Guided.TiedBest.euclid_extend
+#check Photon.Contact.Frozen.Guided.TiedBest.split_residual
+#check Photon.Contact.Frozen.Guided.TiedBest.box
+#check Photon.Contact.Frozen.Guided.TiedBest.norm_le_sq
+#check Photon.Contact.Frozen.Guided.TiedBest.reduce_guard
+#check Photon.Contact.Frozen.Guided.TiedBest.necessary_one
+#check Photon.Contact.Frozen.Guided.TiedBest.maximum_test
+#check Photon.Contact.Frozen.Guided.TiedBest.euclidean_test
+#check Photon.Contact.Frozen.Guided.TiedBest.all_masses
+#check Photon.Contact.Frozen.Guided.TiedBest.maximum_formula
+#check Photon.Contact.Frozen.Guided.TiedBest.euclidean_formula
+#check Photon.Contact.Frozen.Guided.TiedNewton.site_argument
+#check Photon.Contact.Frozen.Guided.TiedNewton.site_increment
+#check Photon.Contact.Frozen.Guided.TiedNewton.inside_row
+#check Photon.Contact.Frozen.Guided.TiedNewton.matrix_test
+#check Photon.Contact.Frozen.Guided.TiedNewton.redistribution
+#check Photon.Contact.Frozen.Guided.TiedNewton.nearby_singular
+#check Photon.Contact.Frozen.Guided.TiedNewton.exterior_axial
+
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.rad_spec
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.residual_site
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.derivative
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.jacobian_site
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.step_iff
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.slope_bounds
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.det_pos
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.solve_eq
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.solve_unique
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.step_solves
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.unique_step
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.singular_steps
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.injective_iff
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.circle
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.solve_bound
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.step_bound
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.global
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.nonsingular_next
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.opposing
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.advance_formula
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.opposing_iterates
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.ratio_bounds
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.sharp_rate
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.orbit_unique
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.cube_eq
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.root_test
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.inv_anti
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.gap_nonneg
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.q_mono
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.gap_le
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.q_abs
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.cost_mono
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.cost_strict
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.cost_factor
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.threshold_spec
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.witness_values
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.maximum_optimal
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.price_spec
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.price_lt
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.cost_two
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.balanced_exists
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.support
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.total_bound
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.rescale
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.euclid_sq
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.budget
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.balanced_values
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.euclidean_optimal
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.split_input
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.split_error
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.max_extend
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.sq_nonnegative
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.euclid_extend
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.split_residual
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.box
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.norm_le_sq
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.reduce_guard
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.necessary_one
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.maximum_test
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.euclidean_test
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.all_masses
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.maximum_formula
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.euclidean_formula
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.site_argument
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.site_increment
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.inside_row
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.matrix_test
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.redistribution
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.nearby_singular
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.exterior_axial
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -1046,8 +1189,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 65 do
-    throwError m!"Expected the library root and sixty-four source modules, found {modules}"
+  unless modules == 77 do
+    throwError m!"Expected the library root and seventy-six source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}
