@@ -2,7 +2,7 @@
 
 The [article, Theorem 59](../paper/contact-jacobian.md#73-how-the-interval-calculation-excludes-other-trials) and [Paper C, C31](../paper/paper-c/existence-multiplicity-stability.md#37-how-the-interval-calculation-excludes-other-trials) give an exact test for the four proposed formulas. All statements concern two tied pads, positive total mass, the prescribed projection steps, unit friction and drive, and the Euclidean norm. The trials may be infeasible. Either unit guard suffices.
 
-**Current scope.** The [recursive selector](Elimination.md) already gives the optimal coefficient for every positive mass in Lean. The faster [four-range calculation](coefficients/Compact.md) has a separate formal verification problem. Lean checks the candidate equations, all three local root certificates, attainment, the small-residual cutoff, unique four-range selection and dominance over the closed disks. Lean also excludes improving slide–rim maxima below unit budget and restricts symmetric double slides to a strict subinterval of the mixed range. The global numerical search remains outside Lean. No arithmetic output from C++ or Python is assumed as an axiom.
+**Current scope.** The [recursive selector](Elimination.md) already gives the optimal coefficient for every positive mass in Lean. The faster [four-range calculation](coefficients/Compact.md) has a separate formal verification problem. Lean checks the candidate equations, all three local root certificates, attainment, the small-residual cutoff, unique four-range selection and dominance over the closed disks. Lean settles the symmetric comparison and proves that the true squared coefficient is attained at unit residual for every mass from the light threshold onward. The remaining tests concern two full-budget families. The global numerical search remains outside Lean. No arithmetic output from C++ or Python is assumed as an axiom.
 
 ## Exact conclusions
 
@@ -213,13 +213,82 @@ $$
 
 Summing the two bounds gives $20V\le5(H_0+H_1)<12V+3/2$, which would force $V<3/16$. This contradicts $V>19/100$. The [paired budget proof](../ContactJacobian/CompactPairBudget.lean) includes equality at $m=2/5$ kg and requires no division by the mass parameter $r$.
 
+## Separating the symmetric and mixed scores
+
+The previous early and late comparisons left $18/73<m<m_S$ kg at unit budget. The [complete symmetric comparison](../ContactJacobian/CompactEnvelope.lean) now covers that interval and both endpoints. It applies to stationary double slides with $x=y$ and $w=-v$. Within the intervening interval the new bound even applies to nonstationary symmetric trials on the same unit-budget surface.
+
+Use the strictly increasing transformation of the score $Y$ given by
+
+$$
+K(r,Y)=(1+2r)^2[5(1-r)Y-5-19r]+110r.
+$$
+
+The reference level is $K_*=K(r_*,B_S^2)$ at $r_*=(2-m_S)/(2+3m_S)$, where $B_S$ is the proposed coefficient at the mixed-to-symmetric tie. The [isolation and reconstruction proof](../ContactJacobian/CompactTieData.lean) identifies the exact root and proves $71\le K_*\le71.05$. Rounding this level would lose control arbitrarily close to the crossing.
+
+**The mixed side.** The added linear term makes the level increase with $r$ on the first mixed cell. On the other 73 cells a centered enclosure proves $K>71.05$. For a cell with midpoint $p$, evaluate the polynomial after subtracting the six stationary equations with their integer adjoint weights. Add the linear correction to its last derivative before enclosing the six other contributions and the parameter variation. The correction avoids losing the sign to cancellation. The [bounds](../ContactJacobian/CompactFloorBounds.lean) and [kernel tests](../ContactJacobian/CompactFloorCells.lean) imply $K\ge K_*$ [throughout the mixed interval](../ContactJacobian/CompactFloor.lean). The [separate rational replay](coefficients/lean_floor.py) gives a first-cell slope lower bound above 16.68 and a smallest lower level above 71.106 on the other cells. Removing either the weights or the linear term defeats this test.
+
+**The symmetric side.** Let $f(r,t,x)$ be the symmetric cleared unit budget and $Y(r,t,x)=2[(1-r^2)x^2+2rx+t^2-1]$. With $L=1+2r$ and $d=1-r$, eliminate $x$ by forming
+
+$$
+P(r,t,y)=\frac{\operatorname{Res}_x(f,Y-y)}{4d},\qquad
+G(r,t,k)=25dL^4P\left(r,t,\frac{(k-110r)/L^2+5+19r}{5d}\right).
+$$
+
+The [integer polynomial](../ContactJacobian/CompactQuartic.lean) is quartic in the sliding radius $t$ and quadratic in the level $k$. Lean checks direct identities after substitution, so the argument needs no assumption about the completeness of symbolic elimination. At a symmetric unit trial, $G(r,t,K(r,Y))=0$. At the reconstructed stationary tie, the positive axial coordinate implies $Y_x>0$. Stationarity and the polynomial identity for $P_tY_x$ then give $G_t(r_*,t_*,K_*)=0$.
+
+Write $G=G_{71}+(k-71)H+(k-71)^2[(1+r)t-2r]^2$. The [Bernstein signs](../ContactJacobian/CompactQuarticSigns.lean) and [coefficient bounds at the tie](../ContactJacobian/CompactQuarticTie.lean) establish the following facts for the [comparison proof](../ContactJacobian/CompactQuarticOrder.lean).
+
+1. On $0.5619\le r\le0.64$ and $1\le t\le2$, $G$ increases strictly with $k$ for $k\ge70$. The symmetric budget rules out $t>2$.
+2. Up to radius 1.3, $G_{71}>0$. For $1.3\le t\le2$, the lower bounds $\partial_rG_{71}>200$ and $\partial_rH>30$ imply that $G(r,t,K_*)$ is nondecreasing in $r$.
+3. At $r_*$ the double root gives a factor $(t-t_*)^2$. The remaining quadratic is positive for $t\ge1.3$ by the bounds on the three highest coefficients and $1.37\le t_*\le1.38$.
+
+Consequently $G(r,t,K_*)\ge0$ for $r_*\le r\le0.64$ and $1\le t\le2$. Any level larger than $K_*$ would give a strictly positive polynomial at that radius, contradicting the unit-budget equation. Thus the symmetric score lies below or at the mixed score. This completes the earlier symmetric comparison without identifying every other real root of the septic.
+
+## Full-budget slide and rim
+
+[CompactRimChart](../ContactJacobian/CompactRimChart.lean) recovers the six cleared rows and the exact parameter target from the stationary equations. The vector $(x,w,y,v,h,t,r)$ uses the actual first radius. When it belongs to a certified tube with the correct parameter interval, its score is the selected chart score. This is a geometric test on the point and the cell, so no search over all possible roots is needed for that point.
+
+Inside the mixed range, uniqueness identifies the score. Below the disk tie, the strict disk comparison reverses. Above the symmetric tie, only the [first chart cell](../ContactJacobian/CompactFloorLate.lean) can apply. The [near-tie signs](../ContactJacobian/CompactNearTieSigns.lean) bound the symmetric radius between 1.374 and 1.376 and the [reconstruction](../ContactJacobian/CompactNearTie.lean) puts its level above 70. Testing the exact tie radius against that nearby double root reverses the quartic inequality. The [tube comparison](../ContactJacobian/CompactTubes.lean) therefore covers both short continuations as well as both equalities.
+
+There is also a mass restriction independent of any tube. When $r\le1/10$, the [angular bounds](../ContactJacobian/CompactAngle.lean) give $c+z\ge4/3$. The two projected points are at squared distance $2(2-c-z)\le4/3$ from the reference pair. At unit residual, [Young's inequality](../ContactJacobian/CompactWitnessBound.lean) gives $U\le65/14$. The [explicit competing trial](../ContactJacobian/CompactWitness.lean) has $(x,w,y,v)=(1/2,29/20,1/2,-29/20)$, $U=941/200>65/14$ and $V\le1$. This contradicts maximality. Thus only masses strictly below $18/13$ kg can supply an improving slide–rim maximum.
+
+## Eliminating the remaining slack double slides
+
+Let $t_i=1+p_i$ be the two radii, $c_i$ the normalized axial coordinates, and $n_i\ge0$ the transverse magnitudes after normalization. Define $L_i=1-c_i$, $k=(1-r)/r$ and $A_i=kL_i-(1+k)p_i c_i$. These formulas are used only for $r\ge1/2$. The [frame proof](../ContactJacobian/CompactSlidesFrame.lean) keeps the shared transverse shift in the residual. With $a=1-1/(3+k)$ and $T_i=(2a+(2a-1)p_i)n_i$ it gives
+
+$$
+V=A_0^2+A_1^2+\tfrac12\big[(p_0n_0+p_1n_1)^2+(T_0-T_1)^2\big].
+$$
+
+For $r\ge1/3$ the [weighted comparison](../ContactJacobian/CompactUnequal.lean) forces a strictly positive sum of the two terms $p_i[c_i(1+A_i)+(1-r)n_i^2]$ in any improving pair. Indeed, a nonpositive sum gives the disk bound by completing the square in the shared shift. Multiplying the bracket by $r$ gives $r(1-r)+c_i-(t_i-r^2)c_i^2$. Thus one site must have $c_i>-r(1-r)\ge-1/4$. The same condition applies to the single slide when the second radius equals one. [Exchanging the scalar coordinates](../ContactJacobian/CompactExchange.lean) puts this forward site first without changing the derivative hypotheses.
+
+For $hU=3V$, keep the two axial squares in the [exact Euler identity](../ContactJacobian/CompactRadialDefect.lean) instead of discarding all four squares in Cauchy–Schwarz. This gives
+
+$$
+4V+\sum_i\left(2A_i-L_i+\frac{n_i^2}{1+p_i}\right)^2
+ \le \sum_i\left[L_i^2+n_i^2\left(\frac{p_i}{1+p_i}\right)^2\right].
+$$
+
+The [five-variable checker](../ContactJacobian/CompactFive.lean) covers $(k,L_0,p_0,L_1,p_1)$ in $[0.35,1]\times[0,1.25]\times[0,5]\times[0,2]\times[0,5]$. It tests the budget, the strengthened radial inequality and the disk comparison $(k+241/50)^3V\le(kU)^3$. Each [successful rejection](../ContactJacobian/CompactFiveSound.lean) contradicts a necessary real inequality. The [seven groups](../ContactJacobian/CompactFiveCover.lean) check 55,151 leaves in the [integer replay](coefficients/lean_five.py). The replay rejects 4,243 by budget, 29,385 by the radial test and 21,523 by the disk comparison. Reducing the observed depth of 35 by one leaves an unresolved cell.
+
+[CompactNoSlack](../ContactJacobian/CompactNoSlack.lean) transfers the certificate to the original coordinates and combines it with the earlier result for $m\ge2/5$ kg. Either orientation gives the same conclusion. Any improving candidate under the preceding necessary conditions has $V=1$ and $hU<3$.
+
+## An exact maximum on the unit surface
+
+For every $m\ge m_L$, including $m=2$, [unit_maximum](../ContactJacobian/CompactUnitMaximum.lean) gives the unconditional identity
+
+$$
+B_2(m)^2=\max\{U(r,p):V(r,p)=1\}.
+$$
+
+If the four-range proposal is correct, a [unit witness](../ContactJacobian/CompactUnitTrial.lean) from the selected branch attains this level. If it is too small, [the improving maximum](../ContactJacobian/CompactActive.lean) spends the entire budget by the exclusions above. In either case the maximum is attained. This is an existence result. It does not assert uniqueness of the maximizing configuration or require the four-range comparison to have been completed.
+
 ## What remains to prove
 
-[global_pending](../ContactJacobian/CompactPairBudget.lean) proves that global optimality is equivalent to bounding every `Pending` trial for each $m>m_L$ other than 2 kg. The new mass cutoff follows from the hypotheses of [CompactContenders](../ContactJacobian/CompactContenders.lean). The [earlier criterion](../ContactJacobian/CompactRivals.lean) remains valid. The new comparison tests $U^3\le B_2^6 V$ with $w>0>v$ on the following candidates.
+[global_active](../ContactJacobian/CompactUnitMaximum.lean) reduces equality of the four-range proposal with the recursive optimum to $U\le B^2$ on the following two families of [active competitors](../ContactJacobian/CompactActive.lean), at masses above $m_L$ other than the reference point 2 kg. Here $B$ denotes the proposed coefficient. Both families have $w>0>v$, $V=1$ and $hU<3$. A zero multiplier is still allowed.
 
-- A slide and a rim require $V=1$, $hU<3V$, both normal bounds and $c>-1/2$ if $r\ge1/2$. The [mixed equations](../ContactJacobian/CompactRim.lean) apply. The selected root in the mixed range is covered. Other stationary roots still require a comparison.
-- Asymmetric double slides require the full-budget comparison at all remaining masses. The slack case survives only for $m_L<m<2/5$ kg.
-- Symmetric double slides need only the full budget and $18/73<m<m_S$. Both endpoints are covered.
+- For one slide and a rim, only masses below $18/13$ kg and points outside every applicable certified tube remain. Both normal bounds apply. If $r\ge1/3$, the first normalized axial coordinate exceeds $-r(1-r)$.
+- For two slides, only asymmetric configurations remain. For $r\ge1/3$ the positive weighted sum and forward-site condition apply. A difference in either axial error or transverse magnitude suffices for asymmetry. A [supplementary determinant test](coefficients/Compact.md#a-test-for-asymmetric-double-slides) suggests a local exclusion strategy outside Lean.
 
 The external [subdivision trace](coefficients/Compact.md#subdivision-trace) preserves the 37,466,269 original tree decisions. It does not certify the arithmetic for contractions, exclusions and uniqueness. Any use of that computation in Lean must justify those steps or replace them with analytical arguments. The numerical 132-box mixed selector and the 74-cell formal selector have separate proofs of their local properties.
 

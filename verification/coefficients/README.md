@@ -18,6 +18,27 @@ The optional [search](tied_search.py) runs SciPy SLSQP on all four raw coordinat
 
 The [subdivision trace](Compact.md#subdivision-trace) records the numerical decisions behind the search. Use `python -B verification/coefficients/check_cover_trace.py` to check its structure.
 
+## Unit-residual maximum
+
+Run these checks at the repository root with the usual math dependencies and assertions enabled.
+
+~~~sh
+python -B -X utf8 verification/coefficients/lean_quartic.py
+python -B -X utf8 verification/coefficients/lean_near.py --check
+python -B -X utf8 verification/coefficients/lean_floor.py
+python -B -X utf8 verification/coefficients/lean_five.py
+~~~
+
+[lean_quartic.py](lean_quartic.py) uses SymPy to eliminate the axial coordinate and derive the polynomial, derivative identities and seven rational sign tests. It checks three generated modules byte for byte. Use `--out NEW` to emit them in a fresh directory. [lean_near.py](lean_near.py) checks the endpoint and reconstruction signs for the short continuation across the last tie. Its `--write` option only creates a missing sign module. [lean_floor.py](lean_floor.py) replays the first-cell slope and 73 centered level bounds in rational arithmetic. Use `--details` for individual results. Removing the linear term or the adjoint weights must spoil the check.
+
+[lean_five.py](lean_five.py) uses only the standard library and the interval operations in lean_rim.py. It compares all eight generated files with the checkout, counts 55,151 leaf decisions and rejects a depth cap one below the observed depth of 35. With `--out NEW` it writes seven groups and their join theorem into a new directory. Files are grouped for memory control. On this Windows host the groups built two at a time with `LEAN_NUM_THREADS=2`. When starting from scratch, build CompactCover first as described below.
+
+[lean_explore.py](lean_explore.py) preserves the exploratory radius scan, seeded paired trials and comparison of seven bisection weight choices. Run with `--count 100000 --splits` to reproduce them. Exploratory radii use floating point. The split counts use the same integer intervals as the replay. Neither the samples nor the choice of weights certifies optimality.
+
+The [pair difference calculation](Compact.md#a-test-for-asymmetric-double-slides) is a separate investigation of the remaining full-budget case. It uses exact symbolic subtraction and two rational root enclosures. It has no role in the Lean proof.
+
+Only Lean proves the real implications and the complete subdivision. The [mathematical guide](../CompactLean.md#an-exact-maximum-on-the-unit-surface) gives the domain, the exact maximum and remaining obligations.
+
 ## Lean certificate inputs
 
 Reproduce the new [rim cover](../../ContactJacobian/CompactCover.lean) and [early symmetric exclusion](../../ContactJacobian/CompactEarly.lean) from the repository root.

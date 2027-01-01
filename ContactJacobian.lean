@@ -50,3 +50,4 @@ import ContactJacobian.CompactOutstanding
 import ContactJacobian.CompactRivals
 import ContactJacobian.CompactContenders
 import ContactJacobian.CompactPairBudget
+import ContactJacobian.CompactUnitMaximum

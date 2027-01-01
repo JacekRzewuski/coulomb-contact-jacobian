@@ -2017,6 +2017,173 @@ import Lean.Util.CollectAxioms
 -- CompactRivals
 #print axioms ContactElim.Compact.maximal_rival
 
+-- CompactActive
+#print axioms ContactElim.Compact.rim_mass
+#print axioms ContactElim.Compact.improving_active_of_cover
+#print axioms ContactElim.Compact.active_of_failure
+
+-- CompactAngle
+#print axioms ContactElim.Compact.rim_angle
+
+-- CompactEnvelope
+#print axioms ContactElim.Compact.Envelope.level_reflects
+#print axioms ContactElim.Compact.Envelope.radius_cap
+#print axioms ContactElim.Compact.Envelope.below_mixed
+#print axioms ContactElim.Compact.symmetric_budget_value
+#print axioms ContactElim.Compact.symmetric_all
+
+-- CompactExchange
+#print axioms ContactElim.Compact.SlidesFrame.exchange
+#print axioms ContactElim.Compact.SlidesFrame.score
+#print axioms ContactElim.Compact.first_or_second
+
+-- CompactFive
+#print axioms ContactElim.Compact.Grid.five_join
+#print axioms ContactElim.Compact.Grid.five_covered
+
+-- CompactFiveCellsA
+#print axioms ContactElim.Compact.Grid.part8
+
+-- CompactFiveCellsB
+#print axioms ContactElim.Compact.Grid.part5
+
+-- CompactFiveCellsC
+#print axioms ContactElim.Compact.Grid.part6
+
+-- CompactFiveCellsD
+#print axioms ContactElim.Compact.Grid.part1
+
+-- CompactFiveCellsE
+#print axioms ContactElim.Compact.Grid.part7
+#print axioms ContactElim.Compact.Grid.part13
+
+-- CompactFiveCellsF
+#print axioms ContactElim.Compact.Grid.part4
+#print axioms ContactElim.Compact.Grid.part10
+#print axioms ContactElim.Compact.Grid.part15
+#print axioms ContactElim.Compact.Grid.part12
+#print axioms ContactElim.Compact.Grid.part16
+
+-- CompactFiveCellsG
+#print axioms ContactElim.Compact.Grid.part0
+#print axioms ContactElim.Compact.Grid.part11
+#print axioms ContactElim.Compact.Grid.part3
+#print axioms ContactElim.Compact.Grid.part2
+#print axioms ContactElim.Compact.Grid.part9
+#print axioms ContactElim.Compact.Grid.part14
+
+-- CompactFiveCover
+#print axioms ContactElim.Compact.Grid.five_cover
+
+-- CompactFiveSound
+#print axioms ContactElim.Compact.Grid.five_sound
+
+-- CompactFloor
+#print axioms ContactElim.Compact.Chart.floorFirst_covers
+#print axioms ContactElim.Compact.Chart.mixed_floor
+
+-- CompactFloorBounds
+#print axioms ContactElim.Compact.Chart.floor_value
+#print axioms ContactElim.Compact.Chart.floor_enclosed
+#print axioms ContactElim.Compact.Chart.floor_above
+#print axioms ContactElim.Compact.Chart.floor_rising
+
+-- CompactFloorCells
+#print axioms ContactElim.Compact.Chart.floorFirst_mem
+#print axioms ContactElim.Compact.Chart.floor_cells
+
+-- CompactFloorLate
+#print axioms ContactElim.Compact.Chart.floorFirst_rises
+#print axioms ContactElim.Compact.Chart.selected_late
+
+-- CompactNearTie
+#print axioms ContactElim.Compact.near_tie
+
+-- CompactNearTieSigns
+#print axioms ContactElim.Compact.near_low
+#print axioms ContactElim.Compact.near_high
+#print axioms ContactElim.Compact.near_axial_row
+
+-- CompactNoSlack
+#print axioms ContactElim.Compact.five_exclusion
+#print axioms ContactElim.Compact.pair_active_of_cover
+
+-- CompactQuartic
+#print axioms ContactElim.Compact.Envelope.on_budget
+#print axioms ContactElim.Compact.Envelope.at_tie
+#print axioms ContactElim.Compact.Envelope.remainder
+
+-- CompactQuarticOrder
+#print axioms ContactElim.Compact.Envelope.quartic_upper
+#print axioms ContactElim.Compact.Envelope.quartic_lower
+
+-- CompactQuarticSigns
+#print axioms ContactElim.Compact.Envelope.origin_deriv
+#print axioms ContactElim.Compact.Envelope.linear_deriv
+#print axioms ContactElim.Compact.Envelope.translate
+#print axioms ContactElim.Compact.Envelope.origin_short
+#print axioms ContactElim.Compact.Envelope.linear_pos
+#print axioms ContactElim.Compact.Envelope.origin_speed
+#print axioms ContactElim.Compact.Envelope.linear_speed
+
+-- CompactQuarticTie
+#print axioms ContactElim.Compact.Envelope.c2_lower
+#print axioms ContactElim.Compact.Envelope.c3_lower
+#print axioms ContactElim.Compact.Envelope.c4_lower
+
+-- CompactRadialDefect
+#print axioms ContactElim.Compact.radial_defect
+
+-- CompactRimChart
+#print axioms ContactElim.Compact.rim_chart_target
+#print axioms ContactElim.Compact.rim_selected
+#print axioms ContactElim.Compact.rim_selected_eq
+#print axioms ContactElim.Compact.pending_rim_not_inTube
+#print axioms ContactElim.Compact.Chart.selected_lt_disk
+#print axioms ContactElim.Compact.Chart.selected_le_disk
+#print axioms ContactElim.Compact.early_rim_comparison
+
+-- CompactSlidesFrame
+#print axioms ContactElim.Compact.slides_axial
+#print axioms ContactElim.Compact.slides_frame
+
+-- CompactTieData
+#print axioms ContactElim.Compact.tie_data
+
+-- CompactTubes
+#print axioms ContactElim.Compact.Envelope.late_level
+#print axioms ContactElim.Compact.tube_score
+#print axioms ContactElim.Compact.rim_in_tube
+
+-- CompactUnequal
+#print axioms ContactElim.Compact.unequal_disk_bound
+#print axioms ContactElim.Compact.weighted_disk_test
+#print axioms ContactElim.Compact.unequal_weighted
+#print axioms ContactElim.Compact.site_forward
+#print axioms ContactElim.Compact.unequal_forward
+#print axioms ContactElim.Compact.rim_direction
+
+-- CompactUnitMaximum
+#print axioms ContactElim.Compact.improving_active
+#print axioms ContactElim.Compact.slack_comparison
+#print axioms ContactElim.Compact.active_maximum
+#print axioms ContactElim.Compact.unit_maximum
+#print axioms ContactElim.Compact.unit_cut
+#print axioms ContactElim.Compact.active_cut
+#print axioms ContactElim.Compact.global_active
+
+-- CompactUnitTrial
+#print axioms ContactElim.Compact.selected_unit_trial
+#print axioms ContactElim.Compact.plane_cut
+
+-- CompactWitness
+#print axioms ContactElim.Compact.rimWitness_score
+#print axioms ContactElim.Compact.rimWitness_feasible
+#print axioms ContactElim.Compact.rim_not_max
+
+-- CompactWitnessBound
+#print axioms ContactElim.Compact.rim_angle_bound
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -2031,8 +2198,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 173 do
-    throwError m!"Expected the library root and 172 source modules, found {modules}"
+  unless modules == 208 do
+    throwError m!"Expected the library root and 207 source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

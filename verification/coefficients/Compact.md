@@ -1,6 +1,6 @@
 # A practical algebraic formula for the two-pad coefficient
 
-This is a computer-assisted derivation for the same quantity as [Theorem 58](../../paper/contact-jacobian.md#71-one-polynomial-for-every-positive-mass). The proof of the recursive selector is in Lean. The faster formula below uses analytical reductions, exact polynomial and rational checks, and an exhaustive binary64 interval calculation. The [formal checks](../CompactLean.md) now include the local roots, scale guards, score ties, small-residual cutoff through 0.19, a unique four-range proposal, the full closed-disk comparison and [analytic restrictions on the remaining trials](../CompactLean.md#what-remains-to-prove). The global subdivision remains outside Lean. Reproducing the result requires the full calculation in [Verification](#verification).
+This is a computer-assisted derivation for the same quantity as [Theorem 58](../../paper/contact-jacobian.md#71-one-polynomial-for-every-positive-mass). The proof of the recursive selector is in Lean. The faster formula below uses analytical reductions, exact polynomial and rational checks, and an exhaustive binary64 interval calculation. The [formal checks](../CompactLean.md) now include the local roots, scale guards, score ties, small-residual cutoff through 0.19, a unique four-range proposal, the full closed-disk comparison and [the exact unit-residual maximum on the nonlight range](../CompactLean.md#an-exact-maximum-on-the-unit-surface). The global subdivision remains outside Lean. Reproducing the result requires the full calculation in [Verification](#verification).
 
 ## Formula
 
@@ -128,6 +128,33 @@ On sufficiently narrow boxes every root displacement obeys $\delta=-Y f(R,p)+D_X
 
 Two clean builds produced [the same output](cover.txt) and identical mixed-box files on the same host. Each complete run visited **37,466,269** search boxes. The two-slide active-budget case used eight adjoining parameter ranges. No unresolved box remained. Together with the disk theorem and the small-residual proof this excludes any strictly better score. The four maximizing constructions supply the reverse inequalities.
 
+## A test for asymmetric double slides
+
+The following calculation is supplementary computer algebra outside Lean. It does not enter the proof of the unit maximum. Run `python -B -X utf8 verification/coefficients/pair_difference.py` with SymPy 1.14 and mpmath 1.3. The [script](pair_difference.py) checks an identity for all double slides and isolates two symmetric stationary examples.
+
+Take $w>0$ and write $v=-b$, so $b>0$. Put $u=1-rx$, $z=1-ry$, $i=1/\sqrt{u^2+w^2}$ and $j=1/\sqrt{z^2+b^2}$. The exact secant identity
+
+$$
+i-j=\frac{i^2j^2}{i+j}\left[r(u+z)(x-y)-(w+b)(w-b)\right]
+$$
+
+uses only the two radius equations. Subtract the axial stationarity rows and add the two signed transverse rows. Applying the product identity $ab-cd=((b+d)(a-c)+(a+c)(b-d))/2$ successively gives
+
+$$
+\binom{F-K}{G+J}=M\binom{x-y}{w-b}.
+$$
+
+The script defines $M$ in `pair_matrix` and verifies both components symbolically after clearing the positive denominators. An asymmetric stationary pair therefore requires $\det M=0$. A region on which the determinant has either strict sign can be discarded for that test.
+
+To check the limits of this method, use the larger-radius symmetric stationary candidate at each of two rational parameters. The script isolates the unique simple septic root above 1.3 at each parameter, verifies the reconstruction and budget equations algebraically and bounds the determinant using rational intervals.
+
+| $r$ | Mass in kg | Strict enclosure of $\det M$ |
+|---|---|---|
+| $57/100$ | $86/271$ | $(1/250,1/200)$ |
+| $29/50$ | $42/137$ | $(-1/100,-3/500)$ |
+
+The signs preclude a uniform positive lower bound covering both examples. These examples are symmetric. The two signs alone establish neither a connected branch between them nor an asymmetric stationary solution. A future formal exclusion can combine a local determinant test with a direct score bound where the sign is inconclusive.
+
 ## Verification
 
 Run the following from the repository root with Python 3.11 or later, SymPy 1.14.0, mpmath 1.3.0 and assertions enabled. Use a fresh private build directory for the executable. The checked platform used Windows x64, MSVC 19.44, C++20 and strict floating-point mode.
@@ -175,4 +202,4 @@ Use a fresh output file. Append `--save NEW.xz` to the last command to compress 
 | `r` | The centered interval refinement rejects the box. |
 | `u` or `v` | Uniqueness identifies the candidate before or after refinement respectively. |
 
-The old six-case search is retained for comparison. [no_inner_candidate](../../ContactJacobian/CompactExclusion.lean) removes both strict-interior trees. The [independent Lean rim proof](../CompactLean.md#why-a-slide-and-a-rim-must-spend-the-full-budget) removes the slack slide–rim case from the comparison with the proposed formula. The [new sign and symmetry restrictions](../../ContactJacobian/CompactRivals.lean) apply to possible counterexamples. The recorded trees predate those restrictions.
+The old six-case search is retained for comparison. [no_inner_candidate](../../ContactJacobian/CompactExclusion.lean) removes both strict-interior trees. The [independent Lean rim proof](../CompactLean.md#why-a-slide-and-a-rim-must-spend-the-full-budget) removes the slack slide–rim case from the comparison with the proposed formula. The [five-variable proof](../../ContactJacobian/CompactFiveCover.lean) and [full symmetric comparison](../../ContactJacobian/CompactEnvelope.lean) further reduce the outstanding work to the [two full-budget tests](../CompactLean.md#what-remains-to-prove). The smaller proofs are independent of the historical subdivision. The recorded trees predate those restrictions.
