@@ -2279,7 +2279,7 @@ Thus $B_2(m)$ is algebraic over $\mathbb Q(m)$. Lean defines the polynomial and 
 
 ## 72. Four mass ranges for the Euclidean coefficient
 
-Which trial forces the bound? The computer-assisted calculation gives four ranges for raw trials at unit drive with either unit guard. Lean verifies the first range, the 2 kg answer and the local ties. The global comparisons in the other ranges use a separate interval program.
+Which trial forces the bound? The computer-assisted calculation gives four ranges for raw trials at unit drive with either unit guard. Lean selects a unique proposal at every mass and proves optimality in the first range and at 2 kg. The other global comparisons use a separate interval program.
 
 Write $r=(2-m)/(2+3m)$ and $d=1-r$. In increasing order of mass, the changes occur at
 
@@ -2301,7 +2301,7 @@ $$
 
 ### What the root certificates establish
 
-Lean isolates the two score ties in separate 11-variable systems. The kernel checks integer bounds for the center corrections and the polynomial difference slopes. A contraction gives a unique zero inside each specified box. The two masses above are enclosed to 40 decimal places. This local uniqueness leaves open whether another configuration scores higher.
+Lean isolates the two score ties in separate 11-variable systems. The kernel checks integer bounds for the center corrections and the polynomial difference slopes. A contraction gives a unique zero inside each specified box. The two masses above are enclosed to 40 decimal places. The mixed selection below passes through both ties.
 
 A third system at $2/7$ kg proves the lower inequality above in Lean. The upper inequality still uses the global search. At 2 kg the symmetric score equals the exact sextic optimum. No radical formula is required.
 
@@ -2319,7 +2319,7 @@ $$
 V=(x-1+(1-rx)/t)^2+(w-w/t-aW)^2+d^2 y^2+a^2 W^2.
 $$
 
-At $V=1$ impose stationarity of $V-hU$ along the two free coordinates and the tangent to the second rim. Clearing denominators and adding the score gives seven integer equations. The calculation isolates their physical root in 132 parameter intervals with shared endpoints. Substitution recovers the raw trial.
+At $V=1$ impose stationarity of $V-hU$ along the free coordinates and the second rim. Lean isolates the mixed root on 74 closed parameter intervals. A weighted contraction works throughout each interval. At every join a smaller box in both neighbors contains a root. Uniqueness in each neighbor makes the two choices agree.
 
 ### One equation with auxiliary variables
 
@@ -2333,11 +2333,11 @@ The expansion has 5,759 terms and total degree 24. Each square must vanish. Only
 
 ### Checking the competitors
 
-**Theorem 59.** Take a nonnegative proposal $B$ from the indicated branch, including its sign and radius guards. For $m>m_L$ with $m\ne2$, it is optimal exactly when $B^2$ dominates the closed-disk score and every remaining stationary trial satisfies $U^3\le B^6 V$.
+**Theorem 59.** The guarded formulas select one nonnegative $B$ for each mass, with agreement at all three ties. For $m>m_L$ and $m\ne2$ it is optimal exactly when $B^2$ dominates the closed-disk score and every remaining stationary trial satisfies $U^3\le B^6 V$.
 
-**Proof.** Each proposal is a lower bound. On 54 parameter intervals, rational witnesses and a weighted energy estimate exclude $0<V\le0.19$. A maximum exists on the remaining compact set. For one sliding argument, the other may slide, lie on its rim or lie strictly inside. At $V=1$ the multiplier satisfies $0\le h\le3V/U$. At $V<1$ it equals $3V/U$. In the strictly inside case a variation of the second axial error rules out $V<1$. Testing the five remaining cases therefore suffices. Necessity follows by testing the original inequality.
+**Proof.** Each proposal gives a lower bound. An energy estimate on 54 cells excludes $0<V\le0.19$. A maximum exists on the remaining compact set. If one argument slides and the other lies strictly inside, stationarity forces $h=d^2$. After reflection take $w\ge0$. Eliminating the common shift from the angular equation forces $v<-1$, contradicting the second disk. This leaves two slides or one slide and one rim, each at full or slack budget. Necessity follows from the original inequality.
 
-**Verification.** [CompactCriterion.lean](../ContactJacobian/CompactCriterion.lean) proves this equivalence. The [global search](../verification/coefficients/Compact.md) checks the remaining comparisons outside Lean. The expansion of the recursive two-variable polynomial remains open.
+**Verification.** [Selection](../ContactJacobian/CompactSelector.lean) and [the comparison test](../ContactJacobian/CompactOutstanding.lean) are formal. The [global search](../verification/coefficients/Compact.md) uses its own 132 mixed boxes. The remaining dominance proof is open in Lean.
 
 ## 74. Correspondence with the Lean formalization
 
@@ -2361,9 +2361,9 @@ The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `Cont
 
 **Theorems 30–32.** [`ShiftTransfer`](../ContactJacobian/ShiftTransfer.lean) and [`Sensitivity`](../ContactJacobian/Sensitivity.lean) give the tests. [`Directional`](../ContactJacobian/Directional.lean) and [`LoadExample`](../ContactJacobian/LoadExample.lean) cover the limits and the load kink.
 
-**Theorems 33–59.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactCriterion](../ContactJacobian/CompactCriterion.lean) gives the optimality test.
+**Theorems 33–59.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactOutstanding](../ContactJacobian/CompactOutstanding.lean) gives the final test.
 
-Lean 4.19.0 and Mathlib c44e0c8e give 1,059 public reports. The audit of all safe declarations in 125 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
+Lean 4.19.0 and Mathlib c44e0c8e give 1,101 public reports. The audit of all safe declarations in 137 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
 
 *See [checks](../verification/README.md#working-manuscript), [studies](README.md), [credits](credits.md) and [prior art](prior-art.md). Independent review remains open.*
 

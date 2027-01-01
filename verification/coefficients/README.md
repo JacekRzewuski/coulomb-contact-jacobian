@@ -28,10 +28,14 @@ python -B verification/coefficients/lean_crossing.py --check
 python -B verification/coefficients/lean_symmetric.py
 python -B verification/coefficients/lean_disk_gap.py
 python -B verification/coefficients/lean_mixed.py
+python -B verification/coefficients/lean_tube.py --check
+python -B verification/coefficients/lean_tube.py --check --joins
 python -B verification/coefficients/lean_controls.py
 ~~~
 
 The [cell generator](lean_cells.py) compares the 54 rational cells with the marked Lean theorem. The [crossing generator](lean_crossing.py) compares three proposed decimal centers and preconditioners with the actual arrays. The [symmetric calculation](lean_symmetric.py) and [disk comparison](lean_disk_gap.py) supply exact polynomial identities. The [mixed witness](lean_mixed.py) prints a separate 20-place rational lower-bound proof. [Controls](lean_controls.py) verifies the polynomial division at 2 kg and invokes the built Lean package to reject a displaced center and a singular preconditioner. Use `--division-only` for arithmetic alone.
+
+The [mixed generator](lean_tube.py) uses the existing mixed solver and NumPy for floating proposals. The tested environment used NumPy 2.3.5, mpmath 1.4.1 and SymPy 1.14.0. Use `--output NEW.lean` to write a new file or `--check` to compare with the committed source. Add `--joins` for the endpoint data. Different floating libraries may propose other rounded integers. The [kernel tests](../CompactLean.md#one-mixed-root-throughout-the-interval) check the actual committed inputs. They require neither Python nor the C++ cover. The controls also check that zero width, a missing join and a moved join are rejected.
 
 The optional `--write` flag on the cell and disk generators replaces the marked portion of their Lean source. The optional `--append-certificates` mode of the symmetric helper is intended for preparing its initial generated section and refuses to replace an existing section. Review every source change and rebuild the package. Generating data alone cannot certify a theorem.
 

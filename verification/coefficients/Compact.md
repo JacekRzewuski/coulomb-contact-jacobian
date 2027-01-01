@@ -1,6 +1,6 @@
 # A practical algebraic formula for the two-pad coefficient
 
-This is a computer-assisted derivation for the same quantity as [Theorem 58](../../paper/contact-jacobian.md#71-one-polynomial-for-every-positive-mass). The proof of the recursive selector is in Lean. The faster formula below uses analytical reductions, exact polynomial and rational checks, and an exhaustive binary64 interval calculation. The [formal checks](../CompactLean.md) now include the local roots, scale guards, score ties, small-residual cutoff through 0.19 and reduction to five stationary comparisons. The global subdivision remains outside Lean. Reproducing the result requires the full calculation in [Verification](#verification).
+This is a computer-assisted derivation for the same quantity as [Theorem 58](../../paper/contact-jacobian.md#71-one-polynomial-for-every-positive-mass). The proof of the recursive selector is in Lean. The faster formula below uses analytical reductions, exact polynomial and rational checks, and an exhaustive binary64 interval calculation. The [formal checks](../CompactLean.md) now include the local roots, scale guards, score ties, small-residual cutoff through 0.19, a unique four-range proposal and reduction to four stationary comparisons. The global subdivision remains outside Lean. Reproducing the result requires the full calculation in [Verification](#verification).
 
 ## Formula
 
@@ -94,7 +94,7 @@ $$
 K=(d^2-h)y,\qquad J=-a(B_0+E)-h(v-gW).
 $$
 
-Strictly inside, require $K=J=0$ and $h=d^2$ since $y=0$ would force $z=1$. On the rim replace this pair by $vK+rzJ=0$ and $z^2+v^2=1$. Finally use $V=1$ or $hU=3V$. These five equations in five unknowns give six tests, including non-symmetric double slides. A subsequent [Lean proof](../../ContactJacobian/CompactInterior.lean) excludes a strictly interior second argument at inactive budget, reducing the outstanding cases to five. All tests may keep extra points. Discarding a box requires a necessary condition to fail or a proof that every possible solution in it is already accounted for.
+Strictly inside, require $K=J=0$ and $h=d^2$ since $y=0$ would force $z=1$. On the rim replace this pair by $vK+rzJ=0$ and $z^2+v^2=1$. Finally use $V=1$ or $hU=3V$. These five equations in five unknowns give six tests, including non-symmetric double slides. The [first exclusion](../../ContactJacobian/CompactInterior.lean) rules out a strictly interior second argument at inactive budget. An [angular argument](../../ContactJacobian/CompactExclusion.lean) now excludes this geometry at either budget, leaving four cases. The original numerical program still runs all six. All tests may keep extra points. Discarding a box requires a necessary condition to fail or a proof that every possible solution in it is already accounted for.
 
 ### Certifying the branches
 
@@ -105,6 +105,8 @@ p-Y f(R,p)+D_X\Delta.
 $$
 
 Strict inclusion of the displacement in the symmetric box $\Delta$ bounds the weighted row sums of $D_X$ strictly below one, using the box radii as weights. In particular $Y$ is invertible and contraction gives one solution for every parameter. For separate uniqueness checks the program searches for positive weights $b$ with $|D_X|b<b$ by outward arithmetic. This proves injectivity for zeros on the convex box even when the box itself is too small to prove existence. Numerical centers and inverses only propose tests. These are standard [Krawczyk and interval Newton methods](https://na.math.kit.edu/alefeld/download/1994_Efficient_Numerical_Validation_of_Solution_of_Nonlinear_Systems.pdf#page=3).
+
+The [Lean selection proof](../CompactLean.md#one-mixed-root-throughout-the-interval) uses an independent set of 74 cells and 73 junction boxes. It identifies the same three isolated trials. No identification of every Lean enclosure with a numerical enclosure is assumed.
 
 The verified boxes lie on the appropriate sliding and rim branches. At shared endpoints, injectivity on the hull of adjacent boxes identifies their solutions, giving continuous branches. Injectivity on the hull with the exchanged and reflected box forces symmetry on the symmetric branch. The transverse coordinate exceeds 1.3 there, so [the unique septic root](Symmetric.md) applies. For the mixed branch the parameter and coordinate bounds in the TSV are exact decimal representations of dyadic endpoints. The positive scale is recovered from the first norm. The [point certificates](Isolate.md) check containment in the appropriate box.
 

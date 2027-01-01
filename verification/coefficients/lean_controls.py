@@ -33,6 +33,7 @@ def reduction():
 def negative_controls():
     source = """
 import ContactJacobian.CompactCertificates
+import ContactJacobian.CompactSelector
 open ContactElim.Compact.Check ContactElim.Compact.Certificates
 
 def displaced : ContactElim.Compact.Check.Test 11 :=
@@ -49,12 +50,22 @@ example : ¬singular.Valid := by
   intro valid
   exact Bool.false_ne_true ((show singular.lipOK 1 1 = false by decide +kernel).symm.trans
     (valid.2.2 1 1))
+
+open ContactElim.Compact.Chart
+set_option maxHeartbeats 24000000
+set_option maxRecDepth 8192
+def initial : Cell := chain[0]'(by decide +kernel)
+def badWidth : Cell := { initial with width := fun i => if i=2 then 0 else initial.width i }
+def badJoin : Cell := { joins[0]'(by decide +kernel) with mid := initial.mid }
+example : badWidth.good = false := by decide +kernel
+example : glued chain joins.tail = false := by decide +kernel
+example : glued chain (badJoin :: joins.tail) = false := by decide +kernel
 """
     proc = sp.run(["lake","env","lean","--stdin"],cwd=Path.cwd(),input=source.encode(),
                   stdout=sp.PIPE,stderr=sp.STDOUT)
     if proc.returncode or proc.stdout.strip():
         raise RuntimeError(proc.stdout.decode("utf-8","replace"))
-    print("Lean rejected the displaced center and zero preconditioner.")
+    print("Lean rejected the displaced center, zero preconditioner, zero width, missing join and shifted join.")
 
 
 if __name__ == "__main__":

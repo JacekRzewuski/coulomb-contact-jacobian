@@ -10,7 +10,7 @@ The working [comprehensive article](contact-jacobian.md) ([Word](contact-jacobia
 
 ## Scope and overlap
 
-Paper A develops the impulse derivative, sharp rank, first-order transfer to nonlinear inputs and the guided two-site realization. Paper B uses the switch test and binary inverse before proving global convergence under contraction and a separate sharp Newton rate at a singular tied root. It shows a smooth two-cycle and proves convergence with a reference iteration for every positive tied mass. Its inner cost has no uniform bound. An algebraic extension classifies negative parameters. Paper C analyzes the solution map under controlled load changes and proves local and global error bounds, sharp limiting constants and the exact rate of a simultaneous fixed-point iteration for tied pads. It gives the sharp maximum and Euclidean coefficients at all positive masses. Lean proves the Galois obstruction and constructs a finite algebraic selection rule. The explicit quartic radical evaluation remains a separate mathematical deduction. A separate [interval calculation](../verification/coefficients/Compact.md) in [Sections 72–73](contact-jacobian.md#72-four-mass-ranges-for-the-euclidean-coefficient) and [Paper C, Sections 36–37](paper-c/existence-multiplicity-stability.md#36-four-mass-ranges-for-the-euclidean-coefficient) gives four Euclidean mass ranges and numerical transitions. Theorem 59 gives the precise comparison still required for global optimality. Lean now verifies local root isolation, both score ties, the small-residual exclusion and the reduction to five stationary cases. The papers share one formalization. Their common examples and lemmas count once.
+Paper A develops the impulse derivative, sharp rank, first-order transfer to nonlinear inputs and the guided two-site realization. Paper B uses the switch test and binary inverse before proving global convergence under contraction and a separate sharp Newton rate at a singular tied root. It shows a smooth two-cycle and proves convergence with a reference iteration for every positive tied mass. Its inner cost has no uniform bound. An algebraic extension classifies negative parameters. Paper C analyzes the solution map under controlled load changes and proves local and global error bounds, sharp limiting constants and the exact rate of a simultaneous fixed-point iteration for tied pads. It gives the sharp maximum and Euclidean coefficients at all positive masses. Lean proves the Galois obstruction and constructs a finite algebraic selection rule. The explicit quartic radical evaluation remains a separate mathematical deduction. A separate [interval calculation](../verification/coefficients/Compact.md) in [Sections 72–73](contact-jacobian.md#72-four-mass-ranges-for-the-euclidean-coefficient) and [Paper C, Sections 36–37](paper-c/existence-multiplicity-stability.md#36-four-mass-ranges-for-the-euclidean-coefficient) gives four Euclidean mass ranges and numerical transitions. Theorem 59 gives the precise comparison still required for global optimality. Lean proves uniqueness of the four-range proposal, including the mixed branch and all three ties. A slide with a strictly interior second argument is excluded. Four stationary cases remain for comparison. The papers share one formalization. Their common examples and lemmas count once.
 
 Paper C compares its one-contact classification with [earlier planar and spatial examples](prior-art.md#two-exact-reductions-for-the-original-interval). Its tied-pad classification covers every signed drive in the specified mechanism. Fixed-load continuation under response changes, moving geometry, general compatibility of selections and independent mechanical validation remain open.
 
@@ -151,7 +151,7 @@ The 134 additional reports include the [decimal midpoint](contact-jacobian.md#63
 
 ### Supporting results for Theorem 59
 
-The [formal verification guide](../verification/CompactLean.md) distinguishes local interval roots from the remaining global comparisons. The 177 new public proofs are listed below. The input arrays in [CompactProposals](../ContactJacobian/CompactProposals.lean) contain definitions only.
+The [formal verification guide](../verification/CompactLean.md) distinguishes local interval roots from the remaining global comparisons. The 177 initial proofs and 42 further public results are listed below. The input arrays in [CompactProposals](../ContactJacobian/CompactProposals.lean) contain definitions only.
 
 - **CompactInterval** [exact_point](../ContactJacobian/CompactInterval.lean#L31-L31), [lift](../ContactJacobian/CompactInterval.lean#L33-L42), [plus](../ContactJacobian/CompactInterval.lean#L44-L52), [times](../ContactJacobian/CompactInterval.lean#L54-L68), [bound](../ContactJacobian/CompactInterval.lean#L73-L88), [encloses](../ContactJacobian/CompactInterval.lean#L136-L142), [varies](../ContactJacobian/CompactInterval.lean#L144-L151), [difference](../ContactJacobian/CompactInterval.lean#L153-L168).
 
@@ -197,6 +197,30 @@ The [formal verification guide](../verification/CompactLean.md) distinguishes lo
 
 - **CompactDecision** [closed_nonnegative](../ContactJacobian/CompactDecision.lean#L14-L18), [symmetric_beats_disk](../ContactJacobian/CompactDecision.lean#L20-L24), [exterior_proposal](../ContactJacobian/CompactDecision.lean#L26-L38), [two_sevenths](../ContactJacobian/CompactDecision.lean#L40-L68), [symmetric_test](../ContactJacobian/CompactDecision.lean#L70-L82), [disk_test](../ContactJacobian/CompactDecision.lean#L84-L91), [mixed_test](../ContactJacobian/CompactDecision.lean#L93-L104).
 
+- **CompactExclusion** [inner_impossible](../ContactJacobian/CompactExclusion.lean#L141-L169), [nonlight_parameter](../ContactJacobian/CompactExclusion.lean#L171-L175), [no_inner_candidate](../ContactJacobian/CompactExclusion.lean#L177-L188), [boundary_iff](../ContactJacobian/CompactExclusion.lean#L195-L202), [boundary_cut](../ContactJacobian/CompactExclusion.lean#L204-L207).
+
+- **CompactRim** [rim_core_of_stationary](../ContactJacobian/CompactRim.lean#L34-L48), [rim_core](../ContactJacobian/CompactRim.lean#L50-L56), [rim_mixedScore](../ContactJacobian/CompactRim.lean#L58-L64), [core_rim](../ContactJacobian/CompactRim.lean#L66-L84).
+
+- **CompactDouble** [symmetric_candidate_score](../ContactJacobian/CompactDouble.lean#L38-L109), [symmetric_candidate_comparison](../ContactJacobian/CompactDouble.lean#L111-L120), [closed_at_least_one](../ContactJacobian/CompactDouble.lean#L122-L129), [symmetric_axial_score](../ContactJacobian/CompactDouble.lean#L131-L168), [symmetric_axial_comparison](../ContactJacobian/CompactDouble.lean#L170-L177), [symmetric_candidate_comparison_without_transverse_guard](../ContactJacobian/CompactDouble.lean#L179-L188).
+
+- **CompactTube** [isolate](../ContactJacobian/CompactTube.lean#L277-L315).
+
+- **CompactChart** [isolate_raw](../ContactJacobian/CompactChart.lean#L121-L126), [isolate](../ContactJacobian/CompactChart.lean#L128-L141), [mixed](../ContactJacobian/CompactChart.lean#L143-L149).
+
+- **CompactChain** [chain_good](../ContactJacobian/CompactChain.lean#L975-L1051).
+
+- **CompactJoins** [joins_good](../ContactJacobian/CompactJoins.lean#L962-L1037).
+
+- **CompactGlue** [agree](../ContactJacobian/CompactGlue.lean#L142-L150).
+
+- **CompactCoverage** [covered](../ContactJacobian/CompactCoverage.lean#L33-L46), [mixed_exists](../ContactJacobian/CompactCoverage.lean#L50-L55), [mixed_nonnegative](../ContactJacobian/CompactCoverage.lean#L57-L60), [all_proposals](../ContactJacobian/CompactCoverage.lean#L62-L69), [auxiliary_exists](../ContactJacobian/CompactCoverage.lean#L71-L77).
+
+- **CompactAnchors** [selected_mixed](../ContactJacobian/CompactAnchors.lean#L17-L23), [selected_disk](../ContactJacobian/CompactAnchors.lean#L73-L79), [selected_symmetric](../ContactJacobian/CompactAnchors.lean#L81-L90), [selected_pad](../ContactJacobian/CompactAnchors.lean#L92-L115).
+
+- **CompactSelector** [connected_cells](../ContactJacobian/CompactSelector.lean#L15-L15), [selected_unique](../ContactJacobian/CompactSelector.lean#L17-L23), [four_proposal](../ContactJacobian/CompactSelector.lean#L36-L47), [four_unique](../ContactJacobian/CompactSelector.lean#L88-L101), [selected_spec](../ContactJacobian/CompactSelector.lean#L105-L107), [selected_polynomial](../ContactJacobian/CompactSelector.lean#L109-L113).
+
+- **CompactOutstanding** [selected_ties](../ContactJacobian/CompactOutstanding.lean#L14-L25), [selected_pad_interval](../ContactJacobian/CompactOutstanding.lean#L27-L38), [accounted_bound](../ContactJacobian/CompactOutstanding.lean#L46-L57), [selected_test](../ContactJacobian/CompactOutstanding.lean#L67-L90), [global_iff](../ContactJacobian/CompactOutstanding.lean#L92-L106).
+
 ## Shared source and reproducibility
 
 Model declarations use `Photon.Contact`. The selector and its polynomial projection results use `ContactElim`. The library uses the [pinned Lean toolchain](../lean-toolchain) and [dependency manifest](../lake-manifest.json). From the repository root run
@@ -209,7 +233,7 @@ lake env lean verification/Inventory.lean
 
 The [verification record](../verification/README.md) explains the whole-library audit, the narrower theorem inventory and the influence of compiled dependencies. The [credits](credits.md) distinguish source attribution and AI assistance from the human manuscript byline. No journal acceptance, independent review or historical priority is implied.
 
-The three manuscripts identify the same 127 Lean sources, including the root, audit and inventory. From the working tree run the following Python 3 code.
+The three manuscripts identify the same 139 Lean sources, including the root, audit and inventory. From the working tree run the following Python 3 code.
 
 ```python
 from hashlib import sha256
@@ -224,4 +248,4 @@ lines = [
 print(len(lines), sha256("".join(lines).encode("utf-8")).hexdigest())
 ```
 
-Expected output for the expanded papers is `127 7f9fae549de4dc2a96ef2bb9c0226f5a66e1ed6aa31fccdff1188ebe435ee097`. The v0.7.0 editions used `48 73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`. The [working verification record](../verification/README.md#working-manuscript) also covers the toolchain and Lake files. The [stored manifest](../verification/inputs.sha256) belongs to v0.7.0.
+Expected output for the expanded papers is `139 02598d7fe63b016dab0f6de6774b9b3e40f4f933631b794c06a3a025c8ddc01d`. The v0.7.0 editions used `48 73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`. The [working verification record](../verification/README.md#working-manuscript) also covers the toolchain and Lake files. The [stored manifest](../verification/inputs.sha256) belongs to v0.7.0.

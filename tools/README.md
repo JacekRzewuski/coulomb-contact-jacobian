@@ -1,5 +1,7 @@
 # Project tools
 
+For the four-range selection proof, [generate or compare the mixed cells and junctions](../verification/coefficients/README.md#lean-certificate-inputs) with `lean_tube.py`. The inputs are checked in Lean. The [formal scope](../verification/CompactLean.md) distinguishes selection from global optimality.
+
 Use the repository root as the working directory. Keep source files here or in [verification](../verification/README.md). Choose fresh output locations outside the checkout for temporary runs. Preserve the bytes of a published snapshot. A working run can be compared with its own inputs independently of the tagged record.
 
 ## Verification

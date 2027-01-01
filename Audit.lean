@@ -1774,6 +1774,72 @@ import Lean.Util.CollectAxioms
 #print axioms ContactElim.Compact.Certificates.disk_tie
 #print axioms ContactElim.Compact.Certificates.sym_tie
 
+-- CompactAnchors
+#print axioms ContactElim.Compact.Chart.selected_mixed
+#print axioms ContactElim.Compact.Chart.selected_disk
+#print axioms ContactElim.Compact.Chart.selected_symmetric
+#print axioms ContactElim.Compact.Chart.selected_pad
+
+-- CompactChain
+#print axioms ContactElim.Compact.Chart.chain_good
+
+-- CompactChart
+#print axioms ContactElim.Compact.Chart.Cell.isolate_raw
+#print axioms ContactElim.Compact.Chart.Cell.isolate
+#print axioms ContactElim.Compact.Chart.Cell.mixed
+
+-- CompactCoverage
+#print axioms ContactElim.Compact.Chart.covered
+#print axioms ContactElim.Compact.mixed_exists
+#print axioms ContactElim.Compact.mixed_nonnegative
+#print axioms ContactElim.Compact.all_proposals
+#print axioms ContactElim.Compact.auxiliary_exists
+
+-- CompactDouble
+#print axioms ContactElim.Compact.symmetric_candidate_score
+#print axioms ContactElim.Compact.symmetric_candidate_comparison
+#print axioms ContactElim.Compact.closed_at_least_one
+#print axioms ContactElim.Compact.symmetric_axial_score
+#print axioms ContactElim.Compact.symmetric_axial_comparison
+#print axioms ContactElim.Compact.symmetric_candidate_comparison_without_transverse_guard
+
+-- CompactExclusion
+#print axioms ContactElim.Compact.inner_impossible
+#print axioms ContactElim.Compact.nonlight_parameter
+#print axioms ContactElim.Compact.no_inner_candidate
+#print axioms ContactElim.Compact.boundary_iff
+#print axioms ContactElim.Compact.boundary_cut
+
+-- CompactGlue
+#print axioms ContactElim.Compact.Chart.agree
+
+-- CompactJoins
+#print axioms ContactElim.Compact.Chart.joins_good
+
+-- CompactOutstanding
+#print axioms ContactElim.Compact.selected_ties
+#print axioms ContactElim.Compact.selected_pad_interval
+#print axioms ContactElim.Compact.accounted_bound
+#print axioms ContactElim.Compact.selected_test
+#print axioms ContactElim.Compact.global_iff
+
+-- CompactRim
+#print axioms ContactElim.Compact.rim_core_of_stationary
+#print axioms ContactElim.Compact.rim_core
+#print axioms ContactElim.Compact.rim_mixedScore
+#print axioms ContactElim.Compact.core_rim
+
+-- CompactSelector
+#print axioms ContactElim.Compact.Chart.connected_cells
+#print axioms ContactElim.Compact.Chart.selected_unique
+#print axioms ContactElim.Compact.four_proposal
+#print axioms ContactElim.Compact.four_unique
+#print axioms ContactElim.Compact.selected_spec
+#print axioms ContactElim.Compact.selected_polynomial
+
+-- CompactTube
+#print axioms ContactElim.Compact.Check.Tube.isolate
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -1788,8 +1854,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 125 do
-    throwError m!"Expected the library root and 124 source modules, found {modules}"
+  unless modules == 137 do
+    throwError m!"Expected the library root and 136 source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}
