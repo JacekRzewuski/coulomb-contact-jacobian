@@ -16,6 +16,25 @@ The [calculator](tied_compact.py) encloses the winning value. It calls [the loca
 
 The optional [search](tied_search.py) runs SciPy SLSQP on all four raw coordinates. For example, use `python -B verification/coefficients/tied_search.py --starts 8 1/4 2/7 1/3 2`. The output gives mass, parameter, candidate value, two axial errors, two raw second components, squared residual, two projection scales and solver success. Even failed solver points within the numerical feasibility tolerance may appear. This exploratory tool supplied leads only. Reproduce the certificates before relying on any value.
 
+The [subdivision trace](Compact.md#subdivision-trace) records the numerical decisions behind the search. Use `python -B verification/coefficients/check_cover_trace.py` to check its structure.
+
+## Lean certificate inputs
+
+The [scope and derivation](../CompactLean.md) state which conclusions come from Lean. Run from a built checkout with Python 3.11 or later, SymPy 1.14, mpmath 1.3 and assertions enabled.
+
+~~~sh
+python -B verification/coefficients/lean_cells.py --check
+python -B verification/coefficients/lean_crossing.py --check
+python -B verification/coefficients/lean_symmetric.py
+python -B verification/coefficients/lean_disk_gap.py
+python -B verification/coefficients/lean_mixed.py
+python -B verification/coefficients/lean_controls.py
+~~~
+
+The [cell generator](lean_cells.py) compares the 54 rational cells with the marked Lean theorem. The [crossing generator](lean_crossing.py) compares three proposed decimal centers and preconditioners with the actual arrays. The [symmetric calculation](lean_symmetric.py) and [disk comparison](lean_disk_gap.py) supply exact polynomial identities. The [mixed witness](lean_mixed.py) prints a separate 20-place rational lower-bound proof. [Controls](lean_controls.py) verifies the polynomial division at 2 kg and invokes the built Lean package to reject a displaced center and a singular preconditioner. Use `--division-only` for arithmetic alone.
+
+The optional `--write` flag on the cell and disk generators replaces the marked portion of their Lean source. The optional `--append-certificates` mode of the symmetric helper is intended for preparing its initial generated section and refuses to replace an existing section. Review every source change and rebuild the package. Generating data alone cannot certify a theorem.
+
 ## Decimal and iteration checks
 
 ```sh

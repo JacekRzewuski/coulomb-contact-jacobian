@@ -9,6 +9,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
+#include <filesystem>
 #include <iomanip>
 #include <string>
 #include <cfenv>
@@ -311,6 +312,10 @@ struct Cover {
     unsigned long long nodes=0,local=0,miss=0,refines=0;
     int maxDepth=0;
     double floor2;
+    // Optional preorder witness. Only completed trees get a newline. A
+    // consumer must check both topology and arithmetic before trusting a leaf.
+    std::ostream *trace=nullptr;
+    void record(char code) const { if(trace)trace->put(code); }
     // Projection and residual tests plus common multiplier h.
     bool possible(I r,Box &b,double lower){
         I x=b[0],w=b[1],y=b[2],v=b[3],W=w+v;
@@ -403,15 +408,19 @@ struct Cover {
     }
     void visit(I r,Box b,int depth){
         nodes++;maxDepth=max(maxDepth,depth);
-        if(mode==Slide && b[0].l>b[2].h)return;
+        if(mode==Slide && b[0].l>b[2].h){record('o');return;}
         double lower=reference(r.l).l;
-        if(!possible(r,b,lower))return;
+        if(!possible(r,b,lower)){record('p');return;}
+        bool refined=false;
         double diam=0;
         for(int i=0;i<4;i++)diam=max(diam,b[i].width());
         if(diam<.05 && r.width()<.006){
-            if(covered(r,b))return;
+            if(covered(r,b)){record('u');return;}
             refines++;
-            if(!refine(r,b) || !possible(r,b,lower) || covered(r,b))return;
+            refined=true;
+            if(!refine(r,b)){record('r');return;}
+            if(!possible(r,b,lower)){record('q');return;}
+            if(covered(r,b)){record('v');return;}
         }
         int j=N;
         double size=6*r.width();
@@ -427,6 +436,7 @@ struct Cover {
             if(miss>3)throw std::runtime_error("unresolved");
             return;
         }
+        record(static_cast<char>((refined?'A':'0')+j));
         if(j==N){
             visit({r.l,r.mid()},b,depth+1);
             visit({r.mid(),r.h},b,depth+1);
@@ -438,6 +448,7 @@ struct Cover {
     bool run(I r){
         Box b{I(-1,3),I(0,5),I(-1,3),I(-5,5),I(0,1)};
         visit(r,b,0);
+        if(!miss)record('\n');
         std::printf("r=[%.10g,%.10g] mode=%d boundary=%d nodes=%llu refinements=%llu unique=%llu unresolved=%llu depth=%d\n",
                     r.l,r.h,mode,boundary,nodes,refines,local,miss,maxDepth);
         std::fflush(stdout);return miss==0;
@@ -520,9 +531,16 @@ int main(int argc,char **argv){
         checkBranches();
         if(argc==3 && std::string(argv[1])=="--boxes"){exportBoxes(argv[2]);return 0;}
         if(argc==2 && std::string(argv[1])=="--branches")return 0;
-        if(argc!=1)throw std::runtime_error("use --boxes FILE, --branches or no arguments");
+        std::ofstream trace;
+        if(argc==3 && std::string(argv[1])=="--trace"){
+            if(std::filesystem::exists(argv[2]))throw std::runtime_error("trace already exists");
+            trace.exceptions(std::ios::badbit|std::ios::failbit);
+            trace.open(argv[2],std::ios::binary);
+            trace<<"CC1\n";
+        }else if(argc!=1)throw std::runtime_error("use --boxes FILE, --trace FILE, --branches or no arguments");
         for(int k=0;k<3;k++)for(int e=1;e>=0;e--){
             Cover c{Mode(k),e==1};c.floor2=.19;
+            if(trace.is_open())c.trace=&trace;
             if(k==0 && e==1){
                 const double points[]={left,.1,bothLow,.563,.569,.58,.6,rimHigh,right};
                 for(int j=1;j<9;j++){
@@ -532,6 +550,7 @@ int main(int argc,char **argv){
             }else require(c.run({left,right}),"cover");
         }
         require(!std::fetestexcept(FE_INVALID|FE_DIVBYZERO|FE_OVERFLOW),"exceptional arithmetic");
+        if(trace.is_open()){trace<<"END\n";trace.close();}
         std::puts("All six cases passed. Use with the separate small-residual certificate.");
         return 0;
     } catch(const std::exception &e){std::fprintf(stderr,"%s\n",e.what());return 1;}

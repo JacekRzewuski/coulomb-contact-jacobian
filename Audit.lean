@@ -1553,6 +1553,227 @@ import Lean.Util.CollectAxioms
 #print axioms ContactElim.two_enclosure
 #print axioms ContactElim.asymmetric_check
 
+-- CompactCells
+#print axioms ContactElim.Compact.Cells.fixed_lower
+#print axioms ContactElim.Compact.Cells.inside_lower
+#print axioms ContactElim.Compact.Cells.cell_small
+#print axioms ContactElim.Compact.Cells.nonmaximum
+
+-- CompactCertificates
+#print axioms ContactElim.Compact.Certificates.pad_valid
+#print axioms ContactElim.Compact.Certificates.disk_valid
+#print axioms ContactElim.Compact.Certificates.sym_valid
+
+-- CompactCoordinates
+#print axioms ContactElim.Compact.Coordinates.U_eq
+#print axioms ContactElim.Compact.Coordinates.rawV_eq
+#print axioms ContactElim.Compact.Coordinates.represent
+#print axioms ContactElim.Compact.Coordinates.scores
+#print axioms ContactElim.Compact.Coordinates.exchange_scores
+#print axioms ContactElim.Compact.Coordinates.reflect_scores
+#print axioms ContactElim.Compact.Coordinates.radius0_exchange
+#print axioms ContactElim.Compact.Coordinates.radius1_exchange
+#print axioms ContactElim.Compact.Coordinates.radius0_reflect
+#print axioms ContactElim.Compact.Coordinates.radius1_reflect
+#print axioms ContactElim.Compact.Coordinates.ordered
+#print axioms ContactElim.Compact.Coordinates.oriented
+#print axioms ContactElim.Compact.Coordinates.normalized
+#print axioms ContactElim.Compact.Coordinates.first_bounds
+#print axioms ContactElim.Compact.Coordinates.second_bounds
+
+-- CompactCriterion
+#print axioms ContactElim.Compact.disk_endpoint
+#print axioms ContactElim.Compact.mixed_endpoint
+#print axioms ContactElim.Compact.endpoint_order
+#print axioms ContactElim.Compact.symmetric_domain
+#print axioms ContactElim.Compact.symmetric_unique
+#print axioms ContactElim.Compact.proposal_lower
+#print axioms ContactElim.Compact.proposal_zero
+#print axioms ContactElim.Compact.at_two
+#print axioms ContactElim.Compact.verification_iff
+#print axioms ContactElim.Compact.guarded_optimal
+
+-- CompactCrossing
+#print axioms ContactElim.Compact.Certificates.interpretation
+#print axioms ContactElim.Compact.Certificates.pad_parameter
+#print axioms ContactElim.Compact.Certificates.disk_equality
+#print axioms ContactElim.Compact.Certificates.symmetric_equality
+
+-- CompactDecision
+#print axioms ContactElim.Compact.closed_nonnegative
+#print axioms ContactElim.Compact.symmetric_beats_disk
+#print axioms ContactElim.Compact.exterior_proposal
+#print axioms ContactElim.Compact.two_sevenths
+#print axioms ContactElim.Compact.symmetric_test
+#print axioms ContactElim.Compact.disk_test
+#print axioms ContactElim.Compact.mixed_test
+
+-- CompactDirections
+#print axioms ContactElim.Compact.Directions.inverseRadius_derivative
+#print axioms ContactElim.Compact.Directions.derivative_U
+#print axioms ContactElim.Compact.Directions.derivative_V
+#print axioms ContactElim.Compact.Directions.rotation_circle
+#print axioms ContactElim.Compact.Directions.path_zero
+#print axioms ContactElim.Compact.Directions.path_derivative
+#print axioms ContactElim.Compact.Directions.rim_path_radius
+#print axioms ContactElim.Compact.Directions.raw_eq_smooth
+#print axioms ContactElim.Compact.Directions.path_stratum
+#print axioms ContactElim.Compact.Directions.raw_derivative
+#print axioms ContactElim.Compact.Directions.attain
+#print axioms ContactElim.Compact.Directions.necessary
+#print axioms ContactElim.Compact.Directions.derivative_coefficients
+#print axioms ContactElim.Compact.Directions.inner_first_ne_zero
+#print axioms ContactElim.Compact.Directions.stationary
+
+-- CompactDiskGap
+#print axioms ContactElim.Compact.disk_gap
+#print axioms ContactElim.Compact.disk_gap_coefficient
+
+-- CompactGlobal
+#print axioms ContactElim.Compact.score_large
+#print axioms ContactElim.Compact.stationary_cut
+
+-- CompactInterior
+#print axioms ContactElim.Compact.Directions.inner_active
+
+-- CompactInterval
+#print axioms ContactElim.Compact.Check.Ball.exact_point
+#print axioms ContactElim.Compact.Check.Ball.lift
+#print axioms ContactElim.Compact.Check.Ball.plus
+#print axioms ContactElim.Compact.Check.Ball.times
+#print axioms ContactElim.Compact.Check.Ball.bound
+#print axioms ContactElim.Compact.Check.Term.encloses
+#print axioms ContactElim.Compact.Check.Term.varies
+#print axioms ContactElim.Compact.Check.Term.difference
+
+-- CompactMaximum
+#print axioms ContactElim.Compact.Maximum.attained
+
+-- CompactMixed
+#print axioms ContactElim.Compact.Mixed.parameter_positive
+#print axioms ContactElim.Compact.Mixed.arguments
+#print axioms ContactElim.Compact.Mixed.error_identity
+#print axioms ContactElim.Compact.Mixed.residual_identity
+#print axioms ContactElim.Compact.Mixed.unit_lower
+#print axioms ContactElim.Compact.Mixed.common_identity
+#print axioms ContactElim.Compact.Mixed.stationary_x_identity
+#print axioms ContactElim.Compact.Mixed.stationary_w_identity
+#print axioms ContactElim.Compact.Mixed.stationary_rim_identity
+#print axioms ContactElim.Compact.Mixed.asymmetric_strict
+
+-- CompactMultiplier
+#print axioms ContactElim.Compact.Multiplier.Attain.negative
+#print axioms ContactElim.Compact.Multiplier.Attain.interior
+#print axioms ContactElim.Compact.Multiplier.necessary
+
+-- CompactNewton
+#print axioms ContactElim.Compact.Check.total_spec
+#print axioms ContactElim.Compact.Check.Test.at_center
+#print axioms ContactElim.Compact.Check.Test.near
+#print axioms ContactElim.Compact.Check.Test.at_box
+#print axioms ContactElim.Compact.Check.Test.exact_pre
+#print axioms ContactElim.Compact.Check.Test.step_bound
+#print axioms ContactElim.Compact.Check.Test.entries
+#print axioms ContactElim.Compact.Check.Test.lip
+#print axioms ContactElim.Compact.Check.Test.pre_injective
+#print axioms ContactElim.Compact.Check.Test.isolate
+
+-- CompactPolynomial
+#print axioms ContactElim.Compact.PolynomialRule.squareSum_nonneg
+#print axioms ContactElim.Compact.PolynomialRule.squareSum_zero
+#print axioms ContactElim.Compact.PolynomialRule.weight_off
+#print axioms ContactElim.Compact.PolynomialRule.weight_nonzero
+#print axioms ContactElim.Compact.PolynomialRule.specialize
+#print axioms ContactElim.Compact.PolynomialRule.tagged_iff
+#print axioms ContactElim.Compact.PolynomialRule.tag_zero
+#print axioms ContactElim.Compact.PolynomialRule.zero_iff
+#print axioms ContactElim.Compact.PolynomialRule.mass_iff
+#print axioms ContactElim.Compact.PolynomialRule.mixed_zero_lower
+#print axioms ContactElim.Compact.PolynomialRule.symmetric_zero_lower
+#print axioms ContactElim.Compact.PolynomialRule.light_construction
+#print axioms ContactElim.Compact.PolynomialRule.light_zero_value
+#print axioms ContactElim.Compact.PolynomialRule.disk_construction
+#print axioms ContactElim.Compact.PolynomialRule.disk_zero_lower
+#print axioms ContactElim.Compact.PolynomialRule.mixed_construction
+#print axioms ContactElim.Compact.PolynomialRule.symmetric_construction
+
+-- CompactRanges
+#print axioms ContactElim.Compact.param_eq
+#print axioms ContactElim.Compact.param_bounds
+#print axioms ContactElim.Compact.light_positive
+#print axioms ContactElim.Compact.light_interval
+#print axioms ContactElim.Compact.light_guard
+#print axioms ContactElim.Compact.disk_fit
+#print axioms ContactElim.Compact.light_exact
+#print axioms ContactElim.Compact.closed_formula
+#print axioms ContactElim.Compact.closed_lower
+#print axioms ContactElim.Compact.light_meets_disk
+
+-- CompactReference
+#print axioms ContactElim.Compact.Symmetric.reference_two
+
+-- CompactSmall
+#print axioms ContactElim.Compact.Small.raw_energy
+#print axioms ContactElim.Compact.Small.energy_divided
+#print axioms ContactElim.Compact.Small.threshold
+#print axioms ContactElim.Compact.Small.planar_energy
+#print axioms ContactElim.Compact.Small.rational_certificate
+#print axioms ContactElim.Compact.Small.normalized_comparison
+#print axioms ContactElim.Compact.Small.witness_comparison
+#print axioms ContactElim.Compact.Small.comparison_of_cutoff
+#print axioms ContactElim.Compact.Small.cell_certificate
+#print axioms ContactElim.Compact.Small.heavy_small
+#print axioms ContactElim.Compact.Small.nonlight_small_witness
+#print axioms ContactElim.Compact.Small.nonlight_small
+
+-- CompactSymmetric
+#print axioms ContactElim.Compact.Symmetric.reconstruction_identity
+#print axioms ContactElim.Compact.Symmetric.budget_of_root
+#print axioms ContactElim.Compact.Symmetric.stationary_identity
+#print axioms ContactElim.Compact.Symmetric.stationary_of_root
+#print axioms ContactElim.Compact.Symmetric.A_positive
+#print axioms ContactElim.Compact.Symmetric.reconstruction
+#print axioms ContactElim.Compact.Symmetric.zero_parameter
+#print axioms ContactElim.Compact.Symmetric.endpoint_signs
+#print axioms ContactElim.Compact.Symmetric.root_exists
+#print axioms ContactElim.Compact.Symmetric.argument
+#print axioms ContactElim.Compact.Symmetric.error
+#print axioms ContactElim.Compact.Symmetric.error_value
+#print axioms ContactElim.Compact.Symmetric.radius
+#print axioms ContactElim.Compact.Symmetric.residual
+#print axioms ContactElim.Compact.Symmetric.residual_budget
+#print axioms ContactElim.Compact.Symmetric.unit_residual
+#print axioms ContactElim.Compact.Symmetric.lower_bound
+#print axioms ContactElim.Compact.Symmetric.candidate
+#print axioms ContactElim.Compact.Symmetric.reconstructed_lower
+#print axioms ContactElim.Compact.Symmetric.uniform_guards
+#print axioms ContactElim.Compact.Symmetric.root_unique
+#print axioms ContactElim.Compact.Symmetric.selector
+#print axioms ContactElim.Compact.Symmetric.selected_guards
+#print axioms ContactElim.Compact.Symmetric.selected_lower
+#print axioms ContactElim.Compact.Symmetric.selected_trial
+#print axioms ContactElim.Compact.Symmetric.selected_stationarity
+
+-- CompactSystem
+#print axioms ContactElim.Compact.System.val_add
+#print axioms ContactElim.Compact.System.val_mul
+#print axioms ContactElim.Compact.System.val_sub
+#print axioms ContactElim.Compact.System.val_one
+#print axioms ContactElim.Compact.System.val_two
+#print axioms ContactElim.Compact.System.rows_val
+#print axioms ContactElim.Compact.System.cleared
+#print axioms ContactElim.Compact.System.values_core
+#print axioms ContactElim.Compact.System.rows_core
+
+-- CompactTies
+#print axioms ContactElim.Compact.Certificates.pad_isolation
+#print axioms ContactElim.Compact.Certificates.disk_isolation
+#print axioms ContactElim.Compact.Certificates.sym_isolation
+#print axioms ContactElim.Compact.Certificates.pad_stationary
+#print axioms ContactElim.Compact.Certificates.pad_lower
+#print axioms ContactElim.Compact.Certificates.disk_tie
+#print axioms ContactElim.Compact.Certificates.sym_tie
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -1567,8 +1788,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 102 do
-    throwError m!"Expected the library root and 101 source modules, found {modules}"
+  unless modules == 125 do
+    throwError m!"Expected the library root and 124 source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

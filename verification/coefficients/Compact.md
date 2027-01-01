@@ -1,6 +1,6 @@
 # A practical algebraic formula for the two-pad coefficient
 
-This is a computer-assisted derivation for the same quantity as [Theorem 58](../../paper/contact-jacobian.md#71-one-polynomial-for-every-positive-mass). The proof of the recursive selector is in Lean. The faster formula below uses analytical reductions, exact polynomial and rational checks, and an exhaustive binary64 interval calculation. These additional steps are outside the Lean kernel. Reproducing the result requires the full calculation in [Verification](#verification).
+This is a computer-assisted derivation for the same quantity as [Theorem 58](../../paper/contact-jacobian.md#71-one-polynomial-for-every-positive-mass). The proof of the recursive selector is in Lean. The faster formula below uses analytical reductions, exact polynomial and rational checks, and an exhaustive binary64 interval calculation. The [formal checks](../CompactLean.md) now include the local roots, scale guards, score ties, small-residual cutoff through 0.19 and reduction to five stationary comparisons. The global subdivision remains outside Lean. Reproducing the result requires the full calculation in [Verification](#verification).
 
 ## Formula
 
@@ -94,7 +94,7 @@ $$
 K=(d^2-h)y,\qquad J=-a(B_0+E)-h(v-gW).
 $$
 
-Strictly inside, require $K=J=0$ and $h=d^2$ since $y=0$ would force $z=1$. On the rim replace this pair by $vK+rzJ=0$ and $z^2+v^2=1$. Finally use $V=1$ or $hU=3V$. These five equations in five unknowns give six tests, including non-symmetric double slides. All tests may keep extra points. Discarding a box requires a necessary condition to fail or a proof that every possible solution in it is already accounted for.
+Strictly inside, require $K=J=0$ and $h=d^2$ since $y=0$ would force $z=1$. On the rim replace this pair by $vK+rzJ=0$ and $z^2+v^2=1$. Finally use $V=1$ or $hU=3V$. These five equations in five unknowns give six tests, including non-symmetric double slides. A subsequent [Lean proof](../../ContactJacobian/CompactInterior.lean) excludes a strictly interior second argument at inactive budget, reducing the outstanding cases to five. All tests may keep extra points. Discarding a box requires a necessary condition to fail or a proof that every possible solution in it is already accounted for.
 
 ### Certifying the branches
 
@@ -147,6 +147,30 @@ if ((Get-FileHash (Join-Path $build.FullName 'boxes.tsv')).Hash -ne
 if ($LASTEXITCODE) { throw 'Global verification failed' }
 ~~~
 
-The full run requires the last executable command without arguments. The flags --branches and --boxes only check the local branches and crossings. A different compiler can choose different centers. Any changed certificate needs a fresh review and matching local root checks. The C++ proof assumes IEEE 754 binary64, round-to-nearest, gradual underflow, correctly rounded square root, no reassociation or fused contraction and functioning floating-point exception flags. Each arithmetic endpoint is padded by one representable step. Successful verification depends on this implementation and environment. The exact rational point checks alone cannot replace the global exclusion. Independent reproduction on a different arithmetic implementation and a formal Lean proof of this compact partition remain valuable.
+The full run uses the last executable command without arguments, or the same search with `--trace FILE` as described below. The flags --branches and --boxes only check the local branches and crossings. A different compiler can choose different centers. Any changed certificate needs a fresh review and matching local root checks. The C++ proof assumes IEEE 754 binary64, round-to-nearest, gradual underflow, correctly rounded square root, no reassociation or fused contraction and functioning floating-point exception flags. Each arithmetic endpoint is padded by one representable step. Successful verification depends on this implementation and environment. The exact rational point checks alone cannot replace the global exclusion. Independent reproduction on a different arithmetic implementation and a formal Lean proof of this compact partition remain valuable.
 
 For a new **rational mass**, use [tied_compact.py](tied_compact.py). It accepts fractions and decimals as exact strings and prints outward endpoints. It evaluates both scores in small overlaps, so even unresolved local ordering gives a correct interval for the maximum. A slash in the reported branch name indicates overlapping score intervals at the requested precision. The 1–120 digit option controls the decimal grid. A numerical proposal that fails the rational checks produces an error. For arbitrary real parameters the mathematical formula requires exact ordered-field operations and real root selection. The CLI makes no claim to encode every real input.
+
+## Subdivision trace
+
+The [compressed trace](cover.trace.xz) retains every split coordinate and leaf disposition in a new run matching [the recorded results](cover.txt). The 13 trees contain 37,466,269 nodes and 18,733,141 leaves. The raw SHA-256 is `e59d5967bf4631885f53d10566cc353d8b51581bf9b5877d64bf83829857afd3`. The [structural checker](check_cover_trace.py) verifies the preorder trees, parameter and mode order, depth, node totals, uniqueness counts and refinement counts. It rejects missing children, trailing nodes, invalid instructions and unfinished runs. It cannot certify any arithmetic exclusion. A Lean replay still needs to reconstruct the arithmetic or validate independent bounds at every node.
+
+~~~powershell
+python -B verification/coefficients/check_cover_trace.py
+& (Join-Path $build.FullName 'tied_cover.exe') --trace (Join-Path $build.FullName 'trees.bin')
+if ($LASTEXITCODE) { throw 'Trace failed' }
+python -B verification/coefficients/check_cover_trace.py --raw (Join-Path $build.FullName 'trees.bin')
+~~~
+
+Use a fresh output file. Append `--save NEW.xz` to the last command to compress a validated raw trace. The raw format starts with `CC1`, has thirteen lines of nodes in the exact order of the region rows of cover.txt, and ends with `END`. Lines end in LF. Each internal node is immediately followed by its lower and upper child trees. The six coordinates are $x,w,y,v,h,r$ in that order. The initial parameter bounds, midpoints, narrowing rules and starting boxes are given by [the C++ implementation](tied_cover.cpp).
+
+| Code | Decision |
+|---|---|
+| `0` through `5` | Split the corresponding coordinate after the initial tests. |
+| `A` through `F` | Run refinement and the second tests, then split the corresponding coordinate. |
+| `o` | Double-slide ordering excludes the node. |
+| `p` or `q` | The necessary conditions fail before or after refinement respectively. |
+| `r` | The centered interval refinement rejects the box. |
+| `u` or `v` | Uniqueness identifies the candidate before or after refinement respectively. |
+
+The old six-case search is retained for comparison. The last tree, for an interior second argument at inactive budget, can be omitted from future formal work by [inner_active](../../ContactJacobian/CompactInterior.lean).

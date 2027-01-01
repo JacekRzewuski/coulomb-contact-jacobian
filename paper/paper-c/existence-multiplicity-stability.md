@@ -1055,7 +1055,7 @@ Thus $B_2(m)$ is algebraic over $\mathbb Q(m)$. Lean defines the polynomial and 
 
 ## 36. Four mass ranges for the Euclidean coefficient
 
-The algebraic selector answers the existence question. Which trial actually forces the bound? A separate computer-assisted calculation gives four ranges. It uses the same raw trials, unit drive and either unit guard. The interval calculation lies outside the Lean audit.
+Which trial forces the bound? The computer-assisted calculation gives four ranges for raw trials at unit drive with either unit guard. Lean verifies the first range, the 2 kg answer and the local ties. The global comparisons in the other ranges use a separate interval program.
 
 Write $r=(2-m)/(2+3m)$ and $d=1-r$. In increasing order of mass, the changes occur at
 
@@ -1075,7 +1075,11 @@ $$
 
 **Symmetric sliding.** Above $m_S$ take equal first errors $x$ and opposite second tangents $\pm c$. Put $t^2=(1-rx)^2+c^2$. Eliminating $x$ from the unit budget and stationarity gives a degree-seven equation for $t$. Exactly one root lies between $1.3$ and $1.9$. It gives $B_2^2=2(x^2+c^2)$. At 2 kg the squared-value polynomial factors into the earlier sextic and a linear factor.
 
-At each transition the adjacent values agree. The last two masses are the unique crossings of the indicated branches in their comparison intervals. The calculator compares algebraic values near a crossing, so rounding the mass thresholds cannot decide the winner.
+### What the root certificates establish
+
+Lean isolates the two score ties in separate 11-variable systems. The kernel checks integer bounds for the center corrections and the polynomial difference slopes. A contraction gives a unique zero inside each specified box. The two masses above are enclosed to 40 decimal places. This local uniqueness leaves open whether another configuration scores higher.
+
+A third system at $2/7$ kg proves the lower inequality above in Lean. The upper inequality still uses the global search. At 2 kg the symmetric score equals the exact sextic optimum. No radical formula is required.
 
 ## 37. How the interval calculation excludes other trials
 
@@ -1105,11 +1109,11 @@ The expansion has 5,759 terms and total degree 24. Each square must vanish. Only
 
 ### Checking the competitors
 
-A weighted projection estimate and rational trials on 1,000 intervals exclude $0<V\le0.195112$. The remaining set is compact. When a shifted argument slides, the other can slide, lie on its rim or lie strictly inside. In each case test both $V=1$ and $V<1$. The first case permits $0\le h\le3V/U$. The second requires $h=3V/U$. Keeping zero in the first case includes a vanishing budget gradient.
+**Theorem C31.** Take a nonnegative proposal $B$ from the indicated branch, including its sign and radius guards. For $m>m_L$ with $m\ne2$, it is optimal exactly when $B^2$ dominates the closed-disk score and every remaining stationary trial satisfies $U^3\le B^6 V$.
 
-The verifier subdivides boxes in the four coordinates, the multiplier and the mass parameter. It excludes boxes by bounds on scores and derivatives or proves that a surviving stationary point coincides with an isolated branch. It allows unequal sliding contacts. The competing scores have separated derivatives near each crossing. Opposite endpoint signs then prove uniqueness.
+**Proof.** Each proposal is a lower bound. On 54 parameter intervals, rational witnesses and a weighted energy estimate exclude $0<V\le0.19$. A maximum exists on the remaining compact set. For one sliding argument, the other may slide, lie on its rim or lie strictly inside. At $V=1$ the multiplier satisfies $0\le h\le3V/U$. At $V<1$ it equals $3V/U$. In the strictly inside case a variation of the second axial error rules out $V<1$. Testing the five remaining cases therefore suffices. Necessity follows by testing the original inequality.
 
-**Reproduction.** The [guide in verification/coefficients/Compact.md](../../verification/coefficients/Compact.md) gives the equations, arithmetic assumptions, root boxes and exclusion checks. The full search uses outward binary64 intervals. Rational intervals independently enclose the reported values. The recursive Lean polynomial remains unexpanded.
+**Verification.** [CompactCriterion.lean](../../ContactJacobian/CompactCriterion.lean) proves this equivalence. The [global search](../../verification/coefficients/Compact.md) checks the remaining comparisons outside Lean. The expansion of the recursive two-variable polynomial remains open.
 
 ## 38. Comparison and formal evidence
 
@@ -1119,9 +1123,9 @@ The guided example assumes ideal constraints. Physical validation and continuati
 
 **Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. The model uses Photon.Contact. The algebraic selector uses ContactElim. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 104 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 127 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`aa2f89467958960f3f8af70909af45740c7e8d1026a7dceaff0f1993862dfac4`
+`7f9fae549de4dc2a96ef2bb9c0226f5a66e1ed6aa31fccdff1188ebe435ee097`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 

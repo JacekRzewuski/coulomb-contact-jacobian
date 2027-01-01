@@ -52,7 +52,9 @@ W [twierdzeniu 41](../paper/contact-jacobian.md#49-sharp-limiting-error-constant
 
 **Wybór pierwiastka dla każdej dodatniej masy.** Sprawdź [zaokrąglenie i energię](../ContactJacobian/TiedMidpoint.lean), [przypadki poślizgu](../ContactJacobian/TiedSelection.lean) oraz [konstrukcję wielomianu](../verification/Elimination.md). W przestrzeni `ContactElim` odszukaj `finite_cut`, `never_zero`, `winning_rule`, `complete` i `sharp_test`. Sprawdź też zanik współczynników wiodących po ustaleniu masy. Audyt osobno wyklucza zależność generatorów od definicji w Photon.Contact. Dowód rekurencyjny nie podaje kosztu wykonania ani pełnej liczbowej listy granic przedziałów.
 
-**Nie wykryto luk.** Plik [`Audit.lean`](../Audit.lean) wypisuje aksjomaty dla 882 publicznych twierdzeń w wersji roboczej. Osobno sprawdza zależności wszystkich 2702 bezpiecznych deklaracji w 102 modułach, w tym prywatnych lematów. Audyt nie wykrył `sorryAx` ani innych niezatwierdzonych aksjomatów.
+**Wzór przedziałowy.** Sprawdź trzy testy jądra Lean w [CompactCertificates](../ContactJacobian/CompactCertificates.lean) oraz twierdzenie [guarded_optimal](../ContactJacobian/CompactCriterion.lean). Oddziel warunki wyboru kandydata od porównań z pozostałymi punktami stacjonarnymi. [Opis weryfikacji](../verification/CompactLean.md) wyjaśnia zakres dowodu.
+
+**Nie wykryto luk.** Plik [`Audit.lean`](../Audit.lean) wypisuje aksjomaty dla 1059 publicznych twierdzeń w wersji roboczej. Osobno sprawdza zależności wszystkich 4344 bezpiecznych deklaracji w 125 modułach, w tym prywatnych lematów. Audyt nie wykrył `sorryAx` ani innych niezatwierdzonych aksjomatów.
 
 Po wykonaniu `lake build` poniższe polecenia w pliku Lean pozwalają sprawdzić dwanaście twierdzeń.
 

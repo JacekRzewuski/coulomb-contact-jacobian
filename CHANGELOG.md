@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added 177 theorem reports in 23 Lean modules. [Theorem 59 and C31](verification/CompactLean.md) characterize when each proposal attains the original optimum. Lean verifies the local roots and score ties, the 40-place mixed lower bound at $2/7$ kg, the physical septic selector, exact reduction at 2 kg and the 54-cell residual exclusion. The global search still supplies the remaining comparisons outside Lean.
+- Updated the working audit to 1,059 public theorems in 125 modules. The 127 Lean inputs identify all four manuscript editions. All earlier signatures and axiom lists were retained.
+
 - Added a [four-range Euclidean coefficient formula](verification/coefficients/Compact.md), three mass thresholds, a [5,759-term integer polynomial with auxiliary variables](verification/coefficients/polynomial.tsv) and a [rational-mass calculator](verification/coefficients/tied_compact.py). The mixed optimum at $2/7$ kg is approximately 2.969620761121. Two complete runs of the interval verifier agreed. The numerical partition and compact selection procedure are outside the Lean audit.
 - Updated the Markdown, Word and PDF editions of [the article](paper/contact-jacobian.md#72-four-mass-ranges-for-the-euclidean-coefficient) and [Paper C](paper/paper-c/existence-multiplicity-stability.md#36-four-mass-ranges-for-the-euclidean-coefficient). The 882 public theorem reports are unchanged.
 
@@ -9,7 +12,7 @@
 - Added exact [rounding and energy checks](ContactJacobian/TiedMidpoint.lean), an asymmetric lower bound at $2/7$ kg, a [selector guide](verification/Elimination.md) and [reproducible coefficient calculations](verification/coefficients/README.md). The audit also rejects generator dependencies on the original contact definitions.
 - Added 63 public Lean theorems after f8332e7. [Paper C](paper/paper-c/existence-multiplicity-stability.md#30-a-limit-on-radical-formulas) now proves the full Galois obstruction in Lean, isolates the real root for the 2 kg optimum and gives a rational enclosure. The all-mass graph is formal. At that checkpoint the real elimination argument was outside Lean.
 - [Paper B](paper/paper-b/generalized-differentiation.md#18-why-no-finite-fallback-budget-suffices) proves unbounded reference search on arbitrarily close feasible starts and classifies convergence to the original root for the algebraic continuation to negative masses. The positive mechanical model is unchanged.
-- The four working manuscripts now cover 58 numbered results, with 104 Lean sources and 882 public theorem reports in the shared library.
+- At 52e6a57 the four manuscripts covered 58 numbered results, with 104 Lean sources and 882 public theorem reports in the shared library.
 
 - Added 49 public Lean theorems after 6d07a0c. [Theorems 48–50](paper/contact-jacobian.md#58-three-mass-ranges-for-the-maximum-norm) evaluate the maximum-norm coefficient at all positive masses and the Euclidean coefficient for light pads. The squared Euclidean optimum at 2 kg satisfies a sextic. At that checkpoint the radical evaluation and Galois argument were outside Lean.
 - Distinguished [two singular selections](ContactJacobian/TiedChoice.lean), proved an [invertible Newton two-cycle](ContactJacobian/TiedCycle.lean) at 2/11 kg and established [global convergence with an actual-residual test](ContactJacobian/TiedSafeguard.lean) at every positive mass. These results concern tied pads at unit drive.
