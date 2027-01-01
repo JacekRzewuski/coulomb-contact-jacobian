@@ -2,9 +2,9 @@
 
 **Jacek Rzewuski**
 
-*31 December 2026 · Research manuscript C · Lean 4 formalization*
+*1 January 2027 · Research manuscript C · Lean 4 formalization*
 
-**Abstract.** We classify zeros of a discrete Coulomb residual in a one-contact family with a positive definite response. Two friction thresholds govern multiplicity. On strict slip, isolation is equivalent to invertibility of the classical derivative. For coupled systems under strict contraction we bound impulse error, characterize solution differentiability along load variations and determine the one-sided response. A redundant two-contact assembly has a unique impulse at a critical drive yet admits no local linear bound on error from the residual. The results are formalized in Lean 4.
+**Abstract.** We classify the zeros of a one-contact Coulomb residual and relate isolation to invertibility on strict slip. Under strict contraction we characterize load derivatives and one-sided responses. For two tied pads the unique impulse at unit drive has a sharp cube-root error bound at every positive mass. Larger exponents fail even for feasible trials. We formalize the results in Lean 4.
 
 **Keywords.** Coulomb friction, multiplicity, critical friction, load stability, fixed points.
 
@@ -20,7 +20,7 @@ Although $R$ is positive definite, the residual defined in Section 2 has three z
 
 We retain all zeros of the specified discrete law [1]. No additional rule chooses sticking, separation or sliding when states coexist. Earlier planar and spatial examples already exhibit multiplicity [2–4]. We ask which thresholds split a continuum into isolated states, how the derivative detects that split, and which quantitative condition instead ensures one solution at every load. These questions require different hypotheses.
 
-**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sources](#16-comparison-and-formal-evidence)
+**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Sources](#18-comparison-and-formal-evidence)
 
 ## 2. One contact reduces to one scalar
 
@@ -425,21 +425,93 @@ $$
 \lVert F(x)\rVert_2=\sqrt{2}(\sqrt{1+c^2}-1).
 $$
 
-This does not contradict Proposition C11. The same response at zero drive has many roots, excluding strict contraction. The calculation leaves open what can be certified by other error estimates.
+This does not contradict Proposition C11. The same response at zero drive has many roots, excluding strict contraction. The next two sections identify the optimal power at every positive mass.
 
 **Lean.** ResidualCertificate.lean · [injective_of_error_bound](../../ContactJacobian/ResidualCertificate.lean#L201-L227). TiedPads.lean · [rim_differentiable](../../ContactJacobian/TiedPads.lean#L211-L237), [rim_singular](../../ContactJacobian/TiedPads.lean#L239-L258), [tied_no_linear_certificate](../../ContactJacobian/TiedPads.lean#L262-L270), [tied_no_euclidean_certificate](../../ContactJacobian/TiedPads.lean#L272-L288).
 
-## 16. Comparison and formal evidence
+## 16. Feasible trials and the optimal exponent
+
+The straight-line perturbation used in the preceding result leaves the admissible friction disks. This raises the question of whether enforcing feasibility at every iteration could restore a stronger residual-to-error estimate. The present construction answers this question negatively. Both impulses remain exactly on their respective friction boundaries throughout the perturbation, yet the residual decreases cubically while the impulse error decreases linearly. Consequently, feasibility alone cannot improve the optimal error exponent beyond one third.
+
+**Theorem C17.** Keep the tied assembly of Section 14 at drive $t=1$. Fix any total pad mass $m>0$. Write $z$ for the unique root, $F$ for the unweighted residual and $N$ for either the maximum absolute coordinate or Euclidean norm on the six entries. There is a constant $B>0$ such that
+
+$$
+N(x-z)\le B\,N(F(x))^{1/3}
+$$
+
+whenever $N(x-z)\le1$ or $N(F(x))\le1$. This bound allows every raw trial. For any exponent $\alpha>1/3$ and any finite nonnegative constant, the analogous bound fails in every neighborhood of $z$, even on feasible trials.
+
+### Why no larger exponent works
+
+Use numerical SI units. Put $k=1/2+1/m$ and $d=2/(1+k)$. For $0<h<1$ take
+
+$$
+a=\sqrt{1-h^2},\qquad x_0=(a,h,1),\qquad x_1=(a,-h,1).
+$$
+
+Both tangent lengths are exactly one. The second tangents cancel in the response. At either site write $u=(a,\pm h)$, with the sign of that site. The velocity is $(a-1,0,0)$. The shifted normal is one and the shifted tangent is $u+(r,0)$, where $r=d(1-a)$.
+
+The point $(1+ar)u$ projects to $u$. Its distance to the shifted tangent is $rh$ because the difference is $r((1,0)-au)$. Projection onto the same disk cannot increase distance. Since $1-a=h^2/(1+a)$, each site residual has length at most $dh^3$. Thus
+
+$$
+N(x-z)\ge h,\qquad N(F(x))\le 2dh^3.
+$$
+
+These trials converge to $z$. An estimate with exponent $\alpha>1/3$ would imply $1\le B(2d)^\alpha h^{3\alpha-1}$ for every sufficiently small positive $h$. The right side tends to zero.
+
+At unit drive Theorem C16 distinguishes 2 kg from every other mass by differentiability. The obstruction here holds for all positive masses, even with both impulses on the rims.
+
+**Lean.** TiedEdge.lean · [feasible_edge](../../ContactJacobian/TiedEdge.lean#L59-L92), [trial_limit](../../ContactJacobian/TiedEdge.lean#L131-L139), [trial_bounds](../../ContactJacobian/TiedEdge.lean#L143-L173). TiedExponent.lean · [no_feasible_linear](../../ContactJacobian/TiedExponent.lean#L101-L108).
+
+## 17. A cube-root bound for raw trials
+
+We prove the upper estimate of Theorem C17. Use the maximum absolute coordinate norm first. Put $y=x-F(x)$, $e=x-y$, $w=z-y$, $R=\lVert e\rVert_\infty$ and $M=\lVert w\rVert_\infty$. The shifted normals are one for any trial. Therefore $y$ has normal one at both sites and its tangents lie in the unit disks.
+
+### From the disks to a fourth power
+
+At each site $w_{i,X}=1-y_{i,X}$ and $w_{i,Y}=-y_{i,Y}$. Expanding feasibility gives
+
+$$
+w_{i,X}^2+w_{i,Y}^2\le2w_{i,X},\qquad M^4\le8\sum_i w_{i,X}^2.
+$$
+
+Indeed $M^2$ is at most twice the sum of the two nonnegative first coordinates. Square and apply the two-term Cauchy inequality.
+
+### From projection to the residual
+
+Write $S=\sum_i w_{i,Y}$ and $T=\sum_i e_{i,Y}$. The shifted tangent minus the projected tangent has components
+
+$$
+d w_{i,X}+(1-d)e_{i,X},\qquad e_{i,Y}+dk(S-T).
+$$
+
+Its inner product with the tangent of $w_i$ is nonpositive by comparison with the root. Sum over the sites to get
+
+$$
+d\sum_i w_{i,X}^2+dkS^2\le (d-1)\sum_i e_{i,X}w_{i,X}-\sum_i e_{i,Y}w_{i,Y}+dkTS.
+$$
+
+The right side is at most $CRM$ for $C=2(|d-1|+1+2dk)$. Combining the estimates gives $M^3\le8CR/d$, including $M=0$. Since $x-z=e-w$, for $R\le1$ we obtain
+
+$$
+\lVert x-z\rVert_\infty^3\le4(R^3+M^3)\le K R,\qquad K=4(1+8C/d).
+$$
+
+If the error is at most one and $R>1$, the last bound holds directly. The Euclidean norm lies between the maximum norm and three times that norm. Thus $B=(27K)^{1/3}$ works for either choice. Only the exponent is claimed sharp.
+
+**Lean.** TiedGrowth.lean · [projected_cubic](../../ContactJacobian/TiedGrowth.lean#L133-L153), [product_cubic](../../ContactJacobian/TiedGrowth.lean#L155-L182). TiedExponent.lean · [product_sharp](../../ContactJacobian/TiedExponent.lean#L91-L94), [euclidean_sharp](../../ContactJacobian/TiedExponent.lean#L96-L99).
+
+## 18. Comparison and formal evidence
 
 The guided example assumes ideal constraints. Physical validation and continuation under changes of response remain open. We make no priority claim.
 
-**Related manuscripts.** This paper develops Sections 19–26, 34–39 and 43–44 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
+**Related manuscripts.** This paper develops Sections 19–26, 34–39 and 43–46 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
 
 **Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 60 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 63 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`eabe02d5649f2deb21693a0ade0322a7b4ea17478383030fec9cc09da6ed6bb5`
+`ac5ccb3767bbd20a65df4e7b10784cbc89971ac65fef059ecb7f5dc5c035c80c`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 
@@ -457,4 +529,4 @@ The guided example assumes ideal constraints. Physical validation and continuati
 
 [6] P. Beremlijski, J. Haslinger, M. Kočvara, R. Kučera and J. V. Outrata, “[Shape Optimization in Three-Dimensional Contact Problems with Coulomb Friction](https://homel.vsb.cz/~kuc14/papers_in_progress/3D2r.pdf#page=9)”, SIAM Journal on Optimization (2009), author manuscript, theorem 3.7 and proposition 3.9.
 
-[7] J. Rzewuski, with GPT-Astra 6.3 (AI assistant). [Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4](https://github.com/JacekRzewuski/coulomb-contact-jacobian). Software and accompanying comprehensive article, 31 December 2026. Working proof snapshot identified above.
+[7] J. Rzewuski, with GPT-Astra 6.3 (AI assistant). [Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4](https://github.com/JacekRzewuski/coulomb-contact-jacobian). Software and accompanying comprehensive article, 1 January 2027. Working proof snapshot identified above.

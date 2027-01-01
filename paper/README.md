@@ -10,13 +10,13 @@ The working [comprehensive article](contact-jacobian.md) ([Word](contact-jacobia
 
 ## Scope and overlap
 
-Paper A develops the impulse derivative, sharp rank, first-order transfer to nonlinear inputs and the guided two-site realization. Paper B uses the switch test and binary inverse before proving global convergence under contraction. Paper C analyzes the solution map under controlled load changes and shows how a unique root can fail a linear error test. The papers share one formalization. Their common examples and lemmas count once.
+Paper A develops the impulse derivative, sharp rank, first-order transfer to nonlinear inputs and the guided two-site realization. Paper B uses the switch test and binary inverse before proving global convergence under contraction. Paper C analyzes the solution map under controlled load changes and proves a sharp cube-root error estimate for a unique tied-pad root. The papers share one formalization. Their common examples and lemmas count once.
 
 Paper C compares its one-contact classification with [earlier planar and spatial examples](prior-art.md#two-exact-reductions-for-the-original-interval). Its tied-pad classification covers every signed drive in the specified mechanism. Fixed-load continuation under response changes, moving geometry, general compatibility of selections and independent mechanical validation remain open.
 
 ## Correspondence with the comprehensive article
 
-The 37 rows link each comprehensive result to its primary treatment in a companion manuscript and to audited Lean declarations. A section number without a theorem label indicates an argument incorporated into that section. The article and papers use the same working source snapshot. The [v0.7.0 tree](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/paper) preserves the earlier 26-result editions.
+The 38 rows link each comprehensive result to its primary treatment in a companion manuscript and to audited Lean declarations. A section number without a theorem label indicates an argument incorporated into that section. The article and papers use the same working source snapshot. The [v0.7.0 tree](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/paper) preserves the earlier 26-result editions.
 
 | Theorem | Subject | Paper and result | Lean entry point |
 |---:|---|---|---|
@@ -57,6 +57,7 @@ The 37 rows link each comprehensive result to its primary treatment in a compani
 | [35](contact-jacobian.md#42-two-shoes-on-guided-pads) | Two guided contacts and the remote derivative | [A · A9](paper-a/classical-differentiability.md#11-two-interacting-contacts-on-guides) | [`Frozen.Guided.kinematics`](../ContactJacobian/Guided.lean#L38-L43), [`Frozen.Guided.assembly`](../ContactJacobian/Guided.lean#L95-L103), [`Frozen.Guided.two_rims`](../ContactJacobian/Guided.lean#L123-L144) |
 | [36](contact-jacobian.md#43-what-changes-when-the-pads-are-tied) | Tied pads at every drive and the mass test in C16 | [C · C15](paper-c/existence-multiplicity-stability.md#14-tied-pads-and-every-signed-drive) | [`Frozen.Guided.tied_all_drives`](../ContactJacobian/TiedPads.lean#L92-L128), [`Frozen.Guided.tied_saturated`](../ContactJacobian/TiedPads.lean#L130-L154), [`Frozen.Guided.rim_differentiable`](../ContactJacobian/TiedPads.lean#L211-L237), [`Frozen.Guided.rim_singular`](../ContactJacobian/TiedPads.lean#L239-L258) |
 | [37](contact-jacobian.md#44-when-a-unique-root-has-no-linear-error-bound) | Necessary injectivity and failure of a linear certificate | [C · C16](paper-c/existence-multiplicity-stability.md#15-uniqueness-without-linear-error-control) | [`ResidualEstimate.injective_of_error_bound`](../ContactJacobian/ResidualCertificate.lean#L201-L227), [`Frozen.Guided.tied_no_linear_certificate`](../ContactJacobian/TiedPads.lean#L262-L270), [`Frozen.Guided.tied_no_euclidean_certificate`](../ContactJacobian/TiedPads.lean#L272-L288) |
+| [38](contact-jacobian.md#45-a-sharp-error-exponent-on-feasible-impulses) | Feasible obstruction and sharp cube-root error bound | [C · C17](paper-c/existence-multiplicity-stability.md#16-feasible-trials-and-the-optimal-exponent) | [`Frozen.Guided.TiedError.trial_bounds`](../ContactJacobian/TiedEdge.lean#L143-L173), [`Frozen.Guided.TiedError.product_cubic`](../ContactJacobian/TiedGrowth.lean#L155-L182), [`Frozen.Guided.TiedError.compare`](../ContactJacobian/TiedEdge.lean#L104-L129), [`Frozen.Guided.TiedError.product_sharp`](../ContactJacobian/TiedExponent.lean#L91-L94) and [`Frozen.Guided.TiedError.euclidean_sharp`](../ContactJacobian/TiedExponent.lean#L96-L99) |
 
 ## Shared source and reproducibility
 
@@ -70,7 +71,7 @@ lake env lean verification/Inventory.lean
 
 The [verification record](../verification/README.md) explains the whole-library audit, the narrower theorem inventory and the influence of compiled dependencies. The [credits](credits.md) distinguish source attribution and AI assistance from the human manuscript byline. No journal acceptance, independent review or historical priority is implied.
 
-The three manuscripts identify the same 60 Lean sources, including the root, audit and inventory. From the working tree run the following Python 3 code.
+The three manuscripts identify the same 63 Lean sources, including the root, audit and inventory. From the working tree run the following Python 3 code.
 
 ```python
 from hashlib import sha256
@@ -85,4 +86,4 @@ lines = [
 print(len(lines), sha256("".join(lines).encode("utf-8")).hexdigest())
 ```
 
-Expected output for the expanded papers is `60 eabe02d5649f2deb21693a0ade0322a7b4ea17478383030fec9cc09da6ed6bb5`. The v0.7.0 editions used `48 73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`. The [working verification record](../verification/README.md#working-manuscript) also covers the toolchain and Lake files. The [stored manifest](../verification/inputs.sha256) belongs to v0.7.0.
+Expected output for the expanded papers is `63 ac5ccb3767bbd20a65df4e7b10784cbc89971ac65fef059ecb7f5dc5c035c80c`. The v0.7.0 editions used `48 73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`. The [working verification record](../verification/README.md#working-manuscript) also covers the toolchain and Lake files. The [stored manifest](../verification/inputs.sha256) belongs to v0.7.0.

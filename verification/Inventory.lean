@@ -388,7 +388,16 @@ run_cmd do
     ``Photon.Contact.Frozen.Guided.tied_all_drives,
     ``Photon.Contact.Frozen.Guided.tied_saturated,
     ``Photon.Contact.Frozen.Guided.tied_no_linear_certificate,
-    ``Photon.Contact.Frozen.Guided.tied_no_euclidean_certificate]
+    ``Photon.Contact.Frozen.Guided.tied_no_euclidean_certificate,
+    ``Photon.Contact.Frozen.Guided.TiedError.feasible_edge,
+    ``Photon.Contact.Frozen.Guided.TiedError.compare,
+    ``Photon.Contact.Frozen.Guided.TiedError.trial_limit,
+    ``Photon.Contact.Frozen.Guided.TiedError.trial_bounds,
+    ``Photon.Contact.Frozen.Guided.TiedError.projected_cubic,
+    ``Photon.Contact.Frozen.Guided.TiedError.product_cubic,
+    ``Photon.Contact.Frozen.Guided.TiedError.product_sharp,
+    ``Photon.Contact.Frozen.Guided.TiedError.euclidean_sharp,
+    ``Photon.Contact.Frozen.Guided.TiedError.no_feasible_linear]
   let (_, deps) := ((claims.forM CollectAxioms.collect).run env).run {}
   let mut lines := #[]
   for name in deps.visited do

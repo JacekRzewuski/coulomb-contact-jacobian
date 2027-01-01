@@ -966,6 +966,27 @@ import Lean.Util.CollectAxioms
 #print axioms Photon.Contact.Frozen.Guided.tied_no_linear_certificate
 #print axioms Photon.Contact.Frozen.Guided.tied_no_euclidean_certificate
 
+/- Optimal residual error exponent at the tied rim. -/
+#check Photon.Contact.Frozen.Guided.TiedError.feasible_edge
+#check Photon.Contact.Frozen.Guided.TiedError.compare
+#check Photon.Contact.Frozen.Guided.TiedError.trial_limit
+#check Photon.Contact.Frozen.Guided.TiedError.trial_bounds
+#check Photon.Contact.Frozen.Guided.TiedError.projected_cubic
+#check Photon.Contact.Frozen.Guided.TiedError.product_cubic
+#check Photon.Contact.Frozen.Guided.TiedError.product_sharp
+#check Photon.Contact.Frozen.Guided.TiedError.euclidean_sharp
+#check Photon.Contact.Frozen.Guided.TiedError.no_feasible_linear
+
+#print axioms Photon.Contact.Frozen.Guided.TiedError.feasible_edge
+#print axioms Photon.Contact.Frozen.Guided.TiedError.compare
+#print axioms Photon.Contact.Frozen.Guided.TiedError.trial_limit
+#print axioms Photon.Contact.Frozen.Guided.TiedError.trial_bounds
+#print axioms Photon.Contact.Frozen.Guided.TiedError.projected_cubic
+#print axioms Photon.Contact.Frozen.Guided.TiedError.product_cubic
+#print axioms Photon.Contact.Frozen.Guided.TiedError.product_sharp
+#print axioms Photon.Contact.Frozen.Guided.TiedError.euclidean_sharp
+#print axioms Photon.Contact.Frozen.Guided.TiedError.no_feasible_linear
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -980,8 +1001,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 58 do
-    throwError m!"Expected the library root and fifty-seven source modules, found {modules}"
+  unless modules == 61 do
+    throwError m!"Expected the library root and sixty source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

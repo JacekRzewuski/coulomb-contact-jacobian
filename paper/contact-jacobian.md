@@ -2,9 +2,9 @@
 
 **Jacek Rzewuski and GPT-Astra 6.3 (AI assistant)**
 
-*31 December 2026. Working manuscript following the v0.7.0 tag.*
+*1 January 2027. Working manuscript following the v0.7.0 tag.*
 
-**Abstract.** We prove an exact switch criterion and sharp rank bounds for Coulomb residuals. A Newton step using a matrix outside the Clarke set reaches the root exactly. Under strict contraction we characterize solution derivatives and prove global safeguarded convergence with eventual quadratic error. Two guided contacts give a unique root without a local linear error bound. We formalize the results in Lean 4.
+**Abstract.** We characterize classical derivatives at coupled Coulomb switches and prove sharp rank bounds. Under strict contraction we derive load sensitivities and global safeguarded Newton convergence. A tied assembly has a sharp cube-root error bound even where the derivative fails. The proofs use Lean 4.
 
 ## Contents
 
@@ -54,7 +54,9 @@
 | [42. Two shoes on guided pads](#42-two-shoes-on-guided-pads) | [43](contact-jacobian.pdf#page=43) |
 | [43. What changes when the pads are tied?](#43-what-changes-when-the-pads-are-tied) | [44](contact-jacobian.pdf#page=44) |
 | [44. When a unique root has no linear error bound](#44-when-a-unique-root-has-no-linear-error-bound) | [45](contact-jacobian.pdf#page=45) |
-| [45. Correspondence with the Lean formalization](#45-correspondence-with-the-lean-formalization) | [46](contact-jacobian.pdf#page=46) |
+| [45. A sharp error exponent on feasible impulses](#45-a-sharp-error-exponent-on-feasible-impulses) | [46](contact-jacobian.pdf#page=46) |
+| [46. Why the cube-root bound holds](#46-why-the-cube-root-bound-holds) | [47](contact-jacobian.pdf#page=47) |
+| [47. Correspondence with the Lean formalization](#47-correspondence-with-the-lean-formalization) | [48](contact-jacobian.pdf#page=48) |
 
 ## 1. The exact test for an affine residual
 
@@ -1414,7 +1416,79 @@ The residual vanishes quadratically along this line. The error vanishes linearly
 
 **Lean reference.** [ResidualCertificate.lean](../ContactJacobian/ResidualCertificate.lean) proves necessity. [TiedPads.lean](../ContactJacobian/TiedPads.lean) excludes a bound in both norms. The displayed calculation illustrates the obstruction.
 
-## 45. Correspondence with the Lean formalization
+## 45. A sharp error exponent on feasible impulses
+
+The straight-line perturbation used in the preceding result leaves the admissible friction disks. This raises the question of whether enforcing feasibility at every iteration could restore a stronger residual-to-error estimate. The present construction answers this question negatively. Both impulses remain exactly on their respective friction boundaries throughout the perturbation, yet the residual decreases cubically while the impulse error decreases linearly. Consequently, feasibility alone cannot improve the optimal error exponent beyond one third.
+
+**Theorem 38.** Keep the tied assembly of Section 43 at drive $t=1$. Fix any total pad mass $m>0$. Write $z$ for the unique root, $F$ for the unweighted residual and $N$ for either the maximum absolute coordinate or Euclidean norm on the six entries. There is a constant $B>0$ such that
+
+$$
+N(x-z)\le B\,N(F(x))^{1/3}
+$$
+
+whenever $N(x-z)\le1$ or $N(F(x))\le1$. This bound allows every raw trial. For any exponent $\alpha>1/3$ and any finite nonnegative constant, the analogous bound fails in every neighborhood of $z$, even on feasible trials.
+
+### Why no larger exponent works
+
+Use numerical SI units. Put $k=1/2+1/m$ and $d=2/(1+k)$. For $0<h<1$ take
+
+$$
+a=\sqrt{1-h^2},\qquad x_0=(a,h,1),\qquad x_1=(a,-h,1).
+$$
+
+Both tangent lengths are exactly one. The second tangents cancel in the response. At either site write $u=(a,\pm h)$, with the sign of that site. The velocity is $(a-1,0,0)$. The shifted normal is one and the shifted tangent is $u+(r,0)$, where $r=d(1-a)$.
+
+The point $(1+ar)u$ projects to $u$. Its distance to the shifted tangent is $rh$ because the difference is $r((1,0)-au)$. Projection onto the same disk cannot increase distance. Since $1-a=h^2/(1+a)$, each site residual has length at most $dh^3$. Thus
+
+$$
+N(x-z)\ge h,\qquad N(F(x))\le 2dh^3.
+$$
+
+These trials converge to $z$. An estimate with exponent $\alpha>1/3$ would imply $1\le B(2d)^\alpha h^{3\alpha-1}$ for every sufficiently small positive $h$. The right side tends to zero.
+
+At 2 kg the residual has a singular derivative. At 4 kg it has no derivative. The same feasible path rules out linear and square-root bounds in both cases.
+
+**Lean reference.** [TiedEdge.lean](../ContactJacobian/TiedEdge.lean) proves feasibility, the two estimates and the limit. [TiedExponent.lean](../ContactJacobian/TiedExponent.lean) excludes every larger real exponent.
+
+## 46. Why the cube-root bound holds
+
+We prove the upper estimate of Theorem 38. Use the maximum absolute coordinate norm first. Put $y=x-F(x)$, $e=x-y$, $w=z-y$, $R=\lVert e\rVert_\infty$ and $M=\lVert w\rVert_\infty$. The shifted normals are one for any trial. Therefore $y$ has normal one at both sites and its tangents lie in the unit disks.
+
+### From the disks to a fourth power
+
+At each site $w_{i,X}=1-y_{i,X}$ and $w_{i,Y}=-y_{i,Y}$. Expanding feasibility gives
+
+$$
+w_{i,X}^2+w_{i,Y}^2\le2w_{i,X},\qquad M^4\le8\sum_i w_{i,X}^2.
+$$
+
+Indeed $M^2$ is at most twice the sum of the two nonnegative first coordinates. Square and apply the two-term Cauchy inequality.
+
+### From projection to the residual
+
+Write $S=\sum_i w_{i,Y}$ and $T=\sum_i e_{i,Y}$. The shifted tangent minus the projected tangent has components
+
+$$
+d w_{i,X}+(1-d)e_{i,X},\qquad e_{i,Y}+dk(S-T).
+$$
+
+Its inner product with the tangent of $w_i$ is nonpositive by comparison with the root. Sum over the sites to get
+
+$$
+d\sum_i w_{i,X}^2+dkS^2\le (d-1)\sum_i e_{i,X}w_{i,X}-\sum_i e_{i,Y}w_{i,Y}+dkTS.
+$$
+
+The right side is at most $CRM$ for $C=2(|d-1|+1+2dk)$. Combining the estimates gives $M^3\le8CR/d$, including $M=0$. Since $x-z=e-w$, for $R\le1$ we obtain
+
+$$
+\lVert x-z\rVert_\infty^3\le4(R^3+M^3)\le K R,\qquad K=4(1+8C/d).
+$$
+
+If the error is at most one and $R>1$, the last bound holds directly. The Euclidean norm lies between the maximum norm and three times that norm. Thus $B=(27K)^{1/3}$ works for either choice. Only the exponent is claimed sharp.
+
+**Lean reference.** [TiedGrowth.lean](../ContactJacobian/TiedGrowth.lean) proves both cubic inequalities. [TiedExponent.lean](../ContactJacobian/TiedExponent.lean) combines the estimates in the two norms.
+
+## 47. Correspondence with the Lean formalization
 
 All declarations below use the `Photon.Contact` namespace in [ContactJacobian/](../ContactJacobian/).
 
@@ -1436,9 +1510,9 @@ All declarations below use the `Photon.Contact` namespace in [ContactJacobian/](
 
 **Theorems 30–32.** [`ShiftTransfer`](../ContactJacobian/ShiftTransfer.lean) and [`Sensitivity`](../ContactJacobian/Sensitivity.lean) give the tests. [`Directional`](../ContactJacobian/Directional.lean) and [`LoadExample`](../ContactJacobian/LoadExample.lean) cover the limits and the load kink.
 
-**Theorems 33–37.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) give global iterations. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give both assemblies and the failure of a linear certificate.
+**Theorems 33–38.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) give global iterations. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give both assemblies. [TiedExponent](../ContactJacobian/TiedExponent.lean) gives the optimal exponent.
 
-Lean 4.19.0 and Mathlib c44e0c8e give 536 public reports. The audit of all safe declarations in 58 modules found only propositional extensionality, classical choice and quotient soundness.[^22]
+Lean 4.19.0 and Mathlib c44e0c8e give 545 public reports. The audit of all safe declarations in 61 modules found only propositional extensionality, classical choice and quotient soundness.[^22]
 
 See the [working checks](../verification/README.md#working-manuscript) and [companion studies](README.md). Independent reproduction and human review remain open.
 

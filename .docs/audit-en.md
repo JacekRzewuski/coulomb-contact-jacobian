@@ -30,7 +30,9 @@ $S$ acts blockwise by `selectedD`. The [local proof](../ContactJacobian/DiskDeri
 
 **Guided contacts.** Start with [material separations and virtual work](../ContactJacobian/Guided.lean). Check the order of the normal and tangents, pad reaction sign and the two shoe masses on the common guide. The independent pads reproduce the two-site rim example. In [the tied system](../ContactJacobian/TiedPads.lean) check equality of the two free second-tangent speeds, a continuum at zero drive and uniqueness at unit drive. The 4 kg pair has tangent step $8/7$. With a 2 kg pair the step becomes one and the residual at the unique rim root has a singular derivative. For any signed drive, [check the clipped first impulse](../ContactJacobian/TiedPads.lean#L92-L154). All free rates cancel exactly for $|t|\le1$. At unit drive and 2 kg, [Theorem 37](../paper/contact-jacobian.md#44-when-a-unique-root-has-no-linear-error-bound) excludes a local linear error certificate. Check [necessary injectivity](../ContactJacobian/ResidualCertificate.lean#L201-L227) and the [product and Euclidean obstructions](../ContactJacobian/TiedPads.lean#L262-L288). Independent mechanics review remains open.
 
-**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints 536 public axiom reports in the working tree and separately checks all 1,652 safe declarations across 58 project modules, including private helpers. It found no `sorryAx` or other unreviewed axiom.
+**Sharp error bound.** For [Theorem 38](../paper/contact-jacobian.md#45-a-sharp-error-exponent-on-feasible-impulses) keep the drive at one. [Check both feasible rims](../ContactJacobian/TiedEdge.lean) and the cubic site residual. In [the upper estimate](../ContactJacobian/TiedGrowth.lean), the projected normal is one even for infeasible inputs. Verify the sign of the shared term and the case of zero projected error. [SharpThird](../ContactJacobian/TiedExponent.lean) bounds raw trials in each norm and rejects every exponent above $1/3$ even on feasible trials. This holds for all positive masses. The 2 kg restriction concerns the derivative.
+
+**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints 545 public axiom reports in the working tree and separately checks all 1,690 safe declarations across 61 project modules, including private helpers. It found no `sorryAx` or other unreviewed axiom.
 
 To check twelve statements in a file after `lake build`, use
 
@@ -50,7 +52,7 @@ import ContactJacobian
 #print axioms Photon.Contact.Frozen.OpposingNormals.normal_column_endpoints
 ```
 
-Run `lake env lean Audit.lean` for the full check. The [Lean manual](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) explains the significance of `sorryAx`. The [working checks](../verification/README.md#working-manuscript) cover 25,420 aligned rows. The v0.7.0 [verification record](../verification/README.md) states the trust assumptions. With the same compiled dependency set, the Windows and Linux audits and all 25,137 inventory rows matched byte for byte. The [comparison](../verification/README.md#linux-comparison) also records the 22 generated Mathlib differences seen with separate caches.
+Run `lake env lean Audit.lean` for the full check. The [Lean manual](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) explains the significance of `sorryAx`. The [working checks](../verification/README.md#working-manuscript) cover 25,461 aligned rows. The v0.7.0 [verification record](../verification/README.md) states the trust assumptions. With the same compiled dependency set, the Windows and Linux audits and all 25,137 inventory rows matched byte for byte. The [comparison](../verification/README.md#linux-comparison) also records the 22 generated Mathlib differences seen with separate caches.
 
 ## 3. Was the conclusion assumed as an axiom?
 

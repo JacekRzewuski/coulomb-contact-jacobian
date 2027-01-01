@@ -2,7 +2,7 @@
 
 **Jacek Rzewuski**
 
-*31 December 2026 · Research manuscript A · Lean 4 formalization*
+*1 January 2027 · Research manuscript A · Lean 4 formalization*
 
 **Abstract.** We characterize Fréchet differentiability of a finite Coulomb contact residual. At each irregular site one row must annihilate the attainable shifted increments. With $k$ irregular sites among $N$, the affine shift has rank at most $3N-k$. A symmetric positive definite response attains $2N$ at an all-rim solution with an invertible residual derivative. We compute spectra and condition numbers, extend the first-order test to differentiable shifts, and derive a two-site example from ideal guided motion. The proofs are formalized in Lean 4.
 
@@ -312,7 +312,7 @@ $$
 G^\top x=(a_0,a_1,p_0,p_1,c_0+c_1,-c_0,-c_1).
 $$
 
-The kinetic energy gives mass diagonal $(1,1,1,1,2,2,2)$. In the reduction of [4, eqs. 27–31], $R=GM^{-1}G^\top$ has identity diagonal blocks. The carriage adds half the sum of the second tangents, and recoil adds half the local one. Thus each remote block has a single nonzero entry $1/2$ in $Y,Y$.
+The kinetic energy gives mass diagonal $(1,1,1,1,2,2,2)$. In the [reduction in equations 27–31](https://tripop.inrialpes.fr/people/acary/publications/Acary_Bremond_Huber.pdf#page=11) of [4], $R=GM^{-1}G^\top$ has identity diagonal blocks. The carriage adds half the sum of the second tangents, and recoil adds half the local one. Thus each remote block has a single nonzero entry $1/2$ in $Y,Y$.
 
 ### What changes under a remote impulse?
 
@@ -332,9 +332,9 @@ The regular pressure column in [4] agrees with the chain rule. At equality the t
 
 **Formalization.** The shared library [6] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 60 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 63 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`eabe02d5649f2deb21693a0ade0322a7b4ea17478383030fec9cc09da6ed6bb5`
+`ac5ccb3767bbd20a65df4e7b10784cbc89971ac65fef059ecb7f5dc5c035c80c`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 
@@ -346,8 +346,8 @@ The regular pressure column in [4] agrees with the chain rule. At equality the t
 
 [3] Jinlu Li, “[Strict Fréchet Differentiability of the Metric Projection Operator in Hilbert Spaces](https://arxiv.org/abs/2312.14362v2)”, arXiv:2312.14362v2 (2024), theorem 3.3 and corollary 3.4.
 
-[4] V. Acary, M. Brémond and O. Huber, “[On Solving Frictional Contact Problems: Formulations and Comparisons of Numerical Methods](https://tripop.inrialpes.fr/people/acary/publications/Acary_Bremond_Huber.pdf#page=77)”, author manuscript of the 2018 chapter, sec. 5.2, eqs. 60–61 and 156–162.
+[4] V. Acary, M. Brémond and O. Huber, “[On Solving Frictional Contact Problems: Formulations and Comparisons of Numerical Methods](https://tripop.inrialpes.fr/people/acary/publications/Acary_Bremond_Huber.pdf#page=77)”, author manuscript of the 2018 chapter, p. 11, eqs. 27–31, and sec. 5.2, eqs. 60–61 and 156–162.
 
 [5] N. J. Higham, “[What Is the Sherman–Morrison–Woodbury Formula?](https://nhigham.com/2020/09/29/what-is-the-sherman-morrison-woodbury-formula/)”, 29 September 2020, rank-one case.
 
-[6] J. Rzewuski, with GPT-Astra 6.3 (AI assistant). [Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4](https://github.com/JacekRzewuski/coulomb-contact-jacobian). Software and accompanying comprehensive article, 31 December 2026. Working proof snapshot identified above.
+[6] J. Rzewuski, with GPT-Astra 6.3 (AI assistant). [Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4](https://github.com/JacekRzewuski/coulomb-contact-jacobian). Software and accompanying comprehensive article, 1 January 2027. Working proof snapshot identified above.

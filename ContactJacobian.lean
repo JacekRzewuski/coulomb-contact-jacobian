@@ -26,3 +26,4 @@ import ContactJacobian.UniformInverse
 import ContactJacobian.LoadExample
 import ContactJacobian.SafeguardExample
 import ContactJacobian.TiedPads
+import ContactJacobian.TiedExponent

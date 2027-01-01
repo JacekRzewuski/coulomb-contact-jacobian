@@ -2,7 +2,7 @@
 
 **Jacek Rzewuski**
 
-*31 December 2026 · Research manuscript B · Lean 4 formalization*
+*1 January 2027 · Research manuscript B · Lean 4 formalization*
 
 **Abstract.** In a symmetric positive definite two-contact system a prescribed matrix lies outside the Clarke generalized Jacobian on a whole switching plane. At the origin we identify the four limiting derivatives, their convex hull and the distance to the selection. One exact Newton step solves this example from every start. For finite affine shifts we prove a quadratic remainder at every point. Under strict contraction every selected matrix is invertible, and a residual safeguard gives global convergence with eventual quadratic error for any fixed threshold between zero and one. We formalize the results in Lean 4.
 
@@ -365,9 +365,9 @@ One-step exactness uses zero load. The global safeguards require contraction. In
 
 **Formalization.** The shared library [6] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 60 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 63 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`eabe02d5649f2deb21693a0ade0322a7b4ea17478383030fec9cc09da6ed6bb5`
+`ac5ccb3767bbd20a65df4e7b10784cbc89971ac65fef059ecb7f5dc5c035c80c`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 
@@ -383,6 +383,6 @@ One-step exactness uses zero load. The global safeguards require contraction. In
 
 [5] C. Clason, “[Nonsmooth Analysis and Optimization](https://static.uni-graz.at/fileadmin/_Persoenliche_Webseite/clason_c/skripte/NonsmoothNotes23.pdf#page=102)”, University of Graz lecture notes (2024), section 9, equation (9.2) and theorem 9.1.
 
-[6] J. Rzewuski, with GPT-Astra 6.3 (AI assistant). [Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4](https://github.com/JacekRzewuski/coulomb-contact-jacobian). Software and accompanying comprehensive article, 31 December 2026. Working proof snapshot identified above.
+[6] J. Rzewuski, with GPT-Astra 6.3 (AI assistant). [Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4](https://github.com/JacekRzewuski/coulomb-contact-jacobian). Software and accompanying comprehensive article, 1 January 2027. Working proof snapshot identified above.
 
 [7] A. Alphonse et al., “[A globalized inexact semismooth Newton method for nonsmooth fixed-point equations involving variational inequalities](https://link.springer.com/article/10.1007/s10589-025-00722-8)”, Computational Optimization and Applications 93 (2026), algorithm 2 and theorem 2.4.
