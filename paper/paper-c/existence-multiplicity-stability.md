@@ -20,7 +20,7 @@ Although $R$ is positive definite, the residual defined in Section 2 has three z
 
 We retain all zeros of the specified discrete law [1]. No additional rule chooses sticking, separation or sliding when states coexist. Earlier planar and spatial examples already exhibit multiplicity [2–4]. We ask which thresholds split a continuum into isolated states, how the derivative detects that split, and which quantitative condition instead ensures one solution at every load. These questions require different hypotheses.
 
-**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Mass](#26-three-mass-ranges-for-the-maximum-norm)  ·  [Sites](#27-why-unequal-contacts-cannot-raise-the-maximum)  ·  [Radicals](#28-the-scalar-bound-and-a-radical-evaluation)  ·  [Light](#29-the-exact-euclidean-coefficient-for-light-pads)  ·  [Sextic](#30-a-limit-on-radical-formulas)  ·  [Roots](#31-how-to-specify-an-irrational-coefficient)  ·  [Disks](#32-the-exact-cost-inside-the-shifted-disks)  ·  [Rays](#33-a-cubic-test-on-every-sliding-ray)  ·  [Elimination](#34-eliminating-the-six-trial-coordinates)  ·  [Selection](#35-one-polynomial-for-every-positive-mass)  ·  [Ranges](#36-four-mass-ranges-for-the-euclidean-coefficient)  ·  [Checks](#37-how-the-interval-calculation-excludes-other-trials)  ·  [Asymmetry](#38-two-different-sliding-directions)  ·  [Sharpness](#39-sharpness-throughout-the-large-mass-range)  ·  [Sources](#40-comparison-and-formal-evidence)
+**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Mass](#26-three-mass-ranges-for-the-maximum-norm)  ·  [Sites](#27-why-unequal-contacts-cannot-raise-the-maximum)  ·  [Radicals](#28-the-scalar-bound-and-a-radical-evaluation)  ·  [Light](#29-the-exact-euclidean-coefficient-for-light-pads)  ·  [Sextic](#30-a-limit-on-radical-formulas)  ·  [Roots](#31-how-to-specify-an-irrational-coefficient)  ·  [Disks](#32-the-exact-cost-inside-the-shifted-disks)  ·  [Rays](#33-a-cubic-test-on-every-sliding-ray)  ·  [Elimination](#34-eliminating-the-six-trial-coordinates)  ·  [Selection](#35-one-polynomial-for-every-positive-mass)  ·  [Ranges](#36-four-mass-ranges-for-the-euclidean-coefficient)  ·  [Checks](#37-how-the-interval-calculation-excludes-other-trials)  ·  [Asymmetry](#38-two-different-sliding-directions)  ·  [Sharpness](#39-sharpness-throughout-the-large-mass-range)  ·  [Family](#40-how-to-follow-the-asymmetric-stationary-pair)  ·  [Meeting](#41-where-the-two-sliding-directions-meet)  ·  [Bound](#42-a-bound-that-uses-only-the-two-directions)  ·  [Sources](#43-comparison-and-formal-evidence)
 
 ## 2. One contact reduces to one scalar
 
@@ -1189,19 +1189,115 @@ $$
 \lVert O\rVert^2+(\lVert P-O\rVert+\sqrt{1-D})^2.
 $$
 
-The [remaining test](../../ContactJacobian/CompactPairComparison.lean) compares this value for two distinct admissible axial cosines and checks slide–rim roots outside the cells. Both comparisons remain open in Lean for $m_L<m<18/13$ kg.
+The [remaining test](../../ContactJacobian/CompactPairComparison.lean) compares this value for two distinct admissible axial cosines and checks slide–rim roots outside the cells. The next three sections exclude further double slides for $m_L<m<18/13$ kg.
 
-## 40. Comparison and formal evidence
+## 40. How to follow the asymmetric stationary pair
+
+Does the example at $22/67$ kg survive a change of mass? Use the unit directions $(c,n)=(ui,wi)$ and $(s,N)=(zj,bj)$ with $n,N>0$. Put
+
+$$
+p=(c+s)/2,\qquad S=(n+N)/2,\qquad T=(s-c)/(2S).
+$$
+
+The circle equations give $n=S+pT$ and $N=S-pT$. Write $R=T^2$ and $q=S^2$. Then $(q+p^2)(1+R)=1$. For unequal directions, $T\ne0$. Let the two multipliers of the affine plane be $SA+TB$ and $SA-TB$. Here $A,B$ are auxiliary variables. We write $Z$ for the proposed squared coefficient.
+
+**Theorem C34.** For each $0.55\le r\le0.58$ the six [reduced equations](../../ContactJacobian/CompactReduced.lean) have exactly one root in the following window. The variables are ordered as $(p,R,h,q,A,B)$. With $\delta=r-0.565$, the center is
+
+$$
+(0.101,0.0073,0.217,0.983,0.505,1.974)
+$$
+
+plus $\delta$ times $(-0.68,-0.85,0.95,0.98,-2.8,-10.3)$. The coordinate half-widths are $(0.010,0.0065,0.010,0.008,0.016,0.040)$. Every physical trial represented by that root satisfies $U+1/400<Z$.
+
+**Proof.** Put $k=1-h$. If $M$ has the two plane normals as rows and $P=(1-c,n,1-s,N)$, stationarity gives $kE=P+M^\top\lambda$ for the raw error vector $E$ and $\lambda=(SA+TB,SA-TB)^\top$. Hence the Gram equations are
+
+$$
+MM^\top\lambda=k(n,N)^\top-MP.
+$$
+
+Add and subtract the angular equations, retaining the difference divided by $T$. Normalization and the unit budget complete the six rows. This division is justified at every asymmetric active point. At $T=0$ the reduced system retains the limiting condition. Negative $R$ gives an algebraic continuation with no real half-angle.
+
+On 30 closed parameter intervals of width $0.001$ a contraction isolates the root in a smaller box. Weighted secants identify every root in the window with this one, also at common endpoints. Subtracting multiples of the six vanishing rows before bounding the score preserves the cancellation near equal directions. The adjusted level used below is at least 71 on the proposal and strictly below $71-1/40$ at the root.
+
+## 41. Where the two sliding directions meet
+
+**Theorem C35.** In the window of the preceding theorem, the reduced coordinate $R$ has a unique zero $r_c$. The corresponding mass $m_c$ satisfies
+
+$$
+0.31358401197359443109<m_c<0.31358401197359443110.
+$$
+
+For every $m_c<m\le178/533$ kg there is a genuine asymmetric stationary double slide at $V=1$ with $U+1/400<Z$. At $m_c$ the continuous family reaches a symmetric stationary point with zero signed determinant and the same strict score gap.
+
+**Proof.** Let $R(r)$ denote the unique reduced value. On each closed cell a corrected secant bounds its change. The common roots at joins allow the inequalities to be added. For $r<t$ in the parameter interval,
+
+$$
+(t-r)/3<R(r)-R(t)\le2(t-r).
+$$
+
+The seven equations obtained by imposing $R=0$ isolate $r_c$ in an interval of width $10^{-30}$. The strict decrease proves uniqueness. All six coordinates are continuous. Inverting the mass relation gives $m_c=2(1-r_c)/(1+3r_c)$.
+
+For $0.555\le r<r_c$ choose $S=\sqrt q$ and $T=-\sqrt R$. The reverse calculation checks both radii above one, opposite transverse signs, strict axial ordering, the original stationary equations and the full residual budget. Since $c-s=-2ST$, the opening is of square-root order,
+
+$$
+r_c-r<(c-s)^2\le8(r_c-r).
+$$
+
+At $r_c$ both radii remain strictly above one. The signed determinant vanishes along the asymmetric family and is continuous at the symmetric endpoint. The zero marks equality of the two directions within a strictly suboptimal family. It gives no additional change of the optimal mass formula.
+
+### Which masses admit the asymmetric pair?
+
+Among positive masses up to $178/533$ kg, an active asymmetric pair in this window exists exactly when $m>m_c$. The parameter decreases with mass. At smaller masses within the parameter band the unique reduced value has $R<0$, and at equality $R=0$. Neither permits distinct real directions. The upper endpoint $178/533$ kg comes from the verified radius guards. We do not claim that the family ends there.
+
+## 42. A bound that uses only the two directions
+
+**Theorem C36.** Consider any regular double slide with unit residual and opposite transverse signs. Orient the sites so that $w>0>v$. For distinct axial cosines in the ranges
+
+$$
+0.55\le r\le0.58,\qquad 0.090\le p\le0.112,\qquad 0<R\le0.018,
+$$
+
+the squared error satisfies $U+1/500<Z$. This estimate does not require stationarity.
+
+**Proof.** Let $E$ be the raw error vector and $P$ the target $(1-c,n,1-s,N)$. Write the two affine constraints as $ME=(n,N)^\top$ using their normal vectors as rows. For any scalar $h$, set $k=1-h$. For any pair $\lambda$ expand the square
+
+$$
+\lVert kE-P-M^\top\lambda\rVert^2\ge0.
+$$
+
+Since $\lVert E-P\rVert^2=1$ and $\lVert P\rVert^2=4(1-p)$, it follows that
+
+$$
+khU\le k+4h(1-p)-2\lambda^\top(k(n,N)^\top-MP)+\lVert M^\top\lambda\rVert^2.
+$$
+
+Take $\lambda=(SA+TB,SA-TB)^\top$ with
+
+$$
+h=0.216,\qquad B=1.83,\qquad A=1.33r-2.94R-0.22487.
+$$
+
+Eliminate $q$ by the circle identity. For the adjusted level $K(Y)=(1+2r)^2[5(1-r)Y-5-19r]+110r$, the resulting polynomial certificate gives $K(U)+1/50<71$. All 240 Bernstein coefficients have strict positive margins.
+
+To obtain the certificate, multiply the adjusted gap by $kh(1+R)^2>0$. The polynomial has degrees at most seven in $r$, four in $p$ and five in $R$. Express each variable in its own Bernstein basis on the stated interval. The resulting products are nonnegative and their normalized sum is one.
+
+The symmetric and mixed proposal checks give $K(Z)\ge71$ throughout the interval. The slope of $K$ in $Y$ is positive and at most ten, giving the asserted gap.
+
+### Scope of the comparison
+
+The [remaining comparison](../../ContactJacobian/CompactDirectionBox.lean) retains double slides outside both exclusions and slide–rim trials outside the certified tubes. In particular, proving the bound for this rectangle leaves other angles at the very same masses to check.
+
+## 43. Comparison and formal evidence
 
 The guided example assumes ideal constraints. Physical validation and continuation under changes of response remain open. We make no priority claim.
 
-**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50, 54–63 and 68–75 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
+**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50, 54–63 and 68–78 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
 
 **Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. The model uses Photon.Contact. The algebraic selector uses ContactElim. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 231 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 281 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`fdd7842ed4f2cc1a0fca324134298afee6b23afe46c59a4a1da986cace2d3d90`
+`c7a29a39f643fbb4872098bf602d8acb593fe833b4dfc0d47ef0ed86e2d84279`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 

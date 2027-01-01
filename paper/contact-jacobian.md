@@ -4,7 +4,7 @@
 
 *1 January 2027. Working manuscript following the v0.7.0 tag.*
 
-**Abstract.** We prove sharp rank bounds and select optimal error coefficients for tied pads.
+**Abstract.** We prove sharp rank bounds and select optimal error coefficients for tied pads. A family of asymmetric stationary trials meets a symmetric trial while remaining strictly suboptimal.
 
 ## Contents
 
@@ -85,7 +85,10 @@
 | [73. How the interval calculation excludes other trials](#73-how-the-interval-calculation-excludes-other-trials) | [74](contact-jacobian.pdf#page=74) |
 | [74. Two different sliding directions](#74-two-different-sliding-directions) | [75](contact-jacobian.pdf#page=75) |
 | [75. Sharpness throughout the large-mass range](#75-sharpness-throughout-the-large-mass-range) | [76](contact-jacobian.pdf#page=76) |
-| [76. Correspondence with the Lean formalization](#76-correspondence-with-the-lean-formalization) | [77](contact-jacobian.pdf#page=77) |
+| [76. How to follow the asymmetric stationary pair](#76-how-to-follow-the-asymmetric-stationary-pair) | [77](contact-jacobian.pdf#page=77) |
+| [77. Where the two sliding directions meet](#77-where-the-two-sliding-directions-meet) | [78](contact-jacobian.pdf#page=78) |
+| [78. A bound that uses only the two directions](#78-a-bound-that-uses-only-the-two-directions) | [79](contact-jacobian.pdf#page=79) |
+| [79. Correspondence with the Lean formalization](#79-correspondence-with-the-lean-formalization) | [80](contact-jacobian.pdf#page=80) |
 
 ## 1. The exact test for an affine residual
 
@@ -2415,9 +2418,105 @@ $$
 \lVert O\rVert^2+(\lVert P-O\rVert+\sqrt{1-D})^2.
 $$
 
-The [remaining test](../ContactJacobian/CompactPairComparison.lean) compares this value for two distinct admissible axial cosines and checks slide–rim roots outside the cells. Both comparisons remain open in Lean for $m_L<m<18/13$ kg.
+The [remaining test](../ContactJacobian/CompactPairComparison.lean) compares this value for two distinct admissible axial cosines and checks slide–rim roots outside the cells. The next three sections exclude further double slides for $m_L<m<18/13$ kg.
 
-## 76. Correspondence with the Lean formalization
+## 76. How to follow the asymmetric stationary pair
+
+Does the example at $22/67$ kg survive a change of mass? Use the unit directions $(c,n)=(ui,wi)$ and $(s,N)=(zj,bj)$ with $n,N>0$. Put
+
+$$
+p=(c+s)/2,\qquad S=(n+N)/2,\qquad T=(s-c)/(2S).
+$$
+
+The circle equations give $n=S+pT$ and $N=S-pT$. Write $R=T^2$ and $q=S^2$. Then $(q+p^2)(1+R)=1$. For unequal directions, $T\ne0$. Let the two multipliers of the affine plane be $SA+TB$ and $SA-TB$. Here $A,B$ are auxiliary variables. We write $Z$ for the proposed squared coefficient.
+
+**Theorem 62.** For each $0.55\le r\le0.58$ the six [reduced equations](../ContactJacobian/CompactReduced.lean) have exactly one root in the following window. The variables are ordered as $(p,R,h,q,A,B)$. With $\delta=r-0.565$, the center is
+
+$$
+(0.101,0.0073,0.217,0.983,0.505,1.974)
+$$
+
+plus $\delta$ times $(-0.68,-0.85,0.95,0.98,-2.8,-10.3)$. The coordinate half-widths are $(0.010,0.0065,0.010,0.008,0.016,0.040)$. Every physical trial represented by that root satisfies $U+1/400<Z$.
+
+**Proof.** Put $k=1-h$. If $M$ has the two plane normals as rows and $P=(1-c,n,1-s,N)$, stationarity gives $kE=P+M^\top\lambda$ for the raw error vector $E$ and $\lambda=(SA+TB,SA-TB)^\top$. Hence the Gram equations are
+
+$$
+MM^\top\lambda=k(n,N)^\top-MP.
+$$
+
+Add and subtract the angular equations, retaining the difference divided by $T$. Normalization and the unit budget complete the six rows. This division is justified at every asymmetric active point. At $T=0$ the reduced system retains the limiting condition. Negative $R$ gives an algebraic continuation with no real half-angle.
+
+On 30 closed parameter intervals of width $0.001$ a contraction isolates the root in a smaller box. Weighted secants identify every root in the window with this one, also at common endpoints. Subtracting multiples of the six vanishing rows before bounding the score preserves the cancellation near equal directions. The adjusted level used below is at least 71 on the proposal and strictly below $71-1/40$ at the root.
+
+## 77. Where the two sliding directions meet
+
+**Theorem 63.** In the window of the preceding theorem, the reduced coordinate $R$ has a unique zero $r_c$. The corresponding mass $m_c$ satisfies
+
+$$
+0.31358401197359443109<m_c<0.31358401197359443110.
+$$
+
+For every $m_c<m\le178/533$ kg there is a genuine asymmetric stationary double slide at $V=1$ with $U+1/400<Z$. At $m_c$ the continuous family reaches a symmetric stationary point with zero signed determinant and the same strict score gap.
+
+**Proof.** Let $R(r)$ denote the unique reduced value. On each closed cell a corrected secant bounds its change. The common roots at joins allow the inequalities to be added. For $r<t$ in the parameter interval,
+
+$$
+(t-r)/3<R(r)-R(t)\le2(t-r).
+$$
+
+The seven equations obtained by imposing $R=0$ isolate $r_c$ in an interval of width $10^{-30}$. The strict decrease proves uniqueness. All six coordinates are continuous. Inverting the mass relation gives $m_c=2(1-r_c)/(1+3r_c)$.
+
+For $0.555\le r<r_c$ choose $S=\sqrt q$ and $T=-\sqrt R$. The reverse calculation checks both radii above one, opposite transverse signs, strict axial ordering, the original stationary equations and the full residual budget. Since $c-s=-2ST$, the opening is of square-root order,
+
+$$
+r_c-r<(c-s)^2\le8(r_c-r).
+$$
+
+At $r_c$ both radii remain strictly above one. The signed determinant vanishes along the asymmetric family and is continuous at the symmetric endpoint. The zero marks equality of the two directions within a strictly suboptimal family. It gives no additional change of the optimal mass formula.
+
+### Which masses admit the asymmetric pair?
+
+Among positive masses up to $178/533$ kg, an active asymmetric pair in this window exists exactly when $m>m_c$. The parameter decreases with mass. At smaller masses within the parameter band the unique reduced value has $R<0$, and at equality $R=0$. Neither permits distinct real directions. The upper endpoint $178/533$ kg comes from the verified radius guards. We do not claim that the family ends there.
+
+## 78. A bound that uses only the two directions
+
+**Theorem 64.** Consider any regular double slide with unit residual and opposite transverse signs. Orient the sites so that $w>0>v$. For distinct axial cosines in the ranges
+
+$$
+0.55\le r\le0.58,\qquad 0.090\le p\le0.112,\qquad 0<R\le0.018,
+$$
+
+the squared error satisfies $U+1/500<Z$. This estimate does not require stationarity.
+
+**Proof.** Let $E$ be the raw error vector and $P$ the target $(1-c,n,1-s,N)$. Write the two affine constraints as $ME=(n,N)^\top$ using their normal vectors as rows. For any scalar $h$, set $k=1-h$. For any pair $\lambda$ expand the square
+
+$$
+\lVert kE-P-M^\top\lambda\rVert^2\ge0.
+$$
+
+Since $\lVert E-P\rVert^2=1$ and $\lVert P\rVert^2=4(1-p)$, it follows that
+
+$$
+khU\le k+4h(1-p)-2\lambda^\top(k(n,N)^\top-MP)+\lVert M^\top\lambda\rVert^2.
+$$
+
+Take $\lambda=(SA+TB,SA-TB)^\top$ with
+
+$$
+h=0.216,\qquad B=1.83,\qquad A=1.33r-2.94R-0.22487.
+$$
+
+Eliminate $q$ by the circle identity. For the adjusted level $K(Y)=(1+2r)^2[5(1-r)Y-5-19r]+110r$, the resulting polynomial certificate gives $K(U)+1/50<71$. All 240 Bernstein coefficients have strict positive margins.
+
+To obtain the certificate, multiply the adjusted gap by $kh(1+R)^2>0$. The polynomial has degrees at most seven in $r$, four in $p$ and five in $R$. Express each variable in its own Bernstein basis on the stated interval. The resulting products are nonnegative and their normalized sum is one.
+
+The symmetric and mixed proposal checks give $K(Z)\ge71$ throughout the interval. The slope of $K$ in $Y$ is positive and at most ten, giving the asserted gap.
+
+### Scope of the comparison
+
+The [remaining comparison](../ContactJacobian/CompactDirectionBox.lean) retains double slides outside both exclusions and slide–rim trials outside the certified tubes. In particular, proving the bound for this rectangle leaves other angles at the very same masses to check.
+
+## 79. Correspondence with the Lean formalization
 
 The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `ContactElim` for elimination.
 
@@ -2439,9 +2538,9 @@ The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `Cont
 
 **Theorems 30–32.** [`ShiftTransfer`](../ContactJacobian/ShiftTransfer.lean) and [`Sensitivity`](../ContactJacobian/Sensitivity.lean) give the tests. [`Directional`](../ContactJacobian/Directional.lean) and [`LoadExample`](../ContactJacobian/LoadExample.lean) cover the limits and the load kink.
 
-**Theorems 33–61.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactPairComparison](../ContactJacobian/CompactPairComparison.lean) gives the test.
+**Theorems 33–64.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactDirectionBox](../ContactJacobian/CompactDirectionBox.lean) gives the test.
 
-Lean 4.19.0 and Mathlib c44e0c8e give 1,370 public reports. The audit of all safe declarations in 229 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
+Lean 4.19.0 and Mathlib c44e0c8e give 1,633 public reports. The audit of all safe declarations in 279 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
 
 *See [checks](../verification/README.md#working-manuscript), [studies](README.md), [credits](credits.md) and [prior art](prior-art.md). Independent review remains open.*
 

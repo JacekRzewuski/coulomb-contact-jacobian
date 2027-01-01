@@ -2,7 +2,7 @@
 
 The [article, Theorem 59](../paper/contact-jacobian.md#73-how-the-interval-calculation-excludes-other-trials) and [Paper C, C31](../paper/paper-c/existence-multiplicity-stability.md#37-how-the-interval-calculation-excludes-other-trials) give an exact test for the four proposed formulas. All statements concern two tied pads, positive total mass, the prescribed projection steps, unit friction and drive, and the Euclidean norm. The trials may be infeasible. Either unit guard suffices.
 
-**Current scope.** The [recursive selector](Elimination.md) already gives the optimal coefficient for every positive mass in Lean. The faster [four-range calculation](coefficients/Compact.md) has a separate formal verification problem. Lean checks the candidate equations, all three local root certificates, attainment, the small-residual cutoff, unique four-range selection and dominance over the closed disks. Lean settles the symmetric comparison and proves that the true squared coefficient is attained at unit residual for every mass from the light threshold onward. The [large-mass proof](#sharpness-from-1813-kg-onward) establishes optimality for every mass at least $18/13$ kg. Only two full-budget families in the bounded interval below this cutoff remain. The global numerical search remains outside Lean. No arithmetic output from C++ or Python is assumed as an axiom.
+**Current scope.** The [recursive selector](Elimination.md) already gives the optimal coefficient for every positive mass in Lean. The faster [four-range calculation](coefficients/Compact.md) has a separate formal verification problem. Lean checks the candidate equations, all three local root certificates, attainment, the small-residual cutoff, unique four-range selection and dominance over the closed disks. Lean settles the symmetric comparison and proves that the true squared coefficient is attained at unit residual for every mass from the light threshold onward. The [large-mass proof](#sharpness-from-1813-kg-onward) establishes optimality for every mass at least $18/13$ kg. In the bounded interval below this cutoff Lean now excludes a continuous family of [asymmetric stationary pairs](#a-unique-meeting-point-within-the-window) and a separate [rectangle of directions](#a-comparison-using-directions-alone). Two full-budget families still require comparison elsewhere. The global numerical search remains outside Lean. No arithmetic output from C++ or Python is assumed as an axiom.
 
 ## Exact conclusions
 
@@ -344,12 +344,128 @@ The [integer cover](../ContactJacobian/CompactPathGrid.lean) bisects $1+r$, $1+x
 
 The [scalar mean value theorem](../ContactJacobian/CompactPairPath.lean) and [strict positivity](../ContactJacobian/CompactPathPositive.lean) force $(\Delta A+eW)(x-y)+\Delta T\,W>0$. Stationarity gives the same expression as $-aW^2(u^2i^3+z^2j^3)\le0$. This contradiction proves [large_exact](../ContactJacobian/CompactPairComparison.lean). The sufficient cutoff need not be the earliest mass for which the symmetric rule wins.
 
+## A signed angular reduction
+
+[Theorem 62](../paper/contact-jacobian.md#76-how-to-follow-the-asymmetric-stationary-pair) and Paper C, C34 use $r=(2-m)/(2+3m)$, with positive total mass in kg. For the two sliding directions $(c,n)$ and $(s,N)$ introduced above, take
+
+$$
+p=(c+s)/2,\quad S=(n+N)/2,\quad T=(s-c)/(2S),\quad R=T^2,\quad q=S^2.
+$$
+
+Both transverse coordinates are positive after the sign reversal at site two. The [forward proof](../ContactJacobian/CompactAngular.lean) gives $S>0$ and $T\ne0$ for every active asymmetric pair. From the two circle identities,
+
+$$
+(c,n)=(p-ST,S+pT),\quad (s,N)=(p+ST,S-pT),\quad(q+p^2)(1+R)=1.
+$$
+
+In this section $A,B$ denote scaled radial multipliers and $Z$ is the proposed squared coefficient. Write the two original multipliers as $SA+TB$ and $SA-TB$. Changing the sign of $T$ exchanges the two directions. Adding and subtracting the Gram and angular equations, then dividing by $2S$ and $2T$, gives the [reduced system](../ContactJacobian/CompactReduced.lean). Write $k=1-h$, $j=1+r$, $d=1-r$ and $L=1+2r$. The auxiliary coefficients are
+
+$$
+g=r^2+j^2(p^2+qR),\quad g_2=2rj(p^2-qR),\quad C=2j^2p,
+$$
+
+$$
+f=k-r-dp-(1+3r)pR,\qquad g_0=(k-r)p+(1+3r)p^2+dq.
+$$
+
+The first two multiplier equations are $(g-g_2)A-RCB=f$ and $(g+g_2)B-qCA=g_0$. Introduce
+
+$$
+X=1-p+r(qA+pRB),\quad Y=1+r(B+pA),\quad F=1+pA-RB,
+$$
+
+$$
+H=p-L(pB-qA),\quad W=-LH,\quad Q=-2jH,
+$$
+
+$$
+D=(k-rX)p+rqRY+qF+pRW,\qquad E=-k+rX-rpY+pF+W.
+$$
+
+Here $W$ and $E$ are local scalar names, following the Lean definitions. The angular rows are
+
+$$
+DA+REB=d(X+pRY)+QR,\qquad DB+qEA=d(pX+qY)-Qp.
+$$
+
+The unit budget and the squared error are
+
+$$
+2[(X-k(1-p))^2+qR(Y-k)^2+q(F-k)^2+R(H-kp)^2]=k^2,
+$$
+
+$$
+2(X^2+qRY^2+qF^2+RH^2)=k^2 U.
+$$
+
+Normalization, two Gram rows, two angular rows and the budget give six equations. The last display defines the score. [Transport](../ContactJacobian/CompactAngularAlgebra.lean) uses no division by $h$, $k$ or the Gram determinant. At $T=0$ the difference row is a continuation condition. The forward theorem does not impose that condition on arbitrary symmetric stationary points.
+
+## Uniform comparison near the singular configurations
+
+On $0.55\le r\le0.58$ define $\delta=r-0.565$. The [closed window](../ContactJacobian/CompactWindow.lean) uses the following coordinate bounds.
+
+| Coordinate | Center | Half-width |
+|---|---:|---:|
+| $p$ | $0.101-0.68\delta$ | 0.010 |
+| $R$ | $0.0073-0.85\delta$ | 0.0065 |
+| $h$ | $0.217+0.95\delta$ | 0.010 |
+| $q$ | $0.983+0.98\delta$ | 0.008 |
+| $A$ | $0.505-2.8\delta$ | 0.016 |
+| $B$ | $1.974-10.3\delta$ | 0.040 |
+
+[Thirty cells](../ContactJacobian/CompactBranchChain.lean) of width 0.001 cover this parameter interval. A weighted contraction proves existence in an inner box. For every zero in the larger window use the [two-box chord bound](../ContactJacobian/CompactOuterSecant.lean) at fixed parameter. The ordered product difference encloses one factor at the inner root and the other at the competing point. A strict weighted row bound forces the difference to vanish. The two [containment inequalities](../ContactJacobian/CompactWindowBounds.lean) place the inner box inside the window and the window inside the larger box at each covered parameter. This proves [uniqueness](../ContactJacobian/CompactSegment.lean), also at every shared endpoint. It leaves open roots outside the window.
+
+Use the adjusted level $K(Y)=(1+2r)^2[5(1-r)Y-5-19r]+110r$. To bound $k^2(71-K(U))$, [subtract a linear combination of the six zero rows](../ContactJacobian/CompactBranchTest.lean). The coefficients approximate the score gradient times the inverse spatial Jacobian at the midpoint. Rounding them to integers after scaling by $10^6$ preserves the exact value at any root. Kernel-checked midpoint and secant bounds prove the corrected expression exceeds 25,000. Since $0<k<1$, this implies $K(U)+1/40<71$.
+
+For the proposal, [the lower comparison](../ContactJacobian/CompactLevel.lean) gives $K(Z)\ge71$ on both sides of the tie. The symmetric proof below $r=0.5619$ brackets the septic root in $2.4985\le t+2r\le2.4991$ and checks a positive polynomial remainder there. The exact scale identity
+
+$$
+10-5(1-r)(1+2r)^2=5(1+r)(2r-1)^2
+$$
+
+then gives the [uniform score loss](../ContactJacobian/CompactBranchFlow.lean) $U+1/400<Z$. All physical roots described by the window satisfy it. Negative values of the continued $R$ have no real signed lift.
+
+## A unique meeting point within the window
+
+[Theorem 63](../paper/contact-jacobian.md#77-where-the-two-sliding-directions-meet) and C35 follow the same solution through every closed parameter cell. Its coordinates are Lipschitz. The [lower opening rate](../ContactJacobian/CompactOpening.lean) and [upper rate](../ContactJacobian/CompactSegment.lean) give, for $0.55\le r<t\le0.58$,
+
+$$
+(t-r)/3<R(r)-R(t)\le 2(t-r).
+$$
+
+The [seven-variable contraction](../ContactJacobian/CompactCoalescence.lean) adds $R=0$ to the six equations. Its center and approximate inverse use 55 decimal places and the radius is $10^{-37}$. The strict decrease proves there is [exactly one zero in this window](../ContactJacobian/CompactSplit.lean). The endpoints below are exact rationals.
+
+| Quantity | Strict lower endpoint | Strict upper endpoint |
+|---|---:|---:|
+| $r_c$ | 0.573464191277306834299634408410 | 0.573464191277306834299634408411 |
+| $m_c$ in kg | 0.313584011973594431092649073180 | 0.313584011973594431092649073182 |
+
+For $0.555\le r<r_c$, set $S=\sqrt q$ and $T=-\sqrt R$. The [reverse proof](../ContactJacobian/CompactReturnAlgebra.lean) uses $kx=X+STY$, $ky=X-STY$, $kw=SF+TW$ and $kb=SF-TW$. The scaled radii are $D\pm STE$. The [strict guards](../ContactJacobian/CompactPhysicalBounds.lean) include $q>p^2R$, $Y>0$, $D>k$ and $qRE^2<(D-k)^2$. Both radii exceed one and $x<y$. The original residual is exactly one and [all active conditions hold](../ContactJacobian/CompactReturnActive.lean).
+
+Thus for positive $m\le178/533$ kg an [active asymmetric pair in the window](../ContactJacobian/CompactFamily.lean) exists precisely when $m>m_c$. The chosen upper mass is a certified endpoint, with no assertion that the family stops there. For these pairs [the quantitative separation](../ContactJacobian/CompactSeparation.lean) satisfies
+
+$$
+r_c-r<(c-s)^2\le8(r_c-r).
+$$
+
+At $r_c$ the [continuous reconstruction](../ContactJacobian/CompactLimitPointCore.lean) is still a regular double slide, now with equal axial errors and opposite transverse magnitudes. Its [signed determinant](../ContactJacobian/CompactLimitPoint.lean) vanishes by continuity from the asymmetric side. That symmetry point retains the strict score gap. It is not a new switch in the maximizing formula.
+
+## A comparison using directions alone
+
+[Theorem 64](../paper/contact-jacobian.md#78-a-bound-that-uses-only-the-two-directions) and C36 use no stationarity assumption. Write the affine plane above as $ME=(n,N)^\top$ and the residual as $E-P$. For arbitrary multipliers $\lambda=(SA+TB,SA-TB)^\top$ and a scalar $h$, expand the nonnegative square $\|(1-h)E-P-M^\top\lambda\|^2$. The [support inequality](../ContactJacobian/CompactDirectionDual.lean) is
+
+$$
+(1-h)hU\le 1-h+4h(1-p)-2\lambda^\top((1-h)(n,N)^\top-MP)+\|M^\top\lambda\|^2.
+$$
+
+Use $h=27/125$, $B=183/100$ and $A=133r/100-147R/50-22487/100000$. These multipliers are choices in an inequality and need not equal any stationary multipliers. Eliminate $q=1/(1+R)-p^2$. Apply the affine level to the upper bound for $U$ and clear $(1-h)h(1+R)^2$. On the closed box $0.55\le r\le0.58$, $0.09\le p\le0.112$, $0\le R\le0.018$ the resulting polynomial for the adjusted gap to $71-1/50$ is positive. Its degrees in $r,p,R$ are at most $7,4,5$. [The kernel certificate](../ContactJacobian/CompactSupportSigns.lean) verifies 240 positive Bernstein coefficients. This gives $K(U)+1/50<71$ and therefore $U+1/500<Z$ for every regular double slide with the required signed orientation and unit budget. The polynomial box includes $R=0$. The oriented trial theorem requires distinct directions.
+
 ## What remains to prove
 
-[global_bounded](../ContactJacobian/CompactPairComparison.lean) reduces equality with the recursive optimum to two tests at $m_L<m<18/13$ kg. Write $B$ for the proposal. Both [active families](../ContactJacobian/CompactActive.lean) have $w>0>v$, $V=1$ and $hU<3$. A zero multiplier is still allowed.
+[Support.global_iff](../ContactJacobian/CompactDirectionBox.lean) reduces equality with the recursive optimum to two tests at $m_L<m<18/13$ kg. Write $Z$ for the squared proposal. Both [active families](../ContactJacobian/CompactActive.lean) have $w>0>v$, $V=1$ and $hU<3$. A zero multiplier is still allowed.
 
-- For one slide and a rim, prove $U\le B^2$ outside the applicable certified tubes. Both normal bounds apply. If $r\ge1/3$, the first normalized axial coordinate exceeds $-r(1-r)$.
-- For two slides, show the recovered upper score is at most $B^2$ for every [valid pair of distinct axial cosines](../ContactJacobian/CompactPairCut.lean). The positive weighted sum and forward-site condition apply at $r\ge1/3$. Singular examples must be compared, as the [exact asymmetric witness](../ContactJacobian/CompactAsymmetric.lean) illustrates.
+- For one slide and a rim, prove $U\le Z$ outside the applicable certified tubes. Both normal bounds apply. If $r\ge1/3$, the first normalized axial coordinate exceeds $-r(1-r)$.
+- For two slides, compare the reconstructed score with $Z$ for each valid pair of distinct axial cosines outside both the [stationary window](../ContactJacobian/CompactOutside.lean) and the [direction rectangle](../ContactJacobian/CompactDirectionBox.lean). The positive weighted sum and forward-site condition apply at $r\ge1/3$. Directions outside the rectangle can still occur at masses inside its parameter range. Neither exclusion resolves a whole new interval of masses by itself.
 
 The external [subdivision trace](coefficients/Compact.md#subdivision-trace) preserves the 37,466,269 original tree decisions. It does not certify the arithmetic for contractions, exclusions and uniqueness. Any use of that computation in Lean must justify those steps or replace them with analytical arguments. The numerical 132-box mixed selector and the 74-cell formal selector have separate proofs of their local properties.
 

@@ -54,7 +54,9 @@ For [Theorem 41](../paper/contact-jacobian.md#49-sharp-limiting-error-constants)
 
 **Compact selection.** Check [unit attainment](../ContactJacobian/CompactUnitMaximum.lean) and [the signed rows](../ContactJacobian/CompactDeterminant.lean). The [asymmetric example](../ContactJacobian/CompactAsymmetric.lean) passes the determinant and geometry tests but loses strictly. Check both cases of [projection recovery](../ContactJacobian/CompactPairProjection.lean), especially a zero displacement. Trace the two multiplier bounds through the [positive derivative proof](../ContactJacobian/CompactPathPositive.lean). Read [global_bounded](../ContactJacobian/CompactPairComparison.lean) in both directions. The remaining comparisons are confined to $m_L<m<18/13$ kg. See the [verification guide](../verification/CompactLean.md).
 
-**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints 1,370 public axiom reports in the working tree and separately checks all 9,235 safe declarations across 229 project modules, including private helpers. It found no `sorryAx` or other unreviewed axiom.
+**Unequal slides.** Check [the signed variables](../ContactJacobian/CompactAngular.lean), especially division by the half-angle tangent. [Uniqueness in the six-coordinate window](../ContactJacobian/CompactSegment.lean) is local. Inspect [the reverse guards](../ContactJacobian/CompactPhysicalBounds.lean), [the coalescence mass](../ContactJacobian/CompactSplit.lean) and [the continuous endpoint](../ContactJacobian/CompactFamily.lean). Neither the $1/400$ score gap nor the separate $1/500$ [direction bound](../ContactJacobian/CompactDirectionBox.lean) asserts a whole new interval of optimality. Read both directions of `Support.global_iff`.
+
+**The transitive check found no proof placeholders.** [`Audit.lean`](../Audit.lean) prints 1,633 public axiom reports in the working tree and separately checks all 11,021 safe declarations across 279 project modules, including private helpers. It found no `sorryAx` or other unreviewed axiom.
 
 To check twelve statements in a file after `lake build`, use
 

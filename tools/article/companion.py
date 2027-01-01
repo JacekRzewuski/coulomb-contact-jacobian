@@ -221,7 +221,7 @@ def check(key,folder):
         need(links==expect,('Word links',links^expect))
         need(len(nodes('//w:tbl'))==s.count('\n|---'),'table count')
         need(len(nodes('//m:d/m:e/m:m'))==s.count(r'\begin{pmatrix}'),'matrix delimiters')
-        need(not re.search(r'\\[a-zA-Z]+|\[\[',' '.join(nodes('//w:t/text()|//m:t/text()'))),'raw markup')
+        need(not re.search(r'#{2,}\s|\\[a-zA-Z]+|\[\[',' '.join(nodes('//w:t/text()|//m:t/text()'))),'raw markup')
         need(set(nodes('//w:hyperlink/@w:anchor'))<=set(nodes('//w:bookmarkStart/@w:name')),'Word destinations')
         need(len(nodes('//w:hyperlink/@w:anchor'))==len(re.findall(r'\]\(#\d+-',s)),'Word guide')
         count=len(nodes('//m:oMath'))

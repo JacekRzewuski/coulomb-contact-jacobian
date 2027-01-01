@@ -2305,6 +2305,369 @@ import Lean.Util.CollectAxioms
 -- CompactPathSound
 #print axioms ContactElim.Compact.Pair.PathGrid.sound
 
+-- CompactAngular
+#print axioms ContactElim.Compact.Pair.angular_of_active
+
+-- CompactAngularAlgebra
+#print axioms ContactElim.Compact.Pair.reduced_of_radial
+
+-- CompactArc
+#print axioms ContactElim.Compact.Pair.Branch.middle_band
+#print axioms ContactElim.Compact.Pair.Branch.lift_solution
+#print axioms ContactElim.Compact.Pair.Branch.active_lift
+
+-- CompactBranchChain
+#print axioms ContactElim.Compact.Pair.Branch.covered
+#print axioms ContactElim.Compact.Pair.Branch.feasible
+
+-- CompactBranchChecksA
+#print axioms ContactElim.Compact.Pair.Branch.pass0
+#print axioms ContactElim.Compact.Pair.Branch.pass1
+#print axioms ContactElim.Compact.Pair.Branch.pass2
+#print axioms ContactElim.Compact.Pair.Branch.pass3
+#print axioms ContactElim.Compact.Pair.Branch.pass4
+#print axioms ContactElim.Compact.Pair.Branch.pass5
+#print axioms ContactElim.Compact.Pair.Branch.signs5
+#print axioms ContactElim.Compact.Pair.Branch.pass6
+#print axioms ContactElim.Compact.Pair.Branch.signs6
+#print axioms ContactElim.Compact.Pair.Branch.pass7
+#print axioms ContactElim.Compact.Pair.Branch.signs7
+#print axioms ContactElim.Compact.Pair.Branch.pass8
+#print axioms ContactElim.Compact.Pair.Branch.signs8
+#print axioms ContactElim.Compact.Pair.Branch.pass9
+#print axioms ContactElim.Compact.Pair.Branch.signs9
+
+-- CompactBranchChecksB
+#print axioms ContactElim.Compact.Pair.Branch.pass10
+#print axioms ContactElim.Compact.Pair.Branch.signs10
+#print axioms ContactElim.Compact.Pair.Branch.pass11
+#print axioms ContactElim.Compact.Pair.Branch.signs11
+#print axioms ContactElim.Compact.Pair.Branch.pass12
+#print axioms ContactElim.Compact.Pair.Branch.signs12
+#print axioms ContactElim.Compact.Pair.Branch.pass13
+#print axioms ContactElim.Compact.Pair.Branch.signs13
+#print axioms ContactElim.Compact.Pair.Branch.pass14
+#print axioms ContactElim.Compact.Pair.Branch.signs14
+#print axioms ContactElim.Compact.Pair.Branch.pass15
+#print axioms ContactElim.Compact.Pair.Branch.signs15
+#print axioms ContactElim.Compact.Pair.Branch.pass16
+#print axioms ContactElim.Compact.Pair.Branch.signs16
+#print axioms ContactElim.Compact.Pair.Branch.pass17
+#print axioms ContactElim.Compact.Pair.Branch.signs17
+#print axioms ContactElim.Compact.Pair.Branch.pass18
+#print axioms ContactElim.Compact.Pair.Branch.signs18
+#print axioms ContactElim.Compact.Pair.Branch.pass19
+#print axioms ContactElim.Compact.Pair.Branch.signs19
+
+-- CompactBranchChecksC
+#print axioms ContactElim.Compact.Pair.Branch.pass20
+#print axioms ContactElim.Compact.Pair.Branch.signs20
+#print axioms ContactElim.Compact.Pair.Branch.pass21
+#print axioms ContactElim.Compact.Pair.Branch.signs21
+#print axioms ContactElim.Compact.Pair.Branch.pass22
+#print axioms ContactElim.Compact.Pair.Branch.pass23
+#print axioms ContactElim.Compact.Pair.Branch.pass24
+#print axioms ContactElim.Compact.Pair.Branch.pass25
+#print axioms ContactElim.Compact.Pair.Branch.pass26
+#print axioms ContactElim.Compact.Pair.Branch.pass27
+#print axioms ContactElim.Compact.Pair.Branch.pass28
+#print axioms ContactElim.Compact.Pair.Branch.pass29
+
+-- CompactBranchData
+
+-- CompactBranchFlow
+#print axioms ContactElim.Compact.Pair.Branch.coordinate_lipschitz
+#print axioms ContactElim.Compact.Pair.Branch.continuous_solution
+#print axioms ContactElim.Compact.Pair.Branch.window_loss
+#print axioms ContactElim.Compact.Pair.Branch.near_loss
+
+-- CompactBranchLossA
+#print axioms ContactElim.Compact.Pair.Branch.loss0
+#print axioms ContactElim.Compact.Pair.Branch.loss1
+#print axioms ContactElim.Compact.Pair.Branch.loss2
+#print axioms ContactElim.Compact.Pair.Branch.loss3
+#print axioms ContactElim.Compact.Pair.Branch.loss4
+#print axioms ContactElim.Compact.Pair.Branch.loss5
+#print axioms ContactElim.Compact.Pair.Branch.loss6
+#print axioms ContactElim.Compact.Pair.Branch.loss7
+#print axioms ContactElim.Compact.Pair.Branch.loss8
+#print axioms ContactElim.Compact.Pair.Branch.loss9
+
+-- CompactBranchLossB
+#print axioms ContactElim.Compact.Pair.Branch.loss10
+#print axioms ContactElim.Compact.Pair.Branch.loss11
+#print axioms ContactElim.Compact.Pair.Branch.loss12
+#print axioms ContactElim.Compact.Pair.Branch.loss13
+#print axioms ContactElim.Compact.Pair.Branch.loss14
+#print axioms ContactElim.Compact.Pair.Branch.loss15
+#print axioms ContactElim.Compact.Pair.Branch.loss16
+#print axioms ContactElim.Compact.Pair.Branch.loss17
+#print axioms ContactElim.Compact.Pair.Branch.loss18
+#print axioms ContactElim.Compact.Pair.Branch.loss19
+
+-- CompactBranchLossC
+#print axioms ContactElim.Compact.Pair.Branch.loss20
+#print axioms ContactElim.Compact.Pair.Branch.loss21
+#print axioms ContactElim.Compact.Pair.Branch.loss22
+#print axioms ContactElim.Compact.Pair.Branch.loss23
+#print axioms ContactElim.Compact.Pair.Branch.loss24
+#print axioms ContactElim.Compact.Pair.Branch.loss25
+#print axioms ContactElim.Compact.Pair.Branch.loss26
+#print axioms ContactElim.Compact.Pair.Branch.loss27
+#print axioms ContactElim.Compact.Pair.Branch.loss28
+#print axioms ContactElim.Compact.Pair.Branch.loss29
+
+-- CompactBranchRows
+#print axioms ContactElim.Compact.Pair.Branch.row_eval
+#print axioms ContactElim.Compact.Pair.Branch.target_iff
+#print axioms ContactElim.Compact.Pair.Branch.reduced_iff
+#print axioms ContactElim.Compact.Pair.Branch.sol_reduced
+
+-- CompactBranchSlope
+#print axioms ContactElim.Compact.Pair.Branch.cell_falling
+#print axioms ContactElim.Compact.Pair.Branch.cell_speed
+
+-- CompactBranchSlopeChecks
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls0
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls1
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls2
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls3
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls4
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls5
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls6
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls7
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls8
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls9
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls10
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls11
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls12
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls13
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls14
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls15
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls16
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls17
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls18
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls19
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls20
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls21
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls22
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls23
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls24
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls25
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls26
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls27
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls28
+#print axioms ContactElim.Compact.Pair.Branch.radius_falls29
+
+-- CompactBranchSlopeCore
+#print axioms ContactElim.Compact.Pair.Branch.coordinate_bound
+#print axioms ContactElim.Compact.Pair.Branch.falling_of_check
+
+-- CompactBranchTest
+
+-- CompactBranchWideA
+#print axioms ContactElim.Compact.Pair.Branch.wide0
+#print axioms ContactElim.Compact.Pair.Branch.wide1
+#print axioms ContactElim.Compact.Pair.Branch.wide2
+#print axioms ContactElim.Compact.Pair.Branch.wide3
+#print axioms ContactElim.Compact.Pair.Branch.wide4
+#print axioms ContactElim.Compact.Pair.Branch.wide5
+#print axioms ContactElim.Compact.Pair.Branch.wide6
+#print axioms ContactElim.Compact.Pair.Branch.wide7
+#print axioms ContactElim.Compact.Pair.Branch.wide8
+#print axioms ContactElim.Compact.Pair.Branch.wide9
+
+-- CompactBranchWideB
+#print axioms ContactElim.Compact.Pair.Branch.wide10
+#print axioms ContactElim.Compact.Pair.Branch.wide11
+#print axioms ContactElim.Compact.Pair.Branch.wide12
+#print axioms ContactElim.Compact.Pair.Branch.wide13
+#print axioms ContactElim.Compact.Pair.Branch.wide14
+#print axioms ContactElim.Compact.Pair.Branch.wide15
+#print axioms ContactElim.Compact.Pair.Branch.wide16
+#print axioms ContactElim.Compact.Pair.Branch.wide17
+#print axioms ContactElim.Compact.Pair.Branch.wide18
+#print axioms ContactElim.Compact.Pair.Branch.wide19
+
+-- CompactBranchWideC
+#print axioms ContactElim.Compact.Pair.Branch.wide20
+#print axioms ContactElim.Compact.Pair.Branch.wide21
+#print axioms ContactElim.Compact.Pair.Branch.wide22
+#print axioms ContactElim.Compact.Pair.Branch.wide23
+#print axioms ContactElim.Compact.Pair.Branch.wide24
+#print axioms ContactElim.Compact.Pair.Branch.wide25
+#print axioms ContactElim.Compact.Pair.Branch.wide26
+#print axioms ContactElim.Compact.Pair.Branch.wide27
+#print axioms ContactElim.Compact.Pair.Branch.wide28
+#print axioms ContactElim.Compact.Pair.Branch.wide29
+
+-- CompactCoalescence
+#print axioms ContactElim.Compact.Pair.Branch.crossing_width
+#print axioms ContactElim.Compact.Pair.Branch.crossing_mass_bounds
+#print axioms ContactElim.Compact.Pair.Branch.crossing_witness
+
+-- CompactCoalescenceChecks
+#print axioms ContactElim.Compact.Pair.Branch.crossing_valid
+
+-- CompactCoalescenceData
+
+-- CompactDirectionBox
+#print axioms ContactElim.Compact.Pair.Support.gap_identity
+#print axioms ContactElim.Compact.Pair.Support.upper
+#print axioms ContactElim.Compact.Pair.Support.direction_loss
+#print axioms ContactElim.Compact.Pair.Support.rectangle_loss
+#print axioms ContactElim.Compact.Pair.Support.global_iff
+
+-- CompactDirectionDual
+#print axioms ContactElim.Compact.Pair.circle_mean
+#print axioms ContactElim.Compact.Pair.support
+
+-- CompactFamily
+#print axioms ContactElim.Compact.Pair.Branch.family
+#print axioms ContactElim.Compact.Pair.Branch.family_iff
+#print axioms ContactElim.Compact.Pair.Branch.resolved
+#print axioms ContactElim.Compact.Pair.Branch.path_continuous
+#print axioms ContactElim.Compact.Pair.Branch.path_physical
+#print axioms ContactElim.Compact.Pair.Branch.meeting_singular
+#print axioms ContactElim.Compact.Pair.Branch.meeting_trial
+
+-- CompactFinishCells
+#print axioms ContactElim.Compact.Pair.Branch.extended
+
+-- CompactLevel
+#print axioms ContactElim.Compact.Pair.symmetric_level
+#print axioms ContactElim.Compact.Pair.proposal_level
+
+-- CompactLevelSigns
+#print axioms ContactElim.Compact.Pair.LevelData.reduction
+#print axioms ContactElim.Compact.Pair.LevelData.low
+#print axioms ContactElim.Compact.Pair.LevelData.high
+#print axioms ContactElim.Compact.Pair.LevelData.positive
+
+-- CompactLimitPoint
+#print axioms ContactElim.Compact.Pair.Branch.scene_continuous
+#print axioms ContactElim.Compact.Pair.Branch.det_continuous
+
+-- CompactLimitPointCore
+#print axioms ContactElim.Compact.Pair.Branch.scene_real
+
+-- CompactLoss
+#print axioms ContactElim.Compact.Pair.Branch.good_spec
+#print axioms ContactElim.Compact.Pair.Branch.held
+#print axioms ContactElim.Compact.Pair.Branch.h_bounds
+#print axioms ContactElim.Compact.Pair.Branch.center_bound
+#print axioms ContactElim.Compact.Pair.Branch.cell_loss
+#print axioms ContactElim.Compact.Pair.Branch.score_loss
+
+-- CompactOpening
+#print axioms ContactElim.Compact.Pair.Branch.opening_lower
+
+-- CompactOpeningChecks
+#print axioms ContactElim.Compact.Pair.Branch.opening0
+#print axioms ContactElim.Compact.Pair.Branch.opening1
+#print axioms ContactElim.Compact.Pair.Branch.opening2
+#print axioms ContactElim.Compact.Pair.Branch.opening3
+#print axioms ContactElim.Compact.Pair.Branch.opening4
+#print axioms ContactElim.Compact.Pair.Branch.opening5
+#print axioms ContactElim.Compact.Pair.Branch.opening6
+#print axioms ContactElim.Compact.Pair.Branch.opening7
+#print axioms ContactElim.Compact.Pair.Branch.opening8
+#print axioms ContactElim.Compact.Pair.Branch.opening9
+#print axioms ContactElim.Compact.Pair.Branch.opening10
+#print axioms ContactElim.Compact.Pair.Branch.opening11
+#print axioms ContactElim.Compact.Pair.Branch.opening12
+#print axioms ContactElim.Compact.Pair.Branch.opening13
+#print axioms ContactElim.Compact.Pair.Branch.opening14
+#print axioms ContactElim.Compact.Pair.Branch.opening15
+#print axioms ContactElim.Compact.Pair.Branch.opening16
+#print axioms ContactElim.Compact.Pair.Branch.opening17
+#print axioms ContactElim.Compact.Pair.Branch.opening18
+#print axioms ContactElim.Compact.Pair.Branch.opening19
+#print axioms ContactElim.Compact.Pair.Branch.opening20
+#print axioms ContactElim.Compact.Pair.Branch.opening21
+#print axioms ContactElim.Compact.Pair.Branch.opening22
+#print axioms ContactElim.Compact.Pair.Branch.opening23
+#print axioms ContactElim.Compact.Pair.Branch.opening24
+#print axioms ContactElim.Compact.Pair.Branch.opening25
+#print axioms ContactElim.Compact.Pair.Branch.opening26
+#print axioms ContactElim.Compact.Pair.Branch.opening27
+#print axioms ContactElim.Compact.Pair.Branch.opening28
+#print axioms ContactElim.Compact.Pair.Branch.opening29
+
+-- CompactOpeningCore
+#print axioms ContactElim.Compact.Pair.Branch.cell_opening_of_check
+
+-- CompactOuterSecant
+#print axioms ContactElim.Compact.Check.Term.chord_holds
+#print axioms ContactElim.Compact.Check.Tube.outer_unique
+
+-- CompactOutside
+#print axioms ContactElim.Compact.Pair.Branch.inside_loss
+#print axioms ContactElim.Compact.Pair.Branch.outside_data
+#print axioms ContactElim.Compact.Pair.Branch.global_angular
+
+-- CompactPhysicalBounds
+#print axioms ContactElim.Compact.Pair.Branch.physical_guards
+#print axioms ContactElim.Compact.Pair.Branch.physical_bounds
+
+-- CompactReduced
+
+-- CompactReturn
+#print axioms ContactElim.Compact.Pair.return_slide
+
+-- CompactReturnActive
+#print axioms ContactElim.Compact.Pair.return_active
+
+-- CompactReturnAlgebra
+#print axioms ContactElim.Compact.Pair.Return.radial
+#print axioms ContactElim.Compact.Pair.Return.lengths
+#print axioms ContactElim.Compact.Pair.Return.scores
+
+-- CompactReturnCore
+#print axioms ContactElim.Compact.Pair.return_radial
+
+-- CompactSegment
+#print axioms ContactElim.Compact.Pair.Branch.band_cell
+#print axioms ContactElim.Compact.Pair.Branch.unique_root
+#print axioms ContactElim.Compact.Pair.Branch.solution_spec
+#print axioms ContactElim.Compact.Pair.Branch.solution_eq
+#print axioms ContactElim.Compact.Pair.Branch.root_data
+#print axioms ContactElim.Compact.Pair.Branch.solution_reduced
+#print axioms ContactElim.Compact.Pair.Branch.falling
+#print axioms ContactElim.Compact.Pair.Branch.lipschitz
+#print axioms ContactElim.Compact.Pair.Branch.continuous_split
+
+-- CompactSeparation
+#print axioms ContactElim.Compact.Pair.Branch.split_bounds
+#print axioms ContactElim.Compact.Pair.Branch.separation
+#print axioms ContactElim.Compact.Pair.Branch.separated_family
+
+-- CompactSpan
+#print axioms ContactElim.Compact.Pair.Branch.single_cover
+#print axioms ContactElim.Compact.Pair.Branch.Span.find
+#print axioms ContactElim.Compact.Pair.Branch.cell_root
+#print axioms ContactElim.Compact.Pair.Branch.inside
+#print axioms ContactElim.Compact.Pair.Branch.window_root
+
+-- CompactSplit
+#print axioms ContactElim.Compact.Pair.Branch.meeting_data
+#print axioms ContactElim.Compact.Pair.Branch.meeting_band
+#print axioms ContactElim.Compact.Pair.Branch.split_sign
+#print axioms ContactElim.Compact.Pair.Branch.unique_meeting
+#print axioms ContactElim.Compact.Pair.Branch.meeting_positive
+#print axioms ContactElim.Compact.Pair.Branch.meeting_param
+#print axioms ContactElim.Compact.Pair.Branch.mass_side
+#print axioms ContactElim.Compact.Pair.Branch.near_parameter
+
+-- CompactSupportSigns
+#print axioms ContactElim.Compact.Pair.Support.positive
+
+-- CompactWindow
+
+-- CompactWindowBounds
+#print axioms ContactElim.Compact.Pair.Branch.inner_window
+#print axioms ContactElim.Compact.Pair.Branch.window_outer
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -2319,8 +2682,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 229 do
-    throwError m!"Expected the library root and 228 source modules, found {modules}"
+  unless modules == 279 do
+    throwError m!"Expected the library root and 278 source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

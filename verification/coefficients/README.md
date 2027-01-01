@@ -18,6 +18,26 @@ The optional [search](tied_search.py) runs SciPy SLSQP on all four raw coordinat
 
 The [subdivision trace](Compact.md#subdivision-trace) records the numerical decisions behind the search. Use `python -B verification/coefficients/check_cover_trace.py` to check its structure.
 
+## Angular certificates and support bounds
+
+The [reduced equations](../CompactLean.md#a-signed-angular-reduction) use the signed tangent of the half difference and six unknowns at fixed parameter. The following generators use Python 3.11+, NumPy, SciPy, SymPy 1.14 and mpmath 1.3, with assertions enabled. Use a single BLAS thread for reproducibility.
+
+~~~sh
+python -B -X utf8 verification/coefficients/lean_angular.py
+python -B -X utf8 verification/coefficients/lean_level.py --check
+python -B -X utf8 verification/coefficients/lean_coalescence.py --check
+python -B -X utf8 verification/coefficients/lean_angular_support.py
+python -B -X utf8 verification/coefficients/angle_design.py --fit --penalty
+~~~
+
+[lean_angular.py](lean_angular.py) produces the centers, inverse matrices, interval weights, individual tests and chain for all 30 closed cells. It compares 11 files by default. [lean_angular_support.py](lean_angular_support.py) computes the three-variable support polynomial and checks the 240 normalized Bernstein coefficients with exact rationals. It compares the full [sign module](../../ContactJacobian/CompactSupportSigns.lean). Both generators accept `--out NEW_DIR` and refuse existing destinations. The interval diagnostics are proposals. Review any regeneration difference before rebuilding and rerun the independent proof checks.
+
+[lean_level.py](lean_level.py) generates the symmetric strip and remainder identities for the lower bound 71. [lean_coalescence.py](lean_coalescence.py) proposes the seven-variable test at zero squared tangent and its parameter and mass brackets. For these two helpers `--check` compares the generated file, while `--write` creates the dedicated source file only if absent. The [Lean witness](../../ContactJacobian/CompactCoalescence.lean) recovers a root and checks both bounds. [Strict decrease](../../ContactJacobian/CompactSegment.lean) supplies uniqueness within the window.
+
+[angle_design.py](angle_design.py) reproduces the numerical design checks. All 30 ordinary score intervals were inconclusive before the equation correction. The script compares a larger rectangle that fails the current coefficient sign test. The optional `--fit` searches for multiplier choices and `--penalty` compares constant and affine equation corrections on wider boxes by linear programming. These experiments write no files and give neither exclusions nor counterexamples. A negative Bernstein coefficient alone does not establish a negative polynomial value.
+
+From a package with the new Lean objects built, run `python -B -X utf8 verification/coefficients/angle_design.py --kernel` or use the absolute path to this script from the built copy. The script runs Lean over standard input. It checks rejection of a displaced zero-angle proposal, zero weights, an enlarged box and a cell with negative squared tangent. On cell 14 it checks that plain interval evaluation is inconclusive while the corrected estimate passes. It neither edits the library nor changes the audit.
+
 ## Asymmetric double slides
 
 Run with Python 3.11 or later and the math dependencies above. The scan also requires SciPy and NumPy.

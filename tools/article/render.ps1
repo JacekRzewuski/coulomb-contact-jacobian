@@ -37,12 +37,16 @@ try {
  $doc.TablesOfContents.Item(1).Update()
  $toc=$doc.TablesOfContents.Item(1).Range
  $toc.Font.Name='Times New Roman'
- $toc.Font.Size=9
+ $toc.Font.Size=9.5
  $toc.Font.Color=0
  $toc.ParagraphFormat.SpaceAfter=0
  $toc.ParagraphFormat.LineSpacingRule=4
- # Leave room for the section break after the 74th contents entry.
- $toc.ParagraphFormat.LineSpacing=7.95
+ # Place the page number inside each contents column, including after repagination.
+ $toc.ParagraphFormat.LineSpacing=14.3
+ $columns=$toc.Sections.Item(1).PageSetup.TextColumns
+ if ($columns.Count -ne 2){throw 'Expected two columns in the contents section.'}
+ $toc.ParagraphFormat.TabStops.ClearAll()
+ [void]$toc.ParagraphFormat.TabStops.Add($columns.Item(1).Width,2,1)
  $doc.Repaginate()
  $doc.TablesOfContents.Item(1).UpdatePageNumbers()
 

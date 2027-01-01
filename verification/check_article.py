@@ -64,7 +64,7 @@ def check(folder, expected=None):
                         for row in el.findall('m:mr',ns)] for el in nodes('//m:m')]
         require(source_matrices==word_matrices,'Matrix entries')
         text=' '.join(nodes('//w:t/text()|//m:t/text()'))
-        require(not re.search(r'\\[a-zA-Z]+|\[\[FN',text),'Unconverted notation')
+        require(not re.search(r'#{2,}\s|\\[a-zA-Z]+|\[\[FN',text),'Unconverted notation')
         require(norm(''.join(nodes('//w:body/w:p[1]//w:t/text()')))==md.splitlines()[0][2:],'Title')
         rels={l.get('Id'):l.get('Target') for l in ET.fromstring(z.read('word/_rels/footnotes.xml.rels')) if l.get('TargetMode')=='External'}
         notes_xml=ET.fromstring(z.read('word/footnotes.xml'))

@@ -7,6 +7,7 @@ from lxml import etree as ET
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH as Align
+from docx.enum.section import WD_SECTION
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 lib = Path(os.environ['CONTACT_NOTE_TOOLS']).resolve()
@@ -113,6 +114,28 @@ p=doc.add_paragraph()
 p.paragraph_format.space_before=Pt(2)
 p.paragraph_format.space_after=Pt(3)
 r=p.add_run('Contents');r.bold=True;r.font.size=Pt(15)
+# Keep the title full-width. The automatic contents field flows through
+# two balanced columns before the page break for the single-column body.
+sec.top_margin=Inches(.54)
+sec.bottom_margin=Inches(.56)
+sec.left_margin=sec.right_margin=Inches(.55)
+sec.footer_distance=Inches(.26)
+def columns(section,count):
+ node=section._sectPr.find(qn('w:cols'))
+ if node is None:
+  node=OxmlElement('w:cols')
+  section._sectPr.append(node)
+ node.set(qn('w:num'),str(count))
+ node.set(qn('w:space'),'360')
+ node.set(qn('w:equalWidth'),'1')
+def compact_break():
+ p=doc.paragraphs[-1]
+ p.paragraph_format.line_spacing=Pt(1)
+ p.paragraph_format.space_before=Pt(0)
+ p.paragraph_format.space_after=Pt(0)
+contents=doc.add_section(WD_SECTION.CONTINUOUS)
+compact_break()
+columns(contents,2)
 p=doc.add_paragraph()
 def fld(tag):
  x=OxmlElement('w:fldChar');x.set(qn('w:fldCharType'),tag); p.add_run()._r.append(x)
@@ -121,17 +144,13 @@ x=OxmlElement('w:instrText');x.set(qn('xml:space'),'preserve');x.text=r' TOC \o 
 p.add_run()._r.append(x)
 fld('separate');p.add_run('Contents');fld('end')
 
-sec.top_margin=Inches(.42)
-sec.bottom_margin=Inches(.52)
-sec.footer_distance=Inches(.26)
-body=doc.add_section()
+body=doc.add_section(WD_SECTION.NEW_PAGE)
+columns(body,1)
+body.left_margin=body.right_margin=Inches(1)
 body.top_margin=Inches(1)
 body.bottom_margin=Inches(1)
 body.footer_distance=Inches(.48)
-sectionbreak=doc.paragraphs[-1]
-sectionbreak.paragraph_format.line_spacing=Pt(1)
-sectionbreak.paragraph_format.space_before=Pt(0)
-sectionbreak.paragraph_format.space_after=Pt(0)
+compact_break()
 
 def add_table():
  from docx.enum.table import WD_TABLE_ALIGNMENT

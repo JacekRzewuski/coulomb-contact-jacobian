@@ -163,7 +163,7 @@ $$
 (c,n)=(p-ST,S+pT),\qquad (s,N)=(p+ST,S-pT).
 $$
 
-For strictly positive transverse components one needs $q>Rp^2$. The [two Gram equations](../../ContactJacobian/CompactPairRadialSystem.lean) determine radial multipliers $SA+TB$ and $SA-TB$. Adding and subtracting equations cancels the shared factors $S,T$. This gives the expressions in the probe, which solves two angular equations and the unit budget. The reduction assumes $T\ne0$. At each reported root the script checks the original four rows, the difference determinant, both directions, budget and [projection formula](../../ContactJacobian/CompactPairProjection.lean). The symmetric limit requires a separate argument. Root finding with floating point does not establish uniform exclusion, continuity or the number of roots.
+For strictly positive transverse components one needs $q>Rp^2$. The [two Gram equations](../../ContactJacobian/CompactPairRadialSystem.lean) determine radial multipliers $SA+TB$ and $SA-TB$. Adding and subtracting equations cancels the shared factors $S,T$. This gives the expressions in the probe, which solves two angular equations and the unit budget. The reduction assumes $T\ne0$. At each reported root the script checks the original four rows, the difference determinant, both directions, budget and [projection formula](../../ContactJacobian/CompactPairProjection.lean). The [Lean continuation](../CompactLean.md#a-unique-meeting-point-within-the-window) now handles the symmetric limit within one explicit neighborhood. It also proves a separate [uniform direction exclusion](../CompactLean.md#a-comparison-using-directions-alone). Root finding with floating point does not establish uniform exclusion, continuity or the number of roots.
 
 ## Verification
 

@@ -54,3 +54,5 @@ import ContactJacobian.CompactUnitMaximum
 import ContactJacobian.CompactPairExamples
 import ContactJacobian.CompactAsymmetric
 import ContactJacobian.CompactPairComparison
+import ContactJacobian.CompactSeparation
+import ContactJacobian.CompactDirectionBox
