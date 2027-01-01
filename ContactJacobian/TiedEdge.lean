@@ -56,6 +56,30 @@ private theorem edge {a h r : ℝ} (ha : 0 ≤ a) (hh : a^2+h^2 = 1) (hr : 0 ≤
   simpa [show w.normal = 1 from rfl, show y.normal = 1 from rfl,
     show x.normal = 1 from rfl] using d
 
+/-- Retain the exact radial offset in the projection comparison.
+This gives the leading constant on the feasible curve. -/
+theorem edge_residual {m : ℝ} (hm : 0 < m) (a h : ℝ) (ha : 0 ≤ a)
+    (hu : a^2+h^2 = 1) (i : Fin 2) :
+    let s := system tied m hm
+    let x := pair a h
+    let e := s.residual (load 1) x i
+    distanceSq e (axis 0) ≤ (s.tangentStep i * (1-a))^2 * h^2 := by
+  intro s x e
+  have sq : (x i).y ^ 2 = h ^ 2 := by simp [x,pair]
+  have u : a^2+(x i).y^2 = 1 := by rw [sq, hu]
+  have aa : a ≤ 1 := by nlinarith [sq_nonneg h]
+  have r : 0 ≤ s.tangentStep i * (1-a) :=
+    mul_nonneg (s.steps_positive i).1.le (sub_nonneg.mpr aa)
+  have bd := edge ha u r
+  have eq : distanceSq e (axis 0) =
+        distanceSq (x i) (disk 1 (s.argument (load 1) x i)) := by
+      change distanceSq (shift 1 1 (x i) (disk 1 (s.argument (load 1) x i))) (axis 0) = _
+      simp [distanceSq, shift, axis]
+  rw [eq]
+  dsimp only [s, x]
+  rw [shifted_pair hm a h i]
+  exact bd.2.trans (by rw [sq])
+
 /-- The site error is at least |h| and the residual at most d |h|³.
 This includes the endpoints and zero without dividing by the perturbation. -/
 theorem feasible_edge {m : ℝ} (hm : 0 < m) (a h : ℝ) (ha : 0 ≤ a)
@@ -69,27 +93,22 @@ theorem feasible_edge {m : ℝ} (hm : 0 < m) (a h : ℝ) (ha : 0 ≤ a)
   have sq : (x i).y ^ 2 = h ^ 2 := by simp [x,pair]
   have u : a^2+(x i).y^2 = 1 := by rw [sq, hu]
   have aa : a ≤ 1 := by nlinarith [sq_nonneg h]
-  have r : 0 ≤ s.tangentStep i * (1-a) :=
-    mul_nonneg (s.steps_positive i).1.le (sub_nonneg.mpr aa)
-  have bd := edge ha u r
   have small : 1-a ≤ h^2 := by nlinarith
-  refine ⟨bd.1, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_⟩
+  · have rad : (x i).radius = 1 := by
+      change Real.sqrt (a^2+(x i).y^2) = 1
+      rw [u, Real.sqrt_one]
+    exact ⟨zero_le_one, by rw [rad]; norm_num [x, pair]⟩
   · simp only [distanceSq, rimPair, sub_zero, sq]
     linarith [sq_nonneg ((x i).x - 1), sq_nonneg ((x i).normal - 1)]
-  · have eq : distanceSq e (axis 0) =
-        distanceSq (x i) (disk 1 (s.argument (load 1) x i)) := by
-      change distanceSq (shift 1 1 (x i) (disk 1 (s.argument (load 1) x i))) (axis 0) = _
-      simp [distanceSq, shift, axis]
-    rw [eq]
-    dsimp only [s, x]
-    rw [shifted_pair hm a h i]
-    apply le_trans bd.2
-    rw [sq, mul_pow]
+  · apply le_trans (edge_residual hm a h ha hu i)
+    rw [mul_pow]
     calc
       _ ≤ s.tangentStep i ^ 2 * (h^2)^2 * h^2 :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
           (pow_le_pow_left₀ (sub_nonneg.mpr aa) small 2) (sq_nonneg _)) (sq_nonneg _)
       _ = _ := by ring
+
 /-- The unit-drive root, in the coordinates of the unweighted residual. -/
 def root : Sites 2 := fun i => pack (rimPair i)
 

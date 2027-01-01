@@ -4,7 +4,7 @@
 
 [Comprehensive article](paper/contact-jacobian.md) / [Article in PDF](paper/contact-jacobian.pdf) / [Editable article](paper/contact-jacobian.docx) / [English audit](.docs/audit-en.md) / [Audyt po polsku](.docs/audit-pl.md)
 
-**Working draft after [v0.7.0](CHANGELOG.md).** At a coupled switch, an exact Newton step can reach the root using a matrix outside the Clarke set. Under strict contraction any fixed acceptance threshold between zero and one gives global safeguarded convergence. For two tied pads at unit drive the best local error exponent is one third at every positive total mass. The [working verification](verification/README.md#working-manuscript) covers 545 public reports. The tagged version retains its original 407 reports.
+**Working draft after [v0.7.0](CHANGELOG.md).** At a coupled switch, an exact Newton step can reach the root using a matrix outside the Clarke set. Under strict contraction any fixed acceptance threshold between zero and one gives global safeguarded convergence. For two tied pads at unit drive the best local error exponent is one third at every positive total mass. The [working verification](verification/README.md#working-manuscript) covers 566 public reports. The tagged version retains its original 407 reports.
 
 **Which impulses solve the contact law?** [Theorem 27](paper/contact-jacobian.md#34-which-impulses-satisfy-the-discrete-contact-law) proves that a raw impulse solves the unweighted equation exactly when every site satisfies normal complementarity and minimizes tangential work. The [Lean proof](ContactJacobian/DiscreteLaw.lean) covers positive sitewise normal and tangent steps, including zero friction, zero pressure and stick–slip ties. See the [working checks](verification/README.md#working-manuscript).
 
@@ -48,11 +48,17 @@ $$
 \lVert x-z\rVert\le B\,\lVert F(x)\rVert^{1/3}
 $$
 
-in the maximum coordinate and Euclidean norms when either the error or residual norm is at most one in numerical SI units. The [upper bound](ContactJacobian/TiedGrowth.lean) covers arbitrary raw impulses. On the [feasible path](ContactJacobian/TiedEdge.lean) with impulses $(\sqrt{1-h^2},\pm h,1)$, the error is at least $h$ while the residual is at most $2dh^3$ for $0<h<1$. Thus [every larger exponent fails](ContactJacobian/TiedExponent.lean), including $1/2$ and $1$. The step $d$ and the constant can depend on mass. The special 2 kg condition concerns differentiability.
+in the maximum coordinate and Euclidean norms when either the error or residual norm is at most one in numerical SI units. The [upper bound](ContactJacobian/TiedGrowth.lean) requires no feasibility assumption. On the [feasible path](ContactJacobian/TiedEdge.lean) with impulses $(\sqrt{1-h^2},\pm h,1)$, the error is at least $h$ while the residual is at most $2dh^3$ for $0<h<1$. Thus [every larger exponent fails](ContactJacobian/TiedExponent.lean), including $1/2$ and $1$. The step $d$ and the constant can depend on mass. The special 2 kg condition concerns differentiability.
+
+**Global error control.** Write $R=N(F(x))$, $\delta=N(x-z)$, $k=1/2+1/m$, $d=2/(1+k)$ and $A=16(|d-1|+1+2dk)/d$. [Theorem 39](paper/contact-jacobian.md#47-a-global-bound-and-its-necessary-linear-term) gives $\delta\le R+L(AR)^{1/3}$ without a size restriction. Use $L=1$ for the maximum norm or $L=3$ for the Euclidean norm. At both sites the feasible impulse $(1,0,1+b)$ gives $F(x)=x-z$ for every $b\ge0$. This [rules out a global pure cube-root estimate](ContactJacobian/TiedGlobal.lean) in both norms.
+
+**Iteration at 2 kg.** [Theorem 40](paper/contact-jacobian.md#48-an-exact-fixed-point-rate-at-two-kilograms) gives the [exact simultaneous update](ContactJacobian/TiedOrbit.lean). If $P$ is the largest initial squared second tangent, then $\lVert x^n-z\rVert_\infty^2=P/(1+nP)$ for $n\ge1$. With $P=0$ the first update solves exactly. Otherwise $\sqrt n$ times the maximum error tends to one. This statement concerns fixed-point iteration only.
+
+**Sharp constants.** [Theorem 41](paper/contact-jacobian.md#49-sharp-limiting-error-constants) gives $\limsup_{x\to z,\ x\ne z}\delta^3/R=2/d$ in the maximum norm and $4/d$ in the Euclidean norm. The [upper estimate](ContactJacobian/TiedEnergy.lean) applies in all directions. The [same limits](ContactJacobian/TiedLimits.lean) hold for feasible trials alone. The optimal coefficient on the entire region of Theorem 38 remains open.
 
 ## Three research papers
 
-The [paper index](paper/README.md) connects all 38 numbered results to the expanded manuscripts and the common Lean source snapshot. The [earlier editions](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/paper) cover Theorems 1–26.
+The [paper index](paper/README.md) connects all 41 numbered results to the expanded manuscripts and the common Lean source snapshot. The [earlier editions](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/paper) cover Theorems 1–26.
 
 | Paper | Research question | Read |
 |---|---|---|
@@ -220,7 +226,7 @@ The [verification record](verification/README.md) includes the build, axiom repo
 
 ## Opis i instrukcja
 
-[Trzy artykuły](paper/README.md) omawiają kolejno różniczkowalność i rząd, wybór macierzy w metodzie Newtona oraz istnienie, liczbę i stabilność rozwiązań. Tabela wiąże 38 wyników z artykułu zbiorczego z odpowiednimi fragmentami trzech prac i dowodami w Lean.
+[Trzy artykuły](paper/README.md) omawiają kolejno różniczkowalność i rząd, wybór macierzy w metodzie Newtona oraz istnienie, liczbę i stabilność rozwiązań. Tabela wiąże 41 wyników z artykułu zbiorczego z odpowiednimi fragmentami trzech prac i dowodami w Lean.
 
 Biblioteka formalizuje pochodną Frécheta funkcji resztowej dla sprzężonych kontaktów z tarciem Coulomba. Wykazuje, jak zmiana impulsu w jednym kontakcie wpływa na promień dysku tarcia w innym. Rozróżnia pochodną w punktach regularnych i wybór macierzy na granicach przełączania.
 
@@ -249,5 +255,7 @@ W wersji 0.5.0 w [kontrprzykładzie z dwoma kontaktami](ContactJacobian/ClarkeCo
 Przy $t=1$ i zadanej regule doboru kroków pochodna reszty istnieje dokładnie dla łącznej masy podpór 2 kg i jest osobliwa. [Twierdzenie 37](paper/contact-jacobian.md#44-when-a-unique-root-has-no-linear-error-bound) wyklucza wtedy lokalne liniowe oszacowanie błędu impulsu przez normę reszty. Model prowadnic wymaga niezależnej oceny.
 
 [Twierdzenie 38](paper/contact-jacobian.md#45-a-sharp-error-exponent-on-feasible-impulses) wyznacza optymalny wykładnik dla $t=1$ i każdej dodatniej masy połączonych podpór. Gdy norma błędu lub reszty nie przekracza jedności w jednostkach SI, błąd impulsu jest ograniczony przez stałą razy pierwiastek sześcienny z normy reszty. Każdy większy wykładnik zawodzi nawet na [dopuszczalnych impulsach](ContactJacobian/TiedEdge.lean). Wynik obejmuje normę maksimum i normę euklidesową. Stała może zależeć od masy.
+
+[Twierdzenie 39](paper/contact-jacobian.md#47-a-global-bound-and-its-necessary-linear-term) podaje [oszacowanie globalne](ContactJacobian/TiedGlobal.lean) z dodatkowym składnikiem liniowym. Sam pierwiastek sześcienny nie wystarcza dla dowolnie dużych reszt. [Twierdzenie 40](paper/contact-jacobian.md#48-an-exact-fixed-point-rate-at-two-kilograms) opisuje [iterację punktu stałego](ContactJacobian/TiedOrbit.lean) dla masy 2 kg. Jeśli choć jedna z początkowych drugich składowych stycznych jest niezerowa, iloczyn $\sqrt n$ i normy maksimum błędu dąży do jedności. W przeciwnym razie wystarcza jeden krok. [Twierdzenie 41](paper/contact-jacobian.md#49-sharp-limiting-error-constants) wyznacza [dokładną granicę górną](ContactJacobian/TiedLimits.lean) ilorazu sześcianu normy błędu przez normę reszty przy zbliżaniu się do rozwiązania. Wynosi ona $2/d$ dla normy maksimum i $4/d$ dla normy euklidesowej, również po ograniczeniu do dopuszczalnych impulsów.
 
 Po instalacji Lean przez Elan oraz programu Git należy uruchomić powyższe polecenia w katalogu repozytorium. [Polski audyt](.docs/audit-pl.md) omawia dziewięć pytań, w tym zupełność dowodu, założenia, obie granice oraz dodatnie skalowanie. [Artykuł angielski](paper/contact-jacobian.md) zawiera wyprowadzenie wzorów i odnośniki do kodu Lean.

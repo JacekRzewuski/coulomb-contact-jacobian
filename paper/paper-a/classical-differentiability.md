@@ -332,9 +332,9 @@ The regular pressure column in [4] agrees with the chain rule. At equality the t
 
 **Formalization.** The shared library [6] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 63 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 67 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`ac5ccb3767bbd20a65df4e7b10784cbc89971ac65fef059ecb7f5dc5c035c80c`
+`4bd8d68951c0840f785466f0b2798ecbd82018f40e8f6554f6ab26a6dfecefd7`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 
@@ -346,7 +346,7 @@ The regular pressure column in [4] agrees with the chain rule. At equality the t
 
 [3] Jinlu Li, “[Strict Fréchet Differentiability of the Metric Projection Operator in Hilbert Spaces](https://arxiv.org/abs/2312.14362v2)”, arXiv:2312.14362v2 (2024), theorem 3.3 and corollary 3.4.
 
-[4] V. Acary, M. Brémond and O. Huber, “[On Solving Frictional Contact Problems: Formulations and Comparisons of Numerical Methods](https://tripop.inrialpes.fr/people/acary/publications/Acary_Bremond_Huber.pdf#page=77)”, author manuscript of the 2018 chapter, p. 11, eqs. 27–31, and sec. 5.2, eqs. 60–61 and 156–162.
+[4] V. Acary, M. Brémond and O. Huber, “[On Solving Frictional Contact Problems: Formulations and Comparisons of Numerical Methods](https://tripop.inrialpes.fr/people/acary/publications/Acary_Bremond_Huber.pdf#page=77)”, author manuscript (2018), p. 11 (27–31), p. 17 (60–61), p. 29 (sec. 5.2) and pp. 77–78 (Appendix 2, 156–162).
 
 [5] N. J. Higham, “[What Is the Sherman–Morrison–Woodbury Formula?](https://nhigham.com/2020/09/29/what-is-the-sherman-morrison-woodbury-formula/)”, 29 September 2020, rank-one case.
 

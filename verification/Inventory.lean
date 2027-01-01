@@ -397,7 +397,28 @@ run_cmd do
     ``Photon.Contact.Frozen.Guided.TiedError.product_cubic,
     ``Photon.Contact.Frozen.Guided.TiedError.product_sharp,
     ``Photon.Contact.Frozen.Guided.TiedError.euclidean_sharp,
-    ``Photon.Contact.Frozen.Guided.TiedError.no_feasible_linear]
+    ``Photon.Contact.Frozen.Guided.TiedError.no_feasible_linear,
+    ``Photon.Contact.Frozen.Guided.TiedError.edge_residual,
+    ``Photon.Contact.Frozen.Guided.TiedError.projected_rows,
+    ``Photon.Contact.Frozen.Guided.TiedError.mixed_product,
+    ``Photon.Contact.Frozen.Guided.TiedError.mixed_euclid,
+    ``Photon.Contact.Frozen.Guided.TiedError.excess_normal,
+    ``Photon.Contact.Frozen.Guided.TiedError.no_global_product_cube,
+    ``Photon.Contact.Frozen.Guided.TiedError.no_global_euclidean_cube,
+    ``Photon.Contact.Frozen.Guided.TiedError.update_pair,
+    ``Photon.Contact.Frozen.Guided.TiedError.orbit_squared,
+    ``Photon.Contact.Frozen.Guided.TiedError.update_site,
+    ``Photon.Contact.Frozen.Guided.TiedError.arbitrary_orbit,
+    ``Photon.Contact.Frozen.Guided.TiedError.orbit_error_squared,
+    ``Photon.Contact.Frozen.Guided.TiedError.orbit_rate,
+    ``Photon.Contact.Frozen.Guided.TiedError.orbit_zero,
+    ``Photon.Contact.Frozen.Guided.TiedError.Measure.bounds,
+    ``Photon.Contact.Frozen.Guided.TiedError.energy_bound,
+    ``Photon.Contact.Frozen.Guided.TiedError.amplitude_le,
+    ``Photon.Contact.Frozen.Guided.TiedError.eventual_upper,
+    ``Photon.Contact.Frozen.Guided.TiedError.curve_lower,
+    ``Photon.Contact.Frozen.Guided.TiedError.product_limsup,
+    ``Photon.Contact.Frozen.Guided.TiedError.euclidean_limsup]
   let (_, deps) := ((claims.forM CollectAxioms.collect).run env).run {}
   let mut lines := #[]
   for name in deps.visited do

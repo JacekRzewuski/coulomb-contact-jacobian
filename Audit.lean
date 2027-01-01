@@ -987,6 +987,51 @@ import Lean.Util.CollectAxioms
 #print axioms Photon.Contact.Frozen.Guided.TiedError.euclidean_sharp
 #print axioms Photon.Contact.Frozen.Guided.TiedError.no_feasible_linear
 
+/- Global error estimates, simultaneous iteration and sharp limiting coefficients. -/
+#check Photon.Contact.Frozen.Guided.TiedError.edge_residual
+#check Photon.Contact.Frozen.Guided.TiedError.projected_rows
+#check Photon.Contact.Frozen.Guided.TiedError.mixed_product
+#check Photon.Contact.Frozen.Guided.TiedError.mixed_euclid
+#check Photon.Contact.Frozen.Guided.TiedError.excess_normal
+#check Photon.Contact.Frozen.Guided.TiedError.no_global_product_cube
+#check Photon.Contact.Frozen.Guided.TiedError.no_global_euclidean_cube
+#check Photon.Contact.Frozen.Guided.TiedError.update_pair
+#check Photon.Contact.Frozen.Guided.TiedError.orbit_squared
+#check Photon.Contact.Frozen.Guided.TiedError.update_site
+#check Photon.Contact.Frozen.Guided.TiedError.arbitrary_orbit
+#check Photon.Contact.Frozen.Guided.TiedError.orbit_error_squared
+#check Photon.Contact.Frozen.Guided.TiedError.orbit_rate
+#check Photon.Contact.Frozen.Guided.TiedError.orbit_zero
+#check Photon.Contact.Frozen.Guided.TiedError.Measure.bounds
+#check Photon.Contact.Frozen.Guided.TiedError.energy_bound
+#check Photon.Contact.Frozen.Guided.TiedError.amplitude_le
+#check Photon.Contact.Frozen.Guided.TiedError.eventual_upper
+#check Photon.Contact.Frozen.Guided.TiedError.curve_lower
+#check Photon.Contact.Frozen.Guided.TiedError.product_limsup
+#check Photon.Contact.Frozen.Guided.TiedError.euclidean_limsup
+
+#print axioms Photon.Contact.Frozen.Guided.TiedError.edge_residual
+#print axioms Photon.Contact.Frozen.Guided.TiedError.projected_rows
+#print axioms Photon.Contact.Frozen.Guided.TiedError.mixed_product
+#print axioms Photon.Contact.Frozen.Guided.TiedError.mixed_euclid
+#print axioms Photon.Contact.Frozen.Guided.TiedError.excess_normal
+#print axioms Photon.Contact.Frozen.Guided.TiedError.no_global_product_cube
+#print axioms Photon.Contact.Frozen.Guided.TiedError.no_global_euclidean_cube
+#print axioms Photon.Contact.Frozen.Guided.TiedError.update_pair
+#print axioms Photon.Contact.Frozen.Guided.TiedError.orbit_squared
+#print axioms Photon.Contact.Frozen.Guided.TiedError.update_site
+#print axioms Photon.Contact.Frozen.Guided.TiedError.arbitrary_orbit
+#print axioms Photon.Contact.Frozen.Guided.TiedError.orbit_error_squared
+#print axioms Photon.Contact.Frozen.Guided.TiedError.orbit_rate
+#print axioms Photon.Contact.Frozen.Guided.TiedError.orbit_zero
+#print axioms Photon.Contact.Frozen.Guided.TiedError.Measure.bounds
+#print axioms Photon.Contact.Frozen.Guided.TiedError.energy_bound
+#print axioms Photon.Contact.Frozen.Guided.TiedError.amplitude_le
+#print axioms Photon.Contact.Frozen.Guided.TiedError.eventual_upper
+#print axioms Photon.Contact.Frozen.Guided.TiedError.curve_lower
+#print axioms Photon.Contact.Frozen.Guided.TiedError.product_limsup
+#print axioms Photon.Contact.Frozen.Guided.TiedError.euclidean_limsup
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -1001,8 +1046,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 61 do
-    throwError m!"Expected the library root and sixty source modules, found {modules}"
+  unless modules == 65 do
+    throwError m!"Expected the library root and sixty-four source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

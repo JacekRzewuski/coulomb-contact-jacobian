@@ -13,27 +13,45 @@ open Impulse
 /-- The factor for the four tangent errors and the two shared Y terms. -/
 def factor (d k : ℝ) : ℝ := 2 * (|d - 1| + 1 + 2 * d * k)
 
-private theorem projected_test (z : Impulse) (hz : z.normal = 1) :
+/-- The extra horizontal weight retains the radial multiplier.
+For an exterior argument, z − p = (radius − 1) p and |p| = 1. -/
+private theorem projected_test (z : Impulse) (hz : z.normal = 1)
+    (c : ℝ) (hc : c = 1 ∨ c = 2) :
     let p := disk 1 z
     p.normal = 1 ∧ (1 - p.x)^2 + p.y^2 ≤ 2 * (1 - p.x) ∧
-      (z.x - p.x) * (1 - p.x) + (z.y - p.y) * (0 - p.y) ≤ 0 := by
+      c * (z.x - p.x) * (1 - p.x) + (z.y - p.y) * (0 - p.y) ≤ 0 := by
   intro p
   have hn : p.normal = 1 := by rw [show p = disk 1 z from rfl, disk_normal, hz]; norm_num
   have hp : p.radius ≤ 1 := by
     have h : p.radius ≤ 1 * p.normal := (disk_feasible zero_le_one z).2
     simpa [hn] using h
-  refine ⟨hn, ?_, ?_⟩
-  · nlinarith only [radius_sq p, pow_le_pow_left₀ (radius_nonneg p) hp 2]
-  let v : Impulse := ⟨p.x - z.x, p.y - z.y, 0⟩
-  have eq : shift 1 1 p v = z := by
-    change Impulse.mk _ _ _ = Impulse.mk z.x z.y z.normal
-    simp [v, hn, hz]
-  have work := (tangent_fixed_iff (μ := 1) zero_le_one (t := 1) zero_lt_one
-    (n := 1) (x := p) (v := v) (by norm_num [v, hn])).mp
-    (show disk 1 (shift 1 1 p v) = p by rw [eq])
-  have he := work.2 ⟨1,0,1⟩ (by norm_num [radius, hn])
-  simp only [tangentWork, v] at he
-  linarith
+  have hg : (1 - p.x)^2 + p.y^2 ≤ 2 * (1 - p.x) := by
+    nlinarith only [radius_sq p, pow_le_pow_left₀ (radius_nonneg p) hp 2]
+  refine ⟨hn, hg, ?_⟩
+  rcases le_or_gt z.radius 1 with h|h
+  · have eq : p = z := disk_fixed ⟨by linarith, by simpa [hz] using h⟩
+    simp [eq]
+  have hr := zero_lt_one.trans h
+  have eq : p = rim 1 1 z := by
+    norm_num [p, disk, diskBranch, hz, not_le.mpr h]
+  have unit : p.x^2 + p.y^2 = 1 := by
+    rw [← radius_sq, eq, rim_radius zero_le_one zero_le_one hr]
+    norm_num
+  have hx : z.x - p.x = (z.radius - 1) * p.x := by
+    rw [eq]
+    simp only [rim, scale]
+    field_simp
+    ring
+  have hy : z.y - p.y = (z.radius - 1) * p.y := by
+    rw [eq]
+    simp only [rim, scale]
+    field_simp
+    ring
+  rw [hx, hy, show c * ((z.radius - 1) * p.x) * (1 - p.x) +
+    (z.radius - 1) * p.y * (0 - p.y) =
+    (z.radius - 1) * (c*p.x*(1-p.x) - p.y^2) by ring]
+  apply mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr h.le)
+  rcases hc with rfl|rfl <;> linarith only [unit, hg, sq_nonneg (1-p.x), sq_nonneg p.y]
 
 private theorem coords (x : Sites 2) (i : Fin 2) :
     |(x i).1| ≤ ‖x‖ ∧ |(x i).2.1| ≤ ‖x‖ ∧ |(x i).2.2| ≤ ‖x‖ := by
@@ -93,13 +111,15 @@ private theorem disk_growth (w : Sites 2) (hn : ∀ i, (w i).2.2 = 0)
 
 variable {m : ℝ} (hm : 0 < m)
 
-private theorem rows (x : Sites 2) :
+/-- The support inequality (weight one) and its sharp radial refinement
+(weight two), expressed in terms of projected displacement and residual. -/
+theorem projected_rows (x : Sites 2) (c : ℝ) (hc : c = 1 ∨ c = 2) :
     let s := system tied m hm
     let d := s.tangentStep 0
     let e := s.residualMap (load 1) x
     let w := root - (x - e)
     ∀ i, (w i).2.2 = 0 ∧ (w i).1^2 + (w i).2.1^2 ≤ 2 * (w i).1 ∧
-      (d * (w i).1 + (1-d) * (e i).1) * (w i).1 +
+      c * (d * (w i).1 + (1-d) * (e i).1) * (w i).1 +
       ((e i).2.1 + d*weight m*((w 0).2.1 + (w 1).2.1 - ((e 0).2.1 + (e 1).2.1))) *
         (w i).2.1 ≤ 0 := by
   intro s d e w i
@@ -117,14 +137,14 @@ private theorem rows (x : Sites 2) :
     dsimp only [z, argument]
     rw [step, show s.normalStep i = 1 from (steps tied hm i).2.2.2, tied_velocity]
     simp [shift, unpack, load_eval]
-  obtain ⟨hn, hg, ht⟩ := projected_test (z i) (by rw [arg])
+  obtain ⟨hn, hg, ht⟩ := projected_test (z i) (by rw [arg]) c hc
   change (p i).normal = 1 at hn
   change (1 - (p i).x)^2 + (p i).y^2 ≤ _ at hg
-  change ((z i).x - (p i).x) * (1 - (p i).x) + ((z i).y - (p i).y) * (0 - (p i).y) ≤ 0 at ht
+  change c * ((z i).x - (p i).x) * (1 - (p i).x) + ((z i).y - (p i).y) * (0 - (p i).y) ≤ 0 at ht
   rw [arg] at ht
   simp only [hw, hx, root, rimPair, pack, Prod.mk_sub_mk, hn, sub_self, zero_sub, neg_sq]
   refine ⟨trivial, hg, ?_⟩
-  change (d * (1 - (p i).x) + (1-d) * ((x i).1 - (p i).x)) * (1 - (p i).x) +
+  change c * (d * (1 - (p i).x) + (1-d) * ((x i).1 - (p i).x)) * (1 - (p i).x) +
     (((x i).2.1 - (p i).y) + d*weight m*(-(p 0).y + -(p 1).y -
       (((x 0).2.1 - (p 0).y) + ((x 1).2.1 - (p 1).y)))) * (-(p i).y) ≤ 0
   dsimp only at ht
@@ -140,7 +160,8 @@ theorem projected_cubic (x : Sites 2) :
   let w := root - (x - e)
   have hd : 0 < d := (s.steps_positive 0).1
   have hk : 0 < weight m := by unfold weight; positivity
-  have row := rows hm x
+  have row := projected_rows hm x 1 (Or.inl rfl)
+  simp only [one_mul] at row
   have work := work_bound hd hk w e (fun i => (row i).2.2)
   have growth := disk_growth w (fun i => (row i).1) (fun i => (row i).2.1)
   change ‖w‖ ^ 3 ≤ _

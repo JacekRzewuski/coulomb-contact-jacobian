@@ -27,3 +27,6 @@ import ContactJacobian.LoadExample
 import ContactJacobian.SafeguardExample
 import ContactJacobian.TiedPads
 import ContactJacobian.TiedExponent
+import ContactJacobian.TiedGlobal
+import ContactJacobian.TiedOrbit
+import ContactJacobian.TiedLimits

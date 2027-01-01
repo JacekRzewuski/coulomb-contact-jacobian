@@ -2,11 +2,15 @@
 
 ## Unreleased
 
-- Proved the [sharp cube-root error bound](paper/contact-jacobian.md#45-a-sharp-error-exponent-on-feasible-impulses) for the tied unit-drive system at every positive mass. [Feasible trials](ContactJacobian/TiedEdge.lean) exclude all larger exponents. The [cubic estimate](ContactJacobian/TiedGrowth.lean) and [two-norm result](ContactJacobian/TiedExponent.lean) allow arbitrary raw trials for the upper bound. Corrected the Delassus equation link in Paper A and added the proof to Paper C.
+- Added [global error bounds and feasible counterexamples](ContactJacobian/TiedGlobal.lean) in both norms. The [sharp limiting ratios](ContactJacobian/TiedLimits.lean) are $2/d$ and $4/d$ at every fixed positive mass, even on feasible trials.
+- Proved the [exact simultaneous iteration and its rate](ContactJacobian/TiedOrbit.lean) at unit drive and total tied mass 2 kg. The full maximum error times $\sqrt n$ tends to one unless the first update solves exactly.
+- Added Theorems 39–41 to the comprehensive article and C18–C20 to Paper C. Updated the two audit guides, mechanics citations and [comparison with alternating projections](paper/prior-art.md#the-disk-and-its-tangent-line).
+
+- Proved the [sharp cube-root error bound](paper/contact-jacobian.md#45-a-sharp-error-exponent-on-feasible-impulses) for the tied unit-drive system at every positive mass. [Feasible trials](ContactJacobian/TiedEdge.lean) exclude all larger exponents. The [cubic estimate](ContactJacobian/TiedGrowth.lean) and [two-norm result](ContactJacobian/TiedExponent.lean) require either the error or residual norm to be at most one. Raw impulses need not be feasible. Corrected the Delassus equation link in Paper A and added the proof to Paper C.
 
 - Extended [Theorem 34](paper/contact-jacobian.md#41-a-residual-safeguard-for-every-strict-contraction) to every $0<\eta<1$ under strict contraction. The same test gives a residual factor $\max(q,\eta)$ and eventual full steps.
 - Classified tied-pad impulses for [every signed drive](paper/contact-jacobian.md#43-what-changes-when-the-pads-are-tied). At the unique singular rim [Theorem 37](paper/contact-jacobian.md#44-when-a-unique-root-has-no-linear-error-bound) excludes a local linear error bound in both norms.
-- Preserved the original interval and safeguard statements. The [expanded papers](paper/README.md) now cover all 38 results, with 545 public theorem reports in the working verification.
+- Preserved the original interval and safeguard statements. The [expanded papers](paper/README.md) now cover all 41 results, with 566 public theorem reports in the working verification.
 
 - Derived the [two-contact rim response](ContactJacobian/Guided.lean) from guided point motions and virtual work. Classified [solutions with tied pads](ContactJacobian/TiedPads.lean) and proved a mass criterion for a singular derivative at a unique root. See [Theorems 35–36](paper/contact-jacobian.md#42-two-shoes-on-guided-pads).
 

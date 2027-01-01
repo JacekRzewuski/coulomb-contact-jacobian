@@ -4,7 +4,7 @@
 
 *1 January 2027 · Research manuscript C · Lean 4 formalization*
 
-**Abstract.** We classify the zeros of a one-contact Coulomb residual and relate isolation to invertibility on strict slip. Under strict contraction we characterize load derivatives and one-sided responses. For two tied pads the unique impulse at unit drive has a sharp cube-root error bound at every positive mass. Larger exponents fail even for feasible trials. We formalize the results in Lean 4.
+**Abstract.** We classify one-contact Coulomb equilibria, relate isolation to invertibility on strict slip and derive load sensitivities under contraction. At unit drive two tied pads have a unique impulse. We prove sharp cube-root error constants at every positive mass and an exact fixed-point rate at 2 kg in Lean 4.
 
 **Keywords.** Coulomb friction, multiplicity, critical friction, load stability, fixed points.
 
@@ -20,7 +20,7 @@ Although $R$ is positive definite, the residual defined in Section 2 has three z
 
 We retain all zeros of the specified discrete law [1]. No additional rule chooses sticking, separation or sliding when states coexist. Earlier planar and spatial examples already exhibit multiplicity [2–4]. We ask which thresholds split a continuum into isolated states, how the derivative detects that split, and which quantitative condition instead ensures one solution at every load. These questions require different hypotheses.
 
-**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Sources](#18-comparison-and-formal-evidence)
+**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Sources](#22-comparison-and-formal-evidence)
 
 ## 2. One contact reduces to one scalar
 
@@ -439,7 +439,7 @@ $$
 N(x-z)\le B\,N(F(x))^{1/3}
 $$
 
-whenever $N(x-z)\le1$ or $N(F(x))\le1$. This bound allows every raw trial. For any exponent $\alpha>1/3$ and any finite nonnegative constant, the analogous bound fails in every neighborhood of $z$, even on feasible trials.
+whenever $N(x-z)\le1$ or $N(F(x))\le1$. The trial need not be feasible. Every exponent $\alpha>1/3$ fails locally for every finite nonnegative coefficient, even on feasible trials.
 
 ### Why no larger exponent works
 
@@ -461,7 +461,7 @@ These trials converge to $z$. An estimate with exponent $\alpha>1/3$ would imply
 
 At unit drive Theorem C16 distinguishes 2 kg from every other mass by differentiability. The obstruction here holds for all positive masses, even with both impulses on the rims.
 
-**Lean.** TiedEdge.lean · [feasible_edge](../../ContactJacobian/TiedEdge.lean#L59-L92), [trial_limit](../../ContactJacobian/TiedEdge.lean#L131-L139), [trial_bounds](../../ContactJacobian/TiedEdge.lean#L143-L173). TiedExponent.lean · [no_feasible_linear](../../ContactJacobian/TiedExponent.lean#L101-L108).
+**Lean.** TiedEdge.lean · [feasible_edge](../../ContactJacobian/TiedEdge.lean#L83-L110), [trial_limit](../../ContactJacobian/TiedEdge.lean#L150-L158), [trial_bounds](../../ContactJacobian/TiedEdge.lean#L162-L192). TiedExponent.lean · [no_feasible_linear](../../ContactJacobian/TiedExponent.lean#L101-L108).
 
 ## 17. A cube-root bound for raw trials
 
@@ -497,21 +497,143 @@ $$
 \lVert x-z\rVert_\infty^3\le4(R^3+M^3)\le K R,\qquad K=4(1+8C/d).
 $$
 
-If the error is at most one and $R>1$, the last bound holds directly. The Euclidean norm lies between the maximum norm and three times that norm. Thus $B=(27K)^{1/3}$ works for either choice. Only the exponent is claimed sharp.
+If the error is at most one and $R>1$, the last bound holds directly. The Euclidean norm lies between the maximum norm and three times that norm. Thus $B=(27K)^{1/3}$ works for either choice. This coefficient is sufficient on the stated region.
 
-**Lean.** TiedGrowth.lean · [projected_cubic](../../ContactJacobian/TiedGrowth.lean#L133-L153), [product_cubic](../../ContactJacobian/TiedGrowth.lean#L155-L182). TiedExponent.lean · [product_sharp](../../ContactJacobian/TiedExponent.lean#L91-L94), [euclidean_sharp](../../ContactJacobian/TiedExponent.lean#L96-L99).
+**Lean.** TiedGrowth.lean · [projected_cubic](../../ContactJacobian/TiedGrowth.lean#L153-L174), [product_cubic](../../ContactJacobian/TiedGrowth.lean#L176-L203). TiedExponent.lean · [product_sharp](../../ContactJacobian/TiedExponent.lean#L91-L94), [euclidean_sharp](../../ContactJacobian/TiedExponent.lean#L96-L99).
 
-## 18. Comparison and formal evidence
+## 18. A global bound and its necessary linear term
+
+**Theorem C18.** Keep the tied system at unit drive with any fixed $m>0$. Put $A=8C/d$, with $C=2(|d-1|+1+2dk)$ as above. Write $R=N(F(x))$ and $\delta=N(x-z)$ in the same norm. For every raw impulse,
+
+$$
+\delta\le R+L(AR)^{1/3}.
+$$
+
+Here $L=1$ for the maximum coordinate norm and $L=3$ for the Euclidean norm. No finite constant $B$ gives $\delta\le BR^{1/3}$ on all feasible trials in either norm.
+
+### Keeping the residual in the estimate
+
+The projected displacement $w=z-(x-F(x))$ satisfies $\lVert w\rVert_\infty^3\le A\lVert F(x)\rVert_\infty$. The triangle inequality gives $\delta\le R+N(w)$. Now use $N(w)\le L\lVert w\rVert_\infty$ and $\lVert F(x)\rVert_\infty\le R$. This retains the linear term even when $R$ is large.
+
+For $R\le1$ the coefficient $1+LA^{1/3}$ suffices in the pure cube-root estimate. At 2 kg, $A=48$. The resulting coefficients are about 4.63 and 11.90, respectively, compared with the earlier common 17.43.
+
+### A feasible ray at large distance
+
+Give each contact impulse $(1,0,1+b)$ with $b\ge0$. Both tangents lie in their friction disks. The normal step removes the excess $b$, and the shifted tangent at each site is $(1,0)$. Thus
+
+$$
+F(x)=x-z,\qquad \delta=R.
+$$
+
+The common value is $b$ in the maximum norm and $\sqrt{2}b$ in the Euclidean norm. A pure cube-root bound would force $R^{2/3}\le B$ for arbitrarily large $R$. The same ray shows why the coefficient of the linear term cannot drop below one if the remaining term grows sublinearly.
+
+**Lean.** TiedGlobal.lean · [mixed_product](../../ContactJacobian/TiedGlobal.lean#L11-L25), [mixed_euclid](../../ContactJacobian/TiedGlobal.lean#L27-L48), [excess_normal](../../ContactJacobian/TiedGlobal.lean#L53-L77), [no_global_product_cube](../../ContactJacobian/TiedGlobal.lean#L79-L88), [no_global_euclidean_cube](../../ContactJacobian/TiedGlobal.lean#L90-L102).
+
+## 19. An exact fixed-point rate at two kilograms
+
+**Theorem C19.** At unit drive and total tied mass 2 kg, start from any raw impulses and apply the simultaneous update $x^{n+1}=x^n-F(x^n)$. Write $c_i^n$ for the second tangent at site $i$ and $j$ for the other site. Since $d=k=1$, the shifted argument is $(1,-c_j^n,1)$. Projection gives
+
+$$
+x_i^{n+1}=\left(\frac{1}{\sqrt{1+(c_j^n)^2}},\frac{-c_j^n}{\sqrt{1+(c_j^n)^2}},1\right).
+$$
+
+For opposite second tangents $h_n,-h_n$ we get $h_{n+1}=h_n/\sqrt{1+h_n^2}$. When $h_0\ne0$, the reciprocal square increases by one at every step. Thus $|h_n|=|h_0|/\sqrt{1+nh_0^2}$. For $h_0=1$, the magnitude is about 0.0995 after 100 updates and 0.001 after a million.
+
+### Arbitrary initial impulses
+
+Let $j_n=i$ for even $n$ and $j_n=j$ for odd $n$. Squaring and iterating the update, including the zero case, gives
+
+$$
+(c_i^n)^2=\frac{(c_{j_n}^0)^2}{1+n(c_{j_n}^0)^2}.
+$$
+
+After one step the first tangent $a$ is nonnegative, the normal is one and $(1-a)^2\le1-a^2$. The largest error therefore occurs on a second tangent. Since $q/(1+nq)$ increases with $q\ge0$, putting $P=\max_i(c_i^0)^2$ gives, for $n\ge1$,
+
+$$
+\lVert x^n-z\rVert_\infty^2=\frac{P}{1+nP}.
+$$
+
+If $P=0$, one update solves the equation. Otherwise $\sqrt{n}\lVert x^n-z\rVert_\infty$ tends to one. In the tangent plane, projecting $(1,h)$ onto the unit disk and then back to the line $X=1$ gives exactly the scalar recurrence. See [8] for a related quadratic contact. This rate is specific to the simultaneous update. Newton steps use a different map.
+
+**Lean.** TiedOrbit.lean · [update_site](../../ContactJacobian/TiedOrbit.lean#L50-L66), [arbitrary_orbit](../../ContactJacobian/TiedOrbit.lean#L68-L83), [orbit_error_squared](../../ContactJacobian/TiedOrbit.lean#L111-L146), [orbit_rate](../../ContactJacobian/TiedOrbit.lean#L148-L165), [orbit_zero](../../ContactJacobian/TiedOrbit.lean#L167-L177).
+
+## 20. Sharp limiting error constants
+
+**Theorem C20.** Fix any positive total tied mass at unit drive. Let $s=1$ in the maximum norm and $s=\sqrt{2}$ in the Euclidean norm. In either norm, for all raw trials or only feasible ones,
+
+$$
+\limsup_{x\to z,\ x\ne z}\frac{N(x-z)^3}{N(F(x))}=\frac{2s^2}{d}.
+$$
+
+The limiting cube-root coefficients at 2 kg are therefore $2^{1/3}$ and $4^{1/3}$, about 1.260 and 1.587. Any larger coefficient works sufficiently near the solution. Every smaller one fails even on feasible trials. This leaves open the smallest coefficient on the entire region of Theorem C17.
+
+### Lower bound from the feasible curve
+
+Return to $(a,\pm h,1)$, where $0<h<1$ and $a=\sqrt{1-h^2}$. Each site residual has length at most $d(1-a)h$. Keeping both site contributions gives
+
+$$
+\delta\ge sh,\qquad R\le sd(1-a)h,\qquad \frac{\delta^3}{R}\ge\frac{(1+a)s^2}{d}.
+$$
+
+The residual is nonzero by uniqueness. Letting $h$ decrease to zero proves the lower bound without expanding the projection.
+
+### The radial contribution
+
+Write $U_i=w_{i,X}$, $V_i=w_{i,Y}$ and $S=V_0+V_1$. The projected tangent is $p_i=(1-U_i,-V_i)$. The shifted tangent minus $p_i$ equals $\lambda_i p_i$ with $\lambda_i\ge0$. Either $\lambda_i=0$ or $p_i$ has length one. The gap has inner product $-\lambda_i U_i$ with $(U_i,V_i)$. Indeed, on the circle $U_i^2+V_i^2=2U_i$. Doubling the first term in the inner product adds $\lambda_i(1-U_i)U_i$, giving
+
+$
+2\lambda_i(1-U_i)U_i-\lambda_i V_i^2=-\lambda_i U_i^2\le0.
+$
+
+This stronger inequality supplies the factor of two in the upper bound.
+
+**Lean.** TiedEdge.lean · [edge_residual](../../ContactJacobian/TiedEdge.lean#L59-L81). TiedLimits.lean · [curve_lower](../../ContactJacobian/TiedLimits.lean#L85-L131). TiedGrowth.lean · [projected_rows](../../ContactJacobian/TiedGrowth.lean#L114-L151).
+
+## 21. Why no other direction gives a larger limit
+
+Recall $e=F(x)$ and put $T=e_{0,Y}+e_{1,Y}$. Summing the strengthened inequalities gives
+
+$$
+d t^4\le 2(d-1)\sum_i e_{i,X}U_i-\sum_i e_{i,Y}V_i+dkTS,
+$$
+
+where $t$ now denotes a nonnegative scale defined by $t^4=2(U_0^2+U_1^2)+kS^2$. Put $H=1+1/\sqrt{k}$. Then $|U_i|\le t^2$ and $|S|\le Ht^2$. Disk feasibility gives
+
+$$
+\lVert w\rVert_2^2\le2(U_0+U_1)\le2t^2.
+$$
+
+Hence $|V_0-V_1|\le2t$ and $|V_i|\le t+Ht^2$. In either norm $\sum_i|e_{i,Y}|\le2R/s$. The latter bound follows from Cauchy in the Euclidean case. The first and last terms in the work estimate are bounded above by $4|d-1|Rt^2$ and $2dkHRt^2$. The middle term is at most $(2R/s)(t+Ht^2)$. Dividing by $t>0$ and using $\delta\le R+N(w)$ gives
+
+$$
+dt^3\le(2/s+Jt)R,\qquad \delta\le R+(s+Ht)t,
+$$
+
+where $J=4|d-1|+(2/s+2dk)H$. The inequalities hold directly at $t=0$.
+
+### Recovering the raw error
+
+If $R>\delta$, then $\delta^3/R\le\delta^2$. Otherwise $\lVert w\rVert_\infty\le2\delta$, so $t^4\le(16+16k)\delta^2$. In particular $t$ tends to zero with $\delta$. Using $\delta^3\le(\delta-R)^3+3\delta^2 R$ in this second case gives
+
+$$
+\frac{\delta^3}{R}\le3\delta^2+\frac{(s+Ht)^3(2/s+Jt)}{d}.
+$$
+
+The right side tends to $2s^2/d$. Together with the feasible curve this proves Theorem C20. The upper estimate used no restriction on the direction of approach.
+
+**Lean.** TiedEnergy.lean · [energy_bound](../../ContactJacobian/TiedEnergy.lean#L130-L183), [amplitude_le](../../ContactJacobian/TiedEnergy.lean#L185-L207). TiedLimits.lean · [eventual_upper](../../ContactJacobian/TiedLimits.lean#L36-L71), [product_limsup](../../ContactJacobian/TiedLimits.lean#L176-L182), [euclidean_limsup](../../ContactJacobian/TiedLimits.lean#L184-L190).
+
+## 22. Comparison and formal evidence
 
 The guided example assumes ideal constraints. Physical validation and continuation under changes of response remain open. We make no priority claim.
 
-**Related manuscripts.** This paper develops Sections 19–26, 34–39 and 43–46 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
+**Related manuscripts.** This paper develops Sections 19–26, 34–39 and 43–50 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
 
 **Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 63 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 67 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`ac5ccb3767bbd20a65df4e7b10784cbc89971ac65fef059ecb7f5dc5c035c80c`
+`4bd8d68951c0840f785466f0b2798ecbd82018f40e8f6554f6ab26a6dfecefd7`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 
@@ -530,3 +652,5 @@ The guided example assumes ideal constraints. Physical validation and continuati
 [6] P. Beremlijski, J. Haslinger, M. Kočvara, R. Kučera and J. V. Outrata, “[Shape Optimization in Three-Dimensional Contact Problems with Coulomb Friction](https://homel.vsb.cz/~kuc14/papers_in_progress/3D2r.pdf#page=9)”, SIAM Journal on Optimization (2009), author manuscript, theorem 3.7 and proposition 3.9.
 
 [7] J. Rzewuski, with GPT-Astra 6.3 (AI assistant). [Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4](https://github.com/JacekRzewuski/coulomb-contact-jacobian). Software and accompanying comprehensive article, 1 January 2027. Working proof snapshot identified above.
+
+[8] H. Ochiai, Y. Sekiguchi and H. Waki, “[Exact Convergence Rates of Alternating Projections for Nontransversal Intersections](https://arxiv.org/pdf/2108.06026#page=8)”, arXiv:2108.06026 (2021), Theorem 4.4, p. 8. The quadratic epigraph gives the same order as the disk.
