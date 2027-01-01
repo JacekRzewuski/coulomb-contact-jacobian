@@ -175,4 +175,4 @@ Use a fresh output file. Append `--save NEW.xz` to the last command to compress 
 | `r` | The centered interval refinement rejects the box. |
 | `u` or `v` | Uniqueness identifies the candidate before or after refinement respectively. |
 
-The old six-case search is retained for comparison. Both strict-interior trees can be omitted from future formal work by [no_inner_candidate](../../ContactJacobian/CompactExclusion.lean). The [new sign and symmetry restrictions](../../ContactJacobian/CompactRivals.lean) apply to possible counterexamples. The recorded trees predate those restrictions.
+The old six-case search is retained for comparison. [no_inner_candidate](../../ContactJacobian/CompactExclusion.lean) removes both strict-interior trees. The [independent Lean rim proof](../CompactLean.md#why-a-slide-and-a-rim-must-spend-the-full-budget) removes the slack slide–rim case from the comparison with the proposed formula. The [new sign and symmetry restrictions](../../ContactJacobian/CompactRivals.lean) apply to possible counterexamples. The recorded trees predate those restrictions.

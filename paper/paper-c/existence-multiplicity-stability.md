@@ -1103,7 +1103,7 @@ $$
 V=(x-1+(1-rx)/t)^2+(w-w/t-aW)^2+d^2 y^2+a^2 W^2.
 $$
 
-At $V=1$ impose stationarity of $V-hU$ along the free coordinates and the second rim. Lean isolates the mixed root on 74 closed parameter intervals. A weighted contraction works throughout each interval. At every join a smaller box in both neighbors contains a root. Uniqueness in each neighbor makes the two choices agree.
+At $V=1$ impose stationarity of $V-hU$ along the free coordinates and the rim. Lean isolates the mixed root on 74 closed intervals. Contraction gives uniqueness and smaller boxes at the joins identify the same root in both neighbors.
 
 ### One equation with auxiliary variables
 
@@ -1119,11 +1119,13 @@ The expansion has 5,759 terms and total degree 24. Each square must vanish. Only
 
 **Theorem C31.** The formulas select one nonnegative $B$ at each mass. For $m>m_L$ and $m\ne2$, optimality is equivalent to $U^3\le B^6 V$ on the remaining stationary trials described below.
 
-**Proof.** Each proposal gives a lower bound. An energy estimate excludes $0<V\le0.19$. A maximum exists on the remaining compact set. The angular equation excludes a strictly interior partner. Axial trials cannot improve the score. For equal nonzero transverse signs, flipping one sign improves the ratio at a purported winner. Thus take $w>0>v$.
+**Proof.** Each proposal gives a lower bound. Energy excludes $0<V\le0.19$. Compactness then gives a maximum. The disk, interior, axial and reflection tests reduce a possible improvement to $w>0>v$ with at least one slide.
 
-At a rim the two one-sided derivatives require $(1-ry)d y+aWv\le0$. Symmetric double slides require $V=1$ by a polynomial sign test. In the last mass range they satisfy the bound at every radius. Necessity follows by testing the original inequality.
+On the rim the two one-sided derivatives bound the normal multiplier by $(1-ry)d y+aWv\le\lambda\le0$. If $hU=3V$, the radial equation and Cauchy–Schwarz give $4V\le(1-c)^2+n^2(1-1/t)^2+(ry)^2$ for $(c,n)=((1-rx)/t,w/t)$. Polynomial estimates and 34,984 checked boxes exclude an improvement. Hence $V=1$ and $hU<3V$ on any improving rim maximum.
 
-**Verification.** Lean proves the [disk comparison](../../ContactJacobian/CompactDominance.lean) and [reduction](../../ContactJacobian/CompactRivals.lean). The [global search](../../verification/coefficients/Compact.md) still supplies the outstanding slide–rim and double-slide comparisons.
+Symmetric double slides need only be tested at $V=1$ and $18/73<m<m_S$. For two slides a second radial estimate forces full budget when $m\ge2/5$ kg. Only asymmetric pairs below that mass retain a slack case. Necessity follows by testing the original inequality.
+
+**Verification.** Lean proves the [reduction](../../ContactJacobian/CompactPairBudget.lean). The remaining comparisons rely on the [external search](../../verification/coefficients/Compact.md).
 
 ## 38. Comparison and formal evidence
 
@@ -1133,9 +1135,9 @@ The guided example assumes ideal constraints. Physical validation and continuati
 
 **Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. The model uses Photon.Contact. The algebraic selector uses ContactElim. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 156 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 175 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`cefe891922ed0d42543320865901902edf359c59be52eab37b2f071c0b6c0c3e`
+`4c3182670e58a123463cf9407eabda9845c8267765f680700fa7c725a1ccc026`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 

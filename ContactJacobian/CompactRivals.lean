@@ -49,10 +49,12 @@ def RivalsBounded (m : ℝ) : Prop :=
 
 /-- Every failure of the proposed formula has a witness satisfying the
 reduced search conditions, including abnormal active multipliers. -/
-theorem rival_of_failure {m : ℝ} (hm : 0 < m) (large : lightEnd ≤ m) (two : m ≠ 2)
+theorem maximal_rival {m : ℝ} (hm : 0 < m) (large : lightEnd ≤ m) (two : m ≠ 2)
     (bad : selected m ≠ coefficient m) :
     ∃ mode p h, Rival m mode p h ∧
-      (selected m^2)^3 * rawV (param m) p < U (param m) p^3 := by
+      (selected m^2)^3 * rawV (param m) p < U (param m) p^3 ∧
+      ∀ a : E, rawV (param m) a ≤ 1 →
+        U (param m) a^3 * rawV (param m) p ≤ U (param m) p^3 * rawV (param m) a := by
   have nz : param m ≠ 0 := by
     rw [param_eq hm]
     exact div_ne_zero (sub_ne_zero.mpr (Ne.symm two)) (by positivity)
@@ -74,7 +76,7 @@ theorem rival_of_failure {m : ℝ} (hm : 0 < m) (large : lightEnd ≤ m) (two : 
   obtain ⟨wp,vn⟩ := opposite_signs hm large nz kinds cand win opt beats
   have one := cand.2.2.2.2.2.2.1
   have scale := winning_scale hm vp one win
-  refine ⟨mode,p,h,⟨cand,wp,vn,scale,?_⟩,beats⟩
+  refine ⟨mode,p,h,⟨cand,wp,vn,scale,?_⟩,beats,opt⟩
   rcases kinds with rfl|rfl
   · intro same opp
     refine ⟨?_,symmetric_active hm large cand same opp wp.ne'⟩
@@ -85,6 +87,15 @@ theorem rival_of_failure {m : ℝ} (hm : 0 < m) (large : lightEnd ≤ m) (two : 
     refine ⟨rim_mixedScore rfl cand active wp vn,?_⟩
     intro l u sel
     exact (not_le_of_gt beats) (accounted_bound hm cand ⟨active,Or.inr ⟨rfl,l,u,sel⟩⟩)
+
+/-- Every failure of the proposed formula has a witness satisfying the
+reduced search conditions, including abnormal active multipliers. -/
+theorem rival_of_failure {m : ℝ} (hm : 0 < m) (large : lightEnd ≤ m) (two : m ≠ 2)
+    (bad : selected m ≠ coefficient m) :
+    ∃ mode p h, Rival m mode p h ∧
+      (selected m^2)^3 * rawV (param m) p < U (param m) p^3 := by
+  obtain ⟨mode,p,h,rival,beats,_⟩ := maximal_rival hm large two bad
+  exact ⟨mode,p,h,rival,beats⟩
 
 /-- The new test is necessary and sufficient away from the masses
 already settled by the light and reference formulas. -/

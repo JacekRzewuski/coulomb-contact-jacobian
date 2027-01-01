@@ -78,7 +78,7 @@ The 59 rows link each comprehensive result to its primary treatment in a compani
 | [56](contact-jacobian.md#69-a-cubic-test-on-every-sliding-ray) | A cubic test on every sliding ray | [C · C28](paper-c/existence-multiplicity-stability.md#33-a-cubic-test-on-every-sliding-ray) | [critical_cut](../ContactJacobian/TiedSelection.lean#L555-L598), [sliding_gap](../ContactJacobian/TiedSelection.lean#L294-L312), [asymmetric_check](../ContactJacobian/Elimination.lean#L309-L327) |
 | [57](contact-jacobian.md#70-eliminating-the-six-trial-coordinates) | Eliminating the six trial coordinates | [C · C29](paper-c/existence-multiplicity-stability.md#34-eliminating-the-six-trial-coordinates) | [input_cut](../ContactJacobian/EliminationInput.lean#L300-L338), [project_correct](../ContactJacobian/EliminationProjection.lean#L804-L806), [finite_cut](../ContactJacobian/EliminationTable.lean#L64-L70) |
 | [58](contact-jacobian.md#71-one-polynomial-for-every-positive-mass) | One polynomial for every positive mass | [C · C30](paper-c/existence-multiplicity-stability.md#35-one-polynomial-for-every-positive-mass) | [winning_rule](../ContactJacobian/Elimination.lean#L238-L240), [exactly_one](../ContactJacobian/Elimination.lean#L256-L260), [complete](../ContactJacobian/Elimination.lean#L265-L266), [optimal](../ContactJacobian/Elimination.lean#L268-L271) |
-| [59](contact-jacobian.md#73-how-the-interval-calculation-excludes-other-trials) | Unique selection and comparison with opposite-sign trials | [C · C31](paper-c/existence-multiplicity-stability.md#37-how-the-interval-calculation-excludes-other-trials) | [four_unique](../ContactJacobian/CompactSelector.lean#L88-L101), [selected_disk_comparison](../ContactJacobian/CompactDominance.lean#L62-L75), [symmetric_comparison](../ContactJacobian/CompactRivals.lean#L23-L33), [global_rivals](../ContactJacobian/CompactRivals.lean#L116-L129) |
+| [59](contact-jacobian.md#73-how-the-interval-calculation-excludes-other-trials) | Unique selection and comparison with opposite-sign trials | [C · C31](paper-c/existence-multiplicity-stability.md#37-how-the-interval-calculation-excludes-other-trials) | [four_unique](../ContactJacobian/CompactSelector.lean#L88-L101), [selected_disk_comparison](../ContactJacobian/CompactDominance.lean#L62-L75), [symmetric_comparison](../ContactJacobian/CompactRivals.lean#L23-L33), [rim_active](../ContactJacobian/CompactContenders.lean#L12-L23), [double_active](../ContactJacobian/CompactPairBudget.lean#L40-L51), [slack_only](../ContactJacobian/CompactPairBudget.lean#L68-L78), [global_pending](../ContactJacobian/CompactPairBudget.lean#L80-L87) |
 
 ### Supporting results for Theorems 42–47
 
@@ -151,7 +151,7 @@ The 134 additional reports include the [decimal midpoint](contact-jacobian.md#63
 
 ### Supporting results for Theorem 59
 
-The [formal verification guide](../verification/CompactLean.md) distinguishes local interval roots from the remaining global comparisons. The 260 public results on compact selection and comparison are listed below. The input arrays in [CompactProposals](../ContactJacobian/CompactProposals.lean) contain definitions only.
+The [formal verification guide](../verification/CompactLean.md) distinguishes local interval roots from the remaining global comparisons. The 312 public results on compact selection and comparison are listed below. The input arrays in [CompactProposals](../ContactJacobian/CompactProposals.lean) contain definitions only.
 
 - **CompactInterval** [exact_point](../ContactJacobian/CompactInterval.lean#L31-L31), [lift](../ContactJacobian/CompactInterval.lean#L33-L42), [plus](../ContactJacobian/CompactInterval.lean#L44-L52), [times](../ContactJacobian/CompactInterval.lean#L54-L68), [bound](../ContactJacobian/CompactInterval.lean#L73-L88), [encloses](../ContactJacobian/CompactInterval.lean#L136-L142), [varies](../ContactJacobian/CompactInterval.lean#L144-L151), [difference](../ContactJacobian/CompactInterval.lean#L153-L168).
 
@@ -245,7 +245,7 @@ The [formal verification guide](../verification/CompactLean.md) distinguishes lo
 
 - **CompactTangent** [rim_tangent](../ContactJacobian/CompactTangent.lean#L22-L55).
 
-- **CompactKink** [kink_sign](../ContactJacobian/CompactKink.lean#L128-L157).
+- **CompactKink** [kink_sign](../ContactJacobian/CompactKink.lean#L128-L157), [rim_normal](../ContactJacobian/CompactKink.lean#L180-L228).
 
 - **CompactLow** [symmetric_low_excluded](../ContactJacobian/CompactLow.lean#L227-L252), [symmetric_candidate_radius](../ContactJacobian/CompactLow.lean#L254-L268), [symmetric_full_comparison](../ContactJacobian/CompactLow.lean#L270-L280).
 
@@ -253,7 +253,26 @@ The [formal verification guide](../verification/CompactLean.md) distinguishes lo
 
 - **CompactSlackSign** [slack_impossible](../ContactJacobian/CompactSlackSign.lean#L171-L178).
 
-- **CompactRivals** [symmetric_active](../ContactJacobian/CompactRivals.lean#L15-L21), [symmetric_comparison](../ContactJacobian/CompactRivals.lean#L23-L33), [rival_of_failure](../ContactJacobian/CompactRivals.lean#L50-L87), [rival_test](../ContactJacobian/CompactRivals.lean#L89-L114), [global_rivals](../ContactJacobian/CompactRivals.lean#L116-L129).
+- **CompactRivals** [symmetric_active](../ContactJacobian/CompactRivals.lean#L15-L21), [symmetric_comparison](../ContactJacobian/CompactRivals.lean#L23-L33), [maximal_rival](../ContactJacobian/CompactRivals.lean#L50-L89), [rival_of_failure](../ContactJacobian/CompactRivals.lean#L91-L98), [rival_test](../ContactJacobian/CompactRivals.lean#L100-L125), [global_rivals](../ContactJacobian/CompactRivals.lean#L127-L140).
+- **CompactBackward** [backward_bound](../ContactJacobian/CompactBackward.lean#L10-L113).
+- **CompactBand** [nonneg](../ContactJacobian/CompactBand.lean#L56-L57), [const](../ContactJacobian/CompactBand.lean#L59-L59), [add](../ContactJacobian/CompactBand.lean#L61-L63), [cut](../ContactJacobian/CompactBand.lean#L71-L73), [sub](../ContactJacobian/CompactBand.lean#L75-L76), [top](../ContactJacobian/CompactBand.lean#L78-L80), [dist](../ContactJacobian/CompactBand.lean#L82-L90), [mul](../ContactJacobian/CompactBand.lean#L98-L106), [sq](../ContactJacobian/CompactBand.lean#L108-L109), [ratio](../ContactJacobian/CompactBand.lean#L111-L129), [root](../ContactJacobian/CompactBand.lean#L131-L140), [lt](../ContactJacobian/CompactBand.lean#L142-L144).
+- **CompactContenders** [rim_active](../ContactJacobian/CompactContenders.lean#L12-L23), [slack_rim_comparison](../ContactJacobian/CompactContenders.lean#L25-L31), [contender_of_failure](../ContactJacobian/CompactContenders.lean#L44-L66), [contender_test](../ContactJacobian/CompactContenders.lean#L68-L77), [global_contenders](../ContactJacobian/CompactContenders.lean#L79-L91).
+- **CompactCover** [rim_cover](../ContactJacobian/CompactCover.lean#L439-L651).
+- **CompactEarly** [early_equations_impossible](../ContactJacobian/CompactEarly.lean#L10-L33), [no_early_symmetric_nonaxial](../ContactJacobian/CompactEarly.lean#L35-L48), [symmetric_early_comparison](../ContactJacobian/CompactEarly.lean#L50-L59), [symmetric_disk_comparison](../ContactJacobian/CompactEarly.lean#L61-L67), [symmetric_remaining_interval](../ContactJacobian/CompactEarly.lean#L69-L80).
+- **CompactEarlyCore** [early_candidate_equations](../ContactJacobian/CompactEarlyCore.lean#L37-L96).
+- **CompactEarlySigns** [early_below](../ContactJacobian/CompactEarlySigns.lean#L58-L70), [early_left](../ContactJacobian/CompactEarlySigns.lean#L99-L111), [early_right](../ContactJacobian/CompactEarlySigns.lean#L140-L152), [early_above](../ContactJacobian/CompactEarlySigns.lean#L354-L370).
+- **CompactFrame** [small](../ContactJacobian/CompactFrame.lean#L29-L35), [domain](../ContactJacobian/CompactFrame.lean#L49-L59), [data](../ContactJacobian/CompactFrame.lean#L61-L113).
+- **CompactGrid** [covered](../ContactJacobian/CompactGrid.lean#L59-L70).
+- **CompactGridSound** [sound](../ContactJacobian/CompactGridSound.lean#L54-L108).
+- **CompactPairBudget** [pair_strict](../ContactJacobian/CompactPairBudget.lean#L15-L38), [double_active](../ContactJacobian/CompactPairBudget.lean#L40-L51), [pending_iff](../ContactJacobian/CompactPairBudget.lean#L59-L66), [slack_only](../ContactJacobian/CompactPairBudget.lean#L68-L78), [global_pending](../ContactJacobian/CompactPairBudget.lean#L80-L87).
+- **CompactPairGrid** [pair_cover](../ContactJacobian/CompactPairGrid.lean#L23-L23), [scalar_radial](../ContactJacobian/CompactPairGrid.lean#L25-L52).
+- **CompactPairRadial** [pair_radial](../ContactJacobian/CompactPairRadial.lean#L36-L74).
+- **CompactPairSite** [site_radial](../ContactJacobian/CompactPairSite.lean#L22-L60).
+- **CompactRadial** [radial_needed](../ContactJacobian/CompactRadial.lean#L32-L82).
+- **CompactRadialSmall** [radial_small](../ContactJacobian/CompactRadialSmall.lean#L58-L110).
+- **CompactRimBudget** [rim_forward](../ContactJacobian/CompactRimBudget.lean#L16-L31), [strict_multiplier_of_cover](../ContactJacobian/CompactRimBudget.lean#L54-L75).
+- **CompactRimFrame** [frame](../ContactJacobian/CompactRimFrame.lean#L14-L62), [beats_disk](../ContactJacobian/CompactRimFrame.lean#L64-L74).
+- **CompactRimRate** [rim_rate](../ContactJacobian/CompactRimRate.lean#L10-L40).
 
 ## Shared source and reproducibility
 
@@ -267,7 +286,7 @@ lake env lean verification/Inventory.lean
 
 The [verification record](../verification/README.md) explains the whole-library audit, the narrower theorem inventory and the influence of compiled dependencies. The [credits](credits.md) distinguish source attribution and AI assistance from the human manuscript byline. No journal acceptance, independent review or historical priority is implied.
 
-The three manuscripts identify the same 156 Lean sources, including the root, audit and inventory. From the working tree run the following Python 3 code.
+The three manuscripts identify the same 175 Lean sources, including the root, audit and inventory. From the working tree run the following Python 3 code.
 
 ```python
 from hashlib import sha256
@@ -282,4 +301,4 @@ lines = [
 print(len(lines), sha256("".join(lines).encode("utf-8")).hexdigest())
 ```
 
-Expected output for the expanded papers is `156 cefe891922ed0d42543320865901902edf359c59be52eab37b2f071c0b6c0c3e`. The v0.7.0 editions used `48 73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`. The [working verification record](../verification/README.md#working-manuscript) also covers the toolchain and Lake files. The [stored manifest](../verification/inputs.sha256) belongs to v0.7.0.
+Expected output for the expanded papers is `175 4c3182670e58a123463cf9407eabda9845c8267765f680700fa7c725a1ccc026`. The v0.7.0 editions used `48 73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`. The [working verification record](../verification/README.md#working-manuscript) also covers the toolchain and Lake files. The [stored manifest](../verification/inputs.sha256) belongs to v0.7.0.

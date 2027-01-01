@@ -158,3 +158,74 @@ theorem kink_sign {r : ℝ} {p : E} (nz : r ≠ 0) (reg : Regular .rim r p)
 
 end ContactElim.Compact.Directions
 end
+
+noncomputable section
+namespace ContactElim.Compact.Directions
+
+private theorem normal_inner {r h l : ℝ} {p : E} (reg : Regular .rim r p)
+    (stat : Stationary .rim r p h) (jl : J .rim r p h = l*p 3)
+    (kl : K .rim r p h = -r*second r p*l) (z : E) :
+    dV .inner r p z-h*dU r p z = 2*l*radial r p z := by
+  have coefficients := derivative_coefficients .rim reg z
+  change dV .inner r p z = shortV .rim r p z at coefficients
+  rw [coefficients]
+  have identity : shortV .rim r p z-h*dU r p z =
+      2*(F r p h*z 0+G .rim r p h*z 1+K .rim r p h*z 2+J .rim r p h*z 3) := by
+    unfold shortV dU F G K J
+    ring
+  rw [identity,stat.1,stat.2.1,kl,jl]
+  simp only [radial,LinearMap.coe_mk,AddHom.coe_mk]
+  ring
+
+/-- Both one-sided optimality inequalities bound the rim normal multiplier.
+The tangent hypothesis allows the normal direction to be adjusted so that
+the first-order error change is zero; feasibility is then proved separately
+for the outward and inward paths. -/
+theorem rim_normal {r h : ℝ} {p : E} (nz : r ≠ 0) (reg : Regular .rim r p)
+    (hu : 0 < U r p) (lim : rawV r p ≤ 1)
+    (opt : ∀ q : E, rawV r q ≤ 1 → U r q^3*rawV r p ≤ U r p^3*rawV r q)
+    (tangent : ∃ z : E, -r*second r p*z 2+p 3*z 3 = 0 ∧ dU r p z ≠ 0)
+    (stat : Stationary .rim r p h) (vn : p 3 < 0) :
+    ∃ l : ℝ, J .rim r p h = l*p 3 ∧ K .rim r p h = -r*second r p*l ∧
+      second r p*((1-r)*p 2)+a r*(p 1+p 3)*p 3 ≤ l ∧ l ≤ 0 := by
+  let l := J .rim r p h/p 3
+  have jl : J .rim r p h = l*p 3 := by
+    dsimp [l]
+    exact (div_mul_cancel₀ _ vn.ne).symm
+  have kl : K .rim r p h = -r*second r p*l := by
+    apply mul_left_cancel₀ vn.ne
+    have normal := stat.2.2.1
+    rw [jl] at normal
+    nlinarith only [normal]
+  obtain ⟨z,rz,uz⟩ := tangent
+  let b : E := ![0,0,-second r p/r,p 3]
+  have rb : radial r p b = 1 := by
+    change -r*second r p*(-second r p/r)+p 3*p 3 = 1
+    have e : -r*second r p*(-second r p/r) = second r p^2 := by field_simp; ring
+    rw [e]
+    nlinarith [reg.2]
+  have rz' : radial r p z = 0 := rz
+  have uz' : Uform r p z ≠ 0 := uz
+  let v : E := b-(Uform r p b/Uform r p z) • z
+  have rv : radial r p v = 1 := by simp [v,map_sub,map_smul,smul_eq_mul,rb,rz']
+  have uv : dU r p v = 0 := by
+    change Uform r p v = 0
+    simp [v,map_sub,map_smul,smul_eq_mul,uz']
+  have un : dU r p (-v) = 0 := by
+    change Uform r p (-v) = 0
+    rw [map_neg]
+    exact neg_eq_zero.mpr uv
+  have rn : radial r p (-v) < 0 := by rw [map_neg,rv]; norm_num
+  have left := derivative_nonnegative .slide reg hu lim opt uv (outer_match reg (by rw [rv]; norm_num))
+  have right := derivative_nonnegative .inner reg hu lim opt un (inner_match reg rn)
+  have inward : dV .inner r p (-v) = -2*l := by
+    have eq := normal_inner reg stat jl kl (-v)
+    rw [un,mul_zero,sub_zero,map_neg,rv] at eq
+    linarith only [eq]
+  rw [inward] at right
+  have outward := jump reg v
+  rw [rv,mul_one,inward] at outward
+  exact ⟨l,jl,kl,by linarith only [left,outward],by linarith only [right]⟩
+
+end ContactElim.Compact.Directions
+end

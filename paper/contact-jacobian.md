@@ -2327,7 +2327,7 @@ $$
 V=(x-1+(1-rx)/t)^2+(w-w/t-aW)^2+d^2 y^2+a^2 W^2.
 $$
 
-At $V=1$ impose stationarity of $V-hU$ along the free coordinates and the second rim. Lean isolates the mixed root on 74 closed parameter intervals. A weighted contraction works throughout each interval. At every join a smaller box in both neighbors contains a root. Uniqueness in each neighbor makes the two choices agree.
+At $V=1$ impose stationarity of $V-hU$ along the free coordinates and the rim. Lean isolates the mixed root on 74 closed intervals. Contraction gives uniqueness and smaller boxes at the joins identify the same root in both neighbors.
 
 ### One equation with auxiliary variables
 
@@ -2343,11 +2343,13 @@ The expansion has 5,759 terms and total degree 24. Each square must vanish. Only
 
 **Theorem 59.** The formulas select one nonnegative $B$ at each mass. For $m>m_L$ and $m\ne2$, optimality is equivalent to $U^3\le B^6 V$ on the remaining stationary trials described below.
 
-**Proof.** Each proposal gives a lower bound. An energy estimate excludes $0<V\le0.19$. A maximum exists on the remaining compact set. The angular equation excludes a strictly interior partner. Axial trials cannot improve the score. For equal nonzero transverse signs, flipping one sign improves the ratio at a purported winner. Thus take $w>0>v$.
+**Proof.** Each proposal gives a lower bound. Energy excludes $0<V\le0.19$. Compactness then gives a maximum. The disk, interior, axial and reflection tests reduce a possible improvement to $w>0>v$ with at least one slide.
 
-At a rim the two one-sided derivatives require $(1-ry)d y+aWv\le0$. Symmetric double slides require $V=1$ by a polynomial sign test. In the last mass range they satisfy the bound at every radius. Necessity follows by testing the original inequality.
+On the rim the two one-sided derivatives bound the normal multiplier by $(1-ry)d y+aWv\le\lambda\le0$. If $hU=3V$, the radial equation and Cauchy–Schwarz give $4V\le(1-c)^2+n^2(1-1/t)^2+(ry)^2$ for $(c,n)=((1-rx)/t,w/t)$. Polynomial estimates and 34,984 checked boxes exclude an improvement. Hence $V=1$ and $hU<3V$ on any improving rim maximum.
 
-**Verification.** Lean proves the [disk comparison](../ContactJacobian/CompactDominance.lean) and [reduction](../ContactJacobian/CompactRivals.lean). The [global search](../verification/coefficients/Compact.md) still supplies the outstanding slide–rim and double-slide comparisons.
+Symmetric double slides need only be tested at $V=1$ and $18/73<m<m_S$. For two slides a second radial estimate forces full budget when $m\ge2/5$ kg. Only asymmetric pairs below that mass retain a slack case. Necessity follows by testing the original inequality.
+
+**Verification.** Lean proves the [reduction](../ContactJacobian/CompactPairBudget.lean). The remaining comparisons rely on the [external search](../verification/coefficients/Compact.md).
 
 ## 74. Correspondence with the Lean formalization
 
@@ -2371,9 +2373,9 @@ The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `Cont
 
 **Theorems 30–32.** [`ShiftTransfer`](../ContactJacobian/ShiftTransfer.lean) and [`Sensitivity`](../ContactJacobian/Sensitivity.lean) give the tests. [`Directional`](../ContactJacobian/Directional.lean) and [`LoadExample`](../ContactJacobian/LoadExample.lean) cover the limits and the load kink.
 
-**Theorems 33–59.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactRivals](../ContactJacobian/CompactRivals.lean) gives the final test.
+**Theorems 33–59.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactPairBudget](../ContactJacobian/CompactPairBudget.lean) gives the test.
 
-Lean 4.19.0 and Mathlib c44e0c8e give 1,142 public reports. The audit of all safe declarations in 154 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
+Lean 4.19.0 and Mathlib c44e0c8e give 1,194 public reports. The audit of all safe declarations in 173 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
 
 *See [checks](../verification/README.md#working-manuscript), [studies](README.md), [credits](credits.md) and [prior art](prior-art.md). Independent review remains open.*
 

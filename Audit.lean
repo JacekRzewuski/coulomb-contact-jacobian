@@ -1923,6 +1923,100 @@ import Lean.Util.CollectAxioms
 -- CompactZero
 #print axioms ContactElim.Compact.zero_pair
 
+-- CompactBackward
+#print axioms ContactElim.Compact.backward_bound
+
+-- CompactBand
+#print axioms ContactElim.Compact.Grid.Band.Has.nonneg
+#print axioms ContactElim.Compact.Grid.Band.const
+#print axioms ContactElim.Compact.Grid.Band.Has.add
+#print axioms ContactElim.Compact.Grid.Band.Has.cut
+#print axioms ContactElim.Compact.Grid.Band.Has.sub
+#print axioms ContactElim.Compact.Grid.Band.Has.top
+#print axioms ContactElim.Compact.Grid.Band.Has.dist
+#print axioms ContactElim.Compact.Grid.Band.Has.mul
+#print axioms ContactElim.Compact.Grid.Band.Has.sq
+#print axioms ContactElim.Compact.Grid.Band.Has.ratio
+#print axioms ContactElim.Compact.Grid.Band.Has.root
+#print axioms ContactElim.Compact.Grid.Band.Has.lt
+
+-- CompactContenders
+#print axioms ContactElim.Compact.rim_active
+#print axioms ContactElim.Compact.slack_rim_comparison
+#print axioms ContactElim.Compact.contender_of_failure
+#print axioms ContactElim.Compact.contender_test
+#print axioms ContactElim.Compact.global_contenders
+
+-- CompactCover
+#print axioms ContactElim.Compact.Grid.rim_cover
+
+-- CompactEarly
+#print axioms ContactElim.Compact.early_equations_impossible
+#print axioms ContactElim.Compact.no_early_symmetric_nonaxial
+#print axioms ContactElim.Compact.symmetric_early_comparison
+#print axioms ContactElim.Compact.symmetric_disk_comparison
+#print axioms ContactElim.Compact.symmetric_remaining_interval
+
+-- CompactEarlyCore
+#print axioms ContactElim.Compact.early_candidate_equations
+
+-- CompactEarlySigns
+#print axioms ContactElim.Compact.early_below
+#print axioms ContactElim.Compact.early_left
+#print axioms ContactElim.Compact.early_right
+#print axioms ContactElim.Compact.early_above
+
+-- CompactFrame
+#print axioms ContactElim.Compact.Rim.small
+#print axioms ContactElim.Compact.Rim.domain
+#print axioms ContactElim.Compact.Rim.data
+
+-- CompactGrid
+#print axioms ContactElim.Compact.Grid.covered
+
+-- CompactGridSound
+#print axioms ContactElim.Compact.Grid.sound
+
+-- CompactKink
+#print axioms ContactElim.Compact.Directions.rim_normal
+
+-- CompactPairBudget
+#print axioms ContactElim.Compact.pair_strict
+#print axioms ContactElim.Compact.double_active
+#print axioms ContactElim.Compact.pending_iff
+#print axioms ContactElim.Compact.slack_only
+#print axioms ContactElim.Compact.global_pending
+
+-- CompactPairGrid
+#print axioms ContactElim.Compact.Grid.pair_cover
+#print axioms ContactElim.Compact.Grid.scalar_radial
+
+-- CompactPairRadial
+#print axioms ContactElim.Compact.pair_radial
+
+-- CompactPairSite
+#print axioms ContactElim.Compact.site_radial
+
+-- CompactRadial
+#print axioms ContactElim.Compact.radial_needed
+
+-- CompactRadialSmall
+#print axioms ContactElim.Compact.radial_small
+
+-- CompactRimBudget
+#print axioms ContactElim.Compact.rim_forward
+#print axioms ContactElim.Compact.strict_multiplier_of_cover
+
+-- CompactRimFrame
+#print axioms ContactElim.Compact.Rim.frame
+#print axioms ContactElim.Compact.Rim.beats_disk
+
+-- CompactRimRate
+#print axioms ContactElim.Compact.rim_rate
+
+-- CompactRivals
+#print axioms ContactElim.Compact.maximal_rival
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -1937,8 +2031,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 154 do
-    throwError m!"Expected the library root and 153 source modules, found {modules}"
+  unless modules == 173 do
+    throwError m!"Expected the library root and 172 source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

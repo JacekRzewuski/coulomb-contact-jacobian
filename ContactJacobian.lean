@@ -48,3 +48,5 @@ import ContactJacobian.Elimination
 import ContactJacobian.CompactDecision
 import ContactJacobian.CompactOutstanding
 import ContactJacobian.CompactRivals
+import ContactJacobian.CompactContenders
+import ContactJacobian.CompactPairBudget

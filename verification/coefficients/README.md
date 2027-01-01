@@ -20,6 +20,20 @@ The [subdivision trace](Compact.md#subdivision-trace) records the numerical deci
 
 ## Lean certificate inputs
 
+Reproduce the new [rim cover](../../ContactJacobian/CompactCover.lean) and [early symmetric exclusion](../../ContactJacobian/CompactEarly.lean) from the repository root.
+
+~~~sh
+python -B -X utf8 verification/coefficients/lean_rim.py
+python -B -X utf8 verification/coefficients/lean_pair.py
+python -B -X utf8 verification/coefficients/lean_early.py
+~~~
+
+[lean_rim.py](lean_rim.py) uses the standard library. It compares all 212 proof groups with the committed source, counts each rejection reason and checks that depth 33 leaves an unresolved cell. With `--emit` it prints the Lean source. Lean checks the closed intervals, the real inequalities and the bisection joins without using Python as an oracle. A clean build can use substantial memory. On a constrained host set `LEAN_NUM_THREADS=1` and finish `lake build ContactJacobian.CompactCover` before building the root. Avoid simultaneous checks of that module.
+
+[lean_pair.py](lean_pair.py) uses the same integer arithmetic for the [two-slide cutoff](../CompactLean.md#a-mass-cutoff-for-two-sliding-contacts). It reports the leaf count and depth and verifies that a shorter search and a zero allowance each leave an open cell.
+
+[lean_early.py](lean_early.py) uses SymPy 1.14. It prints exploratory root samples followed by exact Bernstein margins. Only the polynomial certificates enter the Lean proof. In a separate source copy without the two generated modules, `--write-core` derives the algebra from CompactDouble and `--write-signs` writes the exact sign proofs. Both switches refuse existing destinations. The interval argument and its limits are in the [verification guide](../CompactLean.md#an-early-symmetric-exclusion).
+
 The [scope and derivation](../CompactLean.md) state which conclusions come from Lean. Run from a built checkout with Python 3.11 or later, SymPy 1.14, mpmath 1.3 and assertions enabled.
 
 ~~~sh

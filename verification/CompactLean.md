@@ -2,7 +2,7 @@
 
 The [article, Theorem 59](../paper/contact-jacobian.md#73-how-the-interval-calculation-excludes-other-trials) and [Paper C, C31](../paper/paper-c/existence-multiplicity-stability.md#37-how-the-interval-calculation-excludes-other-trials) give an exact test for the four proposed formulas. All statements concern two tied pads, positive total mass, the prescribed projection steps, unit friction and drive, and the Euclidean norm. The trials may be infeasible. Either unit guard suffices.
 
-**Current scope.** The [recursive selector](Elimination.md) already gives the optimal coefficient for every positive mass in Lean. The faster [four-range calculation](coefficients/Compact.md) has a separate formal verification problem. Lean checks the candidate equations, all three local root certificates, attainment, the small-residual cutoff, unique four-range selection and dominance over the closed disks. It also checks symmetric alternatives and the necessary sign restrictions on any remaining competitor. The global numerical search remains outside Lean. No arithmetic output from C++ or Python is assumed as an axiom.
+**Current scope.** The [recursive selector](Elimination.md) already gives the optimal coefficient for every positive mass in Lean. The faster [four-range calculation](coefficients/Compact.md) has a separate formal verification problem. Lean checks the candidate equations, all three local root certificates, attainment, the small-residual cutoff, unique four-range selection and dominance over the closed disks. Lean also excludes improving slide–rim maxima below unit budget and restricts symmetric double slides to a strict subinterval of the mixed range. The global numerical search remains outside Lean. No arithmetic output from C++ or Python is assumed as an axiom.
 
 ## Exact conclusions
 
@@ -125,12 +125,101 @@ The [radius estimate](../ContactJacobian/CompactRadius.lean) gives $i+j>3/5$ and
 
 **A one-sided rim guard.** For a slide and a rim, a [nonflat tangent](../ContactJacobian/CompactTangent.lean) lets us choose an outward direction with zero error derivative. Its opposite points inward. A negative residual derivative on either side would produce a feasible improvement on that side. The [sum of the one-sided derivatives](../ContactJacobian/CompactKink.lean) therefore requires $(1-ry)d y+a(w+v)v\le0$, where $d=1-r$. This argument includes a vanishing budget gradient.
 
+## Why a slide and a rim must spend the full budget
+
+A maximum that strictly improves the four-range proposal cannot have a slide and a rim with $V<1$. The argument uses more information than the sign of the sum of the one-sided derivatives. The [maximizing witness](../ContactJacobian/CompactRivals.lean) keeps the comparison with every feasible trial, so both sides can be tested separately.
+
+Write $u=1-rx$, $z=1-ry$, $q=a(w+v)$, $t=\sqrt{u^2+w^2}>1$ and $(c,n)=(u/t,w/t)$. Put $b=-v>0$. Then $c^2+n^2=z^2+b^2=1$. The four residual components in this sign convention are
+
+$$
+A=x-1+c,\qquad B=(t-1)n-q,\qquad D=d y,\qquad E=-q .
+$$
+
+Here $B$ denotes a component only in this derivation. The coefficient is still denoted by $B_2$. In particular $d(1-c)=rA+(t-1)c$ and $d(1-z)=rD$. The [coordinate proof](../ContactJacobian/CompactRimFrame.lean) verifies these equations, the original norms and $t\le6$.
+
+**Both derivatives matter.** Let $K,J$ be the two second-site components of the half gradient of $V-hU$ computed from inside the disk. Tangential stationarity gives $vK+rzJ=0$. Since $v<0$, the [normal multiplier](../ContactJacobian/CompactKink.lean) satisfies
+
+$$
+J=\lambda v,\qquad K=-rz\lambda,\qquad zD+qv\le\lambda\le0 .
+$$
+
+To obtain the bounds, add a tangent correction to a unit radial direction until its error derivative vanishes. The inward derivative of the residual is then $-2\lambda$ and the outward derivative is $2(\lambda-zD-qv)$. Each must be nonnegative. This step avoids division by $z$ and also covers $z=0$.
+
+**The free multiplier is impossible.** Suppose $hU=3V$, as required below unit budget. Multiply the four stationarity rows by $x,w,y,v$ and add. With $i=1/t$ the [radial identity](../ContactJacobian/CompactRadial.lean) gives
+
+$$
+2V=A(1-c-n^2i)+Bn(1-ci)-\lambda(1-z).
+$$
+
+Use the lower bound on $\lambda$ and $1-z\ge0$. The vector paired with $(A,B,D,E)$ now has components $1-c-n^2i,n(1-ci),-z(1-z),v(1-z)$. Cauchy–Schwarz and the two circles imply
+
+$$
+4V\le (1-c)^2+n^2(1-1/t)^2+(1-z)^2 .
+$$
+
+For $-1/3<r\le1/2$ three [quartic sign certificates](../ContactJacobian/CompactRadialSmall.lean) bound the right side by $3(A^2+D^2+(t-1)^2n^2/2)+19/100$. Since $B-E=(t-1)n$, this is at most $3V+19/100$, contradicting the strict cutoff $V>19/100$.
+
+For $1/2\le r\le3/4$ and $c\le-1/2$, the [backward projection estimate](../ContactJacobian/CompactBackward.lean) gives $dU\le(1+r)V+2r(A+D)$. The inequality $(A+D)^2\le2V$ and the unit budget then bound the trial by the disk score, independently of $h$. For $c\ge-1/2$ the [normal estimate](../ContactJacobian/CompactRimRate.lean) uses $z_-=\max(-z,0)$ and gives
+
+$$
+h\le d^2+rd z_-^2+(3/16)r^2 z_- w^2.
+$$
+
+The first term suffices when $z\ge0$. For $z<0$ use $ry\ge1$, $a\le3/4$ and $-(w+v)v\le w^2/4$.
+
+### A closed cover in four variables
+
+[CompactFrame](../ContactJacobian/CompactFrame.lean) puts $(k,L,M,p)=(d/r,1-c,1-z,t-1)$ in $[0.333333,1]\times[0,1.5]\times[0,2]\times[0,5]$. The decimal lower endpoint rounds $1/3$ down. The two circles and signs recover $n,b$ as nonnegative square roots. The proof uses the exact residual, including the transverse term
+
+$$
+B^2+E^2=\frac{p^2 n^2+((2a+(2a-1)p)n-2ab)^2}{2}.
+$$
+
+Omitting the nonpositive coupling correction in $U$ gives an upper bound. A strict improvement on the disk would imply $(k+241/50)^3 V\le(kU)^3$ because $2\sqrt2\ge 2.82$. The [leaf proof](../ContactJacobian/CompactGridSound.lean) excludes a cell when any of the four necessary tests fails.
+
+| First failed test in the integer replay | Leaves |
+|---|---:|
+| Unit budget | 4,748 |
+| Radial bound | 7,947 |
+| Comparison with the disk | 18,138 |
+| Normal bound times $U$ | 4,151 |
+| Total | 34,984 |
+
+[CompactBand](../ContactJacobian/CompactBand.lean) proves outward rounding for nonnegative intervals with denominator $10^6$. The floor square root must pass both integer inequalities or the checker uses the library square root. [CompactGrid](../ContactJacobian/CompactGrid.lean) keeps the shared midpoint in both children. Running out of depth with an unresolved cell fails the check. The [kernel certificate](../ContactJacobian/CompactCover.lean) verifies 212 groups of at most 320 leaves and the exact joins. The separate [integer replay](coefficients/lean_rim.py) reaches depth 34 and fails at a cap of 33. These counts describe the replay. Lean proves the cover directly with a cap of 48.
+
+Combining [the estimates](../ContactJacobian/CompactRimBudget.lean) with the multiplier alternatives gives $V=1$ and $hU<3V$ at every improving slide–rim maximum. The proof rules out an improvement under these necessary conditions. It leaves the existence of other stationary points undecided.
+
+## An early symmetric exclusion
+
+[The generalized elimination](../ContactJacobian/CompactEarlyCore.lean) supplies the septic $Q$ and the linear equation $\alpha x+\beta=0$ at any symmetric nonaxial full-budget candidate. For $16/25\le r\le3/4$, [exact polynomial signs](../ContactJacobian/CompactEarlySigns.lean) give $Q<0$ through $t=1.08$ and $Q>0$ from $t=1.09$ onward. Between these radii the geometry gives $-1/5\le x\le3$. The linear equation has strictly positive left side at both endpoints. Thus the [early symmetric comparison](../ContactJacobian/CompactEarly.lean) covers $m_L\le m\le18/73$ kg, including the entire disk interval and a short part of the mixed interval. This cutoff is a sufficient bound and introduces no new transition in the proposed formula.
+
+## A mass cutoff for two sliding contacts
+
+For $m\ge2/5$ kg, equivalently $r\le1/2$, the free multiplier equation is also impossible for opposite-sign double slides. In this argument the two first coordinates and the two transverse magnitudes can differ. The threshold is sufficient. It is not asserted to be sharp.
+
+For each projected point $(c,n)$ write $p=t-1$, $L=1-c$ and $H=L^2+n^2(p/(1+p))^2$. The [double-slide Euler identity](../ContactJacobian/CompactPairRadial.lean) gives $4V\le H_0+H_1$ if $hU=3V$. The [scalar cover](../ContactJacobian/CompactPairGrid.lean) proves on $0\le L\le2$, $0\le p\le5$ and $n^2=1-(1-L)^2$ that
+
+$$
+5H < 12\max(L-2p\max(c,0),0)^2 +6p^2 n^2+3/4 .
+$$
+
+Since $dL=rA+pc$, $d\ge1/2$ and $|r|\le1/2$, the clipped term before squaring is bounded by $|A|$. The [one-site estimate](../ContactJacobian/CompactPairSite.lean) thus holds for either sign of $n$. The [integer replay](coefficients/lean_pair.py) closes 1,362 leaves at depth 20. Both a depth cap of 19 and removing the allowance leave unresolved cells.
+
+The two transverse defects $u_0=p_0 n_0$ and $u_1=p_1 n_1$ have opposite signs. The same shift $q$ acts at both sites. Consequently
+
+$$
+2[(u_0-q)^2+(u_1-q)^2]-u_0^2-u_1^2=(u_0+u_1-2q)^2-2u_0u_1\ge0 .
+$$
+
+Summing the two bounds gives $20V\le5(H_0+H_1)<12V+3/2$, which would force $V<3/16$. This contradicts $V>19/100$. The [paired budget proof](../ContactJacobian/CompactPairBudget.lean) includes equality at $m=2/5$ kg and requires no division by the mass parameter $r$.
+
 ## What remains to prove
 
-[CompactRivals](../ContactJacobian/CompactRivals.lean) proves that global optimality is equivalent to `RivalsBounded m` for every $m>m_L$ other than the reference mass 2 kg. The earlier disk obligation in [CompactOutstanding](../ContactJacobian/CompactOutstanding.lean) is discharged. The remaining inequalities are $U^3\le B^6 V$ for the following stationary competitors under the explicit guards in `Rival`.
+[global_pending](../ContactJacobian/CompactPairBudget.lean) proves that global optimality is equivalent to bounding every `Pending` trial for each $m>m_L$ other than 2 kg. The new mass cutoff follows from the hypotheses of [CompactContenders](../ContactJacobian/CompactContenders.lean). The [earlier criterion](../ContactJacobian/CompactRivals.lean) remains valid. The new comparison tests $U^3\le B_2^6 V$ with $w>0>v$ on the following candidates.
 
-- For one slide and one rim, check both budgets with $w>0>v$ and the one-sided guard. At full budget [CompactRim](../ContactJacobian/CompactRim.lean) identifies the mixed equations. On the mixed mass interval, the selected score itself is already covered. Other stationary roots still require a comparison.
-- For two slides, check asymmetric trials at both budgets. Symmetric nonaxial competitors remain only at full budget and below the symmetric threshold. Equality at the threshold is covered.
+- A slide and a rim require $V=1$, $hU<3V$, both normal bounds and $c>-1/2$ if $r\ge1/2$. The [mixed equations](../ContactJacobian/CompactRim.lean) apply. The selected root in the mixed range is covered. Other stationary roots still require a comparison.
+- Asymmetric double slides require the full-budget comparison at all remaining masses. The slack case survives only for $m_L<m<2/5$ kg.
+- Symmetric double slides need only the full budget and $18/73<m<m_S$. Both endpoints are covered.
 
 The external [subdivision trace](coefficients/Compact.md#subdivision-trace) preserves the 37,466,269 original tree decisions. It does not certify the arithmetic for contractions, exclusions and uniqueness. Any use of that computation in Lean must justify those steps or replace them with analytical arguments. The numerical 132-box mixed selector and the 74-cell formal selector have separate proofs of their local properties.
 
