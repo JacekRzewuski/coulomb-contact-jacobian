@@ -4,7 +4,7 @@
 
 *1 January 2027 · Research manuscript C · Lean 4 formalization*
 
-**Abstract.** We classify one-contact Coulomb equilibria, relate isolation to invertibility on strict slip and derive load sensitivities. For tied pads we characterize the best error coefficients for every positive mass. At 2 kg we solve both optimization problems and derive the exact fixed-point rate in Lean 4.
+**Abstract.** We classify one-contact Coulomb equilibria, relate isolation to invertibility and derive load sensitivities. For tied pads we find the best maximum-norm coefficient at every mass. The Euclidean coefficient has a simple light-mass formula. At 2 kg its square satisfies a sextic with Galois group $S_6$.
 
 **Keywords.** Coulomb friction, multiplicity, critical friction, load stability, fixed points.
 
@@ -20,7 +20,7 @@ Although $R$ is positive definite, the residual defined in Section 2 has three z
 
 We retain all zeros of the specified discrete law [1]. No additional rule chooses sticking, separation or sliding when states coexist. Earlier planar and spatial examples already exhibit multiplicity [2–4]. We ask which thresholds split a continuum into isolated states, how the derivative detects that split, and which quantitative condition instead ensures one solution at every load. These questions require different hypotheses.
 
-**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Sources](#26-comparison-and-formal-evidence)
+**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Mass ranges](#26-three-mass-ranges-for-the-maximum-norm)  ·  [Coordinates](#27-why-unequal-contacts-cannot-raise-the-maximum)  ·  [Radicals](#28-the-scalar-bound-and-a-radical-evaluation)  ·  [Light](#29-the-exact-euclidean-coefficient-for-light-pads)  ·  [Sextic](#30-a-limit-on-radical-formulas)  ·  [Sources](#31-comparison-and-formal-evidence)
 
 ## 2. One contact reduces to one scalar
 
@@ -581,9 +581,9 @@ The residual is nonzero by uniqueness. Letting $h$ decrease to zero proves the l
 
 Write $U_i=w_{i,X}$, $V_i=w_{i,Y}$ and $S=V_0+V_1$. The projected tangent is $p_i=(1-U_i,-V_i)$. The shifted tangent minus $p_i$ equals $\lambda_i p_i$ with $\lambda_i\ge0$. Either $\lambda_i=0$ or $p_i$ has length one. The gap has inner product $-\lambda_i U_i$ with $(U_i,V_i)$. Indeed, on the circle $U_i^2+V_i^2=2U_i$. Doubling the first term in the inner product adds $\lambda_i(1-U_i)U_i$, giving
 
-$
+$$
 2\lambda_i(1-U_i)U_i-\lambda_i V_i^2=-\lambda_i U_i^2\le0.
-$
+$$
 
 This stronger inequality supplies the factor of two in the upper bound.
 
@@ -719,9 +719,9 @@ The last factor increases with $t$ on $[0,2]$ since $r(t)\ge2/5$ and $y^3(1-y)^2
 
 **Theorem C23.** For any fixed $m>0$ the two best coefficients can be found from four bounded tangential coordinates. Keep unit drive. Let $p$ contain the two raw tangent pairs and set both normals to one. Use $d=2/(1+k)$ and $k=1/2+1/m$. For $p_i=(a_i,c_i)$ set
 
-$
+$$
 b_i=(a_i-d(a_i-1),c_i-dk(c_0+c_1)),\qquad v_i=p_i-\frac{b_i}{\max(1,\lVert b_i\rVert_2)}.
-$
+$$
 
 Write $u$ for the tangent error from $(1,0)$ at each site and $v$ for the tangent residual above. Restrict each entry of $p$ to $[-2,2]$.
 
@@ -745,21 +745,165 @@ $$
 
 Indeed the squared normal error $n$ ranges over $[0,1-V]$. The test $(U+n)^3\le B^6(V+n)$ holds on this interval if it holds at both endpoints, by convexity. Both endpoints are attainable.
 
-The disk bound and residual guard force the box constraint. Above that threshold the error guard suffices. Theorem C17 ensures finiteness. The formulas give the least valid coefficients, without requiring the supremum to occur at a nonzero trial. A closed form for general mass remains open.
+The disk bound and residual guard force the box constraint. Above that threshold the error guard suffices. Theorem C17 ensures finiteness. The formulas give the least valid coefficients, without requiring the supremum to occur at a nonzero trial. The next sections evaluate the maximum norm for all masses and the Euclidean norm for light pads.
 
 **Lean.** TiedOptimum.lean · [maximum_test](../../ContactJacobian/TiedOptimum.lean#L47-L77), [euclidean_test](../../ContactJacobian/TiedOptimum.lean#L79-L117), [all_masses](../../ContactJacobian/TiedOptimum.lean#L138-L144). TiedFormula.lean · [maximum_formula](../../ContactJacobian/TiedFormula.lean#L45-L63), [euclidean_formula](../../ContactJacobian/TiedFormula.lean#L65-L90).
 
-## 26. Comparison and formal evidence
+## 26. Three mass ranges for the maximum norm
+
+**Theorem C24.** Keep unit drive, two tied pads and all raw trials with error or residual at most one in the chosen norm. Put $d=4m/(3m+2)$, $r=1-d$ and $b=d-|r|$. In the maximum norm the least coefficient has three branches.
+
+For $0<m\le 2/9$ the worst trial reaches the opposite rim. For $2/9\le m\le 2/5$ a unit residual is attained before passing that rim. The respective values are
+
+$$
+B_\infty^3=\frac{4}{d r^2}=\frac{(3m+2)^3}{m(2-m)^2},\qquad B_\infty=\frac1d.
+$$
+
+For $m\ge 2/5$ we have $B_\infty=1+Q$, where $Q$ is the unique nonnegative solution of
+
+$$
+(1-Q^2)(1+dQ)^2=b^2Q^2.
+$$
+
+Indeed $Q^2+(bQ/(1+dQ))^2$ increases strictly from zero to at least one on $[0,1]$. At the two transitions the adjacent formulas agree, giving respectively $3$ and $2$. At 2 kg the quartic recovers the earlier value $1.8832035\ldots$.
+
+### Equality trials
+
+In the first two ranges take $(1-A,0,1)$ at both sites, with $A=2/r$ and $A=1/d$ respectively. The shifted tangent is $(1-rA,0)$. Its length is at most one, so the error is $A$ and the residual is $dA$.
+
+In the last range put $S=bQ/(1+dQ)$ and choose $e$ with $|e|=1$ and $re=-|r|$. Use $(S+e,\pm(1+Q),1)$ with opposite signs. The shifted tangent is $(1+1/Q)(S,\pm Q)$ and projects to $(S,\pm Q)$. Thus the residual is one and the error is at least $1+Q$. The upper bound below proves equality.
+
+**Lean.** TiedExact.lean · [maximum_light](../../ContactJacobian/TiedExact.lean#L57-L99), [maximum_middle](../../ContactJacobian/TiedExact.lean#L101-L128), [maximum_heavy](../../ContactJacobian/TiedExact.lean#L189-L207), [maximum_quartic](../../ContactJacobian/TiedExact.lean#L209-L230).
+
+## 27. Why unequal contacts cannot raise the maximum
+
+Write the projected tangents as $(s_i,t_i)$ and the tangent residuals as $(e_i,f_i)$. Let $R\le1$ be the maximum residual. With $\lambda_i=\max(0,\lVert b_i\rVert_2-1)$ for the shifted tangent $b_i$, the equations at either site are
+
+$$
+(d+\lambda_i)s_i=d+r e_i,\qquad \lambda_i t_i=f_i-(2-d)(c_0+c_1).
+$$
+
+Choose a site with largest $|c_i|$. If this exceeds $R$, then $t_i=c_i-f_i$ has the same sign as $c_i$, and $\lambda_i|t_i|\le R$. Set $q=|t_i|$ and $s=\sqrt{1-q^2}$. The error in this coordinate is at most $q+R$ and
+
+$$
+d q(1-s)\le(s+|r|q)R.
+$$
+
+For a first coordinate below one with $\lambda_i s_i\le0$, its error $u$ satisfies $du\le R$ and $u\le2+R$. The two bounds cross at $R=2d/r$ when $r>0$. Before the crossing $R^2/d^3$ increases. After it $(2+R)^3/R$ decreases up to one. Maximizing $\min(R/d,2+R)^3/R$ gives the axial values above for $d\le1/2$. For larger steps $1/d\le1+Q$. A coordinate above one costs at most $R$.
+
+In the remaining case $\lambda_i s_i>0$, set $q=1-s_i$ and again $s=\sqrt{1-q^2}$. At either site $\lambda_i|t_i|\le3R$. Indeed $\lambda_i t_i>3R$ forces both $t_i$ positive by subtraction. Substituting $c_j=t_j+f_j$ at both sites gives $\lambda_i t_i\le (|r|+2-d)R\le3R$, a contradiction. Reflection treats negative products. Now $s_i^2+t_i^2=1$ gives $3s_i(1-s)\le |t_i|s$ and $1-s\le q$. Multiplying $dq=\lambda_i s_i-r e_i$ by $1-s$ gives the same scalar inequality.
+
+**Lean.** TiedPeak.lean · [first_peak](../../ContactJacobian/TiedPeak.lean#L62-L103), [second_peak](../../ContactJacobian/TiedPeak.lean#L105-L138). TiedRows.lean · [planar_peak](../../ContactJacobian/TiedRows.lean#L48-L109).
+
+## 28. The scalar bound and a radical evaluation
+
+For $q>0$ the allowable residuals lie between $L=dq(1-s)/(s+|r|q)$ and one. Convexity of $(q+R)^3$ reduces the comparison with $B_\infty^3 R$ to these endpoints. The case $q=0$ is immediate. Write $w=q/(1+s)$, $D=1-w^2+2|r|w$ and $N=D+2dw^2$. At the lower endpoint
+
+$$
+\frac{d(q+L)^3}{L}=\frac{2N^3}{(1+w^2)^2D^2}.
+$$
+
+For $d\le1/2$ this is at most four, and $(1+q)^3\le8$. Both suffice. For $d\ge1/2$ the displayed function increases weakly up to the endpoint $q=Q$ where $L=1$. Both claims follow by expanding the cleared difference or derivative in nonnegative products of $w$, $1-w$ and the distances to the step endpoints. The Lean proof supplies the polynomial identities.
+
+### Evaluating the quartic
+
+The following algebraic step lies outside Lean. Take $d>1/2$. With $y=dQ+1/2$, the quartic becomes $y^4+p y^2-Hy+z=0$. Set $h=b^2-d^2$, $p=h-1/2$, $H=b^2+d^2$ and $z=1/16+h/4$. Define
+
+$$
+U=-p^2/3-4z,\qquad V=-2p^3/27+8pz/3-H^2.
+$$
+
+$$
+\Delta=V^2/4+U^3/27,\qquad D_0=\sqrt[3]{-V/2+\sqrt{\Delta}}+\sqrt[3]{-V/2-\sqrt{\Delta}}-2p/3.
+$$
+
+Use real cube roots. Since $27\Delta=4b^2d^2((1+h)^3+27b^2d^2)>0$, $D_0$ is the sole real root of $D_0((D_0+p)^2-4z)=H^2$ and is positive. The quartic factors by completing the square,
+
+$$
+\left(y^2+\frac{D_0+p}{2}\right)^2=\left(\sqrt{D_0}y+\frac{H}{2\sqrt{D_0}}\right)^2.
+$$
+
+The largest real root is
+
+$$
+y=\frac{\sqrt{D_0}+\sqrt{-D_0-2p+2H/\sqrt{D_0}}}{2}.
+$$
+
+The other quadratic has both a smaller discriminant and a smaller center. A real root exists by the circle equation. Recover $Q=(y-1/2)/d$.
+
+**Lean.** TiedAngle.lean · [light_arc](../../ContactJacobian/TiedAngle.lean#L52-L75), [heavy_arc](../../ContactJacobian/TiedAngle.lean#L78-L119). TiedCap.lean · [arc_bound](../../ContactJacobian/TiedCap.lean#L139-L188).
+
+## 29. The exact Euclidean coefficient for light pads
+
+**Theorem C25.** Use the Euclidean norm throughout. For $2\sqrt2 d\le r=1-d$, equivalently $0<m\le2/(1+8\sqrt2)$, the least coefficient satisfies
+
+$$
+B_2^3=\frac{8}{dr^2}=\frac{2(3m+2)^3}{m(2-m)^2}.
+$$
+
+Take $(1-2/r,0,1)$ at both sites. The shifted tangents equal $(-1,0)$. With $M=2\sqrt2$, the error is $M/r$ and the residual $Md/r\le1$. This gives equality, even when the residual is strictly below one.
+
+### Upper bound
+
+Write $e=F(x)$, $R=\lVert e\rVert_2\le1$, $w=x^*-(x-e)$ and $Z=\lVert w\rVert_2$. Denote the two first and second tangent components of $w$ by vectors $h,t$ and those of $e$ by $a,f$. Disk geometry gives $Z\le M$ and $Z^4\le8\lVert h\rVert_2^2$. Summing the projection inequalities and completing the square in the sum of the second tangents gives
+
+$$
+d Z^4/8\le -r a\cdot h-f\cdot t/2+(1+r)\lVert f\rVert_2^2/4.
+$$
+
+If $rR\le dZ$, the right side is at most $rRZ$. Multiply by $2rRZ$ and use the squares of $rRh+rZa$ and $rRt+Zf/2$. The unused coefficient of $\lVert f\rVert_2^2$ is nonnegative since $r^2-1/4\ge(1+r)d/2$. Thus $d Z^3\le8rR$ and $r\delta\le Z$ by the triangle inequality. Zero cases follow directly.
+
+Otherwise $d\delta\le R$ and $\delta\le M+R$. These bounds cross at $R=Md/r$. The first suffices below the crossing. Above it $(M+R)^3/R$ decreases up to one. The error-only guard adds no larger value.
+
+**Lean.** TiedLight.lean · [light_euclidean_bound](../../ContactJacobian/TiedLight.lean#L27-L70), [light_euclidean_witness](../../ContactJacobian/TiedLight.lean#L72-L120), [light_euclidean_formula](../../ContactJacobian/TiedLight.lean#L122-L181).
+
+## 30. A limit on radical formulas
+
+**Theorem C26.** At 2 kg the square $w=B_2^2$ of the least Euclidean coefficient satisfies $P(w)=0$, where
+
+$$
+P(X)=X^6-14X^5+631X^4-1444X^3-9121X^2-3438X+12361.
+$$
+
+In the balanced equations put $\rho=r(T)$ and $v=\rho(1-\rho+A(T))$. The price equation gives $\rho(1+v^2)=1-v>0$. Substitution in the budget and value equations gives
+
+$$
+2v^6+10v^4+4v^3-v^2+2v-1=0,
+$$
+
+$$
+4v^3+8v^2+vw+3v-w+1=0.
+$$
+
+A polynomial combination of these left sides equals $16P(w)$. Lean verifies the identity and the connection to the optimum.
+
+**Lean.** TiedSextic.lean · [euclidean_sextic](../../ContactJacobian/TiedSextic.lean#L75-L84).
+
+### Algebraic consequence outside Lean
+
+The squarefree factorizations of $P$ modulo 3, 11 and 41 have degrees $(6)$, $(1,5)$ and $(1,1,1,1,2)$. The nonlinear factors, in the same order, are
+
+$$
+X^6+X^5+X^4-X^3-X^2+1,\qquad X^5+3X^4-3X^2+2X-5,
+$$
+
+$$
+X^2-10X+6.
+$$
+
+The linear roots are $-5$ modulo 11 and $-4,-14,15,7$ modulo 41. Trial division by every monic polynomial up to half each degree verifies irreducibility. Thus $P$ is irreducible over the rationals. [Dedekind’s theorem](https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf) gives a five-cycle and a transposition. The stabilizer of the fixed point of the five-cycle is transitive on the remaining points. Double transitivity now supplies every transposition by conjugation. The group is the nonsolvable symmetric group on six letters. By [Galois’ criterion](https://web.williams.edu/Mathematics/lg5/394/LS22.pdf) no root lies in a radical extension. Any radical expression for $B_2$ would also express its square. This excludes a formula in rational arithmetic and radicals valid for every mass. Simpler algebraic descriptions at other masses remain open.
+
+## 31. Comparison and formal evidence
 
 The guided example assumes ideal constraints. Physical validation and continuation under changes of response remain open. We make no priority claim.
 
-**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50 and 54–57 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
+**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50 and 54–62 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
 
 **Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 79 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 90 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`17f47234eda75787379c2957d0012a291bdc7f946fd3fe35f21345deb7c98a3b`
+`97158b5044eb98d145aea5ac937be9b830770aed3fb2138e4df43b5cd5183586`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 

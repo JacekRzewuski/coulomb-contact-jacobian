@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added 49 public Lean theorems after 6d07a0c. [Theorems 48–50](paper/contact-jacobian.md#58-three-mass-ranges-for-the-maximum-norm) evaluate the maximum-norm coefficient at all positive masses and the Euclidean coefficient for light pads. The squared Euclidean optimum at 2 kg satisfies a sextic. The article separates the radical evaluation and Galois argument from the Lean proofs.
+- Distinguished [two singular selections](ContactJacobian/TiedChoice.lean), proved an [invertible Newton two-cycle](ContactJacobian/TiedCycle.lean) at 2/11 kg and established [global convergence with an actual-residual test](ContactJacobian/TiedSafeguard.lean) at every positive mass. These results concern tied pads at unit drive.
+- Updated the working article, all three companions, source index, credits, bilingual audit guides and verification notes. The draft uses 90 Lean files and 685 public reports. The tagged verification files remain unchanged.
+
 - Added 70 audited theorems after f528519. [Paper B](paper/paper-b/generalized-differentiation.md#13-a-singular-root-with-exact-newton-steps) proves global Newton convergence at the 2 kg tied root with zero redistribution on singular starts, the sharp opposing factor $2/3$ and the [all-mass singularity test](ContactJacobian/TiedBranch.lean).
 - [Paper C](paper/paper-c/existence-multiplicity-stability.md#22-the-best-maximum-norm-coefficient-at-two-kilograms) gives the optimal coefficients on the full region at 2 kg, approximately 1.883204 and 2.327666. [Bounded four-variable formulas](ContactJacobian/TiedFormula.lean) characterize both coefficients for every positive mass. These results concern raw impulses.
 - Added Theorems 42–47 to the comprehensive article. Synchronized the 79-source identifiers, the English and Polish guides and the working verification record.
@@ -14,7 +18,7 @@
 
 - Extended [Theorem 34](paper/contact-jacobian.md#41-a-residual-safeguard-for-every-strict-contraction) to every $0<\eta<1$ under strict contraction. The same test gives a residual factor $\max(q,\eta)$ and eventual full steps.
 - Classified tied-pad impulses for [every signed drive](paper/contact-jacobian.md#43-what-changes-when-the-pads-are-tied). At the unique singular rim [Theorem 37](paper/contact-jacobian.md#44-when-a-unique-root-has-no-linear-error-bound) excludes a local linear error bound in both norms.
-- Preserved the original interval and safeguard statements. The [expanded papers](paper/README.md) now cover all 47 results, with 636 public theorem reports in the working verification.
+- Preserved the original interval and safeguard statements. The [expanded papers](paper/README.md) covered 47 results and 636 public theorem reports at 6d07a0c.
 
 - Derived the [two-contact rim response](ContactJacobian/Guided.lean) from guided point motions and virtual work. Classified [solutions with tied pads](ContactJacobian/TiedPads.lean) and proved a mass criterion for a singular derivative at a unique root. See [Theorems 35–36](paper/contact-jacobian.md#42-two-shoes-on-guided-pads).
 

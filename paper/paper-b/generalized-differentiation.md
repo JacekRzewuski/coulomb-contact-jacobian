@@ -4,7 +4,7 @@
 
 *1 January 2027 · Research manuscript B · Lean 4 formalization*
 
-**Abstract.** A prescribed matrix outside the Clarke generalized Jacobian can solve a coupled Coulomb problem in one Newton step. We derive a quadratic remainder and prove global safeguarded convergence under contraction. A second system has a singular derivative at its unique solution. There we prove an exact global linear factor for a specified Newton iteration. The proofs use Lean 4.
+**Abstract.** A selection outside the Clarke generalized Jacobian can solve a coupled Coulomb problem in one step. We derive a quadratic remainder and prove safeguarded convergence. For tied pads, full steps converge globally at 2 kg and can cycle at 2/11 kg. A residual safeguard converges at every positive mass.
 
 **Keywords.** Newton differentiability, Clarke generalized Jacobian, Coulomb contact, Lean 4.
 
@@ -20,7 +20,7 @@ $$
 
 The radial identity identifies the correction. Bijectivity makes it unique. A change of load can destroy the radial relation. For that reason the second part of the paper returns to general affine shifts and estimates the approximation error directly.
 
-**Guide.** [Selection](#2-a-prescribed-selection-and-its-radial-action)  ·  [Constraint](#3-opposite-normal-changes-force-a-joint-constraint)  ·  [Step](#4-every-initial-impulse-gives-the-same-next-point)  ·  [Limits](#5-four-limiting-matrices-and-a-tetrahedron)  ·  [Distance](#6-the-operator-distance-to-the-selection)  ·  [Estimate](#7-a-quadratic-estimate-beyond-zero-load)  ·  [Iteration](#8-from-approximation-to-exact-iteration)  ·  [Inverses](#9-checking-the-inverse-hypothesis-at-one-point)  ·  [Bounds](#10-uniform-inverses-under-strict-contraction)  ·  [Full steps](#11-full-newton-steps-from-arbitrary-starts)  ·  [Safeguard](#12-a-safeguard-with-any-positive-threshold-below-one)  ·  [Tied pads](#13-a-singular-root-with-exact-newton-steps)  ·  [Rate](#14-global-newton-convergence-and-its-sharp-factor)  ·  [Singular starts](#15-when-does-the-newton-matrix-lose-rank)  ·  [Sources](#16-what-the-example-establishes)
+**Guide.** [Selection](#2-a-prescribed-selection-and-its-radial-action)  ·  [Constraint](#3-opposite-normal-changes-force-a-joint-constraint)  ·  [Step](#4-every-initial-impulse-gives-the-same-next-point)  ·  [Limits](#5-four-limiting-matrices-and-a-tetrahedron)  ·  [Distance](#6-the-operator-distance-to-the-selection)  ·  [Estimate](#7-a-quadratic-estimate-beyond-zero-load)  ·  [Iteration](#8-from-approximation-to-exact-iteration)  ·  [Inverses](#9-checking-the-inverse-hypothesis-at-one-point)  ·  [Bounds](#10-uniform-inverses-under-strict-contraction)  ·  [Full steps](#11-full-newton-steps-from-arbitrary-starts)  ·  [Safeguard](#12-a-safeguard-with-any-positive-threshold-below-one)  ·  [Tied pads](#13-a-singular-root-with-exact-newton-steps)  ·  [Rate](#14-global-newton-convergence-and-its-sharp-factor)  ·  [Singular starts](#15-when-does-the-newton-matrix-lose-rank)  ·  [Cycle](#16-two-singular-choices-and-a-smooth-newton-cycle)  ·  [Tied safeguard](#17-a-convergent-safeguard-for-every-tied-mass)  ·  [Sources](#18-what-the-example-establishes)
 
 ## 2. A prescribed selection and its radial action
 
@@ -447,19 +447,75 @@ Take $(a,0,1)$ at both sites. The shifted first coordinate is $b=1+(1-d)(a-1)$. 
 
 **Lean.** TiedBranch.lean · [matrix_test](../../ContactJacobian/TiedBranch.lean#L120-L135). TiedSingular.lean · [redistribution](../../ContactJacobian/TiedSingular.lean#L31-L58), [nearby_singular](../../ContactJacobian/TiedSingular.lean#L90-L134), [exterior_axial](../../ContactJacobian/TiedSingular.lean#L136-L161).
 
-## 16. What the example establishes
+## 16. Two singular choices and a smooth Newton cycle
 
-The cancellation of two positive parts has a scalar precedent [2]. The distinction between joint limits and a product of component choices also occurs in generalized differentiation [3]. Here the two normal rows must respond to opposite signs of a single impulse coordinate. The strict regions determine the complete hull, and a rank-one difference realizes the operator distance. On the switching plane the excluded identity takes every nonzero start to the root in one step.
+**Theorem B15.** For the tied system at unit drive, let $x_i=(a_i,c_i,p_i)$ and solve $J_m(x)(x-y)=F_m(x)$ with the inside selection at equality. When neither site slides, write $Y(h)$ for the solution with impulses $(1,h,1)$ and $(1,-h,1)$. Put $h_0=(c_0-c_1)/2$. Then
 
-The earlier example uses zero load. The tied system uses unit drive and a specified singular step. Inexact solves and rounding remain open.
+$$
+\lVert x-Y(h)\rVert_2^2=\lVert x-Y(h_0)\rVert_2^2+2(h-h_0)^2.
+$$
 
-**Related manuscripts.** Sections 14–16, 28–33, 36, 40–41 and 51–53 of the [comprehensive article](../contact-jacobian.md) give the shared results. Paper A supplies the switch criterion and binary inverse. Paper C treats the disk estimate, stability and non-isolated examples. No priority claim is made.
+Minimizing the correction preserves the incoming difference of second tangents. Minimizing the next impulse instead chooses $h=0$ and reaches the root, since $\lVert Y(h)\rVert_2^2=\lVert Y(0)\rVert_2^2+2h^2$.
 
-**Formalization.** The shared library [6] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. All declarations use the Photon.Contact namespace. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
+### A cycle with unique steps
 
-**Source snapshot.** SHA-256 of the sorted manifest of 79 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+No rule confined to singular equations can guarantee global convergence for every mass. At $m=2/11$ kg put $t=\sqrt3/4$ and give both sites the same impulse
 
-`17f47234eda75787379c2957d0012a291bdc7f946fd3fe35f21345deb7c98a3b`
+$$
+X(t)_i=(-5/4,t,1).
+$$
+
+Here $d=2/7$. The shifted triple is $(-17/28,-17t/7,1)$ with tangent length $17/14$. Both sites slide strictly. The projected tangents are $(-1/2,-2t)$. Their residuals are $(-3/4,3t,0)$. Substituting the correction $(0,2t,0)$ at both sites gives
+
+$$
+J_m(X(t))(X(t)-X(-t))=F_m(X(t)).
+$$
+
+Reflection gives the reverse equation. Both Jacobians are classical and invertible and both residuals are nonzero. Full Newton steps alternate forever. This example uses raw trials. It settles the global question and leaves local behavior at the root open for this mass.
+
+**Lean.** TiedChoice.lean · [singular_minimum_correction](../../ContactJacobian/TiedChoice.lean#L34-L58), [singular_minimum_iterate](../../ContactJacobian/TiedChoice.lean#L60-L89). TiedCycle.lean · [smooth_two_cycle](../../ContactJacobian/TiedCycle.lean#L93-L117).
+
+## 17. A convergent safeguard for every tied mass
+
+**Theorem B16.** For every $m>0$ keep the same tied assembly and unit drive. Let $R_m(x)=\lVert F_m(x)\rVert_\infty$ and fix $0<\eta<1$. The following iteration converges to $x^*$ from every raw trial.
+
+### Test the actual residual
+
+Stop when $R_m(x)=0$. Otherwise propose a point $y$. For an exact Newton proposal the equation is always solvable. Use the unique step if either site slides, and either minimum-norm rule on the singular branch. Accept when
+
+$$
+R_m(y)\le\eta R_m(x).
+$$
+
+If this fails, start at $x$ and apply the specified 2 kg Newton map $N_2$ with zero redistribution at singularity. Take the first $N_2^j(x)$ that passes the same test at mass $m$. The auxiliary steps need not solve the original Newton equation.
+
+### Termination and convergence
+
+All these masses share $x^*$. The reference orbit converges to it, and $F_m$ is continuous because the disk formula divides by the maximum of one and the shifted tangent length. The positive threshold must therefore be reached in finitely many reference steps.
+
+For any proposal function, the outer iterates satisfy
+
+$$
+R_m(x_n)\le\eta^n R_m(x_0).
+$$
+
+The global estimate $\lVert x_n-x^*\rVert_\infty\le R_m(x_n)+(A R_m(x_n))^{1/3}$ with $A=16(|d-1|+1+2dk)/d$ now forces convergence. The two points of the preceding cycle have equal residual norms, so the safeguard rejects each cycling proposal. The estimate counts accepted outer updates. It gives no uniform bound on inner work and assumes exact arithmetic.
+
+**Lean.** TiedSafeguard.lean · [exact_proposal_exists](../../ContactJacobian/TiedSafeguard.lean#L62-L75), [fallback_exists](../../ContactJacobian/TiedSafeguard.lean#L87-L95), [safe_global](../../ContactJacobian/TiedSafeguard.lean#L123-L160).
+
+## 18. What the example establishes
+
+A scalar precedent [2] illustrates cancellation. Joint limits also differ from products of local choices [3]. Here the normal rows see opposite signs of a single impulse coordinate. The strict regions determine the hull and the excluded identity solves every switching-plane start in one step.
+
+The tied example uses unit drive. Inexact solves and rounding remain open.
+
+**Related manuscripts.** See Sections 14–16, 28–33, 36, 40–41, 51–53 and 63–64 of the [comprehensive article](../contact-jacobian.md). Paper A supplies the switch criterion. Paper C proves the error estimate.
+
+**Formalization.** The shared library [6] uses Lean 4.19.0 and Mathlib c44e0c8e. In the Photon.Contact namespace, check the cited declarations with `lake build ContactJacobian`, `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. Mechanical interpretation needs separate review.
+
+**Source snapshot.** SHA-256 of the sorted manifest of 90 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+
+`97158b5044eb98d145aea5ac937be9b830770aed3fb2138e4df43b5cd5183586`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 

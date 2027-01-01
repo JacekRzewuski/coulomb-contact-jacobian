@@ -4,7 +4,7 @@
 
 *1 January 2027. Working manuscript following the v0.7.0 tag.*
 
-**Abstract.** We characterize classical derivatives at coupled Coulomb switches and prove sharp rank bounds. For two tied pads we derive optimal error coefficients and prove global Newton convergence to a singular root with a sharp linear factor. The proofs use Lean 4.
+**Abstract.** We characterize derivatives at coupled Coulomb switches and prove sharp rank bounds. For two tied pads we find the optimal maximum-norm coefficient at every mass and prove global convergence of a safeguarded Newton method. Full steps can cycle.
 
 ## Contents
 
@@ -67,7 +67,14 @@
 | [55. The Euclidean optimizer at two kilograms](#55-the-euclidean-optimizer-at-two-kilograms) | [56](contact-jacobian.pdf#page=56) |
 | [56. A common upper bound for both contacts](#56-a-common-upper-bound-for-both-contacts) | [57](contact-jacobian.pdf#page=57) |
 | [57. Exact coefficient formulas for every positive mass](#57-exact-coefficient-formulas-for-every-positive-mass) | [58](contact-jacobian.pdf#page=58) |
-| [58. Correspondence with the Lean formalization](#58-correspondence-with-the-lean-formalization) | [59](contact-jacobian.pdf#page=59) |
+| [58. Three mass ranges for the maximum norm](#58-three-mass-ranges-for-the-maximum-norm) | [59](contact-jacobian.pdf#page=59) |
+| [59. Why unequal contacts cannot raise the maximum](#59-why-unequal-contacts-cannot-raise-the-maximum) | [60](contact-jacobian.pdf#page=60) |
+| [60. The scalar bound and a radical evaluation](#60-the-scalar-bound-and-a-radical-evaluation) | [61](contact-jacobian.pdf#page=61) |
+| [61. The exact Euclidean coefficient for light pads](#61-the-exact-euclidean-coefficient-for-light-pads) | [62](contact-jacobian.pdf#page=62) |
+| [62. A limit on radical formulas](#62-a-limit-on-radical-formulas) | [63](contact-jacobian.pdf#page=63) |
+| [63. Two singular choices and a smooth Newton cycle](#63-two-singular-choices-and-a-smooth-newton-cycle) | [64](contact-jacobian.pdf#page=64) |
+| [64. A convergent safeguard for every tied mass](#64-a-convergent-safeguard-for-every-tied-mass) | [65](contact-jacobian.pdf#page=65) |
+| [65. Correspondence with the Lean formalization](#65-correspondence-with-the-lean-formalization) | [66](contact-jacobian.pdf#page=66) |
 
 ## 1. The exact test for an affine residual
 
@@ -1579,9 +1586,9 @@ The residual is nonzero by uniqueness. Letting $h$ decrease to zero proves the l
 
 Write $U_i=w_{i,X}$, $V_i=w_{i,Y}$ and $S=V_0+V_1$. The projected tangent is $p_i=(1-U_i,-V_i)$. The shifted tangent minus $p_i$ equals $\lambda_i p_i$ with $\lambda_i\ge0$. Either $\lambda_i=0$ or $p_i$ has length one. The gap has inner product $-\lambda_i U_i$ with $(U_i,V_i)$. Indeed, on the circle $U_i^2+V_i^2=2U_i$. Doubling the first term in the inner product adds $\lambda_i(1-U_i)U_i$, giving
 
-$
+$$
 2\lambda_i(1-U_i)U_i-\lambda_i V_i^2=-\lambda_i U_i^2\le0.
-$
+$$
 
 This stronger inequality supplies the factor of two in the upper bound.
 
@@ -1809,9 +1816,9 @@ The last factor increases with $t$ on $[0,2]$ since $r(t)\ge2/5$ and $y^3(1-y)^2
 
 **Theorem 47.** For any fixed $m>0$ the two best coefficients can be found from four bounded tangential coordinates. Keep unit drive. Let $p$ contain the two raw tangent pairs and set both normals to one. Use $d=2/(1+k)$ and $k=1/2+1/m$. For $p_i=(a_i,c_i)$ set
 
-$
+$$
 b_i=(a_i-d(a_i-1),c_i-dk(c_0+c_1)),\qquad v_i=p_i-\frac{b_i}{\max(1,\lVert b_i\rVert_2)}.
-$
+$$
 
 Write $u$ for the tangent error from $(1,0)$ at each site and $v$ for the tangent residual above. Restrict each entry of $p$ to $[-2,2]$.
 
@@ -1835,11 +1842,211 @@ $$
 
 Indeed the squared normal error $n$ ranges over $[0,1-V]$. The test $(U+n)^3\le B^6(V+n)$ holds on this interval if it holds at both endpoints, by convexity. Both endpoints are attainable.
 
-The disk bound and residual guard force the box constraint. Above that threshold the error guard suffices. Theorem 38 ensures finiteness. The formulas give the least valid coefficients, without requiring the supremum to occur at a nonzero trial. A closed form for general mass remains open.
+The disk bound and residual guard force the box constraint. Above that threshold the error guard suffices. Theorem 38 ensures finiteness. The formulas give the least valid coefficients, without requiring the supremum to occur at a nonzero trial. The next sections evaluate the maximum norm for all masses and the Euclidean norm for light pads.
 
 **Lean reference.** [TiedOptimum.lean](../ContactJacobian/TiedOptimum.lean), [TiedFormula.lean](../ContactJacobian/TiedFormula.lean).
 
-## 58. Correspondence with the Lean formalization
+## 58. Three mass ranges for the maximum norm
+
+**Theorem 48.** Keep unit drive, two tied pads and all raw trials with error or residual at most one in the chosen norm. Put $d=4m/(3m+2)$, $r=1-d$ and $b=d-|r|$. In the maximum norm the least coefficient has three branches.
+
+For $0<m\le 2/9$ the worst trial reaches the opposite rim. For $2/9\le m\le 2/5$ a unit residual is attained before passing that rim. The respective values are
+
+$$
+B_\infty^3=\frac{4}{d r^2}=\frac{(3m+2)^3}{m(2-m)^2},\qquad B_\infty=\frac1d.
+$$
+
+For $m\ge 2/5$ we have $B_\infty=1+Q$, where $Q$ is the unique nonnegative solution of
+
+$$
+(1-Q^2)(1+dQ)^2=b^2Q^2.
+$$
+
+Indeed $Q^2+(bQ/(1+dQ))^2$ increases strictly from zero to at least one on $[0,1]$. At the two transitions the adjacent formulas agree, giving respectively $3$ and $2$. At 2 kg the quartic recovers the earlier value $1.8832035\ldots$.
+
+### Equality trials
+
+In the first two ranges take $(1-A,0,1)$ at both sites, with $A=2/r$ and $A=1/d$ respectively. The shifted tangent is $(1-rA,0)$. Its length is at most one, so the error is $A$ and the residual is $dA$.
+
+In the last range put $S=bQ/(1+dQ)$ and choose $e$ with $|e|=1$ and $re=-|r|$. Use $(S+e,\pm(1+Q),1)$ with opposite signs. The shifted tangent is $(1+1/Q)(S,\pm Q)$ and projects to $(S,\pm Q)$. Thus the residual is one and the error is at least $1+Q$. The upper bound below proves equality.
+
+**Lean reference.** [TiedExact.lean](../ContactJacobian/TiedExact.lean).
+
+## 59. Why unequal contacts cannot raise the maximum
+
+Write the projected tangents as $(s_i,t_i)$ and the tangent residuals as $(e_i,f_i)$. Let $R\le1$ be the maximum residual. With $\lambda_i=\max(0,\lVert b_i\rVert_2-1)$ for the shifted tangent $b_i$, the equations at either site are
+
+$$
+(d+\lambda_i)s_i=d+r e_i,\qquad \lambda_i t_i=f_i-(2-d)(c_0+c_1).
+$$
+
+Choose a site with largest $|c_i|$. If this exceeds $R$, then $t_i=c_i-f_i$ has the same sign as $c_i$, and $\lambda_i|t_i|\le R$. Set $q=|t_i|$ and $s=\sqrt{1-q^2}$. The error in this coordinate is at most $q+R$ and
+
+$$
+d q(1-s)\le(s+|r|q)R.
+$$
+
+For a first coordinate below one with $\lambda_i s_i\le0$, its error $u$ satisfies $du\le R$ and $u\le2+R$. The two bounds cross at $R=2d/r$ when $r>0$. Before the crossing $R^2/d^3$ increases. After it $(2+R)^3/R$ decreases up to one. Maximizing $\min(R/d,2+R)^3/R$ gives the axial values above for $d\le1/2$. For larger steps $1/d\le1+Q$. A coordinate above one costs at most $R$.
+
+In the remaining case $\lambda_i s_i>0$, set $q=1-s_i$ and again $s=\sqrt{1-q^2}$. At either site $\lambda_i|t_i|\le3R$. Indeed $\lambda_i t_i>3R$ forces both $t_i$ positive by subtraction. Substituting $c_j=t_j+f_j$ at both sites gives $\lambda_i t_i\le (|r|+2-d)R\le3R$, a contradiction. Reflection treats negative products. Now $s_i^2+t_i^2=1$ gives $3s_i(1-s)\le |t_i|s$ and $1-s\le q$. Multiplying $dq=\lambda_i s_i-r e_i$ by $1-s$ gives the same scalar inequality.
+
+**Lean reference.** [TiedPeak.lean](../ContactJacobian/TiedPeak.lean), [TiedRows.lean](../ContactJacobian/TiedRows.lean).
+
+## 60. The scalar bound and a radical evaluation
+
+For $q>0$ the allowable residuals lie between $L=dq(1-s)/(s+|r|q)$ and one. Convexity of $(q+R)^3$ reduces the comparison with $B_\infty^3 R$ to these endpoints. The case $q=0$ is immediate. Write $w=q/(1+s)$, $D=1-w^2+2|r|w$ and $N=D+2dw^2$. At the lower endpoint
+
+$$
+\frac{d(q+L)^3}{L}=\frac{2N^3}{(1+w^2)^2D^2}.
+$$
+
+For $d\le1/2$ this is at most four, and $(1+q)^3\le8$. Both suffice. For $d\ge1/2$ the displayed function increases weakly up to the endpoint $q=Q$ where $L=1$. Both claims follow by expanding the cleared difference or derivative in nonnegative products of $w$, $1-w$ and the distances to the step endpoints. The Lean proof supplies the polynomial identities.
+
+### Evaluating the quartic
+
+The following algebraic step lies outside Lean. Take $d>1/2$. With $y=dQ+1/2$, the quartic becomes $y^4+p y^2-Hy+z=0$. Set $h=b^2-d^2$, $p=h-1/2$, $H=b^2+d^2$ and $z=1/16+h/4$. Define
+
+$$
+U=-p^2/3-4z,\qquad V=-2p^3/27+8pz/3-H^2.
+$$
+
+$$
+\Delta=V^2/4+U^3/27,\qquad D_0=\sqrt[3]{-V/2+\sqrt{\Delta}}+\sqrt[3]{-V/2-\sqrt{\Delta}}-2p/3.
+$$
+
+Use real cube roots. Since $27\Delta=4b^2d^2((1+h)^3+27b^2d^2)>0$, $D_0$ is the sole real root of $D_0((D_0+p)^2-4z)=H^2$ and is positive. The quartic factors by completing the square,
+
+$$
+\left(y^2+\frac{D_0+p}{2}\right)^2=\left(\sqrt{D_0}y+\frac{H}{2\sqrt{D_0}}\right)^2.
+$$
+
+The largest real root is
+
+$$
+y=\frac{\sqrt{D_0}+\sqrt{-D_0-2p+2H/\sqrt{D_0}}}{2}.
+$$
+
+The other quadratic has both a smaller discriminant and a smaller center. A real root exists by the circle equation. Recover $Q=(y-1/2)/d$.
+
+**Lean reference.** [TiedAngle.lean](../ContactJacobian/TiedAngle.lean), [TiedCap.lean](../ContactJacobian/TiedCap.lean).
+
+## 61. The exact Euclidean coefficient for light pads
+
+**Theorem 49.** Use the Euclidean norm throughout. For $2\sqrt2 d\le r=1-d$, equivalently $0<m\le2/(1+8\sqrt2)$, the least coefficient satisfies
+
+$$
+B_2^3=\frac{8}{dr^2}=\frac{2(3m+2)^3}{m(2-m)^2}.
+$$
+
+Take $(1-2/r,0,1)$ at both sites. The shifted tangents equal $(-1,0)$. With $M=2\sqrt2$, the error is $M/r$ and the residual $Md/r\le1$. This gives equality, even when the residual is strictly below one.
+
+### Upper bound
+
+Write $e=F(x)$, $R=\lVert e\rVert_2\le1$, $w=x^*-(x-e)$ and $Z=\lVert w\rVert_2$. Denote the two first and second tangent components of $w$ by vectors $h,t$ and those of $e$ by $a,f$. Disk geometry gives $Z\le M$ and $Z^4\le8\lVert h\rVert_2^2$. Summing the projection inequalities and completing the square in the sum of the second tangents gives
+
+$$
+d Z^4/8\le -r a\cdot h-f\cdot t/2+(1+r)\lVert f\rVert_2^2/4.
+$$
+
+If $rR\le dZ$, the right side is at most $rRZ$. Multiply by $2rRZ$ and use the squares of $rRh+rZa$ and $rRt+Zf/2$. The unused coefficient of $\lVert f\rVert_2^2$ is nonnegative since $r^2-1/4\ge(1+r)d/2$. Thus $d Z^3\le8rR$ and $r\delta\le Z$ by the triangle inequality. Zero cases follow directly.
+
+Otherwise $d\delta\le R$ and $\delta\le M+R$. These bounds cross at $R=Md/r$. The first suffices below the crossing. Above it $(M+R)^3/R$ decreases up to one. The error-only guard adds no larger value.
+
+**Lean reference.** [TiedLight.lean](../ContactJacobian/TiedLight.lean).
+
+## 62. A limit on radical formulas
+
+**Theorem 50.** At 2 kg the square $w=B_2^2$ of the least Euclidean coefficient satisfies $P(w)=0$, where
+
+$$
+P(X)=X^6-14X^5+631X^4-1444X^3-9121X^2-3438X+12361.
+$$
+
+In the balanced equations put $\rho=r(T)$ and $v=\rho(1-\rho+A(T))$. The price equation gives $\rho(1+v^2)=1-v>0$. Substitution in the budget and value equations gives
+
+$$
+2v^6+10v^4+4v^3-v^2+2v-1=0,
+$$
+
+$$
+4v^3+8v^2+vw+3v-w+1=0.
+$$
+
+A polynomial combination of these left sides equals $16P(w)$. Lean verifies the identity and the connection to the optimum.
+
+**Lean reference.** [TiedSextic.lean](../ContactJacobian/TiedSextic.lean).
+
+### Algebraic consequence outside Lean
+
+The squarefree factorizations of $P$ modulo 3, 11 and 41 have degrees $(6)$, $(1,5)$ and $(1,1,1,1,2)$. The nonlinear factors, in the same order, are
+
+$$
+X^6+X^5+X^4-X^3-X^2+1,\qquad X^5+3X^4-3X^2+2X-5,
+$$
+
+$$
+X^2-10X+6.
+$$
+
+The linear roots are $-5$ modulo 11 and $-4,-14,15,7$ modulo 41. Trial division by every monic polynomial up to half each degree verifies irreducibility. Thus $P$ is irreducible over the rationals. Dedekind’s theorem gives a five-cycle and a transposition.[^24] The stabilizer of the fixed point of the five-cycle is transitive on the remaining points. Double transitivity now supplies every transposition by conjugation. The group is the nonsolvable symmetric group on six letters. By Galois’ criterion no root lies in a radical extension.[^25] Any radical expression for $B_2$ would also express its square. This excludes a formula in rational arithmetic and radicals valid for every mass. Simpler algebraic descriptions at other masses remain open.
+
+## 63. Two singular choices and a smooth Newton cycle
+
+**Theorem 51.** For the tied system at unit drive, let $x_i=(a_i,c_i,p_i)$ and solve $J_m(x)(x-y)=F_m(x)$ with the inside selection at equality. When neither site slides, write $Y(h)$ for the solution with impulses $(1,h,1)$ and $(1,-h,1)$. Put $h_0=(c_0-c_1)/2$. Then
+
+$$
+\lVert x-Y(h)\rVert_2^2=\lVert x-Y(h_0)\rVert_2^2+2(h-h_0)^2.
+$$
+
+Minimizing the correction preserves the incoming difference of second tangents. Minimizing the next impulse instead chooses $h=0$ and reaches the root, since $\lVert Y(h)\rVert_2^2=\lVert Y(0)\rVert_2^2+2h^2$.
+
+### A cycle with unique steps
+
+No rule confined to singular equations can guarantee global convergence for every mass. At $m=2/11$ kg put $t=\sqrt3/4$ and give both sites the same impulse
+
+$$
+X(t)_i=(-5/4,t,1).
+$$
+
+Here $d=2/7$. The shifted triple is $(-17/28,-17t/7,1)$ with tangent length $17/14$. Both sites slide strictly. The projected tangents are $(-1/2,-2t)$. Their residuals are $(-3/4,3t,0)$. Substituting the correction $(0,2t,0)$ at both sites gives
+
+$$
+J_m(X(t))(X(t)-X(-t))=F_m(X(t)).
+$$
+
+Reflection gives the reverse equation. Both Jacobians are classical and invertible and both residuals are nonzero. Full Newton steps alternate forever. This example uses raw trials. It settles the global question and leaves local behavior at the root open for this mass.
+
+**Lean reference.** [TiedChoice.lean](../ContactJacobian/TiedChoice.lean), [TiedCycle.lean](../ContactJacobian/TiedCycle.lean).
+
+## 64. A convergent safeguard for every tied mass
+
+**Theorem 52.** For every $m>0$ keep the same tied assembly and unit drive. Let $R_m(x)=\lVert F_m(x)\rVert_\infty$ and fix $0<\eta<1$. The following iteration converges to $x^*$ from every raw trial.
+
+### Test the actual residual
+
+Stop when $R_m(x)=0$. Otherwise propose a point $y$. For an exact Newton proposal the equation is always solvable. Use the unique step if either site slides, and either minimum-norm rule on the singular branch. Accept when
+
+$$
+R_m(y)\le\eta R_m(x).
+$$
+
+If this fails, start at $x$ and apply the specified 2 kg Newton map $N_2$ with zero redistribution at singularity. Take the first $N_2^j(x)$ that passes the same test at mass $m$. The auxiliary steps need not solve the original Newton equation.
+
+### Termination and convergence
+
+All these masses share $x^*$. The reference orbit converges to it, and $F_m$ is continuous because the disk formula divides by the maximum of one and the shifted tangent length. The positive threshold must therefore be reached in finitely many reference steps.
+
+For any proposal function, the outer iterates satisfy
+
+$$
+R_m(x_n)\le\eta^n R_m(x_0).
+$$
+
+The global estimate $\lVert x_n-x^*\rVert_\infty\le R_m(x_n)+(A R_m(x_n))^{1/3}$ with $A=16(|d-1|+1+2dk)/d$ now forces convergence. The two points of the preceding cycle have equal residual norms, so the safeguard rejects each cycling proposal. The estimate counts accepted outer updates. It gives no uniform bound on inner work and assumes exact arithmetic.
+
+**Lean reference.** [TiedSafeguard.lean](../ContactJacobian/TiedSafeguard.lean).
+
+## 65. Correspondence with the Lean formalization
 
 All declarations below use the `Photon.Contact` namespace in [ContactJacobian/](../ContactJacobian/).
 
@@ -1861,9 +2068,9 @@ All declarations below use the `Photon.Contact` namespace in [ContactJacobian/](
 
 **Theorems 30–32.** [`ShiftTransfer`](../ContactJacobian/ShiftTransfer.lean) and [`Sensitivity`](../ContactJacobian/Sensitivity.lean) give the tests. [`Directional`](../ContactJacobian/Directional.lean) and [`LoadExample`](../ContactJacobian/LoadExample.lean) cover the limits and the load kink.
 
-**Theorems 33–47.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. Sections 45–57 give the error and iteration proofs.
+**Theorems 33–52.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. Sections 45–64 give the error and iteration proofs.
 
-Lean 4.19.0 and Mathlib c44e0c8e give 636 public reports. The audit of all safe declarations in 77 modules found only propositional extensionality, classical choice and quotient soundness.[^24]
+Lean 4.19.0 and Mathlib c44e0c8e give 685 public reports. The audit of all safe declarations in 88 modules found only propositional extensionality, classical choice and quotient soundness.[^26]
 
 See the [working checks](../verification/README.md#working-manuscript) and [companion studies](README.md). Independent reproduction and human review remain open.
 
@@ -1915,4 +2122,8 @@ See the [working checks](../verification/README.md#working-manuscript) and [comp
 
 [^23]: NIST, “[Newton’s Rule](https://dlmf.nist.gov/3.8.ii)”, Digital Library of Mathematical Functions, §3.8(ii), equation 3.8.4 and discussion of multiple zeros.
 
-[^24]: Lean contributors, “[Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)”, The Lean Language Reference, discussion of `#print axioms` and `sorryAx`. See [Audit.lean](../Audit.lean) for the current checks.
+[^24]: Keith Conrad, “[Galois Groups over Q and Factorizations mod p](https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf)”, Theorem 1 (Dedekind).
+
+[^25]: Leo Goldmakher, “[Galois Theory, Lecture 22](https://web.williams.edu/Mathematics/lg5/394/LS22.pdf)”, pp. 1–3, Galois’ solvability criterion.
+
+[^26]: Lean contributors, “[Validating a Lean Proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)”, The Lean Language Reference, discussion of `#print axioms` and `sorryAx`. See [Audit.lean](../Audit.lean) for the current checks.

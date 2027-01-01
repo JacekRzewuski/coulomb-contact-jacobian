@@ -1175,6 +1175,107 @@ import Lean.Util.CollectAxioms
 #print axioms Photon.Contact.Frozen.Guided.TiedNewton.nearby_singular
 #print axioms Photon.Contact.Frozen.Guided.TiedNewton.exterior_axial
 
+/- Exact bounds by mass, a smooth cycle and a residual safeguard. -/
+#check Photon.Contact.Frozen.Guided.TiedBest.light_arc
+#check Photon.Contact.Frozen.Guided.TiedBest.heavy_arc
+#check Photon.Contact.Frozen.Guided.TiedBest.cap_exists
+#check Photon.Contact.Frozen.Guided.TiedBest.Cap.bounds
+#check Photon.Contact.Frozen.Guided.TiedBest.Cap.limit
+#check Photon.Contact.Frozen.Guided.TiedBest.Cap.unique
+#check Photon.Contact.Frozen.Guided.TiedBest.secant
+#check Photon.Contact.Frozen.Guided.TiedBest.arc_bound
+#check Photon.Contact.Frozen.Guided.TiedBest.radial_bound
+#check Photon.Contact.Frozen.Guided.TiedBest.first_peak
+#check Photon.Contact.Frozen.Guided.TiedBest.second_peak
+#check Photon.Contact.Frozen.Guided.TiedBest.tiedStep_spec
+#check Photon.Contact.Frozen.Guided.TiedBest.planar_peak
+#check Photon.Contact.Frozen.Guided.TiedBest.peak_upper
+#check Photon.Contact.Frozen.Guided.TiedBest.maximum_light
+#check Photon.Contact.Frozen.Guided.TiedBest.maximum_middle
+#check Photon.Contact.Frozen.Guided.TiedBest.maximum_heavy
+#check Photon.Contact.Frozen.Guided.TiedBest.maximum_quartic
+#check Photon.Contact.Frozen.Guided.TiedBest.light_cauchy
+#check Photon.Contact.Frozen.Guided.TiedBest.light_geometry
+#check Photon.Contact.Frozen.Guided.TiedBest.light_projected_work
+#check Photon.Contact.Frozen.Guided.TiedBest.light_decreasing
+#check Photon.Contact.Frozen.Guided.TiedBest.light_recover
+#check Photon.Contact.Frozen.Guided.TiedBest.light_euclidean_bound
+#check Photon.Contact.Frozen.Guided.TiedBest.light_euclidean_witness
+#check Photon.Contact.Frozen.Guided.TiedBest.light_euclidean_formula
+#check Photon.Contact.Frozen.Guided.TiedBest.balanced_sextic
+#check Photon.Contact.Frozen.Guided.TiedBest.euclidean_sextic
+#check Photon.Contact.Frozen.Guided.TiedNewton.correction_square
+#check Photon.Contact.Frozen.Guided.TiedNewton.minimumCorrection_preserves
+#check Photon.Contact.Frozen.Guided.TiedNewton.singular_minimum_correction
+#check Photon.Contact.Frozen.Guided.TiedNewton.singular_minimum_iterate
+#check Photon.Contact.Frozen.Guided.TiedNewton.cycleMass_positive
+#check Photon.Contact.Frozen.Guided.TiedNewton.cycle_sliding
+#check Photon.Contact.Frozen.Guided.TiedNewton.cycle_injective
+#check Photon.Contact.Frozen.Guided.TiedNewton.cycle_derivative
+#check Photon.Contact.Frozen.Guided.TiedNewton.cycle_residual
+#check Photon.Contact.Frozen.Guided.TiedNewton.cycle_nonzero
+#check Photon.Contact.Frozen.Guided.TiedNewton.cycle_equation
+#check Photon.Contact.Frozen.Guided.TiedNewton.smooth_two_cycle
+#check Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.root_residual
+#check Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.residual_continuous
+#check Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.exact_proposal_exists
+#check Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.exactProposal_solves
+#check Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.fallback_exists
+#check Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.fallback_accepts
+#check Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.safe_decrease
+#check Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.safe_stops
+#check Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.safe_global
+
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.light_arc
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.heavy_arc
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.cap_exists
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Cap.bounds
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Cap.limit
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.Cap.unique
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.secant
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.arc_bound
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.radial_bound
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.first_peak
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.second_peak
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.tiedStep_spec
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.planar_peak
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.peak_upper
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.maximum_light
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.maximum_middle
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.maximum_heavy
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.maximum_quartic
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.light_cauchy
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.light_geometry
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.light_projected_work
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.light_decreasing
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.light_recover
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.light_euclidean_bound
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.light_euclidean_witness
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.light_euclidean_formula
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.balanced_sextic
+#print axioms Photon.Contact.Frozen.Guided.TiedBest.euclidean_sextic
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.correction_square
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.minimumCorrection_preserves
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.singular_minimum_correction
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.singular_minimum_iterate
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.cycleMass_positive
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.cycle_sliding
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.cycle_injective
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.cycle_derivative
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.cycle_residual
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.cycle_nonzero
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.cycle_equation
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.smooth_two_cycle
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.root_residual
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.residual_continuous
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.exact_proposal_exists
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.exactProposal_solves
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.fallback_exists
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.fallback_accepts
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.safe_decrease
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.safe_stops
+#print axioms Photon.Contact.Frozen.Guided.TiedNewton.Safeguard.safe_global
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -1189,8 +1290,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 77 do
-    throwError m!"Expected the library root and seventy-six source modules, found {modules}"
+  unless modules == 88 do
+    throwError m!"Expected the library root and eighty-seven source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}
