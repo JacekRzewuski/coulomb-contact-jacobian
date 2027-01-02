@@ -42,7 +42,8 @@ try {
  $toc.ParagraphFormat.SpaceAfter=0
  $toc.ParagraphFormat.LineSpacingRule=4
  # Place the page number inside each contents column, including after repagination.
- $toc.ParagraphFormat.LineSpacing=14.3
+ # Leave the continuous section break on the contents page with 82 entries.
+ $toc.ParagraphFormat.LineSpacing=13.75
  $columns=$toc.Sections.Item(1).PageSetup.TextColumns
  if ($columns.Count -ne 2){throw 'Expected two columns in the contents section.'}
  $toc.ParagraphFormat.TabStops.ClearAll()

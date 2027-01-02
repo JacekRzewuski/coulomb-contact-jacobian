@@ -1,6 +1,7 @@
 import ContactJacobian.CompactRimCut
 import ContactJacobian.CompactRimSecant
 import ContactJacobian.CompactRimTail
+import ContactJacobian.CompactRimWindow
 
 /-! The two remaining tests for the proposed mass rule. The smaller
 rim range uses a loss relative to the true optimum, so the reverse
@@ -68,6 +69,31 @@ private theorem slide_bound {m h : ℝ} {p : Directions.E} (hm : 0 < m) (large :
   obtain ⟨left,right⟩ := active_outside rp test
   exact (not_le_of_gt win) (score.trans_le (check c z away pass left right))
 
+private theorem sufficient
+    (rim : ∀ m : ℝ, 2/9 < m → m < 1 → ∀ p h, Active m .rim p h →
+      U (param m) p = coefficient m^2 → RimTest m)
+    (slide : ∀ m : ℝ, 2/9 < m → m < 18/13 → SlideTest m) :
+    ∀ m : ℝ, 0 < m → selected m = coefficient m := by
+  intro m hm
+  rcases le_or_gt m (2/9) with low|l
+  · exact Tail.small_exact hm low
+  rcases lt_or_ge m (18/13) with u|high
+  · have rp : 0 < param m := by
+      rw [param_eq hm]
+      exact div_pos (by linarith) (by positivity)
+    have large : lightEnd ≤ m := by linarith only [l,light_interval.2]
+    apply Classical.byContradiction
+    intro bad
+    obtain ⟨mode,p,h,test,win,top⟩ := active_maximum hm large bad
+    cases mode with
+    | inner => exact test.2.2.2
+    | rim =>
+      rcases lt_or_ge m 1 with early|late
+      · exact rim_bound hm large rp (rim m l early p h test top) test win
+      · linarith only [rim_loss late test,top]
+    | slide => exact slide_bound hm large (by linarith) rp (slide m l u) test win
+  · exact large_exact high
+
 /-- The 1 kg endpoint only removes a possible rim maximum. The
 double-slide comparison still extends to the original upper cutoff. -/
 theorem global_iff :
@@ -87,25 +113,24 @@ theorem global_iff :
         exact div_pos (by linarith) (by linarith)
       exact ((rim_comparison rp test).2.2.2.2 _).mp ((old m l (by linarith)).1 p h test pass)
     · exact fun m l u c z test pass _ _ => (old m l u).2 c z test pass
-  rintro ⟨rim,slide⟩ m hm
-  rcases le_or_gt m (2/9) with low|l
-  · exact Tail.small_exact hm low
-  rcases lt_or_ge m (18/13) with u|high
-  · have rp : 0 < param m := by
-      rw [param_eq hm]
-      exact div_pos (by linarith) (by positivity)
-    have large : lightEnd ≤ m := by linarith only [l,light_interval.2]
-    apply Classical.byContradiction
-    intro bad
-    obtain ⟨mode,p,h,test,win,top⟩ := active_maximum hm large bad
-    cases mode with
-    | inner => exact test.2.2.2
-    | rim =>
-      rcases lt_or_ge m 1 with early|late
-      · exact rim_bound hm large rp (rim m l early) test win
-      · linarith only [rim_loss late test,top]
-    | slide => exact slide_bound hm large (by linarith) rp (slide m l u) test win
-  · exact large_exact high
+  rintro ⟨rim,slide⟩
+  exact sufficient (fun m l u _ _ _ _ => rim m l u) slide
+
+/-- Only the open mass interval corresponding to 281/500 < r < 643/1000
+still needs the slide–rim comparison. The double-slide test is unchanged. -/
+theorem window_iff :
+    (∀ m : ℝ, 0 < m → selected m = coefficient m) ↔
+    (∀ m : ℝ, 714/2929 < m → m < 438/1343 → RimTest m) ∧
+    (∀ m : ℝ, 2/9 < m → m < 18/13 → SlideTest m) := by
+  constructor
+  · intro all
+    obtain ⟨rim,slide⟩ := global_iff.mp all
+    exact ⟨fun m l u => rim m (by linarith) (by linarith),slide⟩
+  rintro ⟨rim,slide⟩
+  refine sufficient ?_ slide
+  intro m l u p h test top
+  obtain ⟨_,_,lo,hi⟩ := rim_window l u test top
+  exact rim m lo hi
 
 end ContactElim.Compact.Ray
 end

@@ -45,7 +45,19 @@ python -B verification/coefficients/rim_support.py
 python -B verification/coefficients/rim_support.py --depth 10
 ~~~
 
-The first run checks both parameter ranges with 291 leaves at maximum depth 11. The second exits 1 on an inconclusive strip. Depth must lie between 0 and 32. The script checks the exact Bernstein reconstruction, a strictly positive split control, a seam zero, a negative minimum and an infeasible witness. It stops on invalid guards, trial or coefficient mismatches and unresolved leaves. It prints results to the terminal. The test is outside Lean and does not settle the central parameter interval.
+The first run checks both parameter ranges with 291 leaves at maximum depth 11. The second exits 1 on an inconclusive strip. Depth must lie between 0 and 32. The script checks the exact Bernstein reconstruction, a strictly positive split control, a seam zero, a negative minimum and an infeasible witness. It stops on invalid guards, trial or coefficient mismatches and unresolved leaves. It prints results to the terminal. [Lean checks the same two ranges](../CompactLean.md#a-shorter-interval-for-the-rim-test) independently by forming the integer coefficients directly on each child. The central parameter interval remains open.
+
+### Local quadratic comparison
+
+The [remainder experiment](rim_remainder.py) uses Python 3.11+, the standard library, [direction_cells.py](direction_cells.py), [direction_cut.py](direction_cut.py) and the tracked [chart](../../ContactJacobian/CompactChain.lean). Run from the checkout.
+
+```sh
+python -B verification/coefficients/rim_remainder.py
+python -B verification/coefficients/rim_remainder.py --fixed
+python -B verification/coefficients/rim_remainder.py --radius 1/25
+```
+
+The default checks the [two quadratic forms](DirectionCut.md#a-local-quadratic-comparison-at-the-mixed-root) at radius 3/100 in each cosine. Expect 56 cells by the fixed multiplier and 18 by the corrected determinant with the separate linear sign. The next two runs are inconclusive controls. A negative radius is a usage error. An invalid chart guard, nonpositive interval denominator, noninterior cosine, reconstruction mismatch or unresolved cell exits unsuccessfully. The program writes only terminal output. This experiment supplies no Lean premise.
 
 ## Angular certificates and support bounds
 

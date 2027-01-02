@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Proved the [291-leaf Bernstein exclusion](verification/CompactLean.md#a-shorter-interval-for-the-rim-test). The [rim test](ContactJacobian/CompactRadialComparison.lean) now needs only $714/2929<m<438/1343$ kg. The double-slide range is unchanged. Added 20 public reports, Theorem 67 and C39.
+
 - Proved the [97-leaf direction exclusion](ContactJacobian/CompactDirectionCover.lean) in both orders, the [signed rim comparison](ContactJacobian/CompactRimCut.lean) and uniqueness on [74 doubled boxes](ContactJacobian/CompactRimSecant.lean). A [strict loss](ContactJacobian/CompactRimTail.lean) removes slide–rim maxima from 1 kg onward. The [remaining tests](ContactJacobian/CompactRadialComparison.lean) retain the full open double-slide range. Added 33 reports, Theorem 66 and C38.
 
 - Proved [sharpness through 2/9 kg](ContactJacobian/CompactClosedPair.lean) by a shared transverse estimate for two slides and a slide with a rim. [Wide separation](ContactJacobian/CompactWide.lean) costs more than 1/20 in squared score for both remaining families. Added 15 reports, Theorem 65 and C37.

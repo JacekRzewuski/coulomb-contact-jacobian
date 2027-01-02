@@ -105,7 +105,7 @@ Lean forms the two radial combinations with weights $(-c/r,n)$ and $(-z/r,-b)$. 
 
 ## A uniform rim comparison outside the mixed parameter interval
 
-**Exact arithmetic outside Lean.** The [support checker](rim_support.py) applies to the remaining active rim case. It compares with a lower bound for the true optimum. Its 291 leaves are independent of the 97-leaf direction exclusion in Lean. In particular these 291 leaves have no role in [Ray.global_iff](../../ContactJacobian/CompactRadialComparison.lean).
+**Two exact checks.** The [support checker](rim_support.py) applies to the remaining active rim case. It compares with a lower bound for the true optimum. Its 291 leaves are independent of the 97-leaf direction exclusion in Lean. [Ray.window_iff](../../ContactJacobian/CompactRadialComparison.lean) uses an independent [Lean proof](../CompactLean.md#a-shorter-interval-for-the-rim-test) of the 291-leaf exclusion. The Python output supplies no premise.
 
 Retain only the first column and put $V_0=v^\top v$. For any real excess $x$ on this affine line the residual square is $V_0+2Lx+Ax^2$. At unit residual the score is $F+2px$. Given a comparison level $K$ and any $\gamma>0$, put
 
@@ -127,4 +127,64 @@ For $643/1000\le r\le2/3$, use the [disk floor](../../ContactJacobian/CompactDom
 
 The checker clears $E$ by the positive factor $[r^2(1+2r)^2(1+s^2)^2 H]^2$ with $H=1+t^2$ or $(1-T)^2+T^2$, and additionally by $1-r$ for the disk floor. It compares rational evaluations with the original vector expressions, converts the exact power coefficients to tensor Bernstein coefficients, then expands them back to check every coefficient. Each leaf requires strictly positive coefficients. Dyadic de Casteljau subdivision alternates between the angular variables and checks both halves. The first 22 strips pass in 217 leaves with degree at most $(8,8,4)$. The two disk boxes pass in 13 and 61 leaves with degree at most $(9,10,4)$. The [controls](README.md#two-direction-diagnostic) include a zero at a subdivision seam.
 
-Together with the formal mass cutoff, this separate argument leaves only $281/500<r<643/1000$ for an improving rim maximum. The mixed chart spans this parameter interval. Its tubes cover only a neighborhood in the other coordinates. A uniform comparison away from that neighborhood still requires proof. One possible approach is to let $\gamma$ agree with $(1-h)/h$ at the selected mixed root, where $h>0$, and prove a positive second-order remainder for the cleared gap near that root. This step is open. No division by $h$ at the competing trial is justified.
+Together with the formal mass cutoff, [the verified angle and score bounds](../../ContactJacobian/CompactRimWindow.lean) leave only $281/500<r<643/1000$ for an improving rim maximum. The mixed chart spans this parameter interval. Its tubes cover only a neighborhood in the other coordinates. A uniform comparison away from that neighborhood still requires proof. One possible approach is to let $\gamma$ agree with $(1-h)/h$ at the selected mixed root, where $h>0$, and prove a positive second-order remainder for the cleared gap near that root. The local calculation below gives a candidate estimate. No division by $h$ at the competing trial is justified.
+
+## A local quadratic comparison at the mixed root
+
+**Analytical reduction and rational interval experiment, outside Lean.** A constant multiplier can lose curvature. There is a second quadratic form which keeps the square discarded by the constant-multiplier test. It checks the original two signs and uses the multiplier only at the reference root. The [experiment](rim_remainder.py) uses the 74 target cells. It does not assume that a competing radius lies in a chart cell.
+
+Fix a parameter and a reference slide–rim root at unit budget with first radius $T>1$, directions $u_1=(c,n)$ and $u_2=(z,b)$, positive transverse components and $0<h<1$. Assume stationarity of $V-hU$ in the first radius and in both directions along their circles. Put $\gamma=(1-h)/h$. Write zero subscripts for evaluation at the reference directions and let $K=U_0$. At other directions $u'_i$ keep the same reference radius **only in the following auxiliary expressions**. With $x_0=T-1$ and the earlier first column $M$, define
+
+$$
+R=v+Mx_0,\quad X=R+P,\quad Y=1+P^\top P+2P^\top R,\quad
+\beta=M^\top R,\quad p=M^\top P,\quad A=M^\top M.
+$$
+
+Put $\eta=R^\top R-1$, $t=K-Y$, $k=\gamma\beta-p$ and $D=t+\gamma\eta$. The radial row gives $k_0=0$. Expanding in $x_0$ gives three identities independent of the actual competitor excess,
+
+$$
+E=\gamma A D-k^2,\qquad
+\mathcal M=A t+2p\beta=A(K-F)+2pL,\qquad
+\Delta=\beta^2-A\eta.
+$$
+
+Here $\mathcal M$ is the [signed margin](../../ContactJacobian/CompactRimCut.lean). Completing a second square gives
+
+$$
+\gamma^2(\mathcal M^2-4p^2\Delta)
+=4p^2 E+(\gamma A t+2pk)^2.
+$$
+
+This explains why a negative test for $E$ alone need not refute the comparison. A proof using the right side must still check $\mathcal M\ge0$.
+
+### Exact expansion along the circles
+
+For $J(a,b)=(-b,a)$ let $v_i=J(u_i+u'_i)$ and $\xi_i=\det(u_i,u'_i)/(1+u_i^\top u'_i)$. Both transverse coordinates are positive, so there is no antipodal pair and $u'_i-u_i=\xi_i v_i$. Use the linear increments $R_i,P_i,M_i$ in direction $v_i$ at site $i$. They are the columns in the script. At fixed radius all three maps are affine in the two directions. Write $W=\gamma R_0-P_0$. The linear functional $W^\top dR-X_0^\top dP$ on site $i$ vanishes on the tangent by stationarity. It therefore equals $\lambda_i u_i^\top du_i$, with $\lambda_i$ obtained by evaluation at $u_i$.
+
+Use $2u_i^\top(u'_i-u_i)=-\|u'_i-u_i\|^2$. Expanding $(1+\gamma)\|R\|^2-\|X\|^2$ about the reference yields $D=\xi^\top C\xi$ with
+
+$$
+C_{ij}=\gamma R_i^\top R_j-P_i^\top R_j-P_j^\top R_i-P_i^\top P_j
+-\mathbf 1_{i=j}\lambda_i\|v_i\|^2 .
+$$
+
+The other factors have exact linear representations $k=a^\top\xi$ and $t=f^\top\xi$ with coefficients depending on both direction pairs,
+
+$$
+a_i=W^\top M_i+M^\top(\gamma R_i-P_i),\qquad
+f_i=-(P_0+P)^\top R_i-(X_0+X)^\top P_i.
+$$
+
+Thus $Q=\gamma A C-aa^\top$ represents $E$. Use $Q$ directly if it is positive definite. Otherwise put $w=\gamma A f+2pa$. The corrected matrix is $4p^2 Q+ww^\top$. For $Q$ with diagonal $d,e$ and off-diagonal $j$, the corrected determinant divided by $4p^2$ is
+
+$$
+4p^2(de-j^2)+e w_1^2-2j w_1w_2+d w_2^2.
+$$
+
+In this second test require $p>0$, $e>0$, strict positivity of this expression and a positive margin. At coincident directions the quadratic remainder is zero. In either test the unit trial has $U\le K$, strictly for distinct directions. The first test uses the [unit square](../../ContactJacobian/CompactRimSupport.lean) and the second uses the two signs. No division by the rival multiplier is involved.
+
+### Limits of the experiment
+
+[Reproduce the check](README.md#local-quadratic-comparison) on the original six unknown intervals and the target parameter interval of each cell. The two competing cosines vary independently by at most $3/100$ from the reference cosines. The first test passes 56 cells. The rank-one correction and the linear sign pass the remaining 18. These are sufficient interval inequalities conditional on the reference equations. Four rational reconstructions retain the radial and tangential first variations at nonstationary inputs to check the expansion.
+
+For a formal application, derive the reference stationarity hypotheses from the chart rows, verify the interval calculation in Lean and compare $K$ with the proposed score on each side of both ties. The [doubled secant boxes](../../ContactJacobian/CompactRimSecant.lean) concern all six unknowns, whereas this neighborhood restricts only the two cosines. Other directions in the open parameter interval and the asymmetric double-slide test still require comparison.

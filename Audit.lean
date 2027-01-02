@@ -2738,9 +2738,45 @@ import Lean.Util.CollectAxioms
 #print axioms ContactElim.Compact.Ray.rim_angle
 #print axioms ContactElim.Compact.Ray.rim_loss
 
+-- CompactPacked
+#print axioms ContactElim.Compact.Packed.positive
+
+-- CompactBernstein
+#print axioms ContactElim.Compact.Packed.Rep.sub
+#print axioms ContactElim.Compact.Packed.Rep.mul
+#print axioms ContactElim.Compact.Packed.Rep.strict
+
+-- CompactRimSupport
+#print axioms ContactElim.Compact.Ray.support_square
+#print axioms ContactElim.Compact.Ray.Data.support_loss
+#print axioms ContactElim.Compact.Ray.SupportPoly.clear
+
+-- CompactRimGrid
+#print axioms ContactElim.Compact.Ray.SupportPoly.Axis.half
+#print axioms ContactElim.Compact.Ray.SupportPoly.Grid.strict
+
+-- CompactRimBoxes
+#print axioms ContactElim.Compact.Ray.SupportPoly.joined
+#print axioms ContactElim.Compact.Ray.SupportPoly.covered
+#print axioms ContactElim.Compact.Ray.SupportPoly.disk_certificate
+#print axioms ContactElim.Compact.Ray.SupportPoly.disk_loss
+
+-- CompactRimWitness
+#print axioms ContactElim.Compact.Ray.SupportPoly.witness
+
+-- CompactRimStrips
+#print axioms ContactElim.Compact.Ray.SupportPoly.Strip.certificate
+#print axioms ContactElim.Compact.Ray.SupportPoly.Strip.loss
+
+-- CompactRimWindow
+#print axioms ContactElim.Compact.Ray.strip_rim_loss
+#print axioms ContactElim.Compact.Ray.disk_rim_loss
+#print axioms ContactElim.Compact.Ray.rim_window
+
 -- CompactRadialComparison
 #print axioms ContactElim.Compact.Ray.chart_image
 #print axioms ContactElim.Compact.Ray.global_iff
+#print axioms ContactElim.Compact.Ray.window_iff
 
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
@@ -2756,8 +2792,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 292 do
-    throwError m!"Expected the library root and 291 source modules, found {modules}"
+  unless modules == 300 do
+    throwError m!"Expected the library root and 299 source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

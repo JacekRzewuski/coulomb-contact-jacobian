@@ -90,7 +90,8 @@
 | [78. A bound that uses only the two directions](#78-a-bound-that-uses-only-the-two-directions) | [79](contact-jacobian.pdf#page=79) |
 | [79. Sharpness through two ninths of a kilogram](#79-sharpness-through-two-ninths-of-a-kilogram) | [80](contact-jacobian.pdf#page=80) |
 | [80. Radial tests at fixed directions](#80-radial-tests-at-fixed-directions) | [81](contact-jacobian.pdf#page=81) |
-| [81. Correspondence with the Lean formalization](#81-correspondence-with-the-lean-formalization) | [82](contact-jacobian.pdf#page=82) |
+| [81. A shorter interval for the rim test](#81-a-shorter-interval-for-the-rim-test) | [82](contact-jacobian.pdf#page=82) |
+| [82. Correspondence with the Lean formalization](#82-correspondence-with-the-lean-formalization) | [83](contact-jacobian.pdf#page=83) |
 
 ## 1. The exact test for an affine residual
 
@@ -2574,7 +2575,37 @@ At $y=0$ omit the second equation. Then $p\tau\ge0$ selects the root of $\tau^2=
 
 Finally an active rim with $m\ge1$ has $1/10<r\le1/5$. The second axial residual $D$ gives $4(1-z)\le D\le1$, hence $z\ge3/4$. For $z\le41/50$ the [coupled bounds](../ContactJacobian/CompactRimTail.lean) give $c>23/50$. For $z\ge41/50$ they give $c>39/100$. In either case $c+z>121/100$. Thus $U<537/100$, while the feasible symmetric trial with axial error $2/3$ and transverse magnitude $3/2$ gives at least $(58/25)^2$. The [remaining tests](../ContactJacobian/CompactRadialComparison.lean) concern rims below 1 kg and two slides below $18/13$ kg, both above $2/9$ kg.
 
-## 81. Correspondence with the Lean formalization
+## 81. A shorter interval for the rim test
+
+**Theorem 67.** For the tied pads, the compact formula is sharp at every positive mass if and only if the slide–rim test holds for $714/2929<m<438/1343$ kg and the double-slide test holds for $2/9<m<18/13$ kg. Both tests retain the strict direction bounds and the local exclusions.
+
+**Proof.** Keep the restrictions of the preceding section. On the rim put $F=1+P\cdot P+2P\cdot v$. At unit residual $U=F+2px$. For any $\gamma>0$ and comparison level $K$, completing the square gives
+
+$$
+\gamma A(K-U)=E+(\gamma Ax-p+\gamma L)^2,
+$$
+
+$$
+E=\gamma A[K-F-\gamma(1-v\cdot v)]-(p-\gamma L)^2.
+$$
+
+Thus $E>0$ implies $U<K$ even for $p=0$. Write $s=n/(1+c)$ and $t=b/(1+z)$. On $1/5\le r\le281/500$ the axial budget gives $(1-r)(1-z)\le r$. For $r<1/3$ it also forces $c>0$. Otherwise $c>-r(1-r)$. Hence $s,t\le27/20$.
+
+On each of [22 strips](../ContactJacobian/CompactRimStrips.lean) take a symmetric trial with axial error $u$ and transverse magnitude $w>1$. Its residual guard reads
+
+$$
+[(1-u)^2+w^2+1/2]\sqrt{(1-ru)^2+w^2}\le 2[(1-u)(1-ru)+w^2].
+$$
+
+Check the positive right side and the squared inequality at both ends. The squared right side minus the squared left side is concave in $r$ because $(1-u)^2+w^2+1/2\ge2|1-u|$. Thus $K=2(u^2+w^2)$ is a lower bound for the true squared optimum throughout the strip.
+
+On $643/1000\le r\le2/3$ use the disk score with $\sqrt2$ replaced by $141421/100000$. Here $s\le158/125$. Use $t/(1+t)$ and choose $\gamma=4$ through $s=9/10$, then $\gamma=24s/5-1/10$.
+
+After clearing positive denominators, [Bernstein coefficients](../ContactJacobian/CompactBernstein.lean) are strictly positive on 217 and 74 closed boxes respectively. Each split includes both copies of its midpoint. Lean checks the coefficients as integer digits, with an absolute bound that prevents carries between them.
+
+An attaining counterexample therefore needs $281/500<r<643/1000$ on the rim. Substituting $r=(2-m)/(2+3m)$ gives the stated interval. The [equivalence](../ContactJacobian/CompactRadialComparison.lean) retains the double-slide test. Both comparisons remain open.
+
+## 82. Correspondence with the Lean formalization
 
 The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `ContactElim` for elimination.
 
@@ -2596,9 +2627,9 @@ The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `Cont
 
 **Theorems 30–32.** [`ShiftTransfer`](../ContactJacobian/ShiftTransfer.lean) and [`Sensitivity`](../ContactJacobian/Sensitivity.lean) give the tests. [`Directional`](../ContactJacobian/Directional.lean) and [`LoadExample`](../ContactJacobian/LoadExample.lean) cover the limits and the load kink.
 
-**Theorems 33–66.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactRadialComparison](../ContactJacobian/CompactRadialComparison.lean) gives the test.
+**Theorems 33–67.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactRadialComparison](../ContactJacobian/CompactRadialComparison.lean) gives the test.
 
-Lean 4.19.0 and Mathlib c44e0c8e give 1,681 public reports. The audit of all safe declarations in 292 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
+Lean 4.19.0 and Mathlib c44e0c8e give 1,701 public reports. The audit of all safe declarations in 300 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
 
 *See [checks](../verification/README.md#working-manuscript), [studies](README.md), [credits](credits.md) and [prior art](prior-art.md). Independent review remains open.*
 
