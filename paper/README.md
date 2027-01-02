@@ -14,9 +14,19 @@ Paper A develops the impulse derivative, sharp rank, first-order transfer to non
 
 Paper C compares its one-contact classification with [earlier planar and spatial examples](prior-art.md#two-exact-reductions-for-the-original-interval). Its tied-pad classification covers every signed drive in the specified mechanism. Fixed-load continuation under response changes, moving geometry, general compatibility of selections and independent mechanical validation remain open.
 
+## Evidence for the Euclidean coefficient
+
+| Claim for the tied pads | Evidence | Scope |
+|---|---|---|
+| Theorems 57–58, C29–C30 | [Lean selection proof](../ContactJacobian/Elimination.lean) | The recursive sign rule selects the optimum for every positive mass. Its real operations are noncomputable. |
+| Theorem 59, C31 | [Lean unit maximum](../ContactJacobian/CompactUnitMaximum.lean) and [selection](../ContactJacobian/CompactSelector.lean) | The compact proposal is unique. Optimality is equivalent to further comparisons. |
+| Theorems 61 and 65, C33 and C37 | [Large-mass](../ContactJacobian/CompactPairComparison.lean) and [disk](../ContactJacobian/CompactClosedPair.lean) proofs in Lean | Compact optimality holds for $m\ge18/13$ kg and $0<m\le2/9$ kg, including the cutoffs. |
+| Theorems 66–68, C38–C40 | [Lean direction and score comparisons](../verification/CompactLean.md#what-remains-to-prove) | The local exclusions reduce the remaining rim and asymmetric slide tests. |
+| All four compact ranges, including the outstanding comparisons | [External interval calculation](../verification/coefficients/Compact.md#verification) | The interval program supplies the remaining comparisons. The saved subdivision decisions alone do not prove their arithmetic in Lean. |
+
 ## Correspondence with the comprehensive article
 
-The 68 rows link each comprehensive result to its primary treatment in a companion manuscript and to audited Lean declarations. A section number without a theorem label indicates an argument incorporated into that section. The article and papers use the same working source snapshot. The [v0.7.0 tree](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/paper) preserves the earlier 26-result editions.
+Each row links a numbered result to its primary treatment in a companion manuscript and to audited Lean declarations. The [reference check](../tools/check_references.py) counts the rows and compares them with the numbered results in the comprehensive article. A section number without a theorem label indicates an argument incorporated into that section. The article and papers use the same working source snapshot. The [v0.7.0 tree](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/paper) preserves the earlier 26-result editions.
 
 | Theorem | Subject | Paper and result | Lean entry point |
 |---:|---|---|---|
