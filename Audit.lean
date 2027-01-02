@@ -2778,6 +2778,36 @@ import Lean.Util.CollectAxioms
 #print axioms ContactElim.Compact.Ray.global_iff
 #print axioms ContactElim.Compact.Ray.window_iff
 
+-- CompactChord
+#print axioms ContactElim.Compact.Ray.Chord.rank_one
+#print axioms ContactElim.Compact.Ray.Chord.discriminant
+#print axioms ContactElim.Compact.Ray.Chord.compare
+
+-- CompactChordForm
+#print axioms ContactElim.Compact.Ray.Chord.bound
+#print axioms ContactElim.Compact.Ray.Chord.chord_exists
+#print axioms ContactElim.Compact.Ray.Chord.travel
+#print axioms ContactElim.Compact.Ray.Chord.circle_row
+
+-- CompactChordCore
+#print axioms ContactElim.Compact.Ray.Chord.reference
+
+-- CompactChordTrial
+#print axioms ContactElim.Compact.Ray.Chord.local_bound
+
+-- CompactChordBands
+#print axioms ContactElim.Compact.Ray.Chord.check_sound
+
+-- CompactChordCover
+#print axioms ContactElim.Compact.Ray.Chord.certificate
+#print axioms ContactElim.Compact.Ray.Chord.signs
+
+-- CompactChordComparison
+#print axioms ContactElim.Compact.Ray.Chord.center_exists
+#print axioms ContactElim.Compact.Ray.Chord.center_bound
+#print axioms ContactElim.Compact.Ray.Chord.close_score
+#print axioms ContactElim.Compact.Ray.Chord.global_iff
+
 /- Check every safe declaration in every module under the imported ContactJacobian root,
 including private helpers. Compiler-generated unsafe implementations are
 not proof roots. Traverse every dependency of each root without filtering. -/
@@ -2792,8 +2822,8 @@ run_cmd do
       for decl in data.constants do
         unless decl.isUnsafe do
           roots := roots.push decl.name
-  unless modules == 300 do
-    throwError m!"Expected the library root and 299 source modules, found {modules}"
+  unless modules == 308 do
+    throwError m!"Expected the library root and 307 source modules, found {modules}"
   if roots.isEmpty then
     throwError "No imported ContactJacobian declarations to audit"
   let (_, deps) := ((roots.forM Lean.CollectAxioms.collect).run env).run {}

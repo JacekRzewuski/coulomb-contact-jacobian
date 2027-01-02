@@ -58,3 +58,4 @@ import ContactJacobian.CompactSeparation
 import ContactJacobian.CompactDirectionBox
 import ContactJacobian.CompactWide
 import ContactJacobian.CompactRadialComparison
+import ContactJacobian.CompactChordComparison

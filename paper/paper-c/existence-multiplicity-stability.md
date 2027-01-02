@@ -20,7 +20,7 @@ Although $R$ is positive definite, the residual defined in Section 2 has three z
 
 We retain all zeros of the specified discrete law [1]. No additional rule chooses sticking, separation or sliding when states coexist. Earlier planar and spatial examples already exhibit multiplicity [2–4]. We ask which thresholds split a continuum into isolated states, how the derivative detects that split, and which quantitative condition instead ensures one solution at every load. These questions require different hypotheses.
 
-**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Mass](#26-three-mass-ranges-for-the-maximum-norm)  ·  [Sites](#27-why-unequal-contacts-cannot-raise-the-maximum)  ·  [Radicals](#28-the-scalar-bound-and-a-radical-evaluation)  ·  [Light](#29-the-exact-euclidean-coefficient-for-light-pads)  ·  [Sextic](#30-a-limit-on-radical-formulas)  ·  [Roots](#31-how-to-specify-an-irrational-coefficient)  ·  [Disks](#32-the-exact-cost-inside-the-shifted-disks)  ·  [Rays](#33-a-cubic-test-on-every-sliding-ray)  ·  [Elimination](#34-eliminating-the-six-trial-coordinates)  ·  [Selection](#35-one-polynomial-for-every-positive-mass)  ·  [Ranges](#36-four-mass-ranges-for-the-euclidean-coefficient)  ·  [Checks](#37-how-the-interval-calculation-excludes-other-trials)  ·  [Asymmetry](#38-two-different-sliding-directions)  ·  [Sharpness](#39-sharpness-throughout-the-large-mass-range)  ·  [Family](#40-how-to-follow-the-asymmetric-stationary-pair)  ·  [Meeting](#41-where-the-two-sliding-directions-meet)  ·  [Bound](#42-a-bound-that-uses-only-the-two-directions)  ·  [Disk bound](#43-sharpness-through-two-ninths-of-a-kilogram)  ·  [Radial tests](#44-radial-tests-at-fixed-directions)  ·  [Rim interval](#45-a-shorter-interval-for-the-rim-test)  ·  [Sources](#46-comparison-and-formal-evidence)
+**Guide.** [Reduction](#2-one-contact-reduces-to-one-scalar)  ·  [Count](#3-two-thresholds-and-the-exact-count)  ·  [Isolation](#4-detecting-isolation-on-strict-slip)  ·  [Three roots](#5-two-regular-solutions-at-the-same-load)  ·  [Precedents](#6-the-critical-interval-and-two-planar-precedents)  ·  [Coupling](#7-redistribution-and-nonexistence-at-several-sites)  ·  [Disk](#8-a-sharp-bound-for-the-moving-disk)  ·  [Stability](#9-a-unique-solution-for-every-load)  ·  [Law](#10-from-a-contact-law-to-a-stopping-test)  ·  [Switch](#11-which-control-directions-reach-the-corner)  ·  [Derivative](#12-an-exact-test-for-the-solution-derivative)  ·  [Directions](#13-one-sided-response-without-a-classical-derivative)  ·  [Pads](#14-tied-pads-and-every-signed-drive)  ·  [Error](#15-uniqueness-without-linear-error-control)  ·  [Sharpness](#16-feasible-trials-and-the-optimal-exponent)  ·  [Bound](#17-a-cube-root-bound-for-raw-trials)  ·  [Global](#18-a-global-bound-and-its-necessary-linear-term)  ·  [Iteration](#19-an-exact-fixed-point-rate-at-two-kilograms)  ·  [Constants](#20-sharp-limiting-error-constants)  ·  [Proof](#21-why-no-other-direction-gives-a-larger-limit)  ·  [Maximum](#22-the-best-maximum-norm-coefficient-at-two-kilograms)  ·  [Euclidean](#23-the-euclidean-optimizer-at-two-kilograms)  ·  [Budget](#24-a-common-upper-bound-for-both-contacts)  ·  [All masses](#25-exact-coefficient-formulas-for-every-positive-mass)  ·  [Mass](#26-three-mass-ranges-for-the-maximum-norm)  ·  [Sites](#27-why-unequal-contacts-cannot-raise-the-maximum)  ·  [Radicals](#28-the-scalar-bound-and-a-radical-evaluation)  ·  [Light](#29-the-exact-euclidean-coefficient-for-light-pads)  ·  [Sextic](#30-a-limit-on-radical-formulas)  ·  [Roots](#31-how-to-specify-an-irrational-coefficient)  ·  [Disks](#32-the-exact-cost-inside-the-shifted-disks)  ·  [Rays](#33-a-cubic-test-on-every-sliding-ray)  ·  [Elimination](#34-eliminating-the-six-trial-coordinates)  ·  [Selection](#35-one-polynomial-for-every-positive-mass)  ·  [Ranges](#36-four-mass-ranges-for-the-euclidean-coefficient)  ·  [Checks](#37-how-the-interval-calculation-excludes-other-trials)  ·  [Asymmetry](#38-two-different-sliding-directions)  ·  [Sharpness](#39-sharpness-throughout-the-large-mass-range)  ·  [Family](#40-how-to-follow-the-asymmetric-stationary-pair)  ·  [Meeting](#41-where-the-two-sliding-directions-meet)  ·  [Bound](#42-a-bound-that-uses-only-the-two-directions)  ·  [Disk bound](#43-sharpness-through-two-ninths-of-a-kilogram)  ·  [Radial tests](#44-radial-tests-at-fixed-directions)  ·  [Rim interval](#45-a-shorter-interval-for-the-rim-test)  ·  [Free radius](#46-a-local-comparison-with-free-radius)  ·  [Sources](#47-comparison-and-formal-evidence)
 
 ## 2. One contact reduces to one scalar
 
@@ -1373,17 +1373,40 @@ After clearing positive denominators, [Bernstein coefficients](../../ContactJaco
 
 An attaining counterexample therefore needs $281/500<r<643/1000$ on the rim. Substituting $r=(2-m)/(2+3m)$ gives the stated interval. The [equivalence](../../ContactJacobian/CompactRadialComparison.lean) retains the double-slide test. Both comparisons remain open.
 
-## 46. Comparison and formal evidence
+## 46. A local comparison with free radius
+
+**Theorem C40.** At the same parameter as a certified mixed root, consider a unit-residual slide–rim trial with positive reflected transverse coordinates. If each axial cosine differs from its reference value by at most $3/100$, its squared error cannot exceed the root score. The inequality is strict if either cosine differs. The competing radius is free.
+
+**Proof.** Write $K$ for the root score and $\gamma=(1-h)/h$ for the multiplier calculated at the root. The [chart equations](../../ContactJacobian/CompactChordCore.lean) give unit residual and stationarity in the first radius and both angles. At the new directions evaluate the residual $R$ at the reference excess. Put
+
+$$
+\beta=M\cdot R,\quad \eta=R\cdot R-1,\quad t=K-1-P\cdot P-2P\cdot R,\quad k=\gamma\beta-p.
+$$
+
+For a further change $y$ in excess, the budget gives $\eta+2\beta y+Ay^2=0$ and $K-U=t-2py$. Set $D=t+\gamma\eta$. The support gap is $E=\gamma A D-k^2$.
+
+For each old and new unit direction $u,u'$ write $u'-u=\xi J(u+u')$, where $J$ rotates through a right angle. The transverse sum is at least $3/2$, so $|\xi|\le1/50$. The linear part of $D$ at the root is normal to each circle. Since $2u\cdot(u'-u)=-\|u'-u\|^2$, it contributes a quadratic term. With $s$ the two chord coordinates, exact expansion gives $E=s^\top Qs$ and $\gamma At+2pk=w^\top s$.
+
+The [kernel check](../../ContactJacobian/CompactChordCover.lean) proves $Q$ positive definite on 56 cells. On the last 18 it uses $\mathcal M=At+2p\beta$ and the identity
+
+$$
+\gamma^2[\mathcal M^2-4p^2(\beta^2-A\eta)]
+=s^\top(4p^2 Q+ww^\top)s.
+$$
+
+The corrected matrix is positive definite and $\gamma\mathcal M=2p^2+w^\top s>0$. Thus $\mathcal M\ge2p(\beta+Ay)$, strictly for $s\ne0$. Subtracting gives $A(K-U)\ge0$. The root score is bounded by the proposal on both sides of the ties. [The remaining tests](../../ContactJacobian/CompactChordComparison.lean) retain farther rim directions and asymmetric double slides.
+
+## 47. Comparison and formal evidence
 
 The guided example assumes ideal constraints. Physical validation and continuation under changes of response remain open. We make no priority claim.
 
-**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50, 54–63 and 68–81 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
+**Related manuscripts.** This paper develops Sections 19–26, 34–39, 43–50, 54–63 and 68–82 of the [comprehensive article](../contact-jacobian.md). It shares the switch argument and guided geometry with A and the inverse estimate and non-isolated examples with B.
 
 **Formalization.** The shared library [7] uses Lean 4.19.0 and Mathlib c44e0c8e. Source notes give the module under ContactJacobian and theorem names within it. The model uses Photon.Contact. The algebraic selector uses ContactElim. Build with `lake build ContactJacobian`, then run `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. These checks cover the whole library. They do not certify the physical interpretation.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 302 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 310 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`e53eb9e070d28b26bb377d6b7be5a5365b8a2bbcd136c071619f46dd1107a75e`
+`735be920db7a18aa1c7d4a6cb51b21862b342d007d3383702b48a9d06e5c9a54`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 

@@ -575,9 +575,9 @@ The tied example uses unit drive. Inexact solves and rounding remain open.
 
 **Formalization.** The shared library [6] uses Lean 4.19.0 and Mathlib c44e0c8e. In the Photon.Contact namespace, check the cited declarations with `lake build ContactJacobian`, `lake env lean Audit.lean` and `lake env lean verification/Inventory.lean`. Mechanical interpretation needs separate review.
 
-**Source snapshot.** SHA-256 of the sorted manifest of 302 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
+**Source snapshot.** SHA-256 of the sorted manifest of 310 Lean sources, including the root, audit and inventory. The [paper index](../README.md) specifies how to reproduce it.
 
-`e53eb9e070d28b26bb377d6b7be5a5365b8a2bbcd136c071619f46dd1107a75e`
+`735be920db7a18aa1c7d4a6cb51b21862b342d007d3383702b48a9d06e5c9a54`
 
 **Attribution.** Jacek Rzewuski is the project author. GPT-Astra 6.3 assisted with Lean proofs, checks and writing. The repository records source provenance and earlier contributions. Independent human review remains open.
 

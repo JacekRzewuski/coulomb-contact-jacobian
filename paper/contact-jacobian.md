@@ -91,7 +91,8 @@
 | [79. Sharpness through two ninths of a kilogram](#79-sharpness-through-two-ninths-of-a-kilogram) | [80](contact-jacobian.pdf#page=80) |
 | [80. Radial tests at fixed directions](#80-radial-tests-at-fixed-directions) | [81](contact-jacobian.pdf#page=81) |
 | [81. A shorter interval for the rim test](#81-a-shorter-interval-for-the-rim-test) | [82](contact-jacobian.pdf#page=82) |
-| [82. Correspondence with the Lean formalization](#82-correspondence-with-the-lean-formalization) | [83](contact-jacobian.pdf#page=83) |
+| [82. A local comparison with free radius](#82-a-local-comparison-with-free-radius) | [83](contact-jacobian.pdf#page=83) |
+| [83. Correspondence with the Lean formalization](#83-correspondence-with-the-lean-formalization) | [84](contact-jacobian.pdf#page=84) |
 
 ## 1. The exact test for an affine residual
 
@@ -2605,7 +2606,30 @@ After clearing positive denominators, [Bernstein coefficients](../ContactJacobia
 
 An attaining counterexample therefore needs $281/500<r<643/1000$ on the rim. Substituting $r=(2-m)/(2+3m)$ gives the stated interval. The [equivalence](../ContactJacobian/CompactRadialComparison.lean) retains the double-slide test. Both comparisons remain open.
 
-## 82. Correspondence with the Lean formalization
+## 82. A local comparison with free radius
+
+**Theorem 68.** At the same parameter as a certified mixed root, consider a unit-residual slide–rim trial with positive reflected transverse coordinates. If each axial cosine differs from its reference value by at most $3/100$, its squared error cannot exceed the root score. The inequality is strict if either cosine differs. The competing radius is free.
+
+**Proof.** Write $K$ for the root score and $\gamma=(1-h)/h$ for the multiplier calculated at the root. The [chart equations](../ContactJacobian/CompactChordCore.lean) give unit residual and stationarity in the first radius and both angles. At the new directions evaluate the residual $R$ at the reference excess. Put
+
+$$
+\beta=M\cdot R,\quad \eta=R\cdot R-1,\quad t=K-1-P\cdot P-2P\cdot R,\quad k=\gamma\beta-p.
+$$
+
+For a further change $y$ in excess, the budget gives $\eta+2\beta y+Ay^2=0$ and $K-U=t-2py$. Set $D=t+\gamma\eta$. The support gap is $E=\gamma A D-k^2$.
+
+For each old and new unit direction $u,u'$ write $u'-u=\xi J(u+u')$, where $J$ rotates through a right angle. The transverse sum is at least $3/2$, so $|\xi|\le1/50$. The linear part of $D$ at the root is normal to each circle. Since $2u\cdot(u'-u)=-\|u'-u\|^2$, it contributes a quadratic term. With $s$ the two chord coordinates, exact expansion gives $E=s^\top Qs$ and $\gamma At+2pk=w^\top s$.
+
+The [kernel check](../ContactJacobian/CompactChordCover.lean) proves $Q$ positive definite on 56 cells. On the last 18 it uses $\mathcal M=At+2p\beta$ and the identity
+
+$$
+\gamma^2[\mathcal M^2-4p^2(\beta^2-A\eta)]
+=s^\top(4p^2 Q+ww^\top)s.
+$$
+
+The corrected matrix is positive definite and $\gamma\mathcal M=2p^2+w^\top s>0$. Thus $\mathcal M\ge2p(\beta+Ay)$, strictly for $s\ne0$. Subtracting gives $A(K-U)\ge0$. The root score is bounded by the proposal on both sides of the ties. [The remaining tests](../ContactJacobian/CompactChordComparison.lean) retain farther rim directions and asymmetric double slides.
+
+## 83. Correspondence with the Lean formalization
 
 The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `ContactElim` for elimination.
 
@@ -2627,9 +2651,9 @@ The [library](../ContactJacobian/) uses `Photon.Contact` for the model and `Cont
 
 **Theorems 30–32.** [`ShiftTransfer`](../ContactJacobian/ShiftTransfer.lean) and [`Sensitivity`](../ContactJacobian/Sensitivity.lean) give the tests. [`Directional`](../ContactJacobian/Directional.lean) and [`LoadExample`](../ContactJacobian/LoadExample.lean) cover the limits and the load kink.
 
-**Theorems 33–67.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactRadialComparison](../ContactJacobian/CompactRadialComparison.lean) gives the test.
+**Theorems 33–68.** [GlobalNewton](../ContactJacobian/GlobalNewton.lean) and [Safeguard](../ContactJacobian/Safeguard.lean) treat Newton steps. [Guided](../ContactJacobian/Guided.lean) and [TiedPads](../ContactJacobian/TiedPads.lean) give the assemblies. [CompactChordComparison](../ContactJacobian/CompactChordComparison.lean) gives the test.
 
-Lean 4.19.0 and Mathlib c44e0c8e give 1,701 public reports. The audit of all safe declarations in 300 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
+Lean 4.19.0 and Mathlib c44e0c8e give 1,717 public reports. The audit of all safe declarations in 308 modules found only propositional extensionality, classical choice and quotient soundness.[^27]
 
 *See [checks](../verification/README.md#working-manuscript), [studies](README.md), [credits](credits.md) and [prior art](prior-art.md). Independent review remains open.*
 
