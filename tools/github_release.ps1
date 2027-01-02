@@ -32,7 +32,11 @@ if ((git remote get-url --push origin) -ne "$web.git" -or (git rev-parse "$tag^{
 $title=(Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $Directory 'title.txt')).Trim()
 $notes=(Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $Directory 'notes.md')).Trim().Replace([string][char]13,'')
 if (-not $title.Contains($tag) -or -not $notes.Contains($tag)) {throw 'Release notes or title missing version'}
-$names=@("coulomb-contact-jacobian-$tag.zip",'contact-jacobian.pdf','contact-jacobian.docx','contact-jacobian.md')
+$names=@("coulomb-contact-jacobian-$tag.zip","contact-jacobian-$tag.pdf","contact-jacobian-$tag.docx","contact-jacobian-$tag.md")
+# Earlier manifests used unversioned standalone filenames.
+if ($tag -eq 'v0.7.0' -and $plan.assets.PSObject.Properties.Name -contains 'contact-jacobian.pdf') {
+    $names=@("coulomb-contact-jacobian-$tag.zip",'contact-jacobian.pdf','contact-jacobian.docx','contact-jacobian.md')
+}
 if (Compare-Object $names @($plan.assets.PSObject.Properties.Name)) {throw 'Unexpected file list'}
 foreach ($file in $names) {
     $path=Join-Path $Directory $file

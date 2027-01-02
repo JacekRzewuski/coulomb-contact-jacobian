@@ -4,7 +4,7 @@
 
 [Comprehensive article](paper/contact-jacobian.md) / [Article in PDF](paper/contact-jacobian.pdf) / [Editable article](paper/contact-jacobian.docx) / [English audit](.docs/audit-en.md) / [Audyt po polsku](.docs/audit-pl.md)
 
-**Working draft after [v0.7.0](CHANGELOG.md).** At a coupled switch, an exact Newton step can reach the root using a matrix outside the Clarke set. Under strict contraction any fixed acceptance threshold between zero and one gives global safeguarded convergence. For two tied pads at unit drive the best local error exponent is one third at every positive total mass. The [working verification](verification/README.md#working-manuscript) covers 1,717 public reports. The tagged version retains its original 407 reports.
+**[Version 0.8.0](CHANGELOG.md).** At a coupled switch, an exact Newton step can reach the root using a matrix outside the Clarke set. Under strict contraction any fixed acceptance threshold between zero and one gives global safeguarded convergence. For two tied pads at unit drive the best local error exponent is one third at every positive total mass. The [recorded Windows audit](verification/README.md#release-evidence) covers 1,717 public reports, up from 407 at v0.7.0.
 
 **Which impulses solve the contact law?** [Theorem 27](paper/contact-jacobian.md#34-which-impulses-satisfy-the-discrete-contact-law) proves that a raw impulse solves the unweighted equation exactly when every site satisfies normal complementarity and minimizes tangential work. The [Lean proof](ContactJacobian/DiscreteLaw.lean) covers positive sitewise normal and tangent steps, including zero friction, zero pressure and stick–slip ties. See the [working checks](verification/README.md#working-manuscript).
 
@@ -282,7 +282,7 @@ Yes. Consider [one contact](ContactJacobian/OneSite.lean) with $A=B=1$, $c=2$ an
 
 For $A,c>0$ and arbitrary $B$, the [scalar reduction](ContactJacobian/SlipRoots.lean) gives an [exact count](ContactJacobian/SlipCounts.lean) when $B\ne0$ and $c\ne1$. Otherwise a [closed interval of roots](ContactJacobian/SlipInterval.lean) occurs at critical friction. On strict slip in this family, [invertibility is equivalent to isolation](ContactJacobian/SlipDerivative.lean#L123-L145). The [planar reductions](ContactJacobian/PlanarSlip.lean) compare the earlier example with the equations of [Preclik and Hild–Renard](paper/prior-art.md#two-exact-reductions-for-the-original-interval).
 
-[Sections 17–33 of the comprehensive article](paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask) present the proofs. The [verification guide](verification/README.md) records the inputs and checks for v0.7.0.
+[Sections 17–33 of the comprehensive article](paper/contact-jacobian.md#17-an-explicit-inverse-for-every-pressure-mask) present the proofs. The [verification guide](verification/README.md) distinguishes the v0.8.0 source manifest from the earlier cross-platform comparison.
 
 ## Reproduce the proof
 
@@ -297,7 +297,7 @@ lake env lean verification/Inventory.lean
 
 The [toolchain](lean-toolchain) selects Lean 4.19.0. The first build requires network access for missing dependencies. Keep [lake-manifest.json](lake-manifest.json) unchanged. It locks Mathlib and eight supporting packages. The project requires no Photon checkout. The root module is `ContactJacobian` and declaration names retain `Photon.Contact`.
 
-Version 0.7.0 retains all 234 public axiom reports from v0.5.0 and adds 173. The audit checks 1,342 safe declarations in 46 modules. With matching dependencies the Windows and Debian builds agreed byte for byte on the manifest, all 407 reports and all 25,137 inventory rows. The [cross-platform comparison](verification/README.md#linux-comparison) accounts for 22 differences in generated Mathlib names when using the alternate cache.
+The recorded v0.8.0 proof snapshot covers 11,924 safe declarations in 308 modules and 41,778 theorem inventory rows. These reports come from the Windows run before the version bump. The Lean sources and dependency revisions are unchanged. No fresh release build or Linux reproduction was performed for v0.8.0. The [earlier cross-platform comparison](verification/README.md#linux-comparison) covers v0.7.0.
 
 The [verification record](verification/README.md) includes the build, axiom report, theorem inventory and input hashes. See [source attribution](paper/credits.md), the [comparison with earlier work](paper/prior-art.md), [citation metadata](CITATION.cff) and the [MIT license](LICENSE).
 

@@ -1,6 +1,6 @@
 # Three papers on coupled Coulomb contact
 
-The working [comprehensive article](contact-jacobian.md) ([Word](contact-jacobian.docx) · [PDF](contact-jacobian.pdf)) gives the full argument in repository order. The three manuscripts below reorganize that material around independent questions. Each includes its own definitions, proofs, limitations, bibliography and Lean references.
+The [comprehensive article](contact-jacobian.md) ([Word](contact-jacobian.docx) · [PDF](contact-jacobian.pdf)) gives the full argument in repository order. The three manuscripts below reorganize that material around independent questions. Each includes its own definitions, proofs, limitations, bibliography and Lean references.
 
 | Manuscript | Central question | Editions |
 |---|---|---|
@@ -451,4 +451,4 @@ lines = [
 print(len(lines), sha256("".join(lines).encode("utf-8")).hexdigest())
 ```
 
-Expected output for the expanded papers is `310 735be920db7a18aa1c7d4a6cb51b21862b342d007d3383702b48a9d06e5c9a54`. The v0.7.0 editions used `48 73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`. The [working verification record](../verification/README.md#working-manuscript) also covers the toolchain and Lake files. The [stored manifest](../verification/inputs.sha256) belongs to v0.7.0.
+Expected output for the expanded papers is `310 735be920db7a18aa1c7d4a6cb51b21862b342d007d3383702b48a9d06e5c9a54`. The v0.7.0 editions used `48 73f694374bfd2ad944cc9e9a5b71f71c4c70de4a89a52c2fdccc43182a3ce058`. The [v0.8.0 manifest](../verification/inputs.sha256) also covers the toolchain and Lake files. The [recorded build inputs](../verification/build-inputs.sha256) differ only in the Lake package version. The four manuscripts retain their 1 January 2027 dates and bylines. The comprehensive article describes its development following the v0.7.0 tag.

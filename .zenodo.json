@@ -1,6 +1,6 @@
 {
   "title": "Formal Verification of the Jacobian of a Coupled Coulomb Contact Residual in Lean 4",
-  "description": "This Lean 4 library characterizes classical differentiability of a coupled Coulomb contact residual with respect to the raw impulses at fixed affine data. It proves sharp rank bounds and studies the inverse, spectrum and Euclidean conditioning of the derivative. A two-contact example has four limiting Jacobians at zero. Their convex hull is a tetrahedron at Euclidean operator distance √2/8 from the selected identity. Despite this exclusion, one exact full Newton step solves that zero-load problem from any start. For arbitrary finite affine systems with nonnegative site frictions the selection gives a quadratic approximation. Local quadratic convergence follows under uniform inverse control. The library verifies this condition for every binary pressure mask in the original 1–64 contact family.\n\nA one-contact family exhibits explicit friction thresholds, a solution interval and three isolated roots including two regular roots with invertible derivatives. Other examples show pressure redistribution and nonexistence. A strict contraction test ensures uniqueness for every load and Lipschitz stability. The comprehensive article and three standalone manuscripts share one formalization. The results concern exact real arithmetic.\n\nJacek Rzewuski used GPT-Astra 6.3 as an AI assistant to write and check the Lean proofs, review earlier work and prepare the accompanying article.",
+  "description": "This Lean 4 library studies coupled Coulomb contact residuals at fixed mechanical data. It characterizes classical differentiability with respect to raw impulses, proves sharp rank bounds and exhibits a selected Newton matrix outside the Clarke generalized Jacobian. It relates residual zeros to the discrete contact law and characterizes solution sensitivity to changes in the load under strict contraction.\n\nThe library proves uniform inverse and residual error bounds, global convergence of exact full Newton steps for contraction factor q < 1/3 and of a residual safeguard for q < 1. An ideal guided two-contact mechanism exhibits singular solutions, Newton cycles and a sharp cube-root error bound on a unit-guarded region. An exact recursive algebraic rule selects the optimal Euclidean coefficient at every positive tied-pad mass. The practical four-range formula still uses external interval calculations for two global comparisons.\n\nThe comprehensive article and three companion manuscripts share one formalization. Results concern exact real arithmetic. Jacek Rzewuski used GPT-Astra 6.3 as an AI assistant for the formalization, checks, review of earlier work and article preparation.",
   "creators": [
     {
       "name": "Rzewuski, Jacek",
@@ -8,7 +8,7 @@
     }
   ],
   "upload_type": "software",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "access_right": "open",
   "license": "mit",
   "language": "eng",
@@ -21,6 +21,8 @@
     "Jacobian",
     "Clarke Generalized Jacobian",
     "Newton Methods",
+    "Solution Sensitivity",
+    "Hölder Error Bounds",
     "Solution Multiplicity",
     "Computational Mechanics",
     "Theorem Proving"

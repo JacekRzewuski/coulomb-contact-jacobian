@@ -1,6 +1,16 @@
 # Reproduction and verification record
 
+## Release evidence
+
+**v0.8.0 · 2 January 2027.** The [release input manifest](inputs.sha256) identifies the 310 Lean files and three configuration files in this version. Its SHA-256 is `548a2ba0134216fe89599d48dd45e309d735120b5b77a737cd6253ca64038e5b`.
+
+The [Windows build log](build.txt), [axiom audit](audit.txt) and [theorem inventory](theorems.tsv) come from the [recorded source revision](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/1eca99262597f6e47865d7359ba3e778deaa669e). The [original build manifest](build-inputs.sha256) differs from the release manifest only in the package version in `lakefile.toml`. All 310 Lean inputs, the toolchain and the locked dependencies are unchanged. The run reused project objects and compiled the eight new chord modules and the library root. No fresh release build or cross-platform reproduction was performed for v0.8.0.
+
+The audit records 1,717 public reports and 11,924 safe declarations across 308 modules. The [scope table](../paper/README.md#evidence-for-the-euclidean-coefficient) distinguishes the Lean results from the remaining computer-assisted comparisons. The [v0.7.0 records](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/verification) remain available with their original tag.
+
 ## Working manuscript
+
+The following development history leads to the recorded proof snapshot. Counts in earlier entries describe the indicated milestones.
 
 [Theorem 27](../paper/contact-jacobian.md#34-which-impulses-satisfy-the-discrete-contact-law) and [Theorem 28](../paper/contact-jacobian.md#35-how-far-is-a-trial-impulse-from-the-solution) follow the v0.7.0 tag at `5ec8275`. The [discrete law](../ContactJacobian/DiscreteLaw.lean) adds ten public results. The [residual estimates](../ContactJacobian/ResidualCertificate.lean) add fifteen more, retaining all 417 preceding types and axiom lists. [Theorem 29](../paper/contact-jacobian.md#36-uniform-inverses-at-every-trial-impulse) adds 14 results on [uniform inverses and local convergence](../ContactJacobian/UniformInverse.lean). All 432 earlier types and axiom lists were retained. [Theorems 30–32](../paper/contact-jacobian.md#37-differentiable-shifts-on-a-control-space) add 37 statements about [first-order transfer](../ContactJacobian/ShiftTransfer.lean), [solution sensitivity](../ContactJacobian/Sensitivity.lean), [one-sided limits](../ContactJacobian/Directional.lean) and [the load kink](../ContactJacobian/LoadExample.lean). All 446 preceding types and axiom lists were retained. [Theorem 33](../paper/contact-jacobian.md#40-when-do-full-newton-steps-converge-globally) and [Theorem 34](../paper/contact-jacobian.md#41-a-residual-safeguard-for-every-strict-contraction) add 23 results on [exact full steps](../ContactJacobian/GlobalNewton.lean), [residual safeguarding](../ContactJacobian/Safeguard.lean) and [branch decisions](../ContactJacobian/SafeguardExample.lean). All 483 preceding public types and axiom lists were retained.
 
@@ -67,19 +77,19 @@ Use the three [Lean commands](#procedure) with the pinned dependencies. For this
 
 The Windows check matched all 305 preceding inputs and confirmed nine clean pinned dependencies. It reused the matching build with 299 source modules, including the intermediate C outputs. Lake built the eight new chord modules and revised root in one isolated package. The compiler index and audit agree on all 1,717 names. A fresh release build, Linux reproduction of the expanded working set and independent review remain open. The earlier Windows and offline Debian comparison at `58861b4` covered 95 modules.
 
-The stored transcripts, hashes and counts below describe **v0.7.0**. Use that tag for the recorded comparison. For the working proof, generate a fresh manifest and save new reports separately.
+The historical comparisons below describe **v0.7.0**. Links to those transcripts point to the earlier tag. Use the [release evidence](#release-evidence) above for v0.8.0.
 
 ## Tagged verification
 
 31 December 2026. Version 0.7.0 compared with [v0.5.0](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.5.0/verification). The checks used native Windows and Debian 12 on x86-64, Lean 4.19.0 (`6caaee842e94`), Lake 5.0.0 and Mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`.
 
-**Result.** With matching compiled dependencies, Windows and Debian produced identical input manifests, axiom reports and theorem inventories. The [complete inventory](theorems.tsv) contains 25,137 rows. All 234 public axiom reports from v0.5.0 are retained. The 173 additions bring the total to 407. The [audit](audit.txt) also checks the transitive dependencies of 1,342 safe declarations in 46 project modules, including private helpers.
+**Result.** With matching compiled dependencies, Windows and Debian produced identical input manifests, axiom reports and theorem inventories. The [complete inventory](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.7.0/verification/theorems.tsv) contains 25,137 rows. All 234 public axiom reports from v0.5.0 are retained. The 173 additions bring the total to 407. The [audit](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.7.0/verification/audit.txt) also checks the transitive dependencies of 1,342 safe declarations in 46 project modules, including private helpers.
 
-The [tagged article](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.7.0/paper/contact-jacobian.md) and [three research papers](../paper/README.md) share these proof sources. The manuscripts identify the 48 Lean files by their own digest. The [release manifest](inputs.sha256) additionally includes the toolchain, Lake configuration and pinned dependencies file. To regenerate it, sort all 51 repository-relative paths with forward slashes. For each file write its lowercase SHA-256, two spaces, the path and LF. Use UTF-8 without a byte order mark.
+The [tagged article](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.7.0/paper/contact-jacobian.md) and [three research papers](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.7.0/paper/README.md) share these proof sources. The manuscripts identify the 48 Lean files by their own digest. The [release manifest](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.7.0/verification/inputs.sha256) additionally includes the toolchain, Lake configuration and pinned dependencies file. To regenerate it, sort all 51 repository-relative paths with forward slashes. For each file write its lowercase SHA-256, two spaces, the path and LF. Use UTF-8 without a byte order mark.
 
 ## Procedure
 
-From a checkout of the v0.7.0 tag, use the [toolchain](../lean-toolchain) and all nine [locked revisions](../lake-manifest.json). Check the 51 input hashes with `sha256sum -c verification/inputs.sha256` on systems with GNU coreutils. Build the project in a clean checkout and run
+From a checkout of the v0.8.0 tag, use the [toolchain](../lean-toolchain) and all nine [locked revisions](../lake-manifest.json). Check the 313 release input hashes with `sha256sum -c verification/inputs.sha256` on systems with GNU coreutils. Build the project in a clean checkout and run
 
 ```sh
 lake build ContactJacobian
@@ -87,7 +97,7 @@ lake env lean Audit.lean
 lake env lean verification/Inventory.lean
 ```
 
-Both reporting commands write to standard output. Save their unmodified output separately from the checked-in records. Inspect exit codes and diagnostics before comparing files. Shell redirection that changes encoding or line endings can change the bytes. For example, on a POSIX host after checking the hashes and building, choose a new directory and run
+Both reporting commands write to standard output. The comparison below checks the current release manifest and compares new compiler output with the retained Windows reports. Use `build-inputs.sha256` to identify the inputs actually used for that earlier run. Save their unmodified output separately from the checked-in records. Inspect exit codes and diagnostics before comparing files. Shell redirection that changes encoding or line endings can change the bytes. For example, on a POSIX host after checking the hashes and building, choose a new directory and run
 
 ```sh
 set -e
@@ -102,16 +112,20 @@ The optional [comparison script](compare_runs.py) requires Python 3.10 or later 
 
 ## Windows results
 
+**Historical v0.7.0 runs.** These figures describe the earlier 46-module library.
+
 | Check | Observation |
 |---|---|
 | Inputs | Added 27 library modules since v0.5.0. Sixteen of the earlier eighteen library files are unchanged. AffineDisk and OpposingNormals expose the radial extension and clipping formulas. The root, audit and inventory cover the new results. Only the version changed in `lakefile.toml`. All nine dependency revisions and the toolchain are unchanged. |
-| [Build](build.txt) | The Windows Lake build compiled all 45 sources and the root from empty project output. The transcript records that run. A second native Lean build used the same archived dependencies as Debian. |
-| [Audit](audit.txt) | The compiler index and individual reports matched by name without omissions, duplicates or additions outside the 407 public theorems. Two use no axioms, twelve use only `propext`, and 393 use `propext`, `Classical.choice` and `Quot.sound`. All 407 types and assumption lists match the verified pre-release research snapshot. |
+| [Build](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.7.0/verification/build.txt) | The Windows Lake build compiled all 45 sources and the root from empty project output. The transcript records that run. A second native Lean build used the same archived dependencies as Debian. |
+| [Audit](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.7.0/verification/audit.txt) | The compiler index and individual reports matched by name without omissions, duplicates or additions outside the 407 public theorems. Two use no axioms, twelve use only `propext`, and 393 use `propext`, `Classical.choice` and `Quot.sound`. All 407 types and assumption lists match the verified pre-release research snapshot. |
 | Inventory | The two native builds agree on all 688 project rows. The [cache comparison](#what-differed-with-the-earlier-cache) identifies the 22 upstream differences. |
 | Source scan | The library sources contain no `sorry`, `sorryAx`, `admit`, `axiom`, `unsafe` or `native_decide` tokens. The dependency audit separately checks the compiled declarations. |
 | Negative control | An isolated 47th module introduced a private placeholder and a custom axiom. Compilation warned as expected. Raising only the control’s expected count to 47 allowed the audit to reach the axiom gate. It exited 1 naming both `sorryAx` and `AuditControl.untrusted`. Neither declaration is in the package. |
 
 ## Linux comparison
+
+**Historical v0.7.0 runs.** The results below apply to the pinned v0.7.0 builds only.
 
 The Debian build ran offline in a disposable container on the same host. It used the official [Lean 4.19.0 distribution](https://github.com/leanprover/lean4/releases/tag/v4.19.0) and a verified archive of the pinned dependencies. The 51 input hashes and all nine clean dependency checkouts were checked before and after the build. The library build, audit and inventory exited zero.
 
@@ -148,12 +162,14 @@ The [earlier investigation](https://github.com/JacekRzewuski/coulomb-contact-jac
 
 ### File digests
 
+These digests belong to the v0.7.0 comparison.
+
 | SHA-256 input | Digest |
 |---|---|
-| [Input manifest](inputs.sha256) | `e25bf668f4626c92aeafd55d3fcafc6f4a9b35676b8c1bbd375ec333ec6dc1b7` |
-| [Build transcript](build.txt) | `83a0d77d9b2561d7d277768c3d0f2611a797a2d89cb6f3b4d18a267cd0459e21` |
-| [Full audit](audit.txt) | `bf7e42d5fbaf545926adf7658a36d41182d6c44df866110c062c599330e2470a` |
-| [Shared Windows and Linux inventory](theorems.tsv) | `95f98e67eb2a6753e32223be6d08698baddc64c7319de48138c376fb59394907` |
+| [Input manifest](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.7.0/verification/inputs.sha256) | `e25bf668f4626c92aeafd55d3fcafc6f4a9b35676b8c1bbd375ec333ec6dc1b7` |
+| [Build transcript](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.7.0/verification/build.txt) | `83a0d77d9b2561d7d277768c3d0f2611a797a2d89cb6f3b4d18a267cd0459e21` |
+| [Full audit](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.7.0/verification/audit.txt) | `bf7e42d5fbaf545926adf7658a36d41182d6c44df866110c062c599330e2470a` |
+| [Shared Windows and Linux inventory](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.7.0/verification/theorems.tsv) | `95f98e67eb2a6753e32223be6d08698baddc64c7319de48138c376fb59394907` |
 | Windows inventory with the earlier dependencies | `dbe4e140c6c4fe6b8a12a313208b043433503db3eb2f8eb2ad54a870aa7a718b` |
 | Shared dependency object manifest | `39100e1bddb2f9cfa9999d61b0b95d230ffe40a7b5e657a6912d37cabe013799` |
 
@@ -163,7 +179,7 @@ The last digest covers a UTF-8 manifest with LF endings. For each archived `.ole
 
 The [v0.7.0 inventory code](https://github.com/JacekRzewuski/coulomb-contact-jacobian/blob/v0.7.0/verification/Inventory.lean) starts at 252 selected claims. It follows constants in types and proof terms and emits reachable theorem declarations, including generated auxiliaries. The complete shared-cache inventory spans 1,191 modules and includes 21,844 Mathlib, 2,413 Init, 688 project, 191 Batteries and one Aesop row. It reaches 44 project modules and retains every row of the archived v0.5.0 inventory.
 
-The [v0.7.0 theorem index](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/paper) links the 26 tagged article results to the library. The [working index](../paper/README.md#correspondence-with-the-comprehensive-article) now covers 58 results. Supplementary local checks of the nonzero Newton step in [Paper B](../paper/paper-b/generalized-differentiation.md#an-excluded-matrix-gives-a-nonzero-step) and the two tangent lengths in [Paper C](../paper/paper-c/existence-multiplicity-stability.md#5-two-regular-solutions-at-the-same-load) are separate from the 407 public reports. The individual papers identify their shared constructions and the scope of each conclusion.
+The [v0.7.0 theorem index](https://github.com/JacekRzewuski/coulomb-contact-jacobian/tree/v0.7.0/paper) links the 26 tagged article results to the library. The [v0.8.0 index](../paper/README.md#correspondence-with-the-comprehensive-article) maps the expanded set of results. Supplementary local checks of the nonzero Newton step in [Paper B](../paper/paper-b/generalized-differentiation.md#an-excluded-matrix-gives-a-nonzero-step) and the two tangent lengths in [Paper C](../paper/paper-c/existence-multiplicity-stability.md#5-two-regular-solutions-at-the-same-load) are separate from the 407 public reports. The individual papers identify their shared constructions and the scope of each conclusion.
 
 [Audit.lean](../Audit.lean) covers every safe project declaration under the imported root. It follows transitive dependencies through [Lean’s recursive collector](https://github.com/leanprover/lean4/blob/v4.19.0/src/Lean/Util/CollectAxioms.lean) and rejects unexpected axioms, an incorrect module count or empty roots. Generated unsafe implementations are excluded as roots. This procedure relies on the Lean kernel, toolchain and imported artifacts. See the [Lean reference](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) and [source attribution](../paper/credits.md).
 

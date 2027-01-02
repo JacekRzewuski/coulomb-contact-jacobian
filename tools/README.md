@@ -35,6 +35,6 @@ Verify the main edition with `python -B verification/check_article.py ../review-
 
 ## Release maintenance
 
-[package_release.py](package_release.py) takes an annotated tag, the full approved commit and a fresh destination outside the repository. It verifies tag identity, metadata and source digests, then checks each ZIP entry. It also prepares the three comprehensive article assets. It does not create Git refs.
+[package_release.py](package_release.py) takes an annotated tag, the full approved commit and a fresh destination outside the repository. It verifies tag identity, metadata and source digests, then checks each ZIP entry. It copies the comprehensive article from the tag as `contact-jacobian-vX.Y.Z.pdf`, `contact-jacobian-vX.Y.Z.docx` and `contact-jacobian-vX.Y.Z.md` beside `coulomb-contact-jacobian-vX.Y.Z.zip`. The GitHub helper also accepts the existing v0.7.0 manifest with its original unversioned article names. It does not create Git refs.
 
 [github_release.ps1](github_release.ps1) is specific to this GitHub project. It reads an approved manifest, title and release notes from a separate directory and obtains authentication from Git Credential Manager at runtime. `Check` reads and verifies the remote target. `Draft` and `Publish` change GitHub and require separate explicit authorization. Never store credentials or personal release data in the repository. Review the deposit implications before publication.

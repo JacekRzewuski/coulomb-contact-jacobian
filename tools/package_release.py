@@ -51,8 +51,9 @@ def package(tag, commit, dest):
     assets = [archive]
     for ext in ["pdf", "docx", "md"]:
         f = "contact-jacobian." + ext
-        (dest / f).write_bytes(files["paper/" + f])
-        assets.append(dest / f)
+        asset = dest / ("contact-jacobian-" + tag + "." + ext)
+        asset.write_bytes(files["paper/" + f])
+        assets.append(asset)
     record = dict(tag=tag, commit=commit, tagObject=git("rev-parse", tag).decode().strip(),
                   files=len(files), assets={f.name:digest(f.read_bytes()) for f in assets})
     (dest / "manifest.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf8")
